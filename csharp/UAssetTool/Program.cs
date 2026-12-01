@@ -193,6 +193,14 @@ class Program
                          args.ElementAtOrDefault(idx + 2) ?? Path.Combine(RootDir, "child.uasset"),
                          args.ElementAtOrDefault(idx + 3) ?? RootDir);
         }
+        else if (args.Contains("--set-child-actor-class"))
+        {
+            var idx = Array.IndexOf(args, "--set-child-actor-class");
+            var targetPath = args.ElementAtOrDefault(idx + 1) ?? throw new ArgumentException("Missing target path");
+            var pkgPath = args.ElementAtOrDefault(idx + 2) ?? throw new ArgumentException("Missing package path");
+            var clsName = args.ElementAtOrDefault(idx + 3) ?? throw new ArgumentException("Missing class name");
+            SetChildActorClass(targetPath, pkgPath, clsName);
+        }
         else if (args.Contains("--add-child-actor-comp"))
         {
             var idx = Array.IndexOf(args, "--add-child-actor-comp");
@@ -3487,6 +3495,48 @@ class Program
         foreach (var tag in tagProp.Value)
             if (tag?.Value?.Value != null) tags.Add(tag.Value.Value);
         return tags;
+    }
+
+    static void SetChildActorClass(string targetPath, string pkgPath, string clsName)
+    {
+        if (!Path.IsPathRooted(targetPath)) targetPath = Path.Combine(RootDir, targetPath);
+        var asset = new UAsset(targetPath, EngineVersion.VER_UE5_5, Mappings);
+
+        // Add Package + BlueprintGeneratedClass imports for the target ChildActorClass
+        var pkgImp = new Import("/Script/CoreUObject", "Package", new FPackageIndex(0), pkgPath, false, asset);
+        asset.Imports.Add(pkgImp);
+        int pkgImpIdx = -asset.Imports.Count;
+
+        var clsImp = new Import("/Script/Engine", "BlueprintGeneratedClass", new FPackageIndex(pkgImpIdx), clsName, false, asset);
+        asset.Imports.Add(clsImp);
+        int clsImpIdx = -asset.Imports.Count;
+
+        NormalExport? cac = null;
+        foreach (var exp in asset.Exports)
+        {
+            if (exp is NormalExport ne && ne.ObjectName.Value.Value == "ChildActor_GEN_VARIABLE")
+            {
+                cac = ne;
+                break;
+            }
+        }
+        if (cac == null) throw new InvalidOperationException("ChildActor_GEN_VARIABLE not found");
+
+        foreach (var p in cac.Data)
+        {
+            if (p.Name.Value.Value == "ChildActorClass" && p is ObjectPropertyData oc)
+            {
+                oc.IsZero = false;
+                oc.Value = new FPackageIndex(clsImpIdx);
+            }
+            else if (p.Name.Value.Value == "ChildActorTemplate" && p is ObjectPropertyData ot)
+            {
+                ot.Value = new FPackageIndex(0);
+            }
+        }
+        cac.CreateBeforeSerializationDependencies.Add(new FPackageIndex(clsImpIdx));
+        asset.Write(targetPath);
+        Console.WriteLine($"Set ChildActor_GEN_VARIABLE.ChildActorClass = {pkgPath}.{clsName} (Import {clsImpIdx}), ChildActorTemplate = None");
     }
 
     static void AddChildActorComponent(string targetPath, double x, double y, double z)

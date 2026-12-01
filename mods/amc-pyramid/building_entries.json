@@ -1,6 +1,6 @@
 {
   "mod_name": "AMC_Pyramid",
-  "version": "0.3.7",
+  "version": "0.3.8",
   "game_version": "0.7.20",
   "prefix": "zzz_",
   "delivery_points": [
@@ -42,12 +42,15 @@
   ],
   "cloned_actors": [
     {
-      "template_asset": "MotorTown/Content/Objects/Housing/Furnitures/_Common_Prop",
-      "old_name": "_Common_Prop",
+      "template_asset": "MotorTown/Content/Objects/Housing/Building/ParkingSpace_Small",
+      "old_name": "ParkingSpace_Small",
       "new_name": "AMC_Pyramid_01",
-      "new_path": "/Game/Objects/Housing/Furnitures/AMC_Pyramid_01",
-      "pak_dir": "MotorTown/Content/Objects/Housing/Furnitures",
-      "add_child_actor_comp": { "x": 0.0, "y": -2100.0, "z": 50.0 },
+      "new_path": "/Game/Objects/Housing/Building/AMC_Pyramid_01",
+      "pak_dir": "MotorTown/Content/Objects/Housing/Building",
+      "set_child_actor_class": {
+        "package": "/Game/Objects/Mission/Delivery/DeliveryPoint/AMC_Pyramid_Sink",
+        "asset": "AMC_Pyramid_Sink_C"
+      },
       "exports": [
         {
           "export_name": "Default__AMC_Pyramid_01_C",
@@ -75,6 +78,13 @@
               "x": 0,
               "y": 0,
               "z": 1100
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 1,
+              "y": 1,
+              "z": 1
             }
           ]
         },
@@ -99,6 +109,101 @@
               "x": 1900,
               "y": 0,
               "z": 50
+            }
+          ]
+        },
+        {
+          "export_name": "ChildActor_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 0,
+              "y": -2100,
+              "z": 50
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 1,
+              "y": 1,
+              "z": 1
+            }
+          ]
+        },
+        {
+          "export_name": "SM_Env_Ground_Manhole_01_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 1,
+              "y": 1,
+              "z": 1
+            }
+          ]
+        },
+        {
+          "export_name": "Line_White1_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 0,
+              "y": 0,
+              "z": -500
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 0.0001,
+              "y": 0.0001,
+              "z": 0.0001
+            }
+          ]
+        },
+        {
+          "export_name": "Line_White2_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 0,
+              "y": 0,
+              "z": -500
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 0.0001,
+              "y": 0.0001,
+              "z": 0.0001
+            }
+          ]
+        },
+        {
+          "export_name": "Stop_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 0,
+              "y": 0,
+              "z": -500
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 0.0001,
+              "y": 0.0001,
+              "z": 0.0001
             }
           ]
         }
@@ -207,13 +312,13 @@
         {
           "path": "Steps[1].ActorClass",
           "op": "set_soft_object",
-          "package": "/Game/Objects/Housing/Furnitures/AMC_Pyramid_01",
+          "package": "/Game/Objects/Housing/Building/AMC_Pyramid_01",
           "asset": "AMC_Pyramid_01_C"
         },
         {
           "path": "Steps[1].StaticMeshes",
           "op": "set_map_entry_soft_object",
-          "key": "StaticMesh",
+          "key": "SM_Env_Ground_Manhole_01",
           "package": "/Game/AMC/Buildings/SM_AMC_Pyramid_01",
           "asset": "SM_AMC_Pyramid_01"
         },
@@ -240,13 +345,13 @@
         {
           "path": "Steps[0].ActorClass",
           "op": "set_soft_object",
-          "package": "/Game/Objects/Housing/Furnitures/AMC_Pyramid_01",
+          "package": "/Game/Objects/Housing/Building/AMC_Pyramid_01",
           "asset": "AMC_Pyramid_01_C"
         },
         {
           "path": "Steps[0].StaticMeshes",
           "op": "set_map_entry_soft_object",
-          "key": "StaticMesh",
+          "key": "SM_Env_Ground_Manhole_01",
           "package": "/Game/AMC/Buildings/SM_AMC_Pyramid_01",
           "asset": "SM_AMC_Pyramid_01"
         },

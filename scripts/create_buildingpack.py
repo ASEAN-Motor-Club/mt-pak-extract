@@ -237,6 +237,22 @@ def build_flavor(
                     dst_dir / f"{actor['new_name']}{ext}",
                 )
 
+        if actor.get("set_child_actor_class"):
+            sac = actor["set_child_actor_class"]
+            final_uasset = dst_dir / f"{actor['new_name']}.uasset"
+            out = run_uassettool(
+                uassettool_dll,
+                [
+                    "--set-child-actor-class",
+                    str(final_uasset),
+                    sac["package"],
+                    sac["asset"],
+                ],
+            )
+            for line in out.splitlines():
+                if line.strip():
+                    print(f"    {line}")
+
         if actor.get("add_child_actor_comp"):
             cac = actor["add_child_actor_comp"]
             final_uasset = dst_dir / f"{actor['new_name']}.uasset"
