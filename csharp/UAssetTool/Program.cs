@@ -1917,11 +1917,33 @@ class Program
             
             case "set_vector":
             {
-                var prop = ResolveProperty(properties, path);
+                var (container, prop) = ResolvePropertyWithContainer(properties, path);
+                var x = patch.GetProperty("x").GetSingle();
+                var y = patch.GetProperty("y").GetSingle();
+                var z = patch.GetProperty("z").GetSingle();
+                var leafName = path.Split('.').Last();
                 if (prop is StructPropertyData vecStruct)
-                    SetVector(vecStruct, patch.GetProperty("x").GetSingle(),
-                        patch.GetProperty("y").GetSingle(), patch.GetProperty("z").GetSingle(),
-                        asset, path.Split('.').Last());
+                {
+                    SetVector(vecStruct, x, y, z, asset, leafName);
+                }
+                else if (prop == null && container != null)
+                {
+                    var newStruct = new StructPropertyData(
+                        FName.FromString(asset, leafName),
+                        FName.FromString(asset, "Vector"))
+                    {
+                        PropertyTypeName = MakeTypeName(asset, new FString("StructProperty")),
+                        Value = new List<PropertyData>
+                        {
+                            new VectorPropertyData(FName.FromString(asset, leafName))
+                            {
+                                Value = new FVector(x, y, z)
+                            }
+                        }
+                    };
+                    container.Add(newStruct);
+                    Console.WriteLine($"    set_vector (added): {path} = ({x}, {y}, {z})");
+                }
                 break;
             }
             
@@ -2883,11 +2905,19 @@ class Program
                 return;
             }
         }
+        bool found = false;
         foreach (var sp in vecStruct.Value)
         {
-            if (sp.Name.Value.Value == "X") SetNumericProperty(sp, x);
-            else if (sp.Name.Value.Value == "Y") SetNumericProperty(sp, y);
-            else if (sp.Name.Value.Value == "Z") SetNumericProperty(sp, z);
+            if (sp.Name.Value.Value == "X") { SetNumericProperty(sp, x); found = true; }
+            else if (sp.Name.Value.Value == "Y") { SetNumericProperty(sp, y); found = true; }
+            else if (sp.Name.Value.Value == "Z") { SetNumericProperty(sp, z); found = true; }
+        }
+        if (!found)
+        {
+            vecStruct.Value.Add(new VectorPropertyData(FName.FromString(asset, propertyName))
+            {
+                Value = new FVector(x, y, z)
+            });
         }
     }
     

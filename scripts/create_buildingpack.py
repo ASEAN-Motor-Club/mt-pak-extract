@@ -119,11 +119,17 @@ def build_flavor(
     for entry in cfg.get("buildings", []) + cfg.get("items", []):
         tables.setdefault(entry["target_table"], []).append(entry)
 
+    # Collect all assets to extract (tables + cloned actor templates)
+    cloned_actors = cfg.get("cloned_actors", [])
+    extract_list = sorted(
+        set(tables.keys()) | {a["template_asset"] for a in cloned_actors}
+    )
+
     extracted_out = extract_assets(
         pak_path=pak_path,
         env_file=env_file,
         mt_pak_extract=mt_pak_extract,
-        asset_paths=sorted(tables.keys()),
+        asset_paths=extract_list,
         work_dir=extract_dir,
     )
 
@@ -167,6 +173,66 @@ def build_flavor(
             )
             print(f"[{flavor}] Patched {asset_name} (template={tpl_row}):\n{out.strip()}")
             current_in = step_out_dir / f"{asset_name}.uasset"
+
+    # Clone and patch Blueprint actors
+    for idx, actor in enumerate(cloned_actors):
+        tpl_name = Path(actor["template_asset"]).name
+        tpl_uasset = extracted_out / f"{tpl_name}.uasset"
+        if not tpl_uasset.exists():
+            raise FileNotFoundError(f"Extracted actor template missing: {tpl_uasset}")
+
+        clone_cfg = flavor_dir / f"clone_actor_{idx}.json"
+        clone_cfg.write_text(
+            json.dumps(
+                {
+                    "new_name": actor["new_name"],
+                    "new_path": actor["new_path"],
+                    "old_name": actor.get("old_name", tpl_name),
+                    "rename_exports": True,
+                    "rename_imports": False,
+                },
+                indent=2,
+            )
+        )
+        clone_out_dir = flavor_dir / f"cloned_actor_{idx}"
+        clone_out_dir.mkdir(parents=True, exist_ok=True)
+        out = run_uassettool(
+            uassettool_dll,
+            ["--clone-asset", str(clone_cfg), str(tpl_uasset), str(clone_out_dir)],
+        )
+        print(f"[{flavor}] Cloned {actor['new_name']}:\n{out.strip()}")
+
+        cloned_uasset = clone_out_dir / actor["new_name"] / f"{actor['new_name']}.uasset"
+        dst_dir = stage_dir / actor["pak_dir"]
+        dst_dir.mkdir(parents=True, exist_ok=True)
+
+        if actor.get("exports"):
+            patch_cfg = flavor_dir / f"patch_actor_{idx}.json"
+            patch_cfg.write_text(
+                json.dumps(
+                    {
+                        "output_filename": actor["new_name"],
+                        "exports": actor["exports"],
+                    },
+                    indent=2,
+                )
+            )
+            out2 = run_uassettool(
+                uassettool_dll,
+                [
+                    "--patch-named-exports",
+                    str(patch_cfg),
+                    str(cloned_uasset),
+                    str(dst_dir),
+                ],
+            )
+            print(f"[{flavor}] Patched {actor['new_name']}:\n{out2.strip()}")
+        else:
+            for ext in (".uasset", ".uexp"):
+                shutil.copy2(
+                    cloned_uasset.with_suffix(ext),
+                    dst_dir / f"{actor['new_name']}{ext}",
+                )
 
     # Bundle cooked meshes
     if mesh_dir is not None:

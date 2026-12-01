@@ -1,14 +1,146 @@
 {
   "mod_name": "AMC_Pyramid",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "game_version": "0.7.20",
   "prefix": "zzz_",
+  "cloned_actors": [
+    {
+      "template_asset": "MotorTown/Content/Objects/Housing/Furnitures/_Common_Prop",
+      "old_name": "_Common_Prop",
+      "new_name": "AMC_Pyramid_01",
+      "new_path": "/Game/Objects/Housing/Furnitures/AMC_Pyramid_01",
+      "pak_dir": "MotorTown/Content/Objects/Housing/Furnitures",
+      "exports": [
+        {
+          "export_name": "Default__AMC_Pyramid_01_C",
+          "patches": [
+            {
+              "path": "BuildingType",
+              "op": "set_enum",
+              "value": "EMTBuildingType::Building"
+            }
+          ]
+        },
+        {
+          "export_name": "AreaBoudingBox",
+          "patches": [
+            {
+              "path": "BoxExtent",
+              "op": "set_vector",
+              "x": 1750,
+              "y": 1750,
+              "z": 1100
+            },
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 0,
+              "y": 0,
+              "z": 1100
+            }
+          ]
+        },
+        {
+          "export_name": "DeliveryLocator",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 0,
+              "y": -2100,
+              "z": 50
+            }
+          ]
+        },
+        {
+          "export_name": "InteractionLocator",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 1900,
+              "y": 0,
+              "z": 50
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "template_asset": "MotorTown/Content/Objects/Housing/Furnitures/_Common_Prop",
+      "old_name": "_Common_Prop",
+      "new_name": "AMC_Pyramid_01_Construction",
+      "new_path": "/Game/Objects/Housing/Furnitures/AMC_Pyramid_01_Construction",
+      "pak_dir": "MotorTown/Content/Objects/Housing/Furnitures",
+      "exports": [
+        {
+          "export_name": "Default__AMC_Pyramid_01_Construction_C",
+          "patches": [
+            {
+              "path": "BuildingType",
+              "op": "set_enum",
+              "value": "EMTBuildingType::Building"
+            }
+          ]
+        },
+        {
+          "export_name": "AreaBoudingBox",
+          "patches": [
+            {
+              "path": "BoxExtent",
+              "op": "set_vector",
+              "x": 1750,
+              "y": 1750,
+              "z": 450
+            },
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 0,
+              "y": 0,
+              "z": 450
+            }
+          ]
+        },
+        {
+          "export_name": "DeliveryLocator",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 0,
+              "y": -2100,
+              "z": 50
+            }
+          ]
+        },
+        {
+          "export_name": "InteractionLocator",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 1900,
+              "y": 0,
+              "z": 50
+            }
+          ]
+        }
+      ]
+    }
+  ],
   "buildings": [
     {
       "row_name": "AMC_Pyramid_01",
       "template_row": "LargeGarage_01",
       "target_table": "MotorTown/Content/DataAsset/Buildings/Buildings_Houses",
       "patches": [
+        {
+          "path": "Steps[0].ActorClass",
+          "op": "set_soft_object",
+          "package": "/Game/Objects/Housing/Furnitures/AMC_Pyramid_01_Construction",
+          "asset": "AMC_Pyramid_01_Construction_C"
+        },
         {
           "path": "Steps[0].Materials",
           "op": "set_fname_int_map",
@@ -17,10 +149,17 @@
           }
         },
         {
+          "path": "Steps[0].StaticMeshes",
+          "op": "set_map_entry_soft_object",
+          "key": "StaticMesh",
+          "package": "/Game/AMC/Buildings/SM_AMC_Pyramid_01_Construction",
+          "asset": "SM_AMC_Pyramid_01_Construction"
+        },
+        {
           "path": "Steps[1].ActorClass",
           "op": "set_soft_object",
-          "package": "/Game/Objects/Housing/Furnitures/_Common_Prop",
-          "asset": "_Common_Prop_C"
+          "package": "/Game/Objects/Housing/Furnitures/AMC_Pyramid_01",
+          "asset": "AMC_Pyramid_01_C"
         },
         {
           "path": "Steps[1].StaticMeshes",
@@ -76,6 +215,10 @@
   "meshes": [
     {
       "source_name": "SM_AMC_Pyramid_01",
+      "pak_dir": "MotorTown/Content/AMC/Buildings"
+    },
+    {
+      "source_name": "SM_AMC_Pyramid_01_Construction",
       "pak_dir": "MotorTown/Content/AMC/Buildings"
     }
   ]
