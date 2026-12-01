@@ -1,0 +1,533 @@
+#!/usr/bin/env python3
+"""Build custom constructible building mod PAKs (client + server) for Motor Town."""
+
+import argparse
+import glob
+import json
+import os
+import shutil
+import subprocess
+import tempfile
+from pathlib import Path
+
+
+def find_gcc_lib() -> str:
+    hits = sorted(glob.glob("/nix/store/*-gcc-*-lib/lib"))
+    return hits[0] if hits else ""
+
+
+def find_dotnet() -> str:
+    hits = sorted(glob.glob("/nix/store/*-dotnet-sdk-wrapped-*/bin/dotnet"))
+    if hits:
+        return hits[0]
+    found = shutil.which("dotnet")
+    if not found:
+        raise RuntimeError("dotnet binary not found")
+    return found
+
+
+def run_rust_tool(cmd: list[str], cwd: Path) -> str:
+    env = os.environ.copy()
+    gcc_lib = find_gcc_lib()
+    if gcc_lib:
+        env["LD_LIBRARY_PATH"] = gcc_lib + (
+            f":{env['LD_LIBRARY_PATH']}" if env.get("LD_LIBRARY_PATH") else ""
+        )
+    res = subprocess.run(cmd, cwd=cwd, env=env, capture_output=True, text=True)
+    if res.returncode != 0:
+        raise RuntimeError(
+            f"Command failed ({res.returncode}): {' '.join(cmd)}\nSTDOUT:\n{res.stdout}\nSTDERR:\n{res.stderr}"
+        )
+    return res.stdout
+
+
+def run_uassettool(uassettool_dll: Path, args: list[str]) -> str:
+    env = os.environ.copy()
+    env.pop("LD_LIBRARY_PATH", None)
+    dotnet = find_dotnet()
+    cmd = [dotnet, "--roll-forward", "Major", str(uassettool_dll)] + args
+    res = subprocess.run(
+        cmd,
+        cwd=uassettool_dll.parent.parent.parent.parent,
+        env=env,
+        capture_output=True,
+        text=True,
+    )
+    if res.returncode != 0:
+        raise RuntimeError(
+            f"UAssetTool failed ({res.returncode}): {' '.join(args)}\nSTDOUT:\n{res.stdout}\nSTDERR:\n{res.stderr}"
+        )
+    return res.stdout
+
+
+def extract_assets(
+    pak_path: Path,
+    env_file: Path,
+    mt_pak_extract: Path,
+    asset_paths: list[str],
+    work_dir: Path,
+) -> Path:
+    work_dir.mkdir(parents=True, exist_ok=True)
+    link_pak = work_dir / "MotorTown-Windows.pak"
+    if link_pak.exists() or link_pak.is_symlink():
+        link_pak.unlink()
+    link_pak.symlink_to(pak_path)
+    shutil.copy2(env_file, work_dir / ".env")
+    cfg_path = work_dir / "extract_cfg.json"
+    cfg_path.write_text(json.dumps({"assets": asset_paths}, indent=2))
+    run_rust_tool([str(mt_pak_extract), "--config", str(cfg_path)], cwd=work_dir)
+    return work_dir / "out"
+
+
+def build_add_rows_config(
+    entries: list[dict], output_filename: str, template_row: str
+) -> dict:
+    rows = []
+    for entry in entries:
+        rows.append(
+            {
+                "row_name": entry["row_name"],
+                "patches": entry["patches"],
+            }
+        )
+    return {
+        "output_filename": output_filename,
+        "template_row_match": {"RowName": template_row},
+        "rows": rows,
+    }
+
+
+def build_flavor(
+    flavor: str,
+    pak_path: Path,
+    cfg: dict,
+    mesh_dir: Path | None,
+    env_file: Path,
+    mt_pak_extract: Path,
+    mod_pack: Path,
+    uassettool_dll: Path,
+    out_pak: Path,
+    work_root: Path,
+) -> Path:
+    flavor_dir = work_root / flavor.lower()
+    extract_dir = flavor_dir / "extract"
+    stage_dir = flavor_dir / "stage"
+    stage_dir.mkdir(parents=True, exist_ok=True)
+
+    # Group building and item rows by target table
+    tables: dict[str, list[dict]] = {}
+    for entry in cfg.get("buildings", []) + cfg.get("items", []):
+        tables.setdefault(entry["target_table"], []).append(entry)
+
+    # Collect all assets to extract (tables + cloned actor templates + delivery point templates)
+    cloned_actors = cfg.get("cloned_actors", [])
+    delivery_points = cfg.get("delivery_points", [])
+    extract_list = sorted(
+        set(tables.keys())
+        | {a["template_asset"] for a in cloned_actors}
+        | {dp["template_asset"] for dp in delivery_points}
+    )
+
+    extracted_out = extract_assets(
+        pak_path=pak_path,
+        env_file=env_file,
+        mt_pak_extract=mt_pak_extract,
+        asset_paths=extract_list,
+        work_dir=extract_dir,
+    )
+
+    for table_path, entries in tables.items():
+        asset_name = Path(table_path).name
+        rel_dir = Path(table_path).parent
+        template_uasset = extracted_out / f"{asset_name}.uasset"
+        if not template_uasset.exists():
+            raise FileNotFoundError(f"Extracted template missing: {template_uasset}")
+
+        add_cfg_path = flavor_dir / f"add_{asset_name}.json"
+        # Group entries by template_row and chain passes if multiple templates are used
+        by_template: dict[str, list[dict]] = {}
+        for entry in entries:
+            by_template.setdefault(entry["template_row"], []).append(entry)
+
+        target_stage_dir = stage_dir / rel_dir
+        target_stage_dir.mkdir(parents=True, exist_ok=True)
+        current_in = template_uasset
+        for idx, (tpl_row, tpl_entries) in enumerate(by_template.items()):
+            step_cfg = flavor_dir / f"add_{asset_name}_{idx}.json"
+            step_cfg.write_text(
+                json.dumps(
+                    build_add_rows_config(tpl_entries, asset_name, tpl_row), indent=2
+                )
+            )
+            step_out_dir = (
+                target_stage_dir
+                if idx == len(by_template) - 1
+                else flavor_dir / f"inter_{asset_name}_{idx}"
+            )
+            step_out_dir.mkdir(parents=True, exist_ok=True)
+            out = run_uassettool(
+                uassettool_dll,
+                [
+                    "--add-rows",
+                    str(step_cfg),
+                    str(current_in),
+                    str(step_out_dir),
+                ],
+            )
+            print(f"[{flavor}] Patched {asset_name} (template={tpl_row}):\n{out.strip()}")
+            current_in = step_out_dir / f"{asset_name}.uasset"
+
+    # Clone and patch Blueprint actors
+    for idx, actor in enumerate(cloned_actors):
+        tpl_name = Path(actor["template_asset"]).name
+        tpl_uasset = extracted_out / f"{tpl_name}.uasset"
+        if not tpl_uasset.exists():
+            raise FileNotFoundError(f"Extracted actor template missing: {tpl_uasset}")
+
+        clone_cfg = flavor_dir / f"clone_actor_{idx}.json"
+        clone_cfg.write_text(
+            json.dumps(
+                {
+                    "new_name": actor["new_name"],
+                    "new_path": actor["new_path"],
+                    "old_name": actor.get("old_name", tpl_name),
+                    "rename_exports": True,
+                    "rename_imports": False,
+                },
+                indent=2,
+            )
+        )
+        clone_out_dir = flavor_dir / f"cloned_actor_{idx}"
+        clone_out_dir.mkdir(parents=True, exist_ok=True)
+        out = run_uassettool(
+            uassettool_dll,
+            ["--clone-asset", str(clone_cfg), str(tpl_uasset), str(clone_out_dir)],
+        )
+        print(f"[{flavor}] Cloned {actor['new_name']}:\n{out.strip()}")
+
+        cloned_uasset = clone_out_dir / actor["new_name"] / f"{actor['new_name']}.uasset"
+        dst_dir = stage_dir / actor["pak_dir"]
+        dst_dir.mkdir(parents=True, exist_ok=True)
+
+        if actor.get("exports"):
+            patch_cfg = flavor_dir / f"patch_actor_{idx}.json"
+            patch_cfg.write_text(
+                json.dumps(
+                    {
+                        "output_filename": actor["new_name"],
+                        "exports": actor["exports"],
+                    },
+                    indent=2,
+                )
+            )
+            out2 = run_uassettool(
+                uassettool_dll,
+                [
+                    "--patch-named-exports",
+                    str(patch_cfg),
+                    str(cloned_uasset),
+                    str(dst_dir),
+                ],
+            )
+            print(f"[{flavor}] Patched {actor['new_name']}:\n{out2.strip()}")
+        else:
+            for ext in (".uasset", ".uexp"):
+                shutil.copy2(
+                    cloned_uasset.with_suffix(ext),
+                    dst_dir / f"{actor['new_name']}{ext}",
+                )
+
+        if actor.get("set_static_mesh"):
+            ssm = actor["set_static_mesh"]
+            final_uasset = dst_dir / f"{actor['new_name']}.uasset"
+            out = run_uassettool(
+                uassettool_dll,
+                [
+                    "--set-static-mesh",
+                    str(final_uasset),
+                    ssm["export_name"],
+                    ssm["package"],
+                    ssm["asset"],
+                ],
+            )
+            for line in out.splitlines():
+                if line.strip():
+                    print(f"    {line}")
+
+        if actor.get("set_child_actor_class"):
+            sac = actor["set_child_actor_class"]
+            final_uasset = dst_dir / f"{actor['new_name']}.uasset"
+            out = run_uassettool(
+                uassettool_dll,
+                [
+                    "--set-child-actor-class",
+                    str(final_uasset),
+                    sac["package"],
+                    sac["asset"],
+                ],
+            )
+            for line in out.splitlines():
+                if line.strip():
+                    print(f"    {line}")
+
+        # DEPRECATED / BROKEN PATH — kept only so old configs fail loudly instead of silently.
+        #
+        # `add_child_actor_comp` synthesizes a MTServerSpawnedChildActorComponent export +
+        # FObjectProperty + SCS_Node into a cooked Blueprint. UE 5.5's UClass::Serialize
+        # rejects that: missing EDL deps crash FAsyncLoadingThread at boot, and refreshing
+        # Mappings.Schemas afterwards only moves the failure to a misaligned CDO (build
+        # boots, mesh missing, child actor alone renders).
+        #
+        # Use `set_child_actor_class` against a vanilla UE-cooked Blueprint that already
+        # owns a ChildActorComponent — proven donor: ParkingSpace_Small.
+        if actor.get("add_child_actor_comp"):
+            print(
+                "    WARNING: add_child_actor_comp is deprecated and produces a "
+                "boot-crashing asset; use set_child_actor_class on a template that "
+                "already has a ChildActorComponent (e.g. ParkingSpace_Small)."
+            )
+            cac = actor["add_child_actor_comp"]
+            final_uasset = dst_dir / f"{actor['new_name']}.uasset"
+            out = run_uassettool(
+                uassettool_dll,
+                [
+                    "--add-child-actor-comp",
+                    str(final_uasset),
+                    str(cac.get("x", 0.0)),
+                    str(cac.get("y", 0.0)),
+                    str(cac.get("z", 0.0)),
+                ],
+            )
+            for line in out.splitlines():
+                if line.strip():
+                    print(f"    {line}")
+
+    # Clone and configure custom DeliveryPoint sink actors
+    for idx, dp in enumerate(delivery_points):
+        tpl_name = Path(dp["template_asset"]).name
+        tpl_uasset = extracted_out / f"{tpl_name}.uasset"
+        if not tpl_uasset.exists():
+            raise FileNotFoundError(f"Extracted delivery point template missing: {tpl_uasset}")
+
+        clone_cfg = flavor_dir / f"clone_dp_{idx}.json"
+        clone_cfg.write_text(
+            json.dumps(
+                {
+                    "assets": [
+                        {
+                            "new_name": dp["new_name"],
+                            "old_name": dp.get("old_name", tpl_name),
+                            "new_path": dp["new_path"],
+                            "rename_exports": True,
+                            "rename_imports": True,
+                            "patch_namemap_0": True,
+                        }
+                    ]
+                },
+                indent=2,
+            )
+        )
+        clone_out_dir = flavor_dir / f"cloned_dp_{idx}"
+        clone_out_dir.mkdir(parents=True, exist_ok=True)
+        out = run_uassettool(
+            uassettool_dll,
+            ["--clone-asset", str(clone_cfg), str(tpl_uasset), str(clone_out_dir)],
+        )
+        print(f"[{flavor}] Cloned DP {dp['new_name']}:\n{out.strip()}")
+
+        cloned_uasset = clone_out_dir / dp["new_name"] / f"{dp['new_name']}.uasset"
+        dst_dir = stage_dir / dp["pak_dir"]
+        dst_dir.mkdir(parents=True, exist_ok=True)
+
+        # Build --patch-cdo-arrays config for sink ProductionConfigs + StorageConfigs + CDO props
+        prod_entries = []
+        storage_entries = []
+        for s in dp.get("sinks", []):
+            prod_entries.append(
+                {
+                    "patches": [
+                        {
+                            "path": "InputCargos",
+                            "op": "set_fname_int_map",
+                            "value": {s["cargo"]: s.get("consume_count", 1)},
+                        },
+                        {
+                            "path": "OutputCargos",
+                            "op": "set_fname_int_map",
+                            "value": {},
+                        },
+                        {"path": "InputCargoTypes", "op": "clear_map"},
+                        {"path": "OutputCargoTypes", "op": "clear_map"},
+                        {"path": "InputCargoGameplayTagQuery", "op": "clear_tag_query"},
+                        {"path": "OutputCargoRowGameplayTagQuery", "op": "clear_tag_query"},
+                        {"path": "bStoreInputCargo", "op": "set", "value": False},
+                        {
+                            "path": "ProductionTimeSeconds",
+                            "op": "set",
+                            "value": s.get("production_time", 120),
+                        },
+                        {"path": "ProductionSpeedMultiplier", "op": "set", "value": 1},
+                        {"path": "LocalFoodSupply", "op": "set", "value": 0},
+                        {"path": "bHidden", "op": "set", "value": False},
+                    ]
+                }
+            )
+            storage_entries.append(
+                {
+                    "patches": [
+                        {"path": "CargoKey", "op": "set_name", "value": s["cargo"]},
+                        {
+                            "path": "MaxStorage",
+                            "op": "set",
+                            "value": s.get("max_storage", 50),
+                        },
+                        {"path": "MaxStorageRandomRange.X", "op": "set", "value": 0},
+                        {"path": "MaxStorageRandomRange.Y", "op": "set", "value": 0},
+                    ]
+                }
+            )
+
+        cdo_arrays_cfg = {
+            "output_filename": dp["new_name"],
+            "arrays": [
+                {
+                    "property_name": "ProductionConfigs",
+                    "template_source": str(tpl_uasset),
+                    "replace": True,
+                    "entries": prod_entries,
+                },
+                {
+                    "property_name": "StorageConfigs",
+                    "template_source": str(tpl_uasset),
+                    "replace": True,
+                    "entries": storage_entries,
+                },
+            ],
+        }
+        if dp.get("cdo_patches"):
+            cdo_arrays_cfg["cdo_patches"] = dp["cdo_patches"]
+
+        cdo_cfg_path = flavor_dir / f"dp_cdo_{idx}.json"
+        cdo_cfg_path.write_text(json.dumps(cdo_arrays_cfg, indent=2))
+        cdo_out_dir = flavor_dir / f"dp_cdo_out_{idx}" if dp.get("exports") else dst_dir
+        cdo_out_dir.mkdir(parents=True, exist_ok=True)
+        out2 = run_uassettool(
+            uassettool_dll,
+            ["--patch-cdo-arrays", str(cdo_cfg_path), str(cloned_uasset), str(cdo_out_dir)],
+        )
+        print(f"[{flavor}] Patched DP CDO arrays {dp['new_name']}:\n{out2.strip()}")
+
+        if dp.get("exports"):
+            exp_cfg_path = flavor_dir / f"dp_exp_{idx}.json"
+            exp_cfg_path.write_text(
+                json.dumps(
+                    {"output_filename": dp["new_name"], "exports": dp["exports"]},
+                    indent=2,
+                )
+            )
+            out3 = run_uassettool(
+                uassettool_dll,
+                [
+                    "--patch-named-exports",
+                    str(exp_cfg_path),
+                    str(cdo_out_dir / f"{dp['new_name']}.uasset"),
+                    str(dst_dir),
+                ],
+            )
+            print(f"[{flavor}] Patched DP exports {dp['new_name']}:\n{out3.strip()}")
+
+    # Bundle cooked meshes
+    if mesh_dir is not None:
+        for mesh in cfg.get("meshes", []):
+            src_base = mesh["source_name"]
+            dst_dir = stage_dir / mesh["pak_dir"]
+            dst_dir.mkdir(parents=True, exist_ok=True)
+            for ext in (".uasset", ".uexp"):
+                src = mesh_dir / f"{src_base}{ext}"
+                if not src.exists():
+                    raise FileNotFoundError(f"Cooked mesh file missing: {src}")
+                shutil.copy2(src, dst_dir / f"{src_base}{ext}")
+
+    out_pak.parent.mkdir(parents=True, exist_ok=True)
+    pack_out = run_rust_tool(
+        [str(mod_pack), str(stage_dir), str(out_pak)], cwd=flavor_dir
+    )
+    print(f"[{flavor}] Packed {out_pak}:\n{pack_out.strip()}")
+    return out_pak
+
+
+def main() -> None:
+    repo_root = Path(__file__).resolve().parent.parent
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--config", required=True, help="Path to building_entries.json")
+    parser.add_argument(
+        "--mesh-dir",
+        default=None,
+        help="Directory holding cooked mesh .uasset/.uexp files",
+    )
+    parser.add_argument(
+        "--client-pak",
+        default="/opt/data/cache/paks-0720b1167/MotorTown-Windows.pak",
+    )
+    parser.add_argument(
+        "--server-pak",
+        default="/opt/data/cache/paks-0720b1167/MotorTown-WindowsServer.pak",
+    )
+    parser.add_argument(
+        "--env-file",
+        default="/opt/data/workspace/mt-pak-extract-wt-0720/.env",
+    )
+    parser.add_argument(
+        "--rust-bin-dir",
+        default="/opt/data/workspace/mt-pak-extract-wt-0720/target/release",
+    )
+    parser.add_argument(
+        "--uassettool-dll",
+        default=str(
+            repo_root / "csharp/UAssetTool/bin/Release/net8.0/UAssetTool.dll"
+        ),
+    )
+    parser.add_argument(
+        "--output-dir",
+        default=None,
+        help="Directory for built _P.pak files (defaults to <config_dir>/builds)",
+    )
+    args = parser.parse_args()
+
+    cfg_path = Path(args.config).resolve()
+    cfg = json.loads(cfg_path.read_text())
+    out_dir = Path(args.output_dir).resolve() if args.output_dir else cfg_path.parent / "builds"
+    mesh_dir = Path(args.mesh_dir).resolve() if args.mesh_dir else None
+    rust_dir = Path(args.rust_bin_dir).resolve()
+    mt_pak_extract = rust_dir / "mt-pak-extract"
+    mod_pack = rust_dir / "mod_pack"
+    uassettool_dll = Path(args.uassettool_dll).resolve()
+
+    prefix = cfg.get("prefix", "zzz_")
+    mod_name = cfg["mod_name"]
+    version = cfg["version"]
+    game_version = cfg["game_version"]
+
+    with tempfile.TemporaryDirectory(prefix="mt_bldg_") as tmp:
+        work_root = Path(tmp)
+        for flavor, pak_arg in (
+            ("CLIENT", Path(args.client_pak)),
+            ("SERVER", Path(args.server_pak)),
+        ):
+            out_pak = out_dir / f"{prefix}{mod_name}_v{version}_{game_version}_{flavor}_P.pak"
+            build_flavor(
+                flavor=flavor,
+                pak_path=pak_arg,
+                cfg=cfg,
+                mesh_dir=mesh_dir,
+                env_file=Path(args.env_file),
+                mt_pak_extract=mt_pak_extract,
+                mod_pack=mod_pack,
+                uassettool_dll=uassettool_dll,
+                out_pak=out_pak,
+                work_root=work_root,
+            )
+
+
+if __name__ == "__main__":
+    main()
