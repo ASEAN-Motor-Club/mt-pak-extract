@@ -119,10 +119,13 @@ def build_flavor(
     for entry in cfg.get("buildings", []) + cfg.get("items", []):
         tables.setdefault(entry["target_table"], []).append(entry)
 
-    # Collect all assets to extract (tables + cloned actor templates)
+    # Collect all assets to extract (tables + cloned actor templates + delivery point templates)
     cloned_actors = cfg.get("cloned_actors", [])
+    delivery_points = cfg.get("delivery_points", [])
     extract_list = sorted(
-        set(tables.keys()) | {a["template_asset"] for a in cloned_actors}
+        set(tables.keys())
+        | {a["template_asset"] for a in cloned_actors}
+        | {dp["template_asset"] for dp in delivery_points}
     )
 
     extracted_out = extract_assets(
@@ -233,6 +236,139 @@ def build_flavor(
                     cloned_uasset.with_suffix(ext),
                     dst_dir / f"{actor['new_name']}{ext}",
                 )
+
+    # Clone and configure custom DeliveryPoint sink actors
+    for idx, dp in enumerate(delivery_points):
+        tpl_name = Path(dp["template_asset"]).name
+        tpl_uasset = extracted_out / f"{tpl_name}.uasset"
+        if not tpl_uasset.exists():
+            raise FileNotFoundError(f"Extracted delivery point template missing: {tpl_uasset}")
+
+        clone_cfg = flavor_dir / f"clone_dp_{idx}.json"
+        clone_cfg.write_text(
+            json.dumps(
+                {
+                    "assets": [
+                        {
+                            "new_name": dp["new_name"],
+                            "old_name": dp.get("old_name", tpl_name),
+                            "new_path": dp["new_path"],
+                            "rename_exports": True,
+                            "rename_imports": True,
+                            "patch_namemap_0": True,
+                        }
+                    ]
+                },
+                indent=2,
+            )
+        )
+        clone_out_dir = flavor_dir / f"cloned_dp_{idx}"
+        clone_out_dir.mkdir(parents=True, exist_ok=True)
+        out = run_uassettool(
+            uassettool_dll,
+            ["--clone-asset", str(clone_cfg), str(tpl_uasset), str(clone_out_dir)],
+        )
+        print(f"[{flavor}] Cloned DP {dp['new_name']}:\n{out.strip()}")
+
+        cloned_uasset = clone_out_dir / dp["new_name"] / f"{dp['new_name']}.uasset"
+        dst_dir = stage_dir / dp["pak_dir"]
+        dst_dir.mkdir(parents=True, exist_ok=True)
+
+        # Build --patch-cdo-arrays config for sink ProductionConfigs + StorageConfigs + CDO props
+        prod_entries = []
+        storage_entries = []
+        for s in dp.get("sinks", []):
+            prod_entries.append(
+                {
+                    "patches": [
+                        {
+                            "path": "InputCargos",
+                            "op": "set_fname_int_map",
+                            "value": {s["cargo"]: s.get("consume_count", 1)},
+                        },
+                        {
+                            "path": "OutputCargos",
+                            "op": "set_fname_int_map",
+                            "value": {},
+                        },
+                        {"path": "InputCargoTypes", "op": "clear_map"},
+                        {"path": "OutputCargoTypes", "op": "clear_map"},
+                        {"path": "InputCargoGameplayTagQuery", "op": "clear_tag_query"},
+                        {"path": "OutputCargoRowGameplayTagQuery", "op": "clear_tag_query"},
+                        {"path": "bStoreInputCargo", "op": "set", "value": False},
+                        {
+                            "path": "ProductionTimeSeconds",
+                            "op": "set",
+                            "value": s.get("production_time", 120),
+                        },
+                        {"path": "ProductionSpeedMultiplier", "op": "set", "value": 1},
+                        {"path": "bHidden", "op": "set", "value": False},
+                    ]
+                }
+            )
+            storage_entries.append(
+                {
+                    "patches": [
+                        {"path": "CargoKey", "op": "set_name", "value": s["cargo"]},
+                        {
+                            "path": "MaxStorage",
+                            "op": "set",
+                            "value": s.get("max_storage", 50),
+                        },
+                        {"path": "MaxStorageRandomRange.X", "op": "set", "value": 0},
+                        {"path": "MaxStorageRandomRange.Y", "op": "set", "value": 0},
+                    ]
+                }
+            )
+
+        cdo_arrays_cfg = {
+            "output_filename": dp["new_name"],
+            "arrays": [
+                {
+                    "property_name": "ProductionConfigs",
+                    "template_source": str(tpl_uasset),
+                    "replace": True,
+                    "entries": prod_entries,
+                },
+                {
+                    "property_name": "StorageConfigs",
+                    "template_source": str(tpl_uasset),
+                    "replace": True,
+                    "entries": storage_entries,
+                },
+            ],
+        }
+        if dp.get("cdo_patches"):
+            cdo_arrays_cfg["cdo_patches"] = dp["cdo_patches"]
+
+        cdo_cfg_path = flavor_dir / f"dp_cdo_{idx}.json"
+        cdo_cfg_path.write_text(json.dumps(cdo_arrays_cfg, indent=2))
+        cdo_out_dir = flavor_dir / f"dp_cdo_out_{idx}" if dp.get("exports") else dst_dir
+        cdo_out_dir.mkdir(parents=True, exist_ok=True)
+        out2 = run_uassettool(
+            uassettool_dll,
+            ["--patch-cdo-arrays", str(cdo_cfg_path), str(cloned_uasset), str(cdo_out_dir)],
+        )
+        print(f"[{flavor}] Patched DP CDO arrays {dp['new_name']}:\n{out2.strip()}")
+
+        if dp.get("exports"):
+            exp_cfg_path = flavor_dir / f"dp_exp_{idx}.json"
+            exp_cfg_path.write_text(
+                json.dumps(
+                    {"output_filename": dp["new_name"], "exports": dp["exports"]},
+                    indent=2,
+                )
+            )
+            out3 = run_uassettool(
+                uassettool_dll,
+                [
+                    "--patch-named-exports",
+                    str(exp_cfg_path),
+                    str(cdo_out_dir / f"{dp['new_name']}.uasset"),
+                    str(dst_dir),
+                ],
+            )
+            print(f"[{flavor}] Patched DP exports {dp['new_name']}:\n{out3.strip()}")
 
     # Bundle cooked meshes
     if mesh_dir is not None:

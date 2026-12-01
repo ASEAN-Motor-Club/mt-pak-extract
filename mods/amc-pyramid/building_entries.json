@@ -1,8 +1,74 @@
 {
   "mod_name": "AMC_Pyramid",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "game_version": "0.7.20",
   "prefix": "zzz_",
+  "delivery_points": [
+    {
+      "template_asset": "MotorTown/Content/Objects/Mission/Delivery/DeliveryPoint/Supermarket",
+      "old_name": "Supermarket",
+      "new_name": "AMC_Pyramid_Sink",
+      "new_path": "/Game/Objects/Mission/Delivery/DeliveryPoint/AMC_Pyramid_Sink",
+      "pak_dir": "MotorTown/Content/Objects/Mission/Delivery/DeliveryPoint",
+      "cdo_patches": [
+        {
+          "path": "MissionPointType",
+          "op": "set_enum",
+          "value": "EDeliveryMissionPointType::Supermarket"
+        },
+        {
+          "path": "MissionPointName",
+          "op": "set_localization_guid",
+          "value": "Pyramid Offerings"
+        },
+        {
+          "path": "bIsReceiver",
+          "op": "set",
+          "value": true
+        },
+        {
+          "path": "bIsSender",
+          "op": "set",
+          "value": false
+        },
+        {
+          "path": "PaymentMultiplier",
+          "op": "set",
+          "value": 1.25
+        }
+      ],
+      "sinks": [
+        { "cargo": "GiftBox_01", "consume_count": 1, "production_time": 120, "max_storage": 50 },
+        { "cargo": "CopperRodCoil_2t", "consume_count": 1, "production_time": 180, "max_storage": 30 },
+        { "cargo": "CircuitBoardPallet", "consume_count": 1, "production_time": 180, "max_storage": 30 },
+        { "cargo": "Transformer_20MVA", "consume_count": 1, "production_time": 300, "max_storage": 10 },
+        { "cargo": "BreadPallet", "consume_count": 2, "production_time": 120, "max_storage": 50 },
+        { "cargo": "CheesePallet", "consume_count": 2, "production_time": 120, "max_storage": 50 },
+        { "cargo": "Oil", "consume_count": 2, "production_time": 120, "max_storage": 50 },
+        { "cargo": "Limestone", "consume_count": 2, "production_time": 120, "max_storage": 60 }
+      ],
+      "exports": [
+        {
+          "export_name": "InteractionCube_GEN_VARIABLE",
+          "patches": [
+            { "path": "RelativeLocation", "op": "set_vector", "x": 0, "y": -2100, "z": 50 }
+          ]
+        },
+        {
+          "export_name": "MotorTownInteractable_GEN_VARIABLE",
+          "patches": [
+            { "path": "RelativeLocation", "op": "set_vector", "x": 0, "y": -2100, "z": 50 }
+          ]
+        },
+        {
+          "export_name": "NavLocationComponent",
+          "patches": [
+            { "path": "RelativeLocation", "op": "set_vector", "x": 0, "y": -2100, "z": 50 }
+          ]
+        }
+      ]
+    }
+  ],
   "cloned_actors": [
     {
       "template_asset": "MotorTown/Content/Objects/Housing/Furnitures/_Common_Prop",
@@ -145,7 +211,18 @@
           "path": "Steps[0].Materials",
           "op": "set_fname_int_map",
           "value": {
-            "Concrete": 2
+            "Concrete": 1500,
+            "Limestone": 1200,
+            "Sand": 1200,
+            "FineSand": 600,
+            "Cement": 600,
+            "QuicklimePallet": 400,
+            "lHBeam_6m": 400,
+            "SteelCoil_10t": 300,
+            "WoodPlank_14ft_5t": 400,
+            "PlasticPipes_6m": 300,
+            "PlasticPallete": 200,
+            "CopperRodCoil_2t": 200
           }
         },
         {
@@ -169,7 +246,46 @@
           "asset": "SM_AMC_Pyramid_01"
         },
         {
+          "path": "Steps[1].ChildActorClass",
+          "op": "set_soft_object",
+          "package": "/Game/Objects/Mission/Delivery/DeliveryPoint/AMC_Pyramid_Sink",
+          "asset": "AMC_Pyramid_Sink_C"
+        },
+        {
           "path": "Steps[1].MeshScale",
+          "op": "set_vector",
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      ]
+    },
+    {
+      "row_name": "AMC_Pyramid_01_Dev",
+      "template_row": "SmallHouse_01",
+      "target_table": "MotorTown/Content/DataAsset/Buildings/Buildings_Houses",
+      "patches": [
+        {
+          "path": "Steps[0].ActorClass",
+          "op": "set_soft_object",
+          "package": "/Game/Objects/Housing/Furnitures/AMC_Pyramid_01",
+          "asset": "AMC_Pyramid_01_C"
+        },
+        {
+          "path": "Steps[0].StaticMeshes",
+          "op": "set_map_entry_soft_object",
+          "key": "StaticMesh",
+          "package": "/Game/AMC/Buildings/SM_AMC_Pyramid_01",
+          "asset": "SM_AMC_Pyramid_01"
+        },
+        {
+          "path": "Steps[0].ChildActorClass",
+          "op": "set_soft_object",
+          "package": "/Game/Objects/Mission/Delivery/DeliveryPoint/AMC_Pyramid_Sink",
+          "asset": "AMC_Pyramid_Sink_C"
+        },
+        {
+          "path": "Steps[0].MeshScale",
           "op": "set_vector",
           "x": 1.0,
           "y": 1.0,
@@ -202,7 +318,39 @@
         {
           "path": "Cost",
           "op": "set",
-          "value": 5000
+          "value": 50000000
+        },
+        {
+          "path": "bNotForSale",
+          "op": "set",
+          "value": false
+        }
+      ]
+    },
+    {
+      "row_name": "Blueprint_AMC_Pyramid_01_Dev",
+      "template_row": "Blueprint_Garage_01",
+      "target_table": "MotorTown/Content/DataAsset/Items/Items_Buildings",
+      "patches": [
+        {
+          "path": "BuildingKey",
+          "op": "set_name",
+          "value": "AMC_Pyramid_01_Dev"
+        },
+        {
+          "path": "ItemName",
+          "op": "set_localization_guid",
+          "value": "Pyramid (Dev)"
+        },
+        {
+          "path": "ItemNameAndNumber.Name",
+          "op": "set_localization_guid",
+          "value": "Pyramid (Dev)"
+        },
+        {
+          "path": "Cost",
+          "op": "set",
+          "value": 1000
         },
         {
           "path": "bNotForSale",
