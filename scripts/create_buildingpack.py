@@ -237,6 +237,23 @@ def build_flavor(
                     dst_dir / f"{actor['new_name']}{ext}",
                 )
 
+        if actor.get("set_static_mesh"):
+            ssm = actor["set_static_mesh"]
+            final_uasset = dst_dir / f"{actor['new_name']}.uasset"
+            out = run_uassettool(
+                uassettool_dll,
+                [
+                    "--set-static-mesh",
+                    str(final_uasset),
+                    ssm["export_name"],
+                    ssm["package"],
+                    ssm["asset"],
+                ],
+            )
+            for line in out.splitlines():
+                if line.strip():
+                    print(f"    {line}")
+
         if actor.get("set_child_actor_class"):
             sac = actor["set_child_actor_class"]
             final_uasset = dst_dir / f"{actor['new_name']}.uasset"

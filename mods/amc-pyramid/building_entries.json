@@ -1,6 +1,6 @@
 {
   "mod_name": "AMC_Pyramid",
-  "version": "0.3.8",
+  "version": "0.3.9",
   "game_version": "0.7.20",
   "prefix": "zzz_",
   "delivery_points": [
@@ -47,6 +47,11 @@
       "new_name": "AMC_Pyramid_01",
       "new_path": "/Game/Objects/Housing/Building/AMC_Pyramid_01",
       "pak_dir": "MotorTown/Content/Objects/Housing/Building",
+      "set_static_mesh": {
+        "export_name": "SM_Env_Ground_Manhole_01_GEN_VARIABLE",
+        "package": "/Game/AMC/Buildings/SM_AMC_Pyramid_01",
+        "asset": "SM_AMC_Pyramid_01"
+      },
       "set_child_actor_class": {
         "package": "/Game/Objects/Mission/Delivery/DeliveryPoint/AMC_Pyramid_Sink",
         "asset": "AMC_Pyramid_Sink_C"

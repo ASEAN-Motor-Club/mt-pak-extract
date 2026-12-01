@@ -193,6 +193,15 @@ class Program
                          args.ElementAtOrDefault(idx + 2) ?? Path.Combine(RootDir, "child.uasset"),
                          args.ElementAtOrDefault(idx + 3) ?? RootDir);
         }
+        else if (args.Contains("--set-static-mesh"))
+        {
+            var idx = Array.IndexOf(args, "--set-static-mesh");
+            var targetPath = args.ElementAtOrDefault(idx + 1) ?? throw new ArgumentException("Missing target path");
+            var exportName = args.ElementAtOrDefault(idx + 2) ?? throw new ArgumentException("Missing export name");
+            var pkgPath = args.ElementAtOrDefault(idx + 3) ?? throw new ArgumentException("Missing package path");
+            var assetName = args.ElementAtOrDefault(idx + 4) ?? throw new ArgumentException("Missing asset name");
+            SetStaticMesh(targetPath, exportName, pkgPath, assetName);
+        }
         else if (args.Contains("--set-child-actor-class"))
         {
             var idx = Array.IndexOf(args, "--set-child-actor-class");
@@ -3495,6 +3504,47 @@ class Program
         foreach (var tag in tagProp.Value)
             if (tag?.Value?.Value != null) tags.Add(tag.Value.Value);
         return tags;
+    }
+
+    static void SetStaticMesh(string targetPath, string exportName, string pkgPath, string assetName)
+    {
+        if (!Path.IsPathRooted(targetPath)) targetPath = Path.Combine(RootDir, targetPath);
+        var asset = new UAsset(targetPath, EngineVersion.VER_UE5_5, Mappings);
+
+        var pkgImp = new Import("/Script/CoreUObject", "Package", new FPackageIndex(0), pkgPath, false, asset);
+        asset.Imports.Add(pkgImp);
+        int pkgImpIdx = -asset.Imports.Count;
+
+        var meshImp = new Import("/Script/Engine", "StaticMesh", new FPackageIndex(pkgImpIdx), assetName, false, asset);
+        asset.Imports.Add(meshImp);
+        int meshImpIdx = -asset.Imports.Count;
+
+        NormalExport? smc = null;
+        foreach (var exp in asset.Exports)
+        {
+            if (exp is NormalExport ne && ne.ObjectName.Value.Value == exportName)
+            {
+                smc = ne;
+                break;
+            }
+        }
+        if (smc == null) throw new InvalidOperationException($"{exportName} not found");
+
+        bool patched = false;
+        foreach (var p in smc.Data)
+        {
+            if (p.Name.Value.Value == "StaticMesh" && p is ObjectPropertyData om)
+            {
+                om.IsZero = false;
+                om.Value = new FPackageIndex(meshImpIdx);
+                patched = true;
+                break;
+            }
+        }
+        if (!patched) throw new InvalidOperationException($"StaticMesh property not found on {exportName}");
+        smc.CreateBeforeSerializationDependencies.Add(new FPackageIndex(meshImpIdx));
+        asset.Write(targetPath);
+        Console.WriteLine($"Set {exportName}.StaticMesh = {pkgPath}.{assetName} (Import {meshImpIdx})");
     }
 
     static void SetChildActorClass(string targetPath, string pkgPath, string clsName)
