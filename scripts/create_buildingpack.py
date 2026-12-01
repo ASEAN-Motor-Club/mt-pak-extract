@@ -1,0 +1,265 @@
+#!/usr/bin/env python3
+"""Build custom constructible building mod PAKs (client + server) for Motor Town."""
+
+import argparse
+import glob
+import json
+import os
+import shutil
+import subprocess
+import tempfile
+from pathlib import Path
+
+
+def find_gcc_lib() -> str:
+    hits = sorted(glob.glob("/nix/store/*-gcc-*-lib/lib"))
+    return hits[0] if hits else ""
+
+
+def find_dotnet() -> str:
+    hits = sorted(glob.glob("/nix/store/*-dotnet-sdk-wrapped-*/bin/dotnet"))
+    if hits:
+        return hits[0]
+    found = shutil.which("dotnet")
+    if not found:
+        raise RuntimeError("dotnet binary not found")
+    return found
+
+
+def run_rust_tool(cmd: list[str], cwd: Path) -> str:
+    env = os.environ.copy()
+    gcc_lib = find_gcc_lib()
+    if gcc_lib:
+        env["LD_LIBRARY_PATH"] = gcc_lib + (
+            f":{env['LD_LIBRARY_PATH']}" if env.get("LD_LIBRARY_PATH") else ""
+        )
+    res = subprocess.run(cmd, cwd=cwd, env=env, capture_output=True, text=True)
+    if res.returncode != 0:
+        raise RuntimeError(
+            f"Command failed ({res.returncode}): {' '.join(cmd)}\nSTDOUT:\n{res.stdout}\nSTDERR:\n{res.stderr}"
+        )
+    return res.stdout
+
+
+def run_uassettool(uassettool_dll: Path, args: list[str]) -> str:
+    env = os.environ.copy()
+    env.pop("LD_LIBRARY_PATH", None)
+    dotnet = find_dotnet()
+    cmd = [dotnet, "--roll-forward", "Major", str(uassettool_dll)] + args
+    res = subprocess.run(
+        cmd,
+        cwd=uassettool_dll.parent.parent.parent.parent,
+        env=env,
+        capture_output=True,
+        text=True,
+    )
+    if res.returncode != 0:
+        raise RuntimeError(
+            f"UAssetTool failed ({res.returncode}): {' '.join(args)}\nSTDOUT:\n{res.stdout}\nSTDERR:\n{res.stderr}"
+        )
+    return res.stdout
+
+
+def extract_assets(
+    pak_path: Path,
+    env_file: Path,
+    mt_pak_extract: Path,
+    asset_paths: list[str],
+    work_dir: Path,
+) -> Path:
+    work_dir.mkdir(parents=True, exist_ok=True)
+    link_pak = work_dir / "MotorTown-Windows.pak"
+    if link_pak.exists() or link_pak.is_symlink():
+        link_pak.unlink()
+    link_pak.symlink_to(pak_path)
+    shutil.copy2(env_file, work_dir / ".env")
+    cfg_path = work_dir / "extract_cfg.json"
+    cfg_path.write_text(json.dumps({"assets": asset_paths}, indent=2))
+    run_rust_tool([str(mt_pak_extract), "--config", str(cfg_path)], cwd=work_dir)
+    return work_dir / "out"
+
+
+def build_add_rows_config(
+    entries: list[dict], output_filename: str, template_row: str
+) -> dict:
+    rows = []
+    for entry in entries:
+        rows.append(
+            {
+                "row_name": entry["row_name"],
+                "patches": entry["patches"],
+            }
+        )
+    return {
+        "output_filename": output_filename,
+        "template_row_match": {"RowName": template_row},
+        "rows": rows,
+    }
+
+
+def build_flavor(
+    flavor: str,
+    pak_path: Path,
+    cfg: dict,
+    mesh_dir: Path | None,
+    env_file: Path,
+    mt_pak_extract: Path,
+    mod_pack: Path,
+    uassettool_dll: Path,
+    out_pak: Path,
+    work_root: Path,
+) -> Path:
+    flavor_dir = work_root / flavor.lower()
+    extract_dir = flavor_dir / "extract"
+    stage_dir = flavor_dir / "stage"
+    stage_dir.mkdir(parents=True, exist_ok=True)
+
+    # Group building and item rows by target table
+    tables: dict[str, list[dict]] = {}
+    for entry in cfg.get("buildings", []) + cfg.get("items", []):
+        tables.setdefault(entry["target_table"], []).append(entry)
+
+    extracted_out = extract_assets(
+        pak_path=pak_path,
+        env_file=env_file,
+        mt_pak_extract=mt_pak_extract,
+        asset_paths=sorted(tables.keys()),
+        work_dir=extract_dir,
+    )
+
+    for table_path, entries in tables.items():
+        asset_name = Path(table_path).name
+        rel_dir = Path(table_path).parent
+        template_uasset = extracted_out / f"{asset_name}.uasset"
+        if not template_uasset.exists():
+            raise FileNotFoundError(f"Extracted template missing: {template_uasset}")
+
+        add_cfg_path = flavor_dir / f"add_{asset_name}.json"
+        # Group entries by template_row and chain passes if multiple templates are used
+        by_template: dict[str, list[dict]] = {}
+        for entry in entries:
+            by_template.setdefault(entry["template_row"], []).append(entry)
+
+        target_stage_dir = stage_dir / rel_dir
+        target_stage_dir.mkdir(parents=True, exist_ok=True)
+        current_in = template_uasset
+        for idx, (tpl_row, tpl_entries) in enumerate(by_template.items()):
+            step_cfg = flavor_dir / f"add_{asset_name}_{idx}.json"
+            step_cfg.write_text(
+                json.dumps(
+                    build_add_rows_config(tpl_entries, asset_name, tpl_row), indent=2
+                )
+            )
+            step_out_dir = (
+                target_stage_dir
+                if idx == len(by_template) - 1
+                else flavor_dir / f"inter_{asset_name}_{idx}"
+            )
+            step_out_dir.mkdir(parents=True, exist_ok=True)
+            out = run_uassettool(
+                uassettool_dll,
+                [
+                    "--add-rows",
+                    str(step_cfg),
+                    str(current_in),
+                    str(step_out_dir),
+                ],
+            )
+            print(f"[{flavor}] Patched {asset_name} (template={tpl_row}):\n{out.strip()}")
+            current_in = step_out_dir / f"{asset_name}.uasset"
+
+    # Bundle cooked meshes
+    if mesh_dir is not None:
+        for mesh in cfg.get("meshes", []):
+            src_base = mesh["source_name"]
+            dst_dir = stage_dir / mesh["pak_dir"]
+            dst_dir.mkdir(parents=True, exist_ok=True)
+            for ext in (".uasset", ".uexp"):
+                src = mesh_dir / f"{src_base}{ext}"
+                if not src.exists():
+                    raise FileNotFoundError(f"Cooked mesh file missing: {src}")
+                shutil.copy2(src, dst_dir / f"{src_base}{ext}")
+
+    out_pak.parent.mkdir(parents=True, exist_ok=True)
+    pack_out = run_rust_tool(
+        [str(mod_pack), str(stage_dir), str(out_pak)], cwd=flavor_dir
+    )
+    print(f"[{flavor}] Packed {out_pak}:\n{pack_out.strip()}")
+    return out_pak
+
+
+def main() -> None:
+    repo_root = Path(__file__).resolve().parent.parent
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--config", required=True, help="Path to building_entries.json")
+    parser.add_argument(
+        "--mesh-dir",
+        default=None,
+        help="Directory holding cooked mesh .uasset/.uexp files",
+    )
+    parser.add_argument(
+        "--client-pak",
+        default="/opt/data/cache/paks-0720b1167/MotorTown-Windows.pak",
+    )
+    parser.add_argument(
+        "--server-pak",
+        default="/opt/data/cache/paks-0720b1167/MotorTown-WindowsServer.pak",
+    )
+    parser.add_argument(
+        "--env-file",
+        default="/opt/data/workspace/mt-pak-extract-wt-0720/.env",
+    )
+    parser.add_argument(
+        "--rust-bin-dir",
+        default="/opt/data/workspace/mt-pak-extract-wt-0720/target/release",
+    )
+    parser.add_argument(
+        "--uassettool-dll",
+        default=str(
+            repo_root / "csharp/UAssetTool/bin/Release/net8.0/UAssetTool.dll"
+        ),
+    )
+    parser.add_argument(
+        "--output-dir",
+        default=None,
+        help="Directory for built _P.pak files (defaults to <config_dir>/builds)",
+    )
+    args = parser.parse_args()
+
+    cfg_path = Path(args.config).resolve()
+    cfg = json.loads(cfg_path.read_text())
+    out_dir = Path(args.output_dir).resolve() if args.output_dir else cfg_path.parent / "builds"
+    mesh_dir = Path(args.mesh_dir).resolve() if args.mesh_dir else None
+    rust_dir = Path(args.rust_bin_dir).resolve()
+    mt_pak_extract = rust_dir / "mt-pak-extract"
+    mod_pack = rust_dir / "mod_pack"
+    uassettool_dll = Path(args.uassettool_dll).resolve()
+
+    prefix = cfg.get("prefix", "zzz_")
+    mod_name = cfg["mod_name"]
+    version = cfg["version"]
+    game_version = cfg["game_version"]
+
+    with tempfile.TemporaryDirectory(prefix="mt_bldg_") as tmp:
+        work_root = Path(tmp)
+        for flavor, pak_arg in (
+            ("CLIENT", Path(args.client_pak)),
+            ("SERVER", Path(args.server_pak)),
+        ):
+            out_pak = out_dir / f"{prefix}{mod_name}_v{version}_{game_version}_{flavor}_P.pak"
+            build_flavor(
+                flavor=flavor,
+                pak_path=pak_arg,
+                cfg=cfg,
+                mesh_dir=mesh_dir,
+                env_file=Path(args.env_file),
+                mt_pak_extract=mt_pak_extract,
+                mod_pack=mod_pack,
+                uassettool_dll=uassettool_dll,
+                out_pak=out_pak,
+                work_root=work_root,
+            )
+
+
+if __name__ == "__main__":
+    main()

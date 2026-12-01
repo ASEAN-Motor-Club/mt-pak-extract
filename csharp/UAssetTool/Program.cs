@@ -566,7 +566,7 @@ class Program
                 var rowName = rowEntry.GetProperty("row_name").GetString()!;
                 var fnameNumber = rowEntry.TryGetProperty("row_name_number", out var rnnProp) ? rnnProp.GetInt32() : -1;
                 
-                var newRow = (StructPropertyData)templateRow.Clone();
+                var newRow = (StructPropertyData)DeepCloneProperty(templateRow);
                 newRow.Name = fnameNumber >= 0
                     ? new FName(asset, rowName, fnameNumber)
                     : FName.FromString(asset, rowName);
@@ -1721,6 +1721,36 @@ class Program
     }
 
     // ========================================================================
+    // Deep row cloning for --add-rows
+    // ========================================================================
+    // PropertyData.Clone() copies container PROPERTY objects but shares their
+    // children (StructPropertyData.Value / ArrayPropertyData.Value /
+    // MapPropertyData.Value entries). Applying a patch to a cloned row then
+    // writes straight through into the vanilla template row in the same
+    // asset. Clone every container level so a new row owns its full tree.
+    static PropertyData DeepCloneProperty(PropertyData prop)
+    {
+        if (prop == null) return null;
+        var clone = (PropertyData)prop.Clone();
+        switch (prop)
+        {
+            case StructPropertyData sp when sp.Value != null:
+                ((StructPropertyData)clone).Value = sp.Value.Select(DeepCloneProperty).ToList();
+                break;
+            case ArrayPropertyData ap when ap.Value != null:
+                ((ArrayPropertyData)clone).Value = ap.Value.Select(DeepCloneProperty).ToArray();
+                break;
+            case MapPropertyData mp when mp.Value != null:
+                var freshMap = new TMap<PropertyData, PropertyData>();
+                foreach (var kvp in mp.Value)
+                    freshMap.Add(DeepCloneProperty(kvp.Key), DeepCloneProperty(kvp.Value));
+                ((MapPropertyData)clone).Value = freshMap;
+                break;
+        }
+        return clone;
+    }
+
+    // ========================================================================
     // Property Patch Engine
     // ========================================================================
     static void ApplyPatches(IList<PropertyData> properties, JsonElement patches, UAsset asset)
@@ -2096,36 +2126,71 @@ class Program
             case "set_map_entry_soft_object":
             {
                 // Replace the value of an EXISTING named map entry with a
-                // SoftObject path. Used for Buildings_Furnitures
-                // Steps[0].StaticMeshes (key "StaticMesh", value is a
-                // SoftObjectPropertyData inherited from the template row).
+                // SoftObject path, or INSERT one when the key is absent.
+                // Always write a NEW PropertyData instance into the TMap:
+                // --add-rows clones rows shallowly, so mutating the value
+                // inherited from the template would rewrite the vanilla row
+                // too (Buildings_Furnitures / Buildings_Houses step meshes).
                 var prop = ResolveProperty(properties, path);
                 if (prop is MapPropertyData mapProp)
                 {
                     var key = patch.GetProperty("key").GetString()!;
-                    var found = false;
+                    var softPath = new FSoftObjectPath(
+                        FName.FromString(asset, patch.GetProperty("package").GetString()!),
+                        FName.FromString(asset, patch.GetProperty("asset").GetString()!),
+                        new FString(""));
+                    var leafName = path.Split('.').Last();
+                    var templateKey = mapProp.Value.Keys.FirstOrDefault();
+                    var templateVal = mapProp.Value.Values.FirstOrDefault();
+
+                    int found = -1;
+                    int idx = 0;
                     foreach (var kvp in mapProp.Value)
                     {
-                        var keyName = kvp.Key.Name?.Value?.Value;
-                        var keyValue = (kvp.Key as NamePropertyData)?.Value?.Value?.Value;
-                        if ((keyName == key || keyValue == key) &&
-                            kvp.Value is SoftObjectPropertyData softVal)
-                        {
-                            softVal.Value = new FSoftObjectPath(
-                                new FTopLevelAssetPath(
-                                    FName.FromString(asset, patch.GetProperty("package").GetString()!),
-                                    FName.FromString(asset, patch.GetProperty("asset").GetString()!)),
-                                null);
-                            Console.WriteLine($"    Map entry '{path}[{key}]' -> {patch.GetProperty("package")}/{patch.GetProperty("asset")}");
-                            found = true;
-                            break;
-                        }
+                        var keyName = (kvp.Key as NamePropertyData)?.Value?.Value?.Value
+                            ?? (kvp.Key as StrPropertyData)?.Value?.Value
+                            ?? kvp.Key?.Name?.Value?.Value;
+                        if (keyName == key) { found = idx; break; }
+                        idx++;
                     }
-                    if (!found)
+
+                    if (found >= 0)
                     {
-                        var keys = string.Join(", ", mapProp.Value.Keys
-                            .Select(k => k.Name?.Value?.Value ?? "?"));
-                        Console.WriteLine($"    Warning: set_map_entry_soft_object: no entry '{key}' in {path} (keys: {keys})");
+                        var oldVal = mapProp.Value.Values.ElementAt(found);
+                        var newSoft = (SoftObjectPropertyData)oldVal.Clone();
+                        newSoft.Value = softPath;
+                        mapProp.Value.SetItem(found, newSoft);
+                        Console.WriteLine($"    Map entry '{path}[{key}]' -> {patch.GetProperty("package")}/{patch.GetProperty("asset")}");
+                    }
+                    else
+                    {
+                        PropertyData newKey;
+                        if (templateKey is NamePropertyData nk)
+                        {
+                            newKey = (NamePropertyData)nk.Clone();
+                            ((NamePropertyData)newKey).Value = FName.FromString(asset, key);
+                        }
+                        else
+                        {
+                            newKey = new NamePropertyData(FName.FromString(asset, leafName))
+                            { Value = FName.FromString(asset, key) };
+                            newKey.PropertyTypeName = MakeTypeName(asset, newKey.PropertyType);
+                        }
+
+                        PropertyData newVal;
+                        if (templateVal is SoftObjectPropertyData sk)
+                        {
+                            newVal = (SoftObjectPropertyData)sk.Clone();
+                            ((SoftObjectPropertyData)newVal).Value = softPath;
+                        }
+                        else
+                        {
+                            newVal = new SoftObjectPropertyData(FName.FromString(asset, leafName))
+                            { Value = softPath };
+                            newVal.PropertyTypeName = MakeTypeName(asset, newVal.PropertyType);
+                        }
+                        mapProp.Value.Add(newKey, newVal);
+                        Console.WriteLine($"    Inserted map entry '{path}[{key}]' -> {patch.GetProperty("package")}/{patch.GetProperty("asset")}");
                     }
                 }
                 break;
@@ -2309,6 +2374,59 @@ class Program
                             mapProp.Value.Add(keyProp, valProp);
                         }
                     }
+                }
+                break;
+            }
+            
+            case "set_fname_int_map":
+            {
+                // Replace a TMap<FName,int32> wholesale with fresh key/value
+                // instances. Used for MTBuildingStep.Materials, whose keys are
+                // cargo row FNames (unlike set_name_int_map, whose EnumProperty
+                // keys serve LevelRequirementToBuy). Building a new TMap also
+                // guarantees no patch writes through to a shallow-cloned
+                // template row's map.
+                var prop = ResolveProperty(properties, path);
+                if (prop is MapPropertyData mapProp)
+                {
+                    var leafName = path.Split('.').Last();
+                    var templateKey = mapProp.Value.Keys.FirstOrDefault(k => k is NamePropertyData);
+                    var templateVal = mapProp.Value.Values.FirstOrDefault(v => v is IntPropertyData);
+                    var newMap = new TMap<PropertyData, PropertyData>();
+                    if (patch.TryGetProperty("value", out var mapValue))
+                    {
+                        foreach (var entry in mapValue.EnumerateObject())
+                        {
+                            PropertyData keyProp;
+                            if (templateKey is NamePropertyData nk)
+                            {
+                                keyProp = (NamePropertyData)nk.Clone();
+                                ((NamePropertyData)keyProp).Value = FName.FromString(asset, entry.Name);
+                            }
+                            else
+                            {
+                                keyProp = new NamePropertyData(FName.FromString(asset, leafName))
+                                { Value = FName.FromString(asset, entry.Name) };
+                                keyProp.PropertyTypeName = MakeTypeName(asset, keyProp.PropertyType);
+                            }
+
+                            PropertyData valProp;
+                            if (templateVal is IntPropertyData iv)
+                            {
+                                valProp = (IntPropertyData)iv.Clone();
+                                ((IntPropertyData)valProp).Value = entry.Value.GetInt32();
+                            }
+                            else
+                            {
+                                valProp = new IntPropertyData(FName.FromString(asset, leafName))
+                                { Value = entry.Value.GetInt32() };
+                                valProp.PropertyTypeName = MakeTypeName(asset, valProp.PropertyType);
+                            }
+                            newMap.Add(keyProp, valProp);
+                        }
+                    }
+                    mapProp.Value = newMap;
+                    Console.WriteLine($"    set_fname_int_map: {path} = {newMap.Count} entries");
                 }
                 break;
             }

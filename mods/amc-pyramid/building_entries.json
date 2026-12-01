@@ -1,0 +1,82 @@
+{
+  "mod_name": "AMC_Pyramid",
+  "version": "0.1.0",
+  "game_version": "0.7.20",
+  "prefix": "zzz_",
+  "buildings": [
+    {
+      "row_name": "AMC_Pyramid_01",
+      "template_row": "LargeGarage_01",
+      "target_table": "MotorTown/Content/DataAsset/Buildings/Buildings_Houses",
+      "patches": [
+        {
+          "path": "Steps[0].Materials",
+          "op": "set_fname_int_map",
+          "value": {
+            "Concrete": 2
+          }
+        },
+        {
+          "path": "Steps[1].ActorClass",
+          "op": "set_soft_object",
+          "package": "/Game/Objects/Housing/Furnitures/_Common_Prop",
+          "asset": "_Common_Prop_C"
+        },
+        {
+          "path": "Steps[1].StaticMeshes",
+          "op": "set_map_entry_soft_object",
+          "key": "StaticMesh",
+          "package": "/Game/AMC/Buildings/SM_AMC_Pyramid_01",
+          "asset": "SM_AMC_Pyramid_01"
+        },
+        {
+          "path": "Steps[1].MeshScale",
+          "op": "set_vector",
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      ]
+    }
+  ],
+  "items": [
+    {
+      "row_name": "Blueprint_AMC_Pyramid_01",
+      "template_row": "Blueprint_Garage_01",
+      "target_table": "MotorTown/Content/DataAsset/Items/Items_Buildings",
+      "patches": [
+        {
+          "path": "BuildingKey",
+          "op": "set_name",
+          "value": "AMC_Pyramid_01"
+        },
+        {
+          "path": "ItemName",
+          "op": "set_localization_guid",
+          "value": "Pyramid"
+        },
+        {
+          "path": "ItemNameAndNumber.Name",
+          "op": "set_localization_guid",
+          "value": "Pyramid"
+        },
+        {
+          "path": "Cost",
+          "op": "set",
+          "value": 5000
+        },
+        {
+          "path": "bNotForSale",
+          "op": "set",
+          "value": false
+        }
+      ]
+    }
+  ],
+  "meshes": [
+    {
+      "source_name": "SM_AMC_Pyramid_01",
+      "pak_dir": "MotorTown/Content/AMC/Buildings"
+    }
+  ]
+}
