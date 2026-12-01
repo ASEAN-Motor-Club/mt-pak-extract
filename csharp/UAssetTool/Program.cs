@@ -174,6 +174,32 @@ class Program
                          args.ElementAtOrDefault(idx + 2) ?? Path.Combine(RootDir, "child.uasset"),
                          args.ElementAtOrDefault(idx + 3) ?? RootDir);
         }
+        else if (args.Contains("--set-static-mesh"))
+        {
+            var idx = Array.IndexOf(args, "--set-static-mesh");
+            var targetPath = args.ElementAtOrDefault(idx + 1) ?? throw new ArgumentException("Missing target path");
+            var exportName = args.ElementAtOrDefault(idx + 2) ?? throw new ArgumentException("Missing export name");
+            var pkgPath = args.ElementAtOrDefault(idx + 3) ?? throw new ArgumentException("Missing package path");
+            var assetName = args.ElementAtOrDefault(idx + 4) ?? throw new ArgumentException("Missing asset name");
+            SetStaticMesh(targetPath, exportName, pkgPath, assetName);
+        }
+        else if (args.Contains("--set-child-actor-class"))
+        {
+            var idx = Array.IndexOf(args, "--set-child-actor-class");
+            var targetPath = args.ElementAtOrDefault(idx + 1) ?? throw new ArgumentException("Missing target path");
+            var pkgPath = args.ElementAtOrDefault(idx + 2) ?? throw new ArgumentException("Missing package path");
+            var clsName = args.ElementAtOrDefault(idx + 3) ?? throw new ArgumentException("Missing class name");
+            SetChildActorClass(targetPath, pkgPath, clsName);
+        }
+        else if (args.Contains("--add-child-actor-comp"))
+        {
+            var idx = Array.IndexOf(args, "--add-child-actor-comp");
+            var targetPath = args.ElementAtOrDefault(idx + 1) ?? throw new ArgumentException("Missing target path");
+            double x = double.Parse(args.ElementAtOrDefault(idx + 2) ?? "0", System.Globalization.CultureInfo.InvariantCulture);
+            double y = double.Parse(args.ElementAtOrDefault(idx + 3) ?? "0", System.Globalization.CultureInfo.InvariantCulture);
+            double z = double.Parse(args.ElementAtOrDefault(idx + 4) ?? "0", System.Globalization.CultureInfo.InvariantCulture);
+            AddChildActorComponent(targetPath, x, y, z);
+        }
         else if (args.Contains("--roundtrip"))
         {
             var idx = Array.IndexOf(args, "--roundtrip");
@@ -547,7 +573,7 @@ class Program
                 var rowName = rowEntry.GetProperty("row_name").GetString()!;
                 var fnameNumber = rowEntry.TryGetProperty("row_name_number", out var rnnProp) ? rnnProp.GetInt32() : -1;
                 
-                var newRow = (StructPropertyData)templateRow.Clone();
+                var newRow = (StructPropertyData)DeepCloneProperty(templateRow);
                 newRow.Name = fnameNumber >= 0
                     ? new FName(asset, rowName, fnameNumber)
                     : FName.FromString(asset, rowName);
@@ -1670,6 +1696,36 @@ class Program
     }
 
     // ========================================================================
+    // Deep row cloning for --add-rows
+    // ========================================================================
+    // PropertyData.Clone() copies container PROPERTY objects but shares their
+    // children (StructPropertyData.Value / ArrayPropertyData.Value /
+    // MapPropertyData.Value entries). Applying a patch to a cloned row then
+    // writes straight through into the vanilla template row in the same
+    // asset. Clone every container level so a new row owns its full tree.
+    static PropertyData DeepCloneProperty(PropertyData prop)
+    {
+        if (prop == null) return null;
+        var clone = (PropertyData)prop.Clone();
+        switch (prop)
+        {
+            case StructPropertyData sp when sp.Value != null:
+                ((StructPropertyData)clone).Value = sp.Value.Select(DeepCloneProperty).ToList();
+                break;
+            case ArrayPropertyData ap when ap.Value != null:
+                ((ArrayPropertyData)clone).Value = ap.Value.Select(DeepCloneProperty).ToArray();
+                break;
+            case MapPropertyData mp when mp.Value != null:
+                var freshMap = new TMap<PropertyData, PropertyData>();
+                foreach (var kvp in mp.Value)
+                    freshMap.Add(DeepCloneProperty(kvp.Key), DeepCloneProperty(kvp.Value));
+                ((MapPropertyData)clone).Value = freshMap;
+                break;
+        }
+        return clone;
+    }
+
+    // ========================================================================
     // Property Patch Engine
     // ========================================================================
     static void ApplyPatches(IList<PropertyData> properties, JsonElement patches, UAsset asset)
@@ -1836,11 +1892,76 @@ class Program
             
             case "set_vector":
             {
-                var prop = ResolveProperty(properties, path);
+                var (container, prop) = ResolvePropertyWithContainer(properties, path);
+                var x = patch.GetProperty("x").GetSingle();
+                var y = patch.GetProperty("y").GetSingle();
+                var z = patch.GetProperty("z").GetSingle();
+                var leafName = path.Split('.').Last();
                 if (prop is StructPropertyData vecStruct)
-                    SetVector(vecStruct, patch.GetProperty("x").GetSingle(),
-                        patch.GetProperty("y").GetSingle(), patch.GetProperty("z").GetSingle(),
-                        asset, path.Split('.').Last());
+                {
+                    vecStruct.IsZero = false;
+                    SetVector(vecStruct, x, y, z, asset, leafName);
+                }
+                else if (prop == null && container != null)
+                {
+                    var newStruct = new StructPropertyData(
+                        FName.FromString(asset, leafName),
+                        FName.FromString(asset, "Vector"))
+                    {
+                        PropertyTypeName = MakeTypeName(asset, new FString("StructProperty")),
+                        Value = new List<PropertyData>
+                        {
+                            new VectorPropertyData(FName.FromString(asset, leafName))
+                            {
+                                Value = new FVector(x, y, z)
+                            }
+                        }
+                    };
+                    container.Add(newStruct);
+                    Console.WriteLine($"    set_vector (added): {path} = ({x}, {y}, {z})");
+                }
+                break;
+            }
+
+            case "set_rotator":
+            {
+                var (container, prop) = ResolvePropertyWithContainer(properties, path);
+                var pitch = patch.GetProperty("pitch").GetDouble();
+                var yaw = patch.GetProperty("yaw").GetDouble();
+                var roll = patch.GetProperty("roll").GetDouble();
+                var leafName = path.Split('.').Last();
+                if (prop is StructPropertyData rotStruct)
+                {
+                    rotStruct.IsZero = false;
+                    var rp = rotStruct.Value.OfType<RotatorPropertyData>().FirstOrDefault();
+                    if (rp != null)
+                        rp.Value = new FRotator(pitch, yaw, roll);
+                    else
+                    {
+                        rotStruct.Value.Clear();
+                        rotStruct.Value.Add(new RotatorPropertyData(FName.FromString(asset, leafName))
+                        {
+                            Value = new FRotator(pitch, yaw, roll)
+                        });
+                    }
+                }
+                else if (prop == null && container != null)
+                {
+                    var newStruct = new StructPropertyData(
+                        FName.FromString(asset, leafName),
+                        FName.FromString(asset, "Rotator"))
+                    {
+                        PropertyTypeName = MakeTypeName(asset, new FString("StructProperty")),
+                        Value = new List<PropertyData>
+                        {
+                            new RotatorPropertyData(FName.FromString(asset, leafName))
+                            {
+                                Value = new FRotator(pitch, yaw, roll)
+                            }
+                        }
+                    };
+                    container.Add(newStruct);
+                }
                 break;
             }
             
@@ -2034,47 +2155,85 @@ class Program
             {
                 var prop = ResolveProperty(properties, path);
                 if (prop is SoftObjectPropertyData softProp)
+                {
+                    softProp.IsZero = false;
                     softProp.Value = new FSoftObjectPath(
                         new FTopLevelAssetPath(
                             FName.FromString(asset, patch.GetProperty("package").GetString()!),
                             FName.FromString(asset, patch.GetProperty("asset").GetString()!)),
                         null);
+                }
                 break;
             }
             
             case "set_map_entry_soft_object":
             {
                 // Replace the value of an EXISTING named map entry with a
-                // SoftObject path. Used for Buildings_Furnitures
-                // Steps[0].StaticMeshes (key "StaticMesh", value is a
-                // SoftObjectPropertyData inherited from the template row).
+                // SoftObject path, or INSERT one when the key is absent.
+                // Always write a NEW PropertyData instance into the TMap:
+                // --add-rows clones rows shallowly, so mutating the value
+                // inherited from the template would rewrite the vanilla row
+                // too (Buildings_Furnitures / Buildings_Houses step meshes).
                 var prop = ResolveProperty(properties, path);
                 if (prop is MapPropertyData mapProp)
                 {
                     var key = patch.GetProperty("key").GetString()!;
-                    var found = false;
+                    var softPath = new FSoftObjectPath(
+                        FName.FromString(asset, patch.GetProperty("package").GetString()!),
+                        FName.FromString(asset, patch.GetProperty("asset").GetString()!),
+                        new FString(""));
+                    var leafName = path.Split('.').Last();
+                    var templateKey = mapProp.Value.Keys.FirstOrDefault();
+                    var templateVal = mapProp.Value.Values.FirstOrDefault();
+
+                    int found = -1;
+                    int idx = 0;
                     foreach (var kvp in mapProp.Value)
                     {
-                        var keyName = kvp.Key.Name?.Value?.Value;
-                        var keyValue = (kvp.Key as NamePropertyData)?.Value?.Value?.Value;
-                        if ((keyName == key || keyValue == key) &&
-                            kvp.Value is SoftObjectPropertyData softVal)
-                        {
-                            softVal.Value = new FSoftObjectPath(
-                                new FTopLevelAssetPath(
-                                    FName.FromString(asset, patch.GetProperty("package").GetString()!),
-                                    FName.FromString(asset, patch.GetProperty("asset").GetString()!)),
-                                null);
-                            Console.WriteLine($"    Map entry '{path}[{key}]' -> {patch.GetProperty("package")}/{patch.GetProperty("asset")}");
-                            found = true;
-                            break;
-                        }
+                        var keyName = (kvp.Key as NamePropertyData)?.Value?.Value?.Value
+                            ?? (kvp.Key as StrPropertyData)?.Value?.Value
+                            ?? kvp.Key?.Name?.Value?.Value;
+                        if (keyName == key) { found = idx; break; }
+                        idx++;
                     }
-                    if (!found)
+
+                    if (found >= 0)
                     {
-                        var keys = string.Join(", ", mapProp.Value.Keys
-                            .Select(k => k.Name?.Value?.Value ?? "?"));
-                        Console.WriteLine($"    Warning: set_map_entry_soft_object: no entry '{key}' in {path} (keys: {keys})");
+                        var oldVal = mapProp.Value.Values.ElementAt(found);
+                        var newSoft = (SoftObjectPropertyData)oldVal.Clone();
+                        newSoft.Value = softPath;
+                        mapProp.Value.SetItem(found, newSoft);
+                        Console.WriteLine($"    Map entry '{path}[{key}]' -> {patch.GetProperty("package")}/{patch.GetProperty("asset")}");
+                    }
+                    else
+                    {
+                        PropertyData newKey;
+                        if (templateKey is NamePropertyData nk)
+                        {
+                            newKey = (NamePropertyData)nk.Clone();
+                            ((NamePropertyData)newKey).Value = FName.FromString(asset, key);
+                        }
+                        else
+                        {
+                            newKey = new NamePropertyData(FName.FromString(asset, leafName))
+                            { Value = FName.FromString(asset, key) };
+                            newKey.PropertyTypeName = MakeTypeName(asset, newKey.PropertyType);
+                        }
+
+                        PropertyData newVal;
+                        if (templateVal is SoftObjectPropertyData sk)
+                        {
+                            newVal = (SoftObjectPropertyData)sk.Clone();
+                            ((SoftObjectPropertyData)newVal).Value = softPath;
+                        }
+                        else
+                        {
+                            newVal = new SoftObjectPropertyData(FName.FromString(asset, leafName))
+                            { Value = softPath };
+                            newVal.PropertyTypeName = MakeTypeName(asset, newVal.PropertyType);
+                        }
+                        mapProp.Value.Add(newKey, newVal);
+                        Console.WriteLine($"    Inserted map entry '{path}[{key}]' -> {patch.GetProperty("package")}/{patch.GetProperty("asset")}");
                     }
                 }
                 break;
@@ -2258,6 +2417,59 @@ class Program
                             mapProp.Value.Add(keyProp, valProp);
                         }
                     }
+                }
+                break;
+            }
+            
+            case "set_fname_int_map":
+            {
+                // Replace a TMap<FName,int32> wholesale with fresh key/value
+                // instances. Used for MTBuildingStep.Materials, whose keys are
+                // cargo row FNames (unlike set_name_int_map, whose EnumProperty
+                // keys serve LevelRequirementToBuy). Building a new TMap also
+                // guarantees no patch writes through to a shallow-cloned
+                // template row's map.
+                var prop = ResolveProperty(properties, path);
+                if (prop is MapPropertyData mapProp)
+                {
+                    var leafName = path.Split('.').Last();
+                    var templateKey = mapProp.Value.Keys.FirstOrDefault(k => k is NamePropertyData);
+                    var templateVal = mapProp.Value.Values.FirstOrDefault(v => v is IntPropertyData);
+                    var newMap = new TMap<PropertyData, PropertyData>();
+                    if (patch.TryGetProperty("value", out var mapValue))
+                    {
+                        foreach (var entry in mapValue.EnumerateObject())
+                        {
+                            PropertyData keyProp;
+                            if (templateKey is NamePropertyData nk)
+                            {
+                                keyProp = (NamePropertyData)nk.Clone();
+                                ((NamePropertyData)keyProp).Value = FName.FromString(asset, entry.Name);
+                            }
+                            else
+                            {
+                                keyProp = new NamePropertyData(FName.FromString(asset, leafName))
+                                { Value = FName.FromString(asset, entry.Name) };
+                                keyProp.PropertyTypeName = MakeTypeName(asset, keyProp.PropertyType);
+                            }
+
+                            PropertyData valProp;
+                            if (templateVal is IntPropertyData iv)
+                            {
+                                valProp = (IntPropertyData)iv.Clone();
+                                ((IntPropertyData)valProp).Value = entry.Value.GetInt32();
+                            }
+                            else
+                            {
+                                valProp = new IntPropertyData(FName.FromString(asset, leafName))
+                                { Value = entry.Value.GetInt32() };
+                                valProp.PropertyTypeName = MakeTypeName(asset, valProp.PropertyType);
+                            }
+                            newMap.Add(keyProp, valProp);
+                        }
+                    }
+                    mapProp.Value = newMap;
+                    Console.WriteLine($"    set_fname_int_map: {path} = {newMap.Count} entries");
                 }
                 break;
             }
@@ -2714,11 +2926,19 @@ class Program
                 return;
             }
         }
+        bool found = false;
         foreach (var sp in vecStruct.Value)
         {
-            if (sp.Name.Value.Value == "X") SetNumericProperty(sp, x);
-            else if (sp.Name.Value.Value == "Y") SetNumericProperty(sp, y);
-            else if (sp.Name.Value.Value == "Z") SetNumericProperty(sp, z);
+            if (sp.Name.Value.Value == "X") { SetNumericProperty(sp, x); found = true; }
+            else if (sp.Name.Value.Value == "Y") { SetNumericProperty(sp, y); found = true; }
+            else if (sp.Name.Value.Value == "Z") { SetNumericProperty(sp, z); found = true; }
+        }
+        if (!found)
+        {
+            vecStruct.Value.Add(new VectorPropertyData(FName.FromString(asset, propertyName))
+            {
+                Value = new FVector(x, y, z)
+            });
         }
     }
     
@@ -3148,6 +3368,344 @@ class Program
         foreach (var tag in tagProp.Value)
             if (tag?.Value?.Value != null) tags.Add(tag.Value.Value);
         return tags;
+    }
+
+    /// <summary>
+    /// Repoint an existing cooked StaticMeshComponent export at a new StaticMesh package.
+    ///
+    /// This is the supported way to give a cloned vanilla Blueprint our geometry:
+    /// patch a component the cooked asset ALREADY owns. Never mint a new component
+    /// export for it — see the warning on <see cref="AddChildActorComponent"/>.
+    ///
+    /// Why the imports are added by hand:
+    ///   * the mesh lives in a package the template never referenced, so `Package` +
+    ///     `StaticMesh` imports must be appended and indexed from the end of
+    ///     `asset.Imports` (`-(count)`), which is how UE numbers negative indices;
+    ///   * `IsZero` must be cleared on a UE 5.5 `HasUnversioned=True` asset, otherwise
+    ///     the unversioned serializer skips the payload and the property reads back as
+    ///     its previous (vanilla) value;
+    ///   * `CreateBeforeSerializationDependencies` must name the mesh import, or the
+    ///     async loading thread can deserialize the component before the mesh package
+    ///     exists (EXCEPTION_ACCESS_VIOLATION at SecondsSinceStart=0).
+    ///
+    /// Note this writes through the export's own `StaticMesh` property, so a
+    /// DataTable `Steps[].StaticMeshes` override for that component is NOT needed and
+    /// in fact does nothing — a component holding a hardcoded mesh import wins.
+    /// </summary>
+    static void SetStaticMesh(string targetPath, string exportName, string pkgPath, string assetName)
+    {
+        if (!Path.IsPathRooted(targetPath)) targetPath = Path.Combine(RootDir, targetPath);
+        var asset = new UAsset(targetPath, EngineVersion.VER_UE5_5, Mappings);
+
+        var pkgImp = new Import("/Script/CoreUObject", "Package", new FPackageIndex(0), pkgPath, false, asset);
+        asset.Imports.Add(pkgImp);
+        int pkgImpIdx = -asset.Imports.Count;
+
+        var meshImp = new Import("/Script/Engine", "StaticMesh", new FPackageIndex(pkgImpIdx), assetName, false, asset);
+        asset.Imports.Add(meshImp);
+        int meshImpIdx = -asset.Imports.Count;
+
+        NormalExport? smc = null;
+        foreach (var exp in asset.Exports)
+        {
+            if (exp is NormalExport ne && ne.ObjectName.Value.Value == exportName)
+            {
+                smc = ne;
+                break;
+            }
+        }
+        if (smc == null) throw new InvalidOperationException($"{exportName} not found");
+
+        bool patched = false;
+        foreach (var p in smc.Data)
+        {
+            if (p.Name.Value.Value == "StaticMesh" && p is ObjectPropertyData om)
+            {
+                om.IsZero = false;
+                om.Value = new FPackageIndex(meshImpIdx);
+                patched = true;
+                break;
+            }
+        }
+        if (!patched) throw new InvalidOperationException($"StaticMesh property not found on {exportName}");
+        smc.CreateBeforeSerializationDependencies.Add(new FPackageIndex(meshImpIdx));
+        asset.Write(targetPath);
+        Console.WriteLine($"Set {exportName}.StaticMesh = {pkgPath}.{assetName} (Import {meshImpIdx})");
+    }
+
+    /// <summary>
+    /// Repoint an existing cooked ChildActorComponent export (`ChildActor_GEN_VARIABLE`)
+    /// at a new BlueprintGeneratedClass, so the spawn happens through the engine's own
+    /// SCS path instead of us fabricating one. This is the supported replacement for
+    /// <see cref="AddChildActorComponent"/>.
+    ///
+    /// Requirements on the template asset (verified donor:
+    /// MotorTown/Content/Objects/Housing/Building/ParkingSpace_Small):
+    ///   * it must be a UE-cooked Blueprint that already owns a
+    ///     `MTServerSpawnedChildActorComponent` export — `Steps[i].ChildActorClass` is
+    ///     spawned by the native `AMTBuilding` onto that component type, so a clone of
+    ///     `_Common_Prop` (StaticMesh only) loads the sink class and never spawns it;
+    ///   * it should be an `MTBuilding` already, so `AreaBoudingBox` / `DeliveryLocator`
+    ///     / `InteractionLocator` / `MTInteractable` are present to patch.
+    ///
+    /// Three details that are load-bearing:
+    ///   * `ChildActorClass` needs `IsZero = false` (unversioned asset, previously
+    ///     `None`) or the new class reference is silently not written;
+    ///   * `ChildActorTemplate` is set to `None` on purpose — the template points at a
+    ///     cooked archetype of the OLD child class; leaving it would spawn that class's
+    ///     CDO instead of our class. The unused `*_CAT` subobject export is left in
+    ///     place so the asset still deserializes cleanly;
+    ///   * the class import must be listed in `CreateBeforeSerializationDependencies`,
+    ///     otherwise FAsyncLoadingThread deserializes the component ahead of the class
+    ///     package and the client crashes at boot (`SecondsSinceStart=0`).
+    /// </summary>
+    static void SetChildActorClass(string targetPath, string pkgPath, string clsName)
+    {
+        if (!Path.IsPathRooted(targetPath)) targetPath = Path.Combine(RootDir, targetPath);
+        var asset = new UAsset(targetPath, EngineVersion.VER_UE5_5, Mappings);
+
+        // Add Package + BlueprintGeneratedClass imports for the target ChildActorClass
+        var pkgImp = new Import("/Script/CoreUObject", "Package", new FPackageIndex(0), pkgPath, false, asset);
+        asset.Imports.Add(pkgImp);
+        int pkgImpIdx = -asset.Imports.Count;
+
+        var clsImp = new Import("/Script/Engine", "BlueprintGeneratedClass", new FPackageIndex(pkgImpIdx), clsName, false, asset);
+        asset.Imports.Add(clsImp);
+        int clsImpIdx = -asset.Imports.Count;
+
+        NormalExport? cac = null;
+        foreach (var exp in asset.Exports)
+        {
+            if (exp is NormalExport ne && ne.ObjectName.Value.Value == "ChildActor_GEN_VARIABLE")
+            {
+                cac = ne;
+                break;
+            }
+        }
+        if (cac == null) throw new InvalidOperationException("ChildActor_GEN_VARIABLE not found");
+
+        foreach (var p in cac.Data)
+        {
+            if (p.Name.Value.Value == "ChildActorClass" && p is ObjectPropertyData oc)
+            {
+                oc.IsZero = false;
+                oc.Value = new FPackageIndex(clsImpIdx);
+            }
+            else if (p.Name.Value.Value == "ChildActorTemplate" && p is ObjectPropertyData ot)
+            {
+                ot.Value = new FPackageIndex(0);
+            }
+        }
+        cac.CreateBeforeSerializationDependencies.Add(new FPackageIndex(clsImpIdx));
+        asset.Write(targetPath);
+        Console.WriteLine($"Set ChildActor_GEN_VARIABLE.ChildActorClass = {pkgPath}.{clsName} (Import {clsImpIdx}), ChildActorTemplate = None");
+    }
+
+    // ===========================================================================
+    // ⛔ DO NOT USE. Kept only as a documented dead end — see the note below.
+    //
+    // This routes around the engine by minting a new component into a cooked
+    // Blueprint: it appends an FObjectProperty to ClassExport.LoadedProperties,
+    // fabricates a `ChildActor_GEN_VARIABLE` NormalExport, and injects a matching
+    // SCS_Node. Every one of those three is a place to get the asset subtly wrong,
+    // and UE 5.5's UClass::Serialize punishes all three:
+    //
+    //   * missing EDL dependency → FAsyncLoadingThread EXCEPTION_ACCESS_VIOLATION
+    //     at SecondsSinceStart=0 (client dies on launch);
+    //   * appending to LoadedProperties without refreshing
+    //     Mappings.Schemas[className] via Usmap.GetSchemaFromStructExport → the
+    //     Default__<Class> CDO serializes with the stale property count, so every
+    //     subsequent pointer is off by one (RootScene→ChildActor, ...) — the build
+    //     boots but the mesh is gone and only the child actor shows;
+    //   * copying `Extras` from StaticMeshComponent (16-byte LODData) onto a
+    //     0-byte component → corrupt tail bytes.
+    //
+    // Even with schema refresh + EDL + Extras all fixed, UClass::Serialize still
+    // crashed FAsyncLoadingThread at boot. The working answer is to clone a vanilla
+    // UE-cooked Blueprint that already declares both components and repoint the
+    // existing properties (see SetStaticMesh / SetChildActorClass), rather than to
+    // synthesize exports. Do not re-attempt this path for a new building.
+    // ===========================================================================
+    static void AddChildActorComponent(string targetPath, double x, double y, double z)
+    {
+        if (!Path.IsPathRooted(targetPath)) targetPath = Path.Combine(RootDir, targetPath);
+        var asset = new UAsset(targetPath, EngineVersion.VER_UE5_5, Mappings);
+
+        // Locate /Script/MotorTown package import
+        int mtPkgIdx = 0;
+        for (int i = 0; i < asset.Imports.Count; i++)
+        {
+            if (asset.Imports[i].ObjectName.Value.Value == "/Script/MotorTown" && asset.Imports[i].ClassName.Value.Value == "Package")
+            {
+                mtPkgIdx = -(i + 1);
+                break;
+            }
+        }
+        if (mtPkgIdx == 0) throw new InvalidOperationException("/Script/MotorTown package import not found");
+
+        // Add MTServerSpawnedChildActorComponent Class + CDO imports
+        var clsImport = new Import("/Script/CoreUObject", "Class", new FPackageIndex(mtPkgIdx), "MTServerSpawnedChildActorComponent", false, asset);
+        asset.Imports.Add(clsImport);
+        int clsImportIdx = -asset.Imports.Count;
+
+        var cdoImport = new Import("/Script/MotorTown", "MTServerSpawnedChildActorComponent", new FPackageIndex(mtPkgIdx), "Default__MTServerSpawnedChildActorComponent", false, asset);
+        asset.Imports.Add(cdoImport);
+        int cdoImportIdx = -asset.Imports.Count;
+
+        // Locate ClassExport, SimpleConstructionScript, and StaticMesh SCS_Node template
+        int classExpIdx = -1, scsExpIdx = -1, tplScsNodeIdx = -1, tplCompIdx = -1;
+        for (int i = 0; i < asset.Exports.Count; i++)
+        {
+            if (asset.Exports[i] is ClassExport) classExpIdx = i;
+            else if (asset.Exports[i].ObjectName.Value.Value.StartsWith("SimpleConstructionScript")) scsExpIdx = i;
+            else if (asset.Exports[i].ObjectName.Value.Value == "StaticMesh_GEN_VARIABLE") tplCompIdx = i;
+        }
+        if (tplCompIdx >= 0)
+        {
+            for (int i = 0; i < asset.Exports.Count; i++)
+            {
+                if (asset.Exports[i] is NormalExport ne && ne.ObjectName.Value.Value.StartsWith("SCS_Node"))
+                {
+                    if (ne.Data.Any(p => p.Name.Value.Value == "ComponentTemplate" && p is ObjectPropertyData op && op.Value.Index == tplCompIdx + 1))
+                    {
+                        tplScsNodeIdx = i;
+                        break;
+                    }
+                }
+            }
+        }
+        if (classExpIdx < 0 || scsExpIdx < 0 || tplScsNodeIdx < 0 || tplCompIdx < 0)
+            throw new InvalidOperationException($"Missing required BP exports: class={classExpIdx}, scs={scsExpIdx}, scsNode={tplScsNodeIdx}, comp={tplCompIdx}");
+
+        var classExp = (ClassExport)asset.Exports[classExpIdx];
+        var scsExp = (NormalExport)asset.Exports[scsExpIdx];
+        var tplComp = (NormalExport)asset.Exports[tplCompIdx];
+        var tplScsNode = (NormalExport)asset.Exports[tplScsNodeIdx];
+
+        // 1. Add ChildActor FObjectProperty to ClassExport.LoadedProperties (cloned from StaticMesh FObjectProperty)
+        var tplFProp = classExp.LoadedProperties?.OfType<UAssetAPI.FieldTypes.FObjectProperty>()
+            .FirstOrDefault(fp => fp.Name.Value.Value == "StaticMesh")
+            ?? throw new InvalidOperationException("StaticMesh FObjectProperty not found on ClassExport");
+        var newProp = new UAssetAPI.FieldTypes.FObjectProperty
+        {
+            SerializedType = FName.FromString(asset, "ObjectProperty"),
+            Name = FName.FromString(asset, "ChildActor"),
+            Flags = tplFProp.Flags,
+            ArrayDim = tplFProp.ArrayDim,
+            ElementSize = tplFProp.ElementSize,
+            PropertyFlags = tplFProp.PropertyFlags,
+            RepIndex = tplFProp.RepIndex,
+            RepNotifyFunc = FName.FromString(asset, "None"),
+            BlueprintReplicationCondition = tplFProp.BlueprintReplicationCondition,
+            PropertyClass = new FPackageIndex(clsImportIdx),
+        };
+        var propsList = classExp.LoadedProperties!.ToList();
+        propsList.Add(newProp);
+        classExp.LoadedProperties = propsList.ToArray();
+
+        // Refresh cached Usmap schema for this Blueprint class so Default__<Class> CDO serializes with the updated 3-property unversioned header!
+        if (Mappings?.Schemas != null)
+            Mappings.Schemas[classExp.ObjectName.Value.Value] = UAssetAPI.Unversioned.Usmap.GetSchemaFromStructExport(classExp, Mappings.AreFNamesCaseInsensitive);
+
+        // 2. Add ChildActor_GEN_VARIABLE NormalExport (MTServerSpawnedChildActorComponent has 0-byte Extras, unlike StaticMeshComponent's 16-byte LODData!)
+        var childComp = new NormalExport(asset, Array.Empty<byte>())
+        {
+            ObjectName = FName.FromString(asset, "ChildActor_GEN_VARIABLE"),
+            ClassIndex = new FPackageIndex(clsImportIdx),
+            SuperIndex = new FPackageIndex(0),
+            TemplateIndex = new FPackageIndex(cdoImportIdx),
+            OuterIndex = new FPackageIndex(classExpIdx + 1),
+            ObjectFlags = tplComp.ObjectFlags,
+            bForcedExport = tplComp.bForcedExport,
+            bNotForClient = tplComp.bNotForClient,
+            bNotForServer = tplComp.bNotForServer,
+            bNotAlwaysLoadedForEditorGame = tplComp.bNotAlwaysLoadedForEditorGame,
+            bIsAsset = false,
+            GeneratePublicHash = tplComp.GeneratePublicHash,
+            Data = new List<PropertyData>(),
+        };
+        if (x != 0.0 || y != 0.0 || z != 0.0)
+        {
+            childComp.Data.Add(new StructPropertyData(FName.FromString(asset, "RelativeLocation"), FName.FromString(asset, "Vector"))
+            {
+                PropertyTypeName = MakeTypeName(asset, new FString("StructProperty")),
+                Value = new List<PropertyData>
+                {
+                    new VectorPropertyData(FName.FromString(asset, "RelativeLocation")) { Value = new FVector(x, y, z) }
+                }
+            });
+        }
+        // Copy Mobility=Static enum property from tplComp if present
+        foreach (var p in tplComp.Data)
+        {
+            if (p.Name.Value.Value == "Mobility")
+            {
+                childComp.Data.Add((PropertyData)p.Clone());
+                break;
+            }
+        }
+        childComp.SerializationBeforeCreateDependencies.Add(new FPackageIndex(clsImportIdx));
+        childComp.SerializationBeforeCreateDependencies.Add(new FPackageIndex(cdoImportIdx));
+        childComp.SerializationBeforeSerializationDependencies.Add(new FPackageIndex(classExpIdx + 1));
+        childComp.CreateBeforeCreateDependencies.Add(new FPackageIndex(classExpIdx + 1));
+        asset.Exports.Add(childComp);
+        int childCompExportIdx = asset.Exports.Count; // 1-based FPackageIndex
+
+        // 3. Add SCS_Node_99 NormalExport cloned from StaticMesh's SCS_Node (0-byte Extras!)
+        var newScsNode = new NormalExport(asset, Array.Empty<byte>())
+        {
+            ObjectName = FName.FromString(asset, "SCS_Node_99"),
+            ClassIndex = new FPackageIndex(tplScsNode.ClassIndex.Index),
+            SuperIndex = new FPackageIndex(0),
+            TemplateIndex = new FPackageIndex(tplScsNode.TemplateIndex.Index),
+            OuterIndex = new FPackageIndex(scsExpIdx + 1),
+            ObjectFlags = tplScsNode.ObjectFlags,
+            bForcedExport = tplScsNode.bForcedExport,
+            bNotForClient = tplScsNode.bNotForClient,
+            bNotForServer = tplScsNode.bNotForServer,
+            bNotAlwaysLoadedForEditorGame = tplScsNode.bNotAlwaysLoadedForEditorGame,
+            bIsAsset = false,
+            GeneratePublicHash = tplScsNode.GeneratePublicHash,
+            Data = new List<PropertyData>(),
+        };
+        foreach (var p in tplScsNode.Data)
+        {
+            var cp = (PropertyData)p.Clone();
+            string pn = cp.Name.Value.Value;
+            if (pn == "ComponentClass" && cp is ObjectPropertyData oc) oc.Value = new FPackageIndex(clsImportIdx);
+            else if (pn == "ComponentTemplate" && cp is ObjectPropertyData ot) ot.Value = new FPackageIndex(childCompExportIdx);
+            else if (pn == "InternalVariableName" && cp is NamePropertyData np) np.Value = FName.FromString(asset, "ChildActor");
+            else if (pn == "VariableGuid" && cp is StructPropertyData sp && sp.Value.Count > 0 && sp.Value[0] is GuidPropertyData gp) gp.Value = Guid.NewGuid();
+            newScsNode.Data.Add(cp);
+        }
+        foreach (var d in tplScsNode.SerializationBeforeCreateDependencies)
+            newScsNode.SerializationBeforeCreateDependencies.Add(new FPackageIndex(d.Index));
+        newScsNode.CreateBeforeSerializationDependencies.Add(new FPackageIndex(clsImportIdx));
+        newScsNode.CreateBeforeSerializationDependencies.Add(new FPackageIndex(childCompExportIdx));
+        newScsNode.CreateBeforeCreateDependencies.Add(new FPackageIndex(scsExpIdx + 1));
+        asset.Exports.Add(newScsNode);
+        int newScsNodeExportIdx = asset.Exports.Count; // 1-based FPackageIndex
+
+        // 4. Register SCS_Node_4 in SimpleConstructionScript_0 (RootNodes + AllNodes + EDL deps)
+        foreach (var p in scsExp.Data)
+        {
+            if ((p.Name.Value.Value == "RootNodes" || p.Name.Value.Value == "AllNodes") && p is ArrayPropertyData arr)
+            {
+                var list = arr.Value.ToList();
+                var elem = new ObjectPropertyData(FName.FromString(asset, list.Count.ToString()))
+                {
+                    Value = new FPackageIndex(newScsNodeExportIdx)
+                };
+                list.Add(elem);
+                arr.Value = list.ToArray();
+            }
+        }
+        scsExp.CreateBeforeSerializationDependencies.Add(new FPackageIndex(newScsNodeExportIdx));
+        classExp.SerializationBeforeSerializationDependencies.Add(new FPackageIndex(clsImportIdx));
+        classExp.CreateBeforeSerializationDependencies.Add(new FPackageIndex(clsImportIdx));
+
+        asset.Write(targetPath);
+        Console.WriteLine($"Added MTServerSpawnedChildActorComponent (ChildActor_GEN_VARIABLE at ({x},{y},{z}), SCS_Node_4) to {targetPath}");
     }
 
     // DEBUG: Print MTVehicleColorSlot schema info

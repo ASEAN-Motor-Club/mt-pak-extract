@@ -1,0 +1,5703 @@
+{
+  "mod_name": "AMC_Pyramid",
+  "version": "0.4.5",
+  "game_version": "0.7.20",
+  "prefix": "zzz_",
+  "delivery_points": [
+    {
+      "template_asset": "MotorTown/Content/Objects/Mission/Delivery/DeliveryPoint/Factory_Toy",
+      "old_name": "Factory_Toy",
+      "new_name": "AMC_Pyramid_Sink",
+      "new_path": "/Game/Objects/Mission/Delivery/DeliveryPoint/AMC_Pyramid_Sink",
+      "pak_dir": "MotorTown/Content/Objects/Mission/Delivery/DeliveryPoint",
+      "cdo_patches": [
+        {
+          "path": "MissionPointType",
+          "op": "set_enum",
+          "value": "EDeliveryMissionPointType::None"
+        },
+        {
+          "path": "MissionPointName",
+          "op": "set_localization_guid",
+          "value": "Pyramid Offerings"
+        },
+        {
+          "path": "PaymentMultiplier",
+          "op": "set",
+          "value": 1.25
+        }
+      ],
+      "sinks": [
+        {
+          "cargo": "Limestone",
+          "consume_count": 1,
+          "production_time": 4800,
+          "max_storage": 60
+        },
+        {
+          "cargo": "Oil",
+          "consume_count": 1,
+          "production_time": 6300,
+          "max_storage": 60
+        },
+        {
+          "cargo": "CheesePallet",
+          "consume_count": 1,
+          "production_time": 6300,
+          "max_storage": 30
+        },
+        {
+          "cargo": "BreadPallet",
+          "consume_count": 1,
+          "production_time": 9600,
+          "max_storage": 20
+        },
+        {
+          "cargo": "CircuitBoardPallet",
+          "consume_count": 1,
+          "production_time": 14400,
+          "max_storage": 16
+        },
+        {
+          "cargo": "CopperRodCoil_2t",
+          "consume_count": 1,
+          "production_time": 18000,
+          "max_storage": 16
+        },
+        {
+          "cargo": "Transformer_20MVA",
+          "consume_count": 1,
+          "production_time": 36000,
+          "max_storage": 6
+        },
+        {
+          "cargo": "ToyBoxes",
+          "consume_count": 1,
+          "production_time": 36000,
+          "max_storage": 6
+        }
+      ],
+      "exports": []
+    }
+  ],
+  "cloned_actors": [
+    {
+      "template_asset": "MotorTown/Content/Objects/Housing/Building/ParkingSpace_Small",
+      "old_name": "ParkingSpace_Small",
+      "new_name": "AMC_Pyramid_01",
+      "new_path": "/Game/Objects/Housing/Building/AMC_Pyramid_01",
+      "pak_dir": "MotorTown/Content/Objects/Housing/Building",
+      "set_static_mesh": {
+        "export_name": "SM_Env_Ground_Manhole_01_GEN_VARIABLE",
+        "package": "/Game/AMC/Buildings/SM_AMC_Pyramid_01",
+        "asset": "SM_AMC_Pyramid_01"
+      },
+      "set_child_actor_class": {
+        "package": "/Game/Objects/Mission/Delivery/DeliveryPoint/AMC_Pyramid_Sink",
+        "asset": "AMC_Pyramid_Sink_C"
+      },
+      "exports": [
+        {
+          "export_name": "Default__AMC_Pyramid_01_C",
+          "patches": [
+            {
+              "path": "BuildingType",
+              "op": "set_enum",
+              "value": "EMTBuildingType::Building"
+            }
+          ]
+        },
+        {
+          "export_name": "AreaBoudingBox",
+          "patches": [
+            {
+              "path": "BoxExtent",
+              "op": "set_vector",
+              "x": 1750,
+              "y": 1750,
+              "z": 1100
+            },
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 0,
+              "y": 0,
+              "z": 1100
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 1,
+              "y": 1,
+              "z": 1
+            }
+          ]
+        },
+        {
+          "export_name": "DeliveryLocator",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 0,
+              "y": -2100,
+              "z": 50
+            }
+          ]
+        },
+        {
+          "export_name": "InteractionLocator",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 1900,
+              "y": 0,
+              "z": 50
+            }
+          ]
+        },
+        {
+          "export_name": "ChildActor_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 0,
+              "y": -2100,
+              "z": 50
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 1,
+              "y": 1,
+              "z": 1
+            }
+          ]
+        },
+        {
+          "export_name": "SM_Env_Ground_Manhole_01_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 1,
+              "y": 1,
+              "z": 1
+            }
+          ]
+        },
+        {
+          "export_name": "Line_White1_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 0,
+              "y": 0,
+              "z": -500
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 0.0001,
+              "y": 0.0001,
+              "z": 0.0001
+            }
+          ]
+        },
+        {
+          "export_name": "Line_White2_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 0,
+              "y": 0,
+              "z": -500
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 0.0001,
+              "y": 0.0001,
+              "z": 0.0001
+            }
+          ]
+        },
+        {
+          "export_name": "Stop_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 0,
+              "y": 0,
+              "z": -500
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 0.0001,
+              "y": 0.0001,
+              "z": 0.0001
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "template_asset": "MotorTown/Content/Objects/Housing/Building/Garage_01_Construction",
+      "old_name": "Garage_01_Construction",
+      "new_name": "AMC_Pyramid_01_Construction",
+      "new_path": "/Game/Objects/Housing/Building/AMC_Pyramid_01_Construction",
+      "pak_dir": "MotorTown/Content/Objects/Housing/Building",
+      "set_static_mesh": {
+        "export_name": "SM_Bld_Concrete_Floor_01_GEN_VARIABLE",
+        "package": "/Game/AMC/Buildings/SM_AMC_Pyramid_01_Construction",
+        "asset": "SM_AMC_Pyramid_01_Construction"
+      },
+      "exports": [
+        {
+          "export_name": "AreaBoudingBox",
+          "patches": [
+            {
+              "path": "BoxExtent",
+              "op": "set_vector",
+              "x": 2300.0,
+              "y": 2100.0,
+              "z": 1800.0
+            },
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 300.0,
+              "y": 100.0,
+              "z": 1800.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          ]
+        },
+        {
+          "export_name": "CollisionBox",
+          "patches": [
+            {
+              "path": "BoxExtent",
+              "op": "set_vector",
+              "x": 2300.0,
+              "y": 2100.0,
+              "z": 1800.0
+            },
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 300.0,
+              "y": 100.0,
+              "z": 1800.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          ]
+        },
+        {
+          "export_name": "DeliveryLocator",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 0.0,
+              "y": -2450.0,
+              "z": 0.0
+            }
+          ]
+        },
+        {
+          "export_name": "InteractionLocator",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": -480.0,
+              "y": -2180.0,
+              "z": 0.0
+            },
+            {
+              "path": "RelativeRotation",
+              "op": "set_rotator",
+              "pitch": 0.0,
+              "yaw": -90.0,
+              "roll": 0.0
+            }
+          ]
+        },
+        {
+          "export_name": "SM_Bld_Concrete_Floor_01_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            {
+              "path": "RelativeRotation",
+              "op": "set_rotator",
+              "pitch": 0.0,
+              "yaw": 0,
+              "roll": 0.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          ]
+        },
+        {
+          "export_name": "SM_Bld_Portable_Office_01_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": -1550,
+              "y": -1620,
+              "z": 25
+            },
+            {
+              "path": "RelativeRotation",
+              "op": "set_rotator",
+              "pitch": 0.0,
+              "yaw": 0,
+              "roll": 0.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          ]
+        },
+        {
+          "export_name": "SM_Bld_Portable_Office_Door_01_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": -1550,
+              "y": -1620,
+              "z": 25
+            },
+            {
+              "path": "RelativeRotation",
+              "op": "set_rotator",
+              "pitch": 0.0,
+              "yaw": 0,
+              "roll": 0.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          ]
+        },
+        {
+          "export_name": "SM_Bld_Portable_Office_Glass_01_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": -1550,
+              "y": -1620,
+              "z": 25
+            },
+            {
+              "path": "RelativeRotation",
+              "op": "set_rotator",
+              "pitch": 0.0,
+              "yaw": 0,
+              "roll": 0.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          ]
+        },
+        {
+          "export_name": "SM_Prop_Portaloo_01_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": -1080,
+              "y": -1760,
+              "z": 25
+            },
+            {
+              "path": "RelativeRotation",
+              "op": "set_rotator",
+              "pitch": 0.0,
+              "yaw": 90,
+              "roll": 0.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          ]
+        },
+        {
+          "export_name": "SM_Prop_Portaloo_01_Door_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": -1080,
+              "y": -1760,
+              "z": 25
+            },
+            {
+              "path": "RelativeRotation",
+              "op": "set_rotator",
+              "pitch": 0.0,
+              "yaw": 90,
+              "roll": 0.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          ]
+        },
+        {
+          "export_name": "SM_Prop_Skip_Large_02_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": -1800,
+              "y": -1080,
+              "z": 25
+            },
+            {
+              "path": "RelativeRotation",
+              "op": "set_rotator",
+              "pitch": 0.0,
+              "yaw": 90,
+              "roll": 0.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          ]
+        },
+        {
+          "export_name": "SM_Prop_Skip_Large_02_Insert_01_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": -1800,
+              "y": -1080,
+              "z": 25
+            },
+            {
+              "path": "RelativeRotation",
+              "op": "set_rotator",
+              "pitch": 0.0,
+              "yaw": 90,
+              "roll": 0.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          ]
+        },
+        {
+          "export_name": "SM_Prop_Generator_Large_01_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": -1840,
+              "y": -1420,
+              "z": 25
+            },
+            {
+              "path": "RelativeRotation",
+              "op": "set_rotator",
+              "pitch": 0.0,
+              "yaw": 0,
+              "roll": 0.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          ]
+        },
+        {
+          "export_name": "SM_Prop_Watertank_01_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": -1840,
+              "y": -760,
+              "z": 25
+            },
+            {
+              "path": "RelativeRotation",
+              "op": "set_rotator",
+              "pitch": 0.0,
+              "yaw": 0,
+              "roll": 0.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          ]
+        },
+        {
+          "export_name": "SM_Prop_Compressor_01_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": -920,
+              "y": -1820,
+              "z": 25
+            },
+            {
+              "path": "RelativeRotation",
+              "op": "set_rotator",
+              "pitch": 0.0,
+              "yaw": 45,
+              "roll": 0.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          ]
+        },
+        {
+          "export_name": "SM_Prop_ConcreteBag_Stack_02_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 1980,
+              "y": -1580,
+              "z": 25
+            },
+            {
+              "path": "RelativeRotation",
+              "op": "set_rotator",
+              "pitch": 0.0,
+              "yaw": 0,
+              "roll": 0.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          ]
+        },
+        {
+          "export_name": "SM_Prop_ConcreteBag_Stack_03_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 1980,
+              "y": -1340,
+              "z": 25
+            },
+            {
+              "path": "RelativeRotation",
+              "op": "set_rotator",
+              "pitch": 0.0,
+              "yaw": 90,
+              "roll": 0.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          ]
+        },
+        {
+          "export_name": "SM_Prop_ConcreteBag_Stack_04_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 2240,
+              "y": -1560,
+              "z": 25
+            },
+            {
+              "path": "RelativeRotation",
+              "op": "set_rotator",
+              "pitch": 0.0,
+              "yaw": 15,
+              "roll": 0.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          ]
+        },
+        {
+          "export_name": "SM_Prop_ConcreteBag_Stack_05_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 2240,
+              "y": -1320,
+              "z": 25
+            },
+            {
+              "path": "RelativeRotation",
+              "op": "set_rotator",
+              "pitch": 0.0,
+              "yaw": -10,
+              "roll": 0.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          ]
+        },
+        {
+          "export_name": "SM_Prop_ConcreteBag_Stack_06_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 1980,
+              "y": -1100,
+              "z": 25
+            },
+            {
+              "path": "RelativeRotation",
+              "op": "set_rotator",
+              "pitch": 0.0,
+              "yaw": 5,
+              "roll": 0.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          ]
+        },
+        {
+          "export_name": "SM_Prop_Brick_Stack_02_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 2280,
+              "y": -960,
+              "z": 25
+            },
+            {
+              "path": "RelativeRotation",
+              "op": "set_rotator",
+              "pitch": 0.0,
+              "yaw": 0,
+              "roll": 0.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          ]
+        },
+        {
+          "export_name": "SM_Prop_Construction_Blocks_01_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 1980,
+              "y": -820,
+              "z": 25
+            },
+            {
+              "path": "RelativeRotation",
+              "op": "set_rotator",
+              "pitch": 0.0,
+              "yaw": 90,
+              "roll": 0.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          ]
+        },
+        {
+          "export_name": "SM_Prop_Rebar_Stack_02_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 2340,
+              "y": -560,
+              "z": 25
+            },
+            {
+              "path": "RelativeRotation",
+              "op": "set_rotator",
+              "pitch": 0.0,
+              "yaw": 90,
+              "roll": 0.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          ]
+        },
+        {
+          "export_name": "SM_Prop_Plank_Stack_01_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 2000,
+              "y": -520,
+              "z": 25
+            },
+            {
+              "path": "RelativeRotation",
+              "op": "set_rotator",
+              "pitch": 0.0,
+              "yaw": 0,
+              "roll": 0.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          ]
+        },
+        {
+          "export_name": "SM_Prop_Plank_Stack_02_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 2000,
+              "y": -240,
+              "z": 25
+            },
+            {
+              "path": "RelativeRotation",
+              "op": "set_rotator",
+              "pitch": 0.0,
+              "yaw": 12,
+              "roll": 0.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          ]
+        },
+        {
+          "export_name": "SM_Prop_Plywood_Stack_01_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 2340,
+              "y": -200,
+              "z": 25
+            },
+            {
+              "path": "RelativeRotation",
+              "op": "set_rotator",
+              "pitch": 0.0,
+              "yaw": 0,
+              "roll": 0.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          ]
+        },
+        {
+          "export_name": "SM_Prop_Pallet_03_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 1980,
+              "y": -1800,
+              "z": 25
+            },
+            {
+              "path": "RelativeRotation",
+              "op": "set_rotator",
+              "pitch": 0.0,
+              "yaw": 20,
+              "roll": 0.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          ]
+        },
+        {
+          "export_name": "SM_Prop_Crate_02_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 2320,
+              "y": -1780,
+              "z": 25
+            },
+            {
+              "path": "RelativeRotation",
+              "op": "set_rotator",
+              "pitch": 0.0,
+              "yaw": 0,
+              "roll": 0.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          ]
+        },
+        {
+          "export_name": "SM_Prop_Crate_03_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 2460,
+              "y": -1620,
+              "z": 25
+            },
+            {
+              "path": "RelativeRotation",
+              "op": "set_rotator",
+              "pitch": 0.0,
+              "yaw": 30,
+              "roll": 0.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          ]
+        },
+        {
+          "export_name": "SM_Prop_Wirespool_01_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 2020,
+              "y": 1280,
+              "z": 25
+            },
+            {
+              "path": "RelativeRotation",
+              "op": "set_rotator",
+              "pitch": 0.0,
+              "yaw": 0,
+              "roll": 0.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          ]
+        },
+        {
+          "export_name": "SM_Prop_Wirespool_02_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 2280,
+              "y": 1340,
+              "z": 25
+            },
+            {
+              "path": "RelativeRotation",
+              "op": "set_rotator",
+              "pitch": 0.0,
+              "yaw": 40,
+              "roll": 0.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          ]
+        },
+        {
+          "export_name": "SM_Prop_Wirespool_03_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 2420,
+              "y": 1120,
+              "z": 25
+            },
+            {
+              "path": "RelativeRotation",
+              "op": "set_rotator",
+              "pitch": 0.0,
+              "yaw": -25,
+              "roll": 0.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          ]
+        },
+        {
+          "export_name": "SM_Env_Dirt_Pile_01_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 2850,
+              "y": 1650,
+              "z": 0
+            },
+            {
+              "path": "RelativeRotation",
+              "op": "set_rotator",
+              "pitch": 0.0,
+              "yaw": 0,
+              "roll": 0.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 1.5,
+              "y": 1.5,
+              "z": 1.4
+            }
+          ]
+        },
+        {
+          "export_name": "SM_Env_Dirt_Pile_02_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 2800,
+              "y": 1050,
+              "z": 0
+            },
+            {
+              "path": "RelativeRotation",
+              "op": "set_rotator",
+              "pitch": 0.0,
+              "yaw": 60,
+              "roll": 0.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 1.3,
+              "y": 1.3,
+              "z": 1.2
+            }
+          ]
+        },
+        {
+          "export_name": "SM_Prop_Scaffold_01_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": -820,
+              "y": -1810,
+              "z": 25
+            },
+            {
+              "path": "RelativeRotation",
+              "op": "set_rotator",
+              "pitch": 0.0,
+              "yaw": 0,
+              "roll": 0.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          ]
+        },
+        {
+          "export_name": "SM_Prop_Scaffold_02_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 820,
+              "y": -1810,
+              "z": 25
+            },
+            {
+              "path": "RelativeRotation",
+              "op": "set_rotator",
+              "pitch": 0.0,
+              "yaw": 0,
+              "roll": 0.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          ]
+        },
+        {
+          "export_name": "SM_Prop_Scaffold_03_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 1830,
+              "y": 0,
+              "z": 25
+            },
+            {
+              "path": "RelativeRotation",
+              "op": "set_rotator",
+              "pitch": 0.0,
+              "yaw": 90,
+              "roll": 0.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          ]
+        },
+        {
+          "export_name": "SM_Prop_Scaffold_Stackable_01_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": -1180,
+              "y": -1810,
+              "z": 25
+            },
+            {
+              "path": "RelativeRotation",
+              "op": "set_rotator",
+              "pitch": 0.0,
+              "yaw": 0,
+              "roll": 0.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          ]
+        },
+        {
+          "export_name": "SM_Prop_Scaffold_Stackable_02_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": -1180,
+              "y": -1810,
+              "z": 265
+            },
+            {
+              "path": "RelativeRotation",
+              "op": "set_rotator",
+              "pitch": 0.0,
+              "yaw": 0,
+              "roll": 0.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          ]
+        },
+        {
+          "export_name": "SM_Prop_Scaffold_Stackable_03_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 1180,
+              "y": -1810,
+              "z": 25
+            },
+            {
+              "path": "RelativeRotation",
+              "op": "set_rotator",
+              "pitch": 0.0,
+              "yaw": 0,
+              "roll": 0.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          ]
+        },
+        {
+          "export_name": "SM_Prop_Scaffold_Stackable_04_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 1180,
+              "y": -1810,
+              "z": 265
+            },
+            {
+              "path": "RelativeRotation",
+              "op": "set_rotator",
+              "pitch": 0.0,
+              "yaw": 0,
+              "roll": 0.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          ]
+        },
+        {
+          "export_name": "SM_Prop_Scaffold_Stackable_05_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 1830,
+              "y": -900,
+              "z": 25
+            },
+            {
+              "path": "RelativeRotation",
+              "op": "set_rotator",
+              "pitch": 0.0,
+              "yaw": 90,
+              "roll": 0.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          ]
+        },
+        {
+          "export_name": "SM_Prop_Scaffold_Stackable_06_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 1830,
+              "y": -900,
+              "z": 265
+            },
+            {
+              "path": "RelativeRotation",
+              "op": "set_rotator",
+              "pitch": 0.0,
+              "yaw": 90,
+              "roll": 0.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          ]
+        },
+        {
+          "export_name": "SM_Prop_Scaffold_Stackable_07_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 1830,
+              "y": 900,
+              "z": 25
+            },
+            {
+              "path": "RelativeRotation",
+              "op": "set_rotator",
+              "pitch": 0.0,
+              "yaw": 90,
+              "roll": 0.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          ]
+        },
+        {
+          "export_name": "SM_Prop_Scaffold_Stackable_08_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 1830,
+              "y": 900,
+              "z": 265
+            },
+            {
+              "path": "RelativeRotation",
+              "op": "set_rotator",
+              "pitch": 0.0,
+              "yaw": 90,
+              "roll": 0.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          ]
+        },
+        {
+          "export_name": "SM_Prop_Scaffold_Stackable_09_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 0,
+              "y": 1860,
+              "z": 25
+            },
+            {
+              "path": "RelativeRotation",
+              "op": "set_rotator",
+              "pitch": 0.0,
+              "yaw": 180,
+              "roll": 0.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          ]
+        },
+        {
+          "export_name": "SM_Prop_Fence_MetalSheet_01_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": -1800,
+              "y": -1980,
+              "z": 25
+            },
+            {
+              "path": "RelativeRotation",
+              "op": "set_rotator",
+              "pitch": 0.0,
+              "yaw": 0,
+              "roll": 0.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 1.4,
+              "y": 1.0,
+              "z": 1.0
+            }
+          ]
+        },
+        {
+          "export_name": "SM_Prop_Fence_MetalSheet_02_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": -1350,
+              "y": -1980,
+              "z": 25
+            },
+            {
+              "path": "RelativeRotation",
+              "op": "set_rotator",
+              "pitch": 0.0,
+              "yaw": 0,
+              "roll": 0.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 1.4,
+              "y": 1.0,
+              "z": 1.0
+            }
+          ]
+        },
+        {
+          "export_name": "SM_Prop_Fence_MetalSheet_03_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": -900,
+              "y": -1980,
+              "z": 25
+            },
+            {
+              "path": "RelativeRotation",
+              "op": "set_rotator",
+              "pitch": 0.0,
+              "yaw": 0,
+              "roll": 0.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 1.4,
+              "y": 1.0,
+              "z": 1.0
+            }
+          ]
+        },
+        {
+          "export_name": "SM_Prop_Fence_MetalSheet_04_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 900,
+              "y": -1980,
+              "z": 25
+            },
+            {
+              "path": "RelativeRotation",
+              "op": "set_rotator",
+              "pitch": 0.0,
+              "yaw": 0,
+              "roll": 0.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 1.4,
+              "y": 1.0,
+              "z": 1.0
+            }
+          ]
+        },
+        {
+          "export_name": "SM_Prop_Fence_MetalSheet_05_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 1350,
+              "y": -1980,
+              "z": 25
+            },
+            {
+              "path": "RelativeRotation",
+              "op": "set_rotator",
+              "pitch": 0.0,
+              "yaw": 0,
+              "roll": 0.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 1.4,
+              "y": 1.0,
+              "z": 1.0
+            }
+          ]
+        },
+        {
+          "export_name": "SM_Prop_Fence_MetalSheet_06_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 1800,
+              "y": -1980,
+              "z": 25
+            },
+            {
+              "path": "RelativeRotation",
+              "op": "set_rotator",
+              "pitch": 0.0,
+              "yaw": 0,
+              "roll": 0.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 1.4,
+              "y": 1.0,
+              "z": 1.0
+            }
+          ]
+        },
+        {
+          "export_name": "SM_Prop_Fence_MetalSheet_07_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 2250,
+              "y": -1980,
+              "z": 25
+            },
+            {
+              "path": "RelativeRotation",
+              "op": "set_rotator",
+              "pitch": 0.0,
+              "yaw": 0,
+              "roll": 0.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 1.4,
+              "y": 1.0,
+              "z": 1.0
+            }
+          ]
+        },
+        {
+          "export_name": "SM_Prop_Fence_MetalSheet_08_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 2580,
+              "y": -1550,
+              "z": 25
+            },
+            {
+              "path": "RelativeRotation",
+              "op": "set_rotator",
+              "pitch": 0.0,
+              "yaw": 90,
+              "roll": 0.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 1.4,
+              "y": 1.0,
+              "z": 1.0
+            }
+          ]
+        },
+        {
+          "export_name": "SM_Prop_Fence_Wire_01_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 2580,
+              "y": -900,
+              "z": 25
+            },
+            {
+              "path": "RelativeRotation",
+              "op": "set_rotator",
+              "pitch": 0.0,
+              "yaw": 90,
+              "roll": 0.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 1.6,
+              "y": 1.0,
+              "z": 1.0
+            }
+          ]
+        },
+        {
+          "export_name": "SM_Prop_Fence_Wire_02_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 2580,
+              "y": -150,
+              "z": 25
+            },
+            {
+              "path": "RelativeRotation",
+              "op": "set_rotator",
+              "pitch": 0.0,
+              "yaw": 90,
+              "roll": 0.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 1.6,
+              "y": 1.0,
+              "z": 1.0
+            }
+          ]
+        },
+        {
+          "export_name": "SM_Prop_Fence_Wire_03_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 2580,
+              "y": 600,
+              "z": 25
+            },
+            {
+              "path": "RelativeRotation",
+              "op": "set_rotator",
+              "pitch": 0.0,
+              "yaw": 90,
+              "roll": 0.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 1.6,
+              "y": 1.0,
+              "z": 1.0
+            }
+          ]
+        },
+        {
+          "export_name": "SM_Prop_Fence_Wire_04_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 2580,
+              "y": 1450,
+              "z": 25
+            },
+            {
+              "path": "RelativeRotation",
+              "op": "set_rotator",
+              "pitch": 0.0,
+              "yaw": 90,
+              "roll": 0.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 1.6,
+              "y": 1.0,
+              "z": 1.0
+            }
+          ]
+        },
+        {
+          "export_name": "SM_Prop_Fence_Wire_05_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": -1980,
+              "y": -1100,
+              "z": 25
+            },
+            {
+              "path": "RelativeRotation",
+              "op": "set_rotator",
+              "pitch": 0.0,
+              "yaw": 90,
+              "roll": 0.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 1.6,
+              "y": 1.0,
+              "z": 1.0
+            }
+          ]
+        },
+        {
+          "export_name": "SM_Prop_Fence_Wire_06_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": -1980,
+              "y": -200,
+              "z": 25
+            },
+            {
+              "path": "RelativeRotation",
+              "op": "set_rotator",
+              "pitch": 0.0,
+              "yaw": 90,
+              "roll": 0.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 1.6,
+              "y": 1.0,
+              "z": 1.0
+            }
+          ]
+        },
+        {
+          "export_name": "SM_Prop_Fence_Wire_07_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": -1980,
+              "y": 700,
+              "z": 25
+            },
+            {
+              "path": "RelativeRotation",
+              "op": "set_rotator",
+              "pitch": 0.0,
+              "yaw": 90,
+              "roll": 0.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 1.6,
+              "y": 1.0,
+              "z": 1.0
+            }
+          ]
+        },
+        {
+          "export_name": "SM_Prop_Fence_Wire_08_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": -1980,
+              "y": 1600,
+              "z": 25
+            },
+            {
+              "path": "RelativeRotation",
+              "op": "set_rotator",
+              "pitch": 0.0,
+              "yaw": 90,
+              "roll": 0.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 1.6,
+              "y": 1.0,
+              "z": 1.0
+            }
+          ]
+        },
+        {
+          "export_name": "SM_Prop_Fence_Wire_09_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 0,
+              "y": 2180,
+              "z": 25
+            },
+            {
+              "path": "RelativeRotation",
+              "op": "set_rotator",
+              "pitch": 0.0,
+              "yaw": 0,
+              "roll": 0.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 2.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          ]
+        },
+        {
+          "export_name": "SM_Prop_Barrier_Long_01_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": -780,
+              "y": -2030,
+              "z": 25
+            },
+            {
+              "path": "RelativeRotation",
+              "op": "set_rotator",
+              "pitch": 0.0,
+              "yaw": 0,
+              "roll": 0.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          ]
+        },
+        {
+          "export_name": "SM_Prop_Barrier_Long_02_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 780,
+              "y": -2030,
+              "z": 25
+            },
+            {
+              "path": "RelativeRotation",
+              "op": "set_rotator",
+              "pitch": 0.0,
+              "yaw": 0,
+              "roll": 0.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          ]
+        },
+        {
+          "export_name": "SM_Prop_Barrier_Long_03_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 2150,
+              "y": -2030,
+              "z": 25
+            },
+            {
+              "path": "RelativeRotation",
+              "op": "set_rotator",
+              "pitch": 0.0,
+              "yaw": 0,
+              "roll": 0.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          ]
+        },
+        {
+          "export_name": "SM_Prop_Barrier_Plastic_01_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": -740,
+              "y": -2100,
+              "z": 25
+            },
+            {
+              "path": "RelativeRotation",
+              "op": "set_rotator",
+              "pitch": 0.0,
+              "yaw": 90,
+              "roll": 0.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          ]
+        },
+        {
+          "export_name": "SM_Prop_Barrier_Plastic_02_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 740,
+              "y": -2100,
+              "z": 25
+            },
+            {
+              "path": "RelativeRotation",
+              "op": "set_rotator",
+              "pitch": 0.0,
+              "yaw": 90,
+              "roll": 0.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          ]
+        },
+        {
+          "export_name": "SM_Prop_Barrier_Plastic_03_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 1860,
+              "y": -1720,
+              "z": 25
+            },
+            {
+              "path": "RelativeRotation",
+              "op": "set_rotator",
+              "pitch": 0.0,
+              "yaw": 45,
+              "roll": 0.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          ]
+        },
+        {
+          "export_name": "SM_Prop_Sign_01_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": -720,
+              "y": -1980,
+              "z": 25
+            },
+            {
+              "path": "RelativeRotation",
+              "op": "set_rotator",
+              "pitch": 0.0,
+              "yaw": -90,
+              "roll": 0.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          ]
+        },
+        {
+          "export_name": "SM_Prop_Sign_02_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 720,
+              "y": -1980,
+              "z": 25
+            },
+            {
+              "path": "RelativeRotation",
+              "op": "set_rotator",
+              "pitch": 0.0,
+              "yaw": -90,
+              "roll": 0.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          ]
+        },
+        {
+          "export_name": "SM_Prop_Sign_03_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 1940,
+              "y": 180,
+              "z": 25
+            },
+            {
+              "path": "RelativeRotation",
+              "op": "set_rotator",
+              "pitch": 0.0,
+              "yaw": 180,
+              "roll": 0.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          ]
+        },
+        {
+          "export_name": "Barrier_01_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": -880,
+              "y": -2060,
+              "z": 25
+            },
+            {
+              "path": "RelativeRotation",
+              "op": "set_rotator",
+              "pitch": 0.0,
+              "yaw": 0,
+              "roll": 0.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          ]
+        },
+        {
+          "export_name": "Barrier_02_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 880,
+              "y": -2060,
+              "z": 25
+            },
+            {
+              "path": "RelativeRotation",
+              "op": "set_rotator",
+              "pitch": 0.0,
+              "yaw": 0,
+              "roll": 0.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          ]
+        },
+        {
+          "export_name": "Barrier_03_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": -1920,
+              "y": -1920,
+              "z": 25
+            },
+            {
+              "path": "RelativeRotation",
+              "op": "set_rotator",
+              "pitch": 0.0,
+              "yaw": 45,
+              "roll": 0.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          ]
+        },
+        {
+          "export_name": "Barrier_04_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 2520,
+              "y": -1920,
+              "z": 25
+            },
+            {
+              "path": "RelativeRotation",
+              "op": "set_rotator",
+              "pitch": 0.0,
+              "yaw": -45,
+              "roll": 0.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          ]
+        },
+        {
+          "export_name": "Cone_02_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": -700,
+              "y": -2140,
+              "z": 25
+            },
+            {
+              "path": "RelativeRotation",
+              "op": "set_rotator",
+              "pitch": 0.0,
+              "yaw": 0,
+              "roll": 0.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          ]
+        },
+        {
+          "export_name": "Cone_03_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 700,
+              "y": -2140,
+              "z": 25
+            },
+            {
+              "path": "RelativeRotation",
+              "op": "set_rotator",
+              "pitch": 0.0,
+              "yaw": 0,
+              "roll": 0.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          ]
+        },
+        {
+          "export_name": "Char_09_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": -1250,
+              "y": -1580,
+              "z": 25
+            },
+            {
+              "path": "RelativeRotation",
+              "op": "set_rotator",
+              "pitch": 0.0,
+              "yaw": -45,
+              "roll": 0.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          ]
+        },
+        {
+          "export_name": "Char_010_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 1920,
+              "y": -1420,
+              "z": 25
+            },
+            {
+              "path": "RelativeRotation",
+              "op": "set_rotator",
+              "pitch": 0.0,
+              "yaw": 160,
+              "roll": 0.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          ]
+        },
+        {
+          "export_name": "Char_011_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 680,
+              "y": -1860,
+              "z": 25
+            },
+            {
+              "path": "RelativeRotation",
+              "op": "set_rotator",
+              "pitch": 0.0,
+              "yaw": -110,
+              "roll": 0.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          ]
+        },
+        {
+          "export_name": "SpotLight_01_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 1760,
+              "y": -1860,
+              "z": 25
+            },
+            {
+              "path": "RelativeRotation",
+              "op": "set_rotator",
+              "pitch": 0.0,
+              "yaw": -135,
+              "roll": 0.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          ]
+        },
+        {
+          "export_name": "ConstructionSound_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 0,
+              "y": 0,
+              "z": 100
+            },
+            {
+              "path": "RelativeRotation",
+              "op": "set_rotator",
+              "pitch": 0.0,
+              "yaw": 0,
+              "roll": 0.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          ]
+        },
+        {
+          "export_name": "SM_Bld_Concrete_Floor_03_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 0.0,
+              "y": 0.0,
+              "z": -500.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 0.0001,
+              "y": 0.0001,
+              "z": 0.0001
+            }
+          ]
+        },
+        {
+          "export_name": "SM_Bld_Concrete_Floor_04_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 0.0,
+              "y": 0.0,
+              "z": -500.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 0.0001,
+              "y": 0.0001,
+              "z": 0.0001
+            }
+          ]
+        },
+        {
+          "export_name": "SM_Bld_Concrete_Floor_05_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 0.0,
+              "y": 0.0,
+              "z": -500.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 0.0001,
+              "y": 0.0001,
+              "z": 0.0001
+            }
+          ]
+        },
+        {
+          "export_name": "SM_Bld_Concrete_Floor_06_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 0.0,
+              "y": 0.0,
+              "z": -500.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 0.0001,
+              "y": 0.0001,
+              "z": 0.0001
+            }
+          ]
+        },
+        {
+          "export_name": "SM_Bld_Concrete_Floor_07_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 0.0,
+              "y": 0.0,
+              "z": -500.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 0.0001,
+              "y": 0.0001,
+              "z": 0.0001
+            }
+          ]
+        },
+        {
+          "export_name": "SM_Bld_Concrete_Floor_08_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 0.0,
+              "y": 0.0,
+              "z": -500.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 0.0001,
+              "y": 0.0001,
+              "z": 0.0001
+            }
+          ]
+        },
+        {
+          "export_name": "SM_Bld_Concrete_Pillar_010_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 0.0,
+              "y": 0.0,
+              "z": -500.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 0.0001,
+              "y": 0.0001,
+              "z": 0.0001
+            }
+          ]
+        },
+        {
+          "export_name": "SM_Bld_Concrete_Pillar_011_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 0.0,
+              "y": 0.0,
+              "z": -500.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 0.0001,
+              "y": 0.0001,
+              "z": 0.0001
+            }
+          ]
+        },
+        {
+          "export_name": "SM_Bld_Concrete_Pillar_012_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 0.0,
+              "y": 0.0,
+              "z": -500.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 0.0001,
+              "y": 0.0001,
+              "z": 0.0001
+            }
+          ]
+        },
+        {
+          "export_name": "SM_Bld_Concrete_Pillar_013_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 0.0,
+              "y": 0.0,
+              "z": -500.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 0.0001,
+              "y": 0.0001,
+              "z": 0.0001
+            }
+          ]
+        },
+        {
+          "export_name": "SM_Bld_Concrete_Pillar_014_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 0.0,
+              "y": 0.0,
+              "z": -500.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 0.0001,
+              "y": 0.0001,
+              "z": 0.0001
+            }
+          ]
+        },
+        {
+          "export_name": "SM_Bld_Concrete_Pillar_015_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 0.0,
+              "y": 0.0,
+              "z": -500.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 0.0001,
+              "y": 0.0001,
+              "z": 0.0001
+            }
+          ]
+        },
+        {
+          "export_name": "SM_Bld_Concrete_Pillar_016_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 0.0,
+              "y": 0.0,
+              "z": -500.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 0.0001,
+              "y": 0.0001,
+              "z": 0.0001
+            }
+          ]
+        },
+        {
+          "export_name": "SM_Bld_Concrete_Pillar_017_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 0.0,
+              "y": 0.0,
+              "z": -500.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 0.0001,
+              "y": 0.0001,
+              "z": 0.0001
+            }
+          ]
+        },
+        {
+          "export_name": "SM_Bld_Concrete_Pillar_018_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 0.0,
+              "y": 0.0,
+              "z": -500.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 0.0001,
+              "y": 0.0001,
+              "z": 0.0001
+            }
+          ]
+        },
+        {
+          "export_name": "SM_Bld_Concrete_Pillar_019_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 0.0,
+              "y": 0.0,
+              "z": -500.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 0.0001,
+              "y": 0.0001,
+              "z": 0.0001
+            }
+          ]
+        },
+        {
+          "export_name": "SM_Bld_Concrete_Pillar_020_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 0.0,
+              "y": 0.0,
+              "z": -500.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 0.0001,
+              "y": 0.0001,
+              "z": 0.0001
+            }
+          ]
+        },
+        {
+          "export_name": "SM_Bld_Concrete_Pillar_021_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 0.0,
+              "y": 0.0,
+              "z": -500.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 0.0001,
+              "y": 0.0001,
+              "z": 0.0001
+            }
+          ]
+        },
+        {
+          "export_name": "SM_Bld_Concrete_Pillar_022_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 0.0,
+              "y": 0.0,
+              "z": -500.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 0.0001,
+              "y": 0.0001,
+              "z": 0.0001
+            }
+          ]
+        },
+        {
+          "export_name": "SM_Bld_Concrete_Pillar_023_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 0.0,
+              "y": 0.0,
+              "z": -500.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 0.0001,
+              "y": 0.0001,
+              "z": 0.0001
+            }
+          ]
+        },
+        {
+          "export_name": "SM_Bld_Concrete_Pillar_024_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 0.0,
+              "y": 0.0,
+              "z": -500.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 0.0001,
+              "y": 0.0001,
+              "z": 0.0001
+            }
+          ]
+        },
+        {
+          "export_name": "SM_Bld_Concrete_Pillar_025_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 0.0,
+              "y": 0.0,
+              "z": -500.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 0.0001,
+              "y": 0.0001,
+              "z": 0.0001
+            }
+          ]
+        },
+        {
+          "export_name": "SM_Bld_Concrete_Pillar_026_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 0.0,
+              "y": 0.0,
+              "z": -500.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 0.0001,
+              "y": 0.0001,
+              "z": 0.0001
+            }
+          ]
+        },
+        {
+          "export_name": "SM_Bld_Concrete_Pillar_027_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 0.0,
+              "y": 0.0,
+              "z": -500.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 0.0001,
+              "y": 0.0001,
+              "z": 0.0001
+            }
+          ]
+        },
+        {
+          "export_name": "SM_Bld_Concrete_Pillar_028_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 0.0,
+              "y": 0.0,
+              "z": -500.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 0.0001,
+              "y": 0.0001,
+              "z": 0.0001
+            }
+          ]
+        },
+        {
+          "export_name": "SM_Bld_Concrete_Pillar_029_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 0.0,
+              "y": 0.0,
+              "z": -500.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 0.0001,
+              "y": 0.0001,
+              "z": 0.0001
+            }
+          ]
+        },
+        {
+          "export_name": "SM_Bld_Concrete_Pillar_030_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 0.0,
+              "y": 0.0,
+              "z": -500.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 0.0001,
+              "y": 0.0001,
+              "z": 0.0001
+            }
+          ]
+        },
+        {
+          "export_name": "SM_Bld_Concrete_Pillar_031_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 0.0,
+              "y": 0.0,
+              "z": -500.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 0.0001,
+              "y": 0.0001,
+              "z": 0.0001
+            }
+          ]
+        },
+        {
+          "export_name": "SM_Bld_Concrete_Pillar_032_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 0.0,
+              "y": 0.0,
+              "z": -500.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 0.0001,
+              "y": 0.0001,
+              "z": 0.0001
+            }
+          ]
+        },
+        {
+          "export_name": "SM_Bld_Concrete_Pillar_033_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 0.0,
+              "y": 0.0,
+              "z": -500.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 0.0001,
+              "y": 0.0001,
+              "z": 0.0001
+            }
+          ]
+        },
+        {
+          "export_name": "SM_Bld_Concrete_Pillar_03_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 0.0,
+              "y": 0.0,
+              "z": -500.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 0.0001,
+              "y": 0.0001,
+              "z": 0.0001
+            }
+          ]
+        },
+        {
+          "export_name": "SM_Bld_Concrete_Pillar_04_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 0.0,
+              "y": 0.0,
+              "z": -500.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 0.0001,
+              "y": 0.0001,
+              "z": 0.0001
+            }
+          ]
+        },
+        {
+          "export_name": "SM_Bld_Concrete_Pillar_05_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 0.0,
+              "y": 0.0,
+              "z": -500.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 0.0001,
+              "y": 0.0001,
+              "z": 0.0001
+            }
+          ]
+        },
+        {
+          "export_name": "SM_Bld_Concrete_Pillar_06_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 0.0,
+              "y": 0.0,
+              "z": -500.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 0.0001,
+              "y": 0.0001,
+              "z": 0.0001
+            }
+          ]
+        },
+        {
+          "export_name": "SM_Bld_Concrete_Pillar_07_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 0.0,
+              "y": 0.0,
+              "z": -500.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 0.0001,
+              "y": 0.0001,
+              "z": 0.0001
+            }
+          ]
+        },
+        {
+          "export_name": "SM_Bld_Concrete_Pillar_08_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 0.0,
+              "y": 0.0,
+              "z": -500.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 0.0001,
+              "y": 0.0001,
+              "z": 0.0001
+            }
+          ]
+        },
+        {
+          "export_name": "SM_Bld_Concrete_Pillar_09_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 0.0,
+              "y": 0.0,
+              "z": -500.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 0.0001,
+              "y": 0.0001,
+              "z": 0.0001
+            }
+          ]
+        },
+        {
+          "export_name": "SM_Env_DirtRoad_Corner_01_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 0.0,
+              "y": 0.0,
+              "z": -500.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 0.0001,
+              "y": 0.0001,
+              "z": 0.0001
+            }
+          ]
+        },
+        {
+          "export_name": "SM_Env_DirtRoad_Corner_02_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 0.0,
+              "y": 0.0,
+              "z": -500.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 0.0001,
+              "y": 0.0001,
+              "z": 0.0001
+            }
+          ]
+        },
+        {
+          "export_name": "SM_Env_DirtRoad_Corner_03_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 0.0,
+              "y": 0.0,
+              "z": -500.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 0.0001,
+              "y": 0.0001,
+              "z": 0.0001
+            }
+          ]
+        },
+        {
+          "export_name": "SM_Env_DirtRoad_Corner_04_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 0.0,
+              "y": 0.0,
+              "z": -500.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 0.0001,
+              "y": 0.0001,
+              "z": 0.0001
+            }
+          ]
+        },
+        {
+          "export_name": "SM_Env_DirtRoad_Corner_05_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 0.0,
+              "y": 0.0,
+              "z": -500.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 0.0001,
+              "y": 0.0001,
+              "z": 0.0001
+            }
+          ]
+        },
+        {
+          "export_name": "SM_Env_DirtRoad_Corner_06_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 0.0,
+              "y": 0.0,
+              "z": -500.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 0.0001,
+              "y": 0.0001,
+              "z": 0.0001
+            }
+          ]
+        },
+        {
+          "export_name": "SM_Env_DirtRoad_Corner_07_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 0.0,
+              "y": 0.0,
+              "z": -500.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 0.0001,
+              "y": 0.0001,
+              "z": 0.0001
+            }
+          ]
+        },
+        {
+          "export_name": "SM_Env_DirtRoad_End_01_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 0.0,
+              "y": 0.0,
+              "z": -500.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 0.0001,
+              "y": 0.0001,
+              "z": 0.0001
+            }
+          ]
+        },
+        {
+          "export_name": "SM_Env_DirtRoad_End_02_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 0.0,
+              "y": 0.0,
+              "z": -500.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 0.0001,
+              "y": 0.0001,
+              "z": 0.0001
+            }
+          ]
+        },
+        {
+          "export_name": "SM_Env_DirtRoad_End_03_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 0.0,
+              "y": 0.0,
+              "z": -500.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 0.0001,
+              "y": 0.0001,
+              "z": 0.0001
+            }
+          ]
+        },
+        {
+          "export_name": "SM_Env_DirtRoad_Straight_01_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 0.0,
+              "y": 0.0,
+              "z": -500.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 0.0001,
+              "y": 0.0001,
+              "z": 0.0001
+            }
+          ]
+        },
+        {
+          "export_name": "SM_Env_DirtRoad_Straight_02_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 0.0,
+              "y": 0.0,
+              "z": -500.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 0.0001,
+              "y": 0.0001,
+              "z": 0.0001
+            }
+          ]
+        },
+        {
+          "export_name": "SM_Env_DirtRoad_Straight_03_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 0.0,
+              "y": 0.0,
+              "z": -500.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 0.0001,
+              "y": 0.0001,
+              "z": 0.0001
+            }
+          ]
+        },
+        {
+          "export_name": "SM_Env_DirtRoad_Straight_04_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 0.0,
+              "y": 0.0,
+              "z": -500.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 0.0001,
+              "y": 0.0001,
+              "z": 0.0001
+            }
+          ]
+        },
+        {
+          "export_name": "SM_Env_DirtRoad_Straight_05_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 0.0,
+              "y": 0.0,
+              "z": -500.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 0.0001,
+              "y": 0.0001,
+              "z": 0.0001
+            }
+          ]
+        },
+        {
+          "export_name": "SM_Env_DirtRoad_Straight_06_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 0.0,
+              "y": 0.0,
+              "z": -500.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 0.0001,
+              "y": 0.0001,
+              "z": 0.0001
+            }
+          ]
+        },
+        {
+          "export_name": "SM_Env_DirtRoad_Straight_07_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 0.0,
+              "y": 0.0,
+              "z": -500.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 0.0001,
+              "y": 0.0001,
+              "z": 0.0001
+            }
+          ]
+        },
+        {
+          "export_name": "SM_Env_Dirt_Round_01_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 0.0,
+              "y": 0.0,
+              "z": -500.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 0.0001,
+              "y": 0.0001,
+              "z": 0.0001
+            }
+          ]
+        },
+        {
+          "export_name": "SM_Env_Dirt_Round_02_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 0.0,
+              "y": 0.0,
+              "z": -500.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 0.0001,
+              "y": 0.0001,
+              "z": 0.0001
+            }
+          ]
+        },
+        {
+          "export_name": "SM_Env_Dirt_Round_03_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 0.0,
+              "y": 0.0,
+              "z": -500.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 0.0001,
+              "y": 0.0001,
+              "z": 0.0001
+            }
+          ]
+        },
+        {
+          "export_name": "SM_Env_Dirt_Round_04_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 0.0,
+              "y": 0.0,
+              "z": -500.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 0.0001,
+              "y": 0.0001,
+              "z": 0.0001
+            }
+          ]
+        },
+        {
+          "export_name": "SM_Env_Dirt_Round_05_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 0.0,
+              "y": 0.0,
+              "z": -500.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 0.0001,
+              "y": 0.0001,
+              "z": 0.0001
+            }
+          ]
+        },
+        {
+          "export_name": "SM_Env_Dirt_Round_06_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 0.0,
+              "y": 0.0,
+              "z": -500.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 0.0001,
+              "y": 0.0001,
+              "z": 0.0001
+            }
+          ]
+        },
+        {
+          "export_name": "SM_Env_Dirt_Round_07_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 0.0,
+              "y": 0.0,
+              "z": -500.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 0.0001,
+              "y": 0.0001,
+              "z": 0.0001
+            }
+          ]
+        },
+        {
+          "export_name": "SM_Env_Dirt_Square_02_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 0.0,
+              "y": 0.0,
+              "z": -500.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 0.0001,
+              "y": 0.0001,
+              "z": 0.0001
+            }
+          ]
+        },
+        {
+          "export_name": "SM_Env_Dirt_Square_03_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 0.0,
+              "y": 0.0,
+              "z": -500.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 0.0001,
+              "y": 0.0001,
+              "z": 0.0001
+            }
+          ]
+        },
+        {
+          "export_name": "SM_Env_Dirt_Square_04_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 0.0,
+              "y": 0.0,
+              "z": -500.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 0.0001,
+              "y": 0.0001,
+              "z": 0.0001
+            }
+          ]
+        },
+        {
+          "export_name": "SM_Env_Dirt_Square_05_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 0.0,
+              "y": 0.0,
+              "z": -500.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 0.0001,
+              "y": 0.0001,
+              "z": 0.0001
+            }
+          ]
+        },
+        {
+          "export_name": "SM_Env_Dirt_Square_06_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 0.0,
+              "y": 0.0,
+              "z": -500.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 0.0001,
+              "y": 0.0001,
+              "z": 0.0001
+            }
+          ]
+        },
+        {
+          "export_name": "SM_Env_Dirt_Square_07_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 0.0,
+              "y": 0.0,
+              "z": -500.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 0.0001,
+              "y": 0.0001,
+              "z": 0.0001
+            }
+          ]
+        },
+        {
+          "export_name": "SM_Env_Dirt_Square_08_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 0.0,
+              "y": 0.0,
+              "z": -500.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 0.0001,
+              "y": 0.0001,
+              "z": 0.0001
+            }
+          ]
+        },
+        {
+          "export_name": "SM_Item_Paint_Brush_02_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 0.0,
+              "y": 0.0,
+              "z": -500.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 0.0001,
+              "y": 0.0001,
+              "z": 0.0001
+            }
+          ]
+        },
+        {
+          "export_name": "SM_Item_Paint_Roller_01_Brush_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 0.0,
+              "y": 0.0,
+              "z": -500.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 0.0001,
+              "y": 0.0001,
+              "z": 0.0001
+            }
+          ]
+        },
+        {
+          "export_name": "SM_Item_Paint_Roller_01_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 0.0,
+              "y": 0.0,
+              "z": -500.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 0.0001,
+              "y": 0.0001,
+              "z": 0.0001
+            }
+          ]
+        },
+        {
+          "export_name": "SM_Item_Radio_01_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 0.0,
+              "y": 0.0,
+              "z": -500.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 0.0001,
+              "y": 0.0001,
+              "z": 0.0001
+            }
+          ]
+        },
+        {
+          "export_name": "SM_Item_SprayCan_01_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 0.0,
+              "y": 0.0,
+              "z": -500.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 0.0001,
+              "y": 0.0001,
+              "z": 0.0001
+            }
+          ]
+        },
+        {
+          "export_name": "SM_Item_Tape_Measure_01_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 0.0,
+              "y": 0.0,
+              "z": -500.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 0.0001,
+              "y": 0.0001,
+              "z": 0.0001
+            }
+          ]
+        },
+        {
+          "export_name": "SM_Item_Tape_Measure_01_Tape_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 0.0,
+              "y": 0.0,
+              "z": -500.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 0.0001,
+              "y": 0.0001,
+              "z": 0.0001
+            }
+          ]
+        },
+        {
+          "export_name": "SM_Prop_Barrel_Water_01_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 0.0,
+              "y": 0.0,
+              "z": -500.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 0.0001,
+              "y": 0.0001,
+              "z": 0.0001
+            }
+          ]
+        },
+        {
+          "export_name": "SM_Prop_Barrel_Water_02_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 0.0,
+              "y": 0.0,
+              "z": -500.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 0.0001,
+              "y": 0.0001,
+              "z": 0.0001
+            }
+          ]
+        },
+        {
+          "export_name": "SM_Prop_Barrier_01_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 0.0,
+              "y": 0.0,
+              "z": -500.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 0.0001,
+              "y": 0.0001,
+              "z": 0.0001
+            }
+          ]
+        },
+        {
+          "export_name": "SM_Prop_CardboardBox_Stack_01_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 0.0,
+              "y": 0.0,
+              "z": -500.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 0.0001,
+              "y": 0.0001,
+              "z": 0.0001
+            }
+          ]
+        },
+        {
+          "export_name": "SM_Prop_CardboardBox_Stack_02_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 0.0,
+              "y": 0.0,
+              "z": -500.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 0.0001,
+              "y": 0.0001,
+              "z": 0.0001
+            }
+          ]
+        },
+        {
+          "export_name": "SM_Prop_CardboardBox_Stack_03_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 0.0,
+              "y": 0.0,
+              "z": -500.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 0.0001,
+              "y": 0.0001,
+              "z": 0.0001
+            }
+          ]
+        },
+        {
+          "export_name": "SM_Prop_Junk_Stack_010_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 0.0,
+              "y": 0.0,
+              "z": -500.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 0.0001,
+              "y": 0.0001,
+              "z": 0.0001
+            }
+          ]
+        },
+        {
+          "export_name": "SM_Prop_Junk_Stack_01_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 0.0,
+              "y": 0.0,
+              "z": -500.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 0.0001,
+              "y": 0.0001,
+              "z": 0.0001
+            }
+          ]
+        },
+        {
+          "export_name": "SM_Prop_Junk_Stack_03_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 0.0,
+              "y": 0.0,
+              "z": -500.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 0.0001,
+              "y": 0.0001,
+              "z": 0.0001
+            }
+          ]
+        },
+        {
+          "export_name": "SM_Prop_Junk_Stack_06_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 0.0,
+              "y": 0.0,
+              "z": -500.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 0.0001,
+              "y": 0.0001,
+              "z": 0.0001
+            }
+          ]
+        },
+        {
+          "export_name": "SM_Prop_Junk_Stack_07_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 0.0,
+              "y": 0.0,
+              "z": -500.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 0.0001,
+              "y": 0.0001,
+              "z": 0.0001
+            }
+          ]
+        },
+        {
+          "export_name": "SM_Prop_Junk_Stack_08_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 0.0,
+              "y": 0.0,
+              "z": -500.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 0.0001,
+              "y": 0.0001,
+              "z": 0.0001
+            }
+          ]
+        },
+        {
+          "export_name": "SM_Prop_Junk_Stack_09_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 0.0,
+              "y": 0.0,
+              "z": -500.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 0.0001,
+              "y": 0.0001,
+              "z": 0.0001
+            }
+          ]
+        },
+        {
+          "export_name": "SM_Prop_Ladder_Folding_01_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 0.0,
+              "y": 0.0,
+              "z": -500.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 0.0001,
+              "y": 0.0001,
+              "z": 0.0001
+            }
+          ]
+        },
+        {
+          "export_name": "SM_Prop_Ladder_Folding_Legs_01_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 0.0,
+              "y": 0.0,
+              "z": -500.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 0.0001,
+              "y": 0.0001,
+              "z": 0.0001
+            }
+          ]
+        },
+        {
+          "export_name": "SM_Prop_Plank_Long_01_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 0.0,
+              "y": 0.0,
+              "z": -500.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 0.0001,
+              "y": 0.0001,
+              "z": 0.0001
+            }
+          ]
+        },
+        {
+          "export_name": "SM_Prop_Plank_Long_02_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 0.0,
+              "y": 0.0,
+              "z": -500.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 0.0001,
+              "y": 0.0001,
+              "z": 0.0001
+            }
+          ]
+        },
+        {
+          "export_name": "SM_Prop_Plank_Long_03_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 0.0,
+              "y": 0.0,
+              "z": -500.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 0.0001,
+              "y": 0.0001,
+              "z": 0.0001
+            }
+          ]
+        },
+        {
+          "export_name": "SM_Prop_Plank_Long_04_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 0.0,
+              "y": 0.0,
+              "z": -500.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 0.0001,
+              "y": 0.0001,
+              "z": 0.0001
+            }
+          ]
+        },
+        {
+          "export_name": "SM_Prop_Plank_Long_05_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 0.0,
+              "y": 0.0,
+              "z": -500.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 0.0001,
+              "y": 0.0001,
+              "z": 0.0001
+            }
+          ]
+        },
+        {
+          "export_name": "SM_Prop_Plank_Long_06_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 0.0,
+              "y": 0.0,
+              "z": -500.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 0.0001,
+              "y": 0.0001,
+              "z": 0.0001
+            }
+          ]
+        },
+        {
+          "export_name": "SM_Prop_Plank_Long_07_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 0.0,
+              "y": 0.0,
+              "z": -500.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 0.0001,
+              "y": 0.0001,
+              "z": 0.0001
+            }
+          ]
+        },
+        {
+          "export_name": "SM_Prop_Plank_Long_08_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 0.0,
+              "y": 0.0,
+              "z": -500.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 0.0001,
+              "y": 0.0001,
+              "z": 0.0001
+            }
+          ]
+        },
+        {
+          "export_name": "SM_Prop_Plans_05_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 0.0,
+              "y": 0.0,
+              "z": -500.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 0.0001,
+              "y": 0.0001,
+              "z": 0.0001
+            }
+          ]
+        },
+        {
+          "export_name": "SM_Prop_Plywood_01_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 0.0,
+              "y": 0.0,
+              "z": -500.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 0.0001,
+              "y": 0.0001,
+              "z": 0.0001
+            }
+          ]
+        },
+        {
+          "export_name": "SM_Prop_Plywood_02_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 0.0,
+              "y": 0.0,
+              "z": -500.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 0.0001,
+              "y": 0.0001,
+              "z": 0.0001
+            }
+          ]
+        },
+        {
+          "export_name": "SM_Prop_Plywood_03_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 0.0,
+              "y": 0.0,
+              "z": -500.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 0.0001,
+              "y": 0.0001,
+              "z": 0.0001
+            }
+          ]
+        },
+        {
+          "export_name": "SM_Prop_Plywood_04_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 0.0,
+              "y": 0.0,
+              "z": -500.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 0.0001,
+              "y": 0.0001,
+              "z": 0.0001
+            }
+          ]
+        },
+        {
+          "export_name": "SM_Prop_RoadSign_Bag_01_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 0.0,
+              "y": 0.0,
+              "z": -500.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 0.0001,
+              "y": 0.0001,
+              "z": 0.0001
+            }
+          ]
+        },
+        {
+          "export_name": "SM_Prop_RubbishBin_01_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 0.0,
+              "y": 0.0,
+              "z": -500.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 0.0001,
+              "y": 0.0001,
+              "z": 0.0001
+            }
+          ]
+        },
+        {
+          "export_name": "SM_Prop_RubbishBin_01_Lid_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 0.0,
+              "y": 0.0,
+              "z": -500.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 0.0001,
+              "y": 0.0001,
+              "z": 0.0001
+            }
+          ]
+        },
+        {
+          "export_name": "SM_Prop_Rubbish_Papers_01_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 0.0,
+              "y": 0.0,
+              "z": -500.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 0.0001,
+              "y": 0.0001,
+              "z": 0.0001
+            }
+          ]
+        },
+        {
+          "export_name": "SM_Prop_Rubbish_Papers_02_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 0.0,
+              "y": 0.0,
+              "z": -500.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 0.0001,
+              "y": 0.0001,
+              "z": 0.0001
+            }
+          ]
+        },
+        {
+          "export_name": "SM_Prop_Rubbish_Papers_03_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 0.0,
+              "y": 0.0,
+              "z": -500.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 0.0001,
+              "y": 0.0001,
+              "z": 0.0001
+            }
+          ]
+        },
+        {
+          "export_name": "SM_Prop_Rubbish_Papers_04_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 0.0,
+              "y": 0.0,
+              "z": -500.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 0.0001,
+              "y": 0.0001,
+              "z": 0.0001
+            }
+          ]
+        },
+        {
+          "export_name": "SM_Prop_Rubbish_Papers_05_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 0.0,
+              "y": 0.0,
+              "z": -500.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 0.0001,
+              "y": 0.0001,
+              "z": 0.0001
+            }
+          ]
+        },
+        {
+          "export_name": "SM_Prop_Rubbish_Papers_06_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 0.0,
+              "y": 0.0,
+              "z": -500.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 0.0001,
+              "y": 0.0001,
+              "z": 0.0001
+            }
+          ]
+        },
+        {
+          "export_name": "SM_Prop_Scaffold_Ramp_010_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 0.0,
+              "y": 0.0,
+              "z": -500.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 0.0001,
+              "y": 0.0001,
+              "z": 0.0001
+            }
+          ]
+        },
+        {
+          "export_name": "SM_Prop_Scaffold_Ramp_011_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 0.0,
+              "y": 0.0,
+              "z": -500.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 0.0001,
+              "y": 0.0001,
+              "z": 0.0001
+            }
+          ]
+        },
+        {
+          "export_name": "SM_Prop_Scaffold_Ramp_012_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 0.0,
+              "y": 0.0,
+              "z": -500.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 0.0001,
+              "y": 0.0001,
+              "z": 0.0001
+            }
+          ]
+        },
+        {
+          "export_name": "SM_Prop_Scaffold_Ramp_013_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 0.0,
+              "y": 0.0,
+              "z": -500.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 0.0001,
+              "y": 0.0001,
+              "z": 0.0001
+            }
+          ]
+        },
+        {
+          "export_name": "SM_Prop_Scaffold_Ramp_014_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 0.0,
+              "y": 0.0,
+              "z": -500.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 0.0001,
+              "y": 0.0001,
+              "z": 0.0001
+            }
+          ]
+        },
+        {
+          "export_name": "SM_Prop_Scaffold_Ramp_015_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 0.0,
+              "y": 0.0,
+              "z": -500.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 0.0001,
+              "y": 0.0001,
+              "z": 0.0001
+            }
+          ]
+        },
+        {
+          "export_name": "SM_Prop_Scaffold_Ramp_016_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 0.0,
+              "y": 0.0,
+              "z": -500.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 0.0001,
+              "y": 0.0001,
+              "z": 0.0001
+            }
+          ]
+        },
+        {
+          "export_name": "SM_Prop_Scaffold_Ramp_017_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 0.0,
+              "y": 0.0,
+              "z": -500.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 0.0001,
+              "y": 0.0001,
+              "z": 0.0001
+            }
+          ]
+        },
+        {
+          "export_name": "SM_Prop_Scaffold_Ramp_018_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 0.0,
+              "y": 0.0,
+              "z": -500.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 0.0001,
+              "y": 0.0001,
+              "z": 0.0001
+            }
+          ]
+        },
+        {
+          "export_name": "SM_Prop_Scaffold_Ramp_019_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 0.0,
+              "y": 0.0,
+              "z": -500.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 0.0001,
+              "y": 0.0001,
+              "z": 0.0001
+            }
+          ]
+        },
+        {
+          "export_name": "SM_Prop_Scaffold_Ramp_01_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 0.0,
+              "y": 0.0,
+              "z": -500.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 0.0001,
+              "y": 0.0001,
+              "z": 0.0001
+            }
+          ]
+        },
+        {
+          "export_name": "SM_Prop_Scaffold_Ramp_02_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 0.0,
+              "y": 0.0,
+              "z": -500.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 0.0001,
+              "y": 0.0001,
+              "z": 0.0001
+            }
+          ]
+        },
+        {
+          "export_name": "SM_Prop_Scaffold_Ramp_03_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 0.0,
+              "y": 0.0,
+              "z": -500.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 0.0001,
+              "y": 0.0001,
+              "z": 0.0001
+            }
+          ]
+        },
+        {
+          "export_name": "SM_Prop_Scaffold_Ramp_04_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 0.0,
+              "y": 0.0,
+              "z": -500.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 0.0001,
+              "y": 0.0001,
+              "z": 0.0001
+            }
+          ]
+        },
+        {
+          "export_name": "SM_Prop_Scaffold_Ramp_05_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 0.0,
+              "y": 0.0,
+              "z": -500.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 0.0001,
+              "y": 0.0001,
+              "z": 0.0001
+            }
+          ]
+        },
+        {
+          "export_name": "SM_Prop_Scaffold_Ramp_06_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 0.0,
+              "y": 0.0,
+              "z": -500.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 0.0001,
+              "y": 0.0001,
+              "z": 0.0001
+            }
+          ]
+        },
+        {
+          "export_name": "SM_Prop_Scaffold_Ramp_07_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 0.0,
+              "y": 0.0,
+              "z": -500.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 0.0001,
+              "y": 0.0001,
+              "z": 0.0001
+            }
+          ]
+        },
+        {
+          "export_name": "SM_Prop_Scaffold_Ramp_08_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 0.0,
+              "y": 0.0,
+              "z": -500.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 0.0001,
+              "y": 0.0001,
+              "z": 0.0001
+            }
+          ]
+        },
+        {
+          "export_name": "SM_Prop_Scaffold_Ramp_09_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 0.0,
+              "y": 0.0,
+              "z": -500.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 0.0001,
+              "y": 0.0001,
+              "z": 0.0001
+            }
+          ]
+        },
+        {
+          "export_name": "SM_Prop_Sign_04_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 0.0,
+              "y": 0.0,
+              "z": -500.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 0.0001,
+              "y": 0.0001,
+              "z": 0.0001
+            }
+          ]
+        },
+        {
+          "export_name": "SM_Prop_SupportBeam_Extender_01_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 0.0,
+              "y": 0.0,
+              "z": -500.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 0.0001,
+              "y": 0.0001,
+              "z": 0.0001
+            }
+          ]
+        },
+        {
+          "export_name": "SM_Prop_SupportBeam_Extender_02_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 0.0,
+              "y": 0.0,
+              "z": -500.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 0.0001,
+              "y": 0.0001,
+              "z": 0.0001
+            }
+          ]
+        },
+        {
+          "export_name": "SM_Prop_SupportBeam_Extender_03_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 0.0,
+              "y": 0.0,
+              "z": -500.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 0.0001,
+              "y": 0.0001,
+              "z": 0.0001
+            }
+          ]
+        },
+        {
+          "export_name": "SM_Prop_SupportBeam_Extender_Slide_01_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 0.0,
+              "y": 0.0,
+              "z": -500.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 0.0001,
+              "y": 0.0001,
+              "z": 0.0001
+            }
+          ]
+        },
+        {
+          "export_name": "SM_Prop_SupportBeam_Extender_Slide_02_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 0.0,
+              "y": 0.0,
+              "z": -500.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 0.0001,
+              "y": 0.0001,
+              "z": 0.0001
+            }
+          ]
+        },
+        {
+          "export_name": "SM_Prop_SupportBeam_Extender_Slide_03_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 0.0,
+              "y": 0.0,
+              "z": -500.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 0.0001,
+              "y": 0.0001,
+              "z": 0.0001
+            }
+          ]
+        },
+        {
+          "export_name": "SM_Prop_Table_01_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 0.0,
+              "y": 0.0,
+              "z": -500.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 0.0001,
+              "y": 0.0001,
+              "z": 0.0001
+            }
+          ]
+        },
+        {
+          "export_name": "SM_Prop_Trestle_Table_01_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 0.0,
+              "y": 0.0,
+              "z": -500.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 0.0001,
+              "y": 0.0001,
+              "z": 0.0001
+            }
+          ]
+        },
+        {
+          "export_name": "SM_Prop_Wheelbarrow_01_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 0.0,
+              "y": 0.0,
+              "z": -500.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 0.0001,
+              "y": 0.0001,
+              "z": 0.0001
+            }
+          ]
+        },
+        {
+          "export_name": "SM_Prop_Wheelbarrow_Wheel_01_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 0.0,
+              "y": 0.0,
+              "z": -500.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 0.0001,
+              "y": 0.0001,
+              "z": 0.0001
+            }
+          ]
+        },
+        {
+          "export_name": "SM_Prop_Wirespool_Small_01_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 0.0,
+              "y": 0.0,
+              "z": -500.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 0.0001,
+              "y": 0.0001,
+              "z": 0.0001
+            }
+          ]
+        },
+        {
+          "export_name": "SM_Prop_Wirespool_Small_02_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 0.0,
+              "y": 0.0,
+              "z": -500.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 0.0001,
+              "y": 0.0001,
+              "z": 0.0001
+            }
+          ]
+        },
+        {
+          "export_name": "SM_Prop_Wood_Frame_01_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 0.0,
+              "y": 0.0,
+              "z": -500.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 0.0001,
+              "y": 0.0001,
+              "z": 0.0001
+            }
+          ]
+        },
+        {
+          "export_name": "SM_Prop_Wood_Frame_02_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 0.0,
+              "y": 0.0,
+              "z": -500.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 0.0001,
+              "y": 0.0001,
+              "z": 0.0001
+            }
+          ]
+        },
+        {
+          "export_name": "SM_Prop_Wood_Frame_03_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 0.0,
+              "y": 0.0,
+              "z": -500.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 0.0001,
+              "y": 0.0001,
+              "z": 0.0001
+            }
+          ]
+        },
+        {
+          "export_name": "SM_Prop_Wood_Frame_04_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 0.0,
+              "y": 0.0,
+              "z": -500.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 0.0001,
+              "y": 0.0001,
+              "z": 0.0001
+            }
+          ]
+        },
+        {
+          "export_name": "SM_Prop_Wood_Frame_05_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 0.0,
+              "y": 0.0,
+              "z": -500.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 0.0001,
+              "y": 0.0001,
+              "z": 0.0001
+            }
+          ]
+        },
+        {
+          "export_name": "SM_Tool_Circular_Saw_01_Battery_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 0.0,
+              "y": 0.0,
+              "z": -500.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 0.0001,
+              "y": 0.0001,
+              "z": 0.0001
+            }
+          ]
+        },
+        {
+          "export_name": "SM_Tool_Circular_Saw_01_Blade_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 0.0,
+              "y": 0.0,
+              "z": -500.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 0.0001,
+              "y": 0.0001,
+              "z": 0.0001
+            }
+          ]
+        },
+        {
+          "export_name": "SM_Tool_Circular_Saw_01_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 0.0,
+              "y": 0.0,
+              "z": -500.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 0.0001,
+              "y": 0.0001,
+              "z": 0.0001
+            }
+          ]
+        },
+        {
+          "export_name": "SM_Tool_Circular_Saw_01_Trigger_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 0.0,
+              "y": 0.0,
+              "z": -500.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 0.0001,
+              "y": 0.0001,
+              "z": 0.0001
+            }
+          ]
+        },
+        {
+          "export_name": "SM_Tool_Drill_01_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 0.0,
+              "y": 0.0,
+              "z": -500.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 0.0001,
+              "y": 0.0001,
+              "z": 0.0001
+            }
+          ]
+        },
+        {
+          "export_name": "SM_Tool_Drill_Battery_01_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 0.0,
+              "y": 0.0,
+              "z": -500.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 0.0001,
+              "y": 0.0001,
+              "z": 0.0001
+            }
+          ]
+        },
+        {
+          "export_name": "SM_Tool_Drill_Bit_01_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 0.0,
+              "y": 0.0,
+              "z": -500.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 0.0001,
+              "y": 0.0001,
+              "z": 0.0001
+            }
+          ]
+        },
+        {
+          "export_name": "SM_Tool_Drill_Chuck_01_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 0.0,
+              "y": 0.0,
+              "z": -500.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 0.0001,
+              "y": 0.0001,
+              "z": 0.0001
+            }
+          ]
+        },
+        {
+          "export_name": "SM_Tool_Drill_Trigger_01_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 0.0,
+              "y": 0.0,
+              "z": -500.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 0.0001,
+              "y": 0.0001,
+              "z": 0.0001
+            }
+          ]
+        },
+        {
+          "export_name": "SM_Tool_Hammer_Claw_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 0.0,
+              "y": 0.0,
+              "z": -500.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 0.0001,
+              "y": 0.0001,
+              "z": 0.0001
+            }
+          ]
+        },
+        {
+          "export_name": "SM_Tool_Nailgun_Trigger_01_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 0.0,
+              "y": 0.0,
+              "z": -500.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 0.0001,
+              "y": 0.0001,
+              "z": 0.0001
+            }
+          ]
+        },
+        {
+          "export_name": "SM_Tool_Tool_Nailgun_01_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 0.0,
+              "y": 0.0,
+              "z": -500.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 0.0001,
+              "y": 0.0001,
+              "z": 0.0001
+            }
+          ]
+        },
+        {
+          "export_name": "SM_Tool_Torch_01_Battery_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 0.0,
+              "y": 0.0,
+              "z": -500.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 0.0001,
+              "y": 0.0001,
+              "z": 0.0001
+            }
+          ]
+        },
+        {
+          "export_name": "SM_Tool_Torch_01_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 0.0,
+              "y": 0.0,
+              "z": -500.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 0.0001,
+              "y": 0.0001,
+              "z": 0.0001
+            }
+          ]
+        },
+        {
+          "export_name": "SM_Tool_Torch_01_Triger_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 0.0,
+              "y": 0.0,
+              "z": -500.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 0.0001,
+              "y": 0.0001,
+              "z": 0.0001
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "buildings": [
+    {
+      "row_name": "AMC_Pyramid_01",
+      "template_row": "LargeGarage_01",
+      "target_table": "MotorTown/Content/DataAsset/Buildings/Buildings_Houses",
+      "patches": [
+        {
+          "path": "Steps[0].ActorClass",
+          "op": "set_soft_object",
+          "package": "/Game/Objects/Housing/Building/AMC_Pyramid_01_Construction",
+          "asset": "AMC_Pyramid_01_Construction_C"
+        },
+        {
+          "path": "Steps[0].Materials",
+          "op": "set_fname_int_map",
+          "value": {
+            "LimestoneRock": 1400,
+            "Limestone": 900,
+            "Sand": 600,
+            "Fuel": 500,
+            "QuicklimePallet": 400,
+            "WoodPlank_14ft_5t": 350,
+            "Log_Oak_12ft": 300,
+            "Cement": 250,
+            "PlasticPallete": 140,
+            "PlasticPipes_6m": 70,
+            "Concrete": 25,
+            "lHBeam_6m": 20,
+            "CopperRodCoil_2t": 16,
+            "SteelCoil_10t": 12,
+            "Transformer_20MVA": 4
+          }
+        },
+        {
+          "path": "Steps[0].StaticMeshes",
+          "op": "set_map_entry_soft_object",
+          "key": "SM_Bld_Concrete_Floor_01",
+          "package": "/Game/AMC/Buildings/SM_AMC_Pyramid_01_Construction",
+          "asset": "SM_AMC_Pyramid_01_Construction"
+        },
+        {
+          "path": "Steps[1].ActorClass",
+          "op": "set_soft_object",
+          "package": "/Game/Objects/Housing/Building/AMC_Pyramid_01",
+          "asset": "AMC_Pyramid_01_C"
+        },
+        {
+          "path": "Steps[1].StaticMeshes",
+          "op": "set_map_entry_soft_object",
+          "key": "SM_Env_Ground_Manhole_01",
+          "package": "/Game/AMC/Buildings/SM_AMC_Pyramid_01",
+          "asset": "SM_AMC_Pyramid_01"
+        },
+        {
+          "path": "Steps[1].ChildActorClass",
+          "op": "set_soft_object",
+          "package": "/Game/Objects/Mission/Delivery/DeliveryPoint/AMC_Pyramid_Sink",
+          "asset": "AMC_Pyramid_Sink_C"
+        },
+        {
+          "path": "Steps[1].MeshScale",
+          "op": "set_vector",
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      ]
+    },
+    {
+      "row_name": "AMC_Pyramid_01_Dev",
+      "template_row": "SmallHouse_01",
+      "target_table": "MotorTown/Content/DataAsset/Buildings/Buildings_Houses",
+      "patches": [
+        {
+          "path": "Steps[0].ActorClass",
+          "op": "set_soft_object",
+          "package": "/Game/Objects/Housing/Building/AMC_Pyramid_01",
+          "asset": "AMC_Pyramid_01_C"
+        },
+        {
+          "path": "Steps[0].StaticMeshes",
+          "op": "set_map_entry_soft_object",
+          "key": "SM_Env_Ground_Manhole_01",
+          "package": "/Game/AMC/Buildings/SM_AMC_Pyramid_01",
+          "asset": "SM_AMC_Pyramid_01"
+        },
+        {
+          "path": "Steps[0].ChildActorClass",
+          "op": "set_soft_object",
+          "package": "/Game/Objects/Mission/Delivery/DeliveryPoint/AMC_Pyramid_Sink",
+          "asset": "AMC_Pyramid_Sink_C"
+        },
+        {
+          "path": "Steps[0].MeshScale",
+          "op": "set_vector",
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      ]
+    }
+  ],
+  "items": [
+    {
+      "row_name": "Blueprint_AMC_Pyramid_01",
+      "template_row": "Blueprint_Garage_01",
+      "target_table": "MotorTown/Content/DataAsset/Items/Items_Buildings",
+      "patches": [
+        {
+          "path": "BuildingKey",
+          "op": "set_name",
+          "value": "AMC_Pyramid_01"
+        },
+        {
+          "path": "ItemName",
+          "op": "set_localization_guid",
+          "value": "Pyramid"
+        },
+        {
+          "path": "ItemNameAndNumber.Name",
+          "op": "set_localization_guid",
+          "value": "Pyramid"
+        },
+        {
+          "path": "Cost",
+          "op": "set",
+          "value": 1000
+        },
+        {
+          "path": "bNotForSale",
+          "op": "set",
+          "value": false
+        }
+      ]
+    },
+    {
+      "row_name": "Blueprint_AMC_Pyramid_01_Dev",
+      "template_row": "Blueprint_Garage_01",
+      "target_table": "MotorTown/Content/DataAsset/Items/Items_Buildings",
+      "patches": [
+        {
+          "path": "BuildingKey",
+          "op": "set_name",
+          "value": "AMC_Pyramid_01_Dev"
+        },
+        {
+          "path": "ItemName",
+          "op": "set_localization_guid",
+          "value": "Pyramid (Dev)"
+        },
+        {
+          "path": "ItemNameAndNumber.Name",
+          "op": "set_localization_guid",
+          "value": "Pyramid (Dev)"
+        },
+        {
+          "path": "Cost",
+          "op": "set",
+          "value": 1000
+        },
+        {
+          "path": "bNotForSale",
+          "op": "set",
+          "value": false
+        }
+      ]
+    }
+  ],
+  "meshes": [
+    {
+      "source_name": "SM_AMC_Pyramid_01",
+      "pak_dir": "MotorTown/Content/AMC/Buildings"
+    },
+    {
+      "source_name": "SM_AMC_Pyramid_01_Construction",
+      "pak_dir": "MotorTown/Content/AMC/Buildings"
+    }
+  ]
+}
