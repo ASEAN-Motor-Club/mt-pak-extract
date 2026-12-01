@@ -3566,6 +3566,10 @@ class Program
         propsList.Add(newProp);
         classExp.LoadedProperties = propsList.ToArray();
 
+        // Refresh cached Usmap schema for this Blueprint class so Default__<Class> CDO serializes with the updated 3-property unversioned header!
+        if (Mappings?.Schemas != null)
+            Mappings.Schemas[classExp.ObjectName.Value.Value] = UAssetAPI.Unversioned.Usmap.GetSchemaFromStructExport(classExp, Mappings.AreFNamesCaseInsensitive);
+
         // 2. Add ChildActor_GEN_VARIABLE NormalExport (MTServerSpawnedChildActorComponent has 0-byte Extras, unlike StaticMeshComponent's 16-byte LODData!)
         var childComp = new NormalExport(asset, Array.Empty<byte>())
         {
