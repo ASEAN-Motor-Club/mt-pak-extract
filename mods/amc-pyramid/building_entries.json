@@ -1,6 +1,6 @@
 {
   "mod_name": "AMC_Pyramid",
-  "version": "0.3.9",
+  "version": "0.3.10",
   "game_version": "0.7.20",
   "prefix": "zzz_",
   "delivery_points": [
@@ -28,14 +28,14 @@
         }
       ],
       "sinks": [
-        { "cargo": "GiftBox_01", "consume_count": 1, "production_time": 120, "max_storage": 50 },
-        { "cargo": "CopperRodCoil_2t", "consume_count": 1, "production_time": 180, "max_storage": 30 },
-        { "cargo": "CircuitBoardPallet", "consume_count": 1, "production_time": 180, "max_storage": 30 },
-        { "cargo": "Transformer_20MVA", "consume_count": 1, "production_time": 300, "max_storage": 10 },
-        { "cargo": "BreadPallet", "consume_count": 2, "production_time": 120, "max_storage": 50 },
-        { "cargo": "CheesePallet", "consume_count": 2, "production_time": 120, "max_storage": 50 },
-        { "cargo": "Oil", "consume_count": 2, "production_time": 120, "max_storage": 50 },
-        { "cargo": "Limestone", "consume_count": 2, "production_time": 120, "max_storage": 60 }
+        { "cargo": "Limestone", "consume_count": 1, "production_time": 1800, "max_storage": 60 },
+        { "cargo": "Oil", "consume_count": 1, "production_time": 2400, "max_storage": 60 },
+        { "cargo": "CheesePallet", "consume_count": 1, "production_time": 2400, "max_storage": 30 },
+        { "cargo": "BreadPallet", "consume_count": 1, "production_time": 3600, "max_storage": 20 },
+        { "cargo": "CircuitBoardPallet", "consume_count": 1, "production_time": 5400, "max_storage": 16 },
+        { "cargo": "CopperRodCoil_2t", "consume_count": 1, "production_time": 7200, "max_storage": 16 },
+        { "cargo": "Transformer_20MVA", "consume_count": 1, "production_time": 14400, "max_storage": 6 },
+        { "cargo": "GiftBox_01", "consume_count": 1, "production_time": 14400, "max_storage": 6 }
       ],
       "exports": []
     }

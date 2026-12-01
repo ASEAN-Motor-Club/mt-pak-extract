@@ -352,6 +352,7 @@ def build_flavor(
                             "value": s.get("production_time", 120),
                         },
                         {"path": "ProductionSpeedMultiplier", "op": "set", "value": 1},
+                        {"path": "LocalFoodSupply", "op": "set", "value": 0},
                         {"path": "bHidden", "op": "set", "value": False},
                     ]
                 }
