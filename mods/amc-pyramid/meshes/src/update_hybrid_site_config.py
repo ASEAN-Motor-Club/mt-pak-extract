@@ -166,7 +166,7 @@ exports_list = [{"export_name": k, "patches": v} for k, v in final_exports.items
 print(f"Placed {len(final_exports) - hidden_count} components (skipped {len(skipped)}: {skipped}), hidden {hidden_count} unused SMCs")
 
 cfg = json.load(open(ENTRIES))
-cfg["version"] = "0.4.0"
+cfg["version"] = "0.4.1"
 
 # Replace AMC_Pyramid_01_Construction cloned_actor entry
 new_const_actor = {
@@ -191,23 +191,25 @@ for i, ca in enumerate(cfg["cloned_actors"]):
         break
 assert replaced, "AMC_Pyramid_01_Construction not found in cloned_actors!"
 
-# Update Steps[0].ActorClass in Buildings_Houses from Furnitures -> Building
+# Update Steps[0].ActorClass (top-level package/asset!) and Steps[0].StaticMeshes key in Buildings_Houses
 for b in cfg["buildings"]:
     if b.get("row_name") == "AMC_Pyramid_01":
         for p in b["patches"]:
             if p.get("path") == "Steps[0].ActorClass":
-                p["value"] = {
-                    "package": "/Game/Objects/Housing/Building/AMC_Pyramid_01_Construction",
-                    "asset": "AMC_Pyramid_01_Construction_C",
-                }
-            # Clear Steps[0].StaticMeshes since SM_Bld_Concrete_Floor_01_GEN_VARIABLE binds SM_AMC_Pyramid_01_Construction directly!
+                p.pop("value", None)
+                p["package"] = "/Game/Objects/Housing/Building/AMC_Pyramid_01_Construction"
+                p["asset"] = "AMC_Pyramid_01_Construction_C"
+            elif p.get("path") == "Steps[0].StaticMeshes":
+                p["key"] = "SM_Bld_Concrete_Floor_01"
+                p["package"] = "/Game/AMC/Buildings/SM_AMC_Pyramid_01_Construction"
+                p["asset"] = "SM_AMC_Pyramid_01_Construction"
 
 with open(ENTRIES, "w") as f:
     json.dump(cfg, f, indent=2)
 
 mj = json.load(open(MOD_JSON))
-mj["version"] = "0.4.0"
+mj["version"] = "0.4.1"
 with open(MOD_JSON, "w") as f:
     json.dump(mj, f, indent=2)
 
-print("Updated building_entries.json and mod.json to v0.4.0!")
+print("Updated building_entries.json and mod.json to v0.4.1!")

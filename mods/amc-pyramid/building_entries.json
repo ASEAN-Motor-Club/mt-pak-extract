@@ -1,6 +1,6 @@
 {
   "mod_name": "AMC_Pyramid",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "game_version": "0.7.20",
   "prefix": "zzz_",
   "delivery_points": [
@@ -5512,12 +5512,8 @@
         {
           "path": "Steps[0].ActorClass",
           "op": "set_soft_object",
-          "package": "/Game/Objects/Housing/Furnitures/AMC_Pyramid_01_Construction",
-          "asset": "AMC_Pyramid_01_Construction_C",
-          "value": {
-            "package": "/Game/Objects/Housing/Building/AMC_Pyramid_01_Construction",
-            "asset": "AMC_Pyramid_01_Construction_C"
-          }
+          "package": "/Game/Objects/Housing/Building/AMC_Pyramid_01_Construction",
+          "asset": "AMC_Pyramid_01_Construction_C"
         },
         {
           "path": "Steps[0].Materials",
@@ -5545,7 +5541,7 @@
         {
           "path": "Steps[0].StaticMeshes",
           "op": "set_map_entry_soft_object",
-          "key": "StaticMesh",
+          "key": "SM_Bld_Concrete_Floor_01",
           "package": "/Game/AMC/Buildings/SM_AMC_Pyramid_01_Construction",
           "asset": "SM_AMC_Pyramid_01_Construction"
         },
