@@ -1,6 +1,6 @@
 {
   "mod_name": "AMC_Pyramid",
-  "version": "0.3.0",
+  "version": "0.3.3",
   "game_version": "0.7.20",
   "prefix": "zzz_",
   "delivery_points": [
@@ -22,16 +22,6 @@
           "value": "Pyramid Offerings"
         },
         {
-          "path": "bIsReceiver",
-          "op": "set",
-          "value": true
-        },
-        {
-          "path": "bIsSender",
-          "op": "set",
-          "value": false
-        },
-        {
           "path": "PaymentMultiplier",
           "op": "set",
           "value": 1.25
@@ -47,26 +37,7 @@
         { "cargo": "Oil", "consume_count": 2, "production_time": 120, "max_storage": 50 },
         { "cargo": "Limestone", "consume_count": 2, "production_time": 120, "max_storage": 60 }
       ],
-      "exports": [
-        {
-          "export_name": "InteractionCube_GEN_VARIABLE",
-          "patches": [
-            { "path": "RelativeLocation", "op": "set_vector", "x": 0, "y": -2100, "z": 50 }
-          ]
-        },
-        {
-          "export_name": "MotorTownInteractable_GEN_VARIABLE",
-          "patches": [
-            { "path": "RelativeLocation", "op": "set_vector", "x": 0, "y": -2100, "z": 50 }
-          ]
-        },
-        {
-          "export_name": "NavLocationComponent",
-          "patches": [
-            { "path": "RelativeLocation", "op": "set_vector", "x": 0, "y": -2100, "z": 50 }
-          ]
-        }
-      ]
+      "exports": []
     }
   ],
   "cloned_actors": [
@@ -318,7 +289,7 @@
         {
           "path": "Cost",
           "op": "set",
-          "value": 50000000
+          "value": 1000
         },
         {
           "path": "bNotForSale",

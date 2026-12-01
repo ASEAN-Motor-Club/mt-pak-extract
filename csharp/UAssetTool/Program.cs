@@ -1924,6 +1924,7 @@ class Program
                 var leafName = path.Split('.').Last();
                 if (prop is StructPropertyData vecStruct)
                 {
+                    vecStruct.IsZero = false;
                     SetVector(vecStruct, x, y, z, asset, leafName);
                 }
                 else if (prop == null && container != null)
@@ -2137,11 +2138,14 @@ class Program
             {
                 var prop = ResolveProperty(properties, path);
                 if (prop is SoftObjectPropertyData softProp)
+                {
+                    softProp.IsZero = false;
                     softProp.Value = new FSoftObjectPath(
                         new FTopLevelAssetPath(
                             FName.FromString(asset, patch.GetProperty("package").GetString()!),
                             FName.FromString(asset, patch.GetProperty("asset").GetString()!)),
                         null);
+                }
                 break;
             }
             
