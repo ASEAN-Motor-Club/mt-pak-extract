@@ -1,6 +1,6 @@
 {
   "mod_name": "AMC_Pyramid",
-  "version": "0.3.11",
+  "version": "0.3.12",
   "game_version": "0.7.20",
   "prefix": "zzz_",
   "delivery_points": [
@@ -293,18 +293,23 @@
           "path": "Steps[0].Materials",
           "op": "set_fname_int_map",
           "value": {
-            "Limestone": 800,
-            "WoodPlank_14ft_5t": 600,
-            "QuicklimePallet": 500,
-            "Cement": 250,
-            "Sand": 200,
-            "PlasticPallete": 200,
-            "PlasticPipes_6m": 100,
-            "Concrete": 100,
-            "lHBeam_6m": 60,
-            "FineSand": 50,
-            "SteelCoil_10t": 50,
-            "CopperRodCoil_2t": 40
+            "Coal": 1800,
+            "CopperOre": 1200,
+            "Log_Oak_12ft": 900,
+            "IronOre": 700,
+            "LimestoneRock": 700,
+            "Limestone": 400,
+            "Oil": 350,
+            "QuicklimePallet": 350,
+            "WoodPlank_14ft_5t": 250,
+            "Fuel": 180,
+            "Cement": 180,
+            "PlasticPallete": 120,
+            "PlasticPipes_6m": 60,
+            "Concrete": 25,
+            "lHBeam_6m": 25,
+            "CopperRodCoil_2t": 18,
+            "SteelCoil_10t": 15
           }
         },
         {
