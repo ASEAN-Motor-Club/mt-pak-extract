@@ -193,6 +193,15 @@ class Program
                          args.ElementAtOrDefault(idx + 2) ?? Path.Combine(RootDir, "child.uasset"),
                          args.ElementAtOrDefault(idx + 3) ?? RootDir);
         }
+        else if (args.Contains("--add-child-actor-comp"))
+        {
+            var idx = Array.IndexOf(args, "--add-child-actor-comp");
+            var targetPath = args.ElementAtOrDefault(idx + 1) ?? throw new ArgumentException("Missing target path");
+            double x = double.Parse(args.ElementAtOrDefault(idx + 2) ?? "0", System.Globalization.CultureInfo.InvariantCulture);
+            double y = double.Parse(args.ElementAtOrDefault(idx + 3) ?? "0", System.Globalization.CultureInfo.InvariantCulture);
+            double z = double.Parse(args.ElementAtOrDefault(idx + 4) ?? "0", System.Globalization.CultureInfo.InvariantCulture);
+            AddChildActorComponent(targetPath, x, y, z);
+        }
         else if (args.Contains("--roundtrip"))
         {
             var idx = Array.IndexOf(args, "--roundtrip");
@@ -3478,6 +3487,183 @@ class Program
         foreach (var tag in tagProp.Value)
             if (tag?.Value?.Value != null) tags.Add(tag.Value.Value);
         return tags;
+    }
+
+    static void AddChildActorComponent(string targetPath, double x, double y, double z)
+    {
+        if (!Path.IsPathRooted(targetPath)) targetPath = Path.Combine(RootDir, targetPath);
+        var asset = new UAsset(targetPath, EngineVersion.VER_UE5_5, Mappings);
+
+        // Locate /Script/MotorTown package import
+        int mtPkgIdx = 0;
+        for (int i = 0; i < asset.Imports.Count; i++)
+        {
+            if (asset.Imports[i].ObjectName.Value.Value == "/Script/MotorTown" && asset.Imports[i].ClassName.Value.Value == "Package")
+            {
+                mtPkgIdx = -(i + 1);
+                break;
+            }
+        }
+        if (mtPkgIdx == 0) throw new InvalidOperationException("/Script/MotorTown package import not found");
+
+        // Add MTServerSpawnedChildActorComponent Class + CDO imports
+        var clsImport = new Import("/Script/CoreUObject", "Class", new FPackageIndex(mtPkgIdx), "MTServerSpawnedChildActorComponent", false, asset);
+        asset.Imports.Add(clsImport);
+        int clsImportIdx = -asset.Imports.Count;
+
+        var cdoImport = new Import("/Script/MotorTown", "MTServerSpawnedChildActorComponent", new FPackageIndex(mtPkgIdx), "Default__MTServerSpawnedChildActorComponent", false, asset);
+        asset.Imports.Add(cdoImport);
+        int cdoImportIdx = -asset.Imports.Count;
+
+        // Locate ClassExport, SimpleConstructionScript, and StaticMesh SCS_Node template
+        int classExpIdx = -1, scsExpIdx = -1, tplScsNodeIdx = -1, tplCompIdx = -1;
+        for (int i = 0; i < asset.Exports.Count; i++)
+        {
+            if (asset.Exports[i] is ClassExport) classExpIdx = i;
+            else if (asset.Exports[i].ObjectName.Value.Value.StartsWith("SimpleConstructionScript")) scsExpIdx = i;
+            else if (asset.Exports[i].ObjectName.Value.Value == "StaticMesh_GEN_VARIABLE") tplCompIdx = i;
+        }
+        if (tplCompIdx >= 0)
+        {
+            for (int i = 0; i < asset.Exports.Count; i++)
+            {
+                if (asset.Exports[i] is NormalExport ne && ne.ObjectName.Value.Value.StartsWith("SCS_Node"))
+                {
+                    if (ne.Data.Any(p => p.Name.Value.Value == "ComponentTemplate" && p is ObjectPropertyData op && op.Value.Index == tplCompIdx + 1))
+                    {
+                        tplScsNodeIdx = i;
+                        break;
+                    }
+                }
+            }
+        }
+        if (classExpIdx < 0 || scsExpIdx < 0 || tplScsNodeIdx < 0 || tplCompIdx < 0)
+            throw new InvalidOperationException($"Missing required BP exports: class={classExpIdx}, scs={scsExpIdx}, scsNode={tplScsNodeIdx}, comp={tplCompIdx}");
+
+        var classExp = (ClassExport)asset.Exports[classExpIdx];
+        var scsExp = (NormalExport)asset.Exports[scsExpIdx];
+        var tplComp = (NormalExport)asset.Exports[tplCompIdx];
+        var tplScsNode = (NormalExport)asset.Exports[tplScsNodeIdx];
+
+        // 1. Add ChildActor FObjectProperty to ClassExport.LoadedProperties (cloned from StaticMesh FObjectProperty)
+        var tplFProp = classExp.LoadedProperties?.OfType<UAssetAPI.FieldTypes.FObjectProperty>()
+            .FirstOrDefault(fp => fp.Name.Value.Value == "StaticMesh")
+            ?? throw new InvalidOperationException("StaticMesh FObjectProperty not found on ClassExport");
+        var newProp = new UAssetAPI.FieldTypes.FObjectProperty
+        {
+            SerializedType = FName.FromString(asset, "ObjectProperty"),
+            Name = FName.FromString(asset, "ChildActor"),
+            Flags = tplFProp.Flags,
+            ArrayDim = tplFProp.ArrayDim,
+            ElementSize = tplFProp.ElementSize,
+            PropertyFlags = tplFProp.PropertyFlags,
+            RepIndex = tplFProp.RepIndex,
+            RepNotifyFunc = FName.FromString(asset, "None"),
+            BlueprintReplicationCondition = tplFProp.BlueprintReplicationCondition,
+            PropertyClass = new FPackageIndex(clsImportIdx),
+        };
+        var propsList = classExp.LoadedProperties!.ToList();
+        propsList.Add(newProp);
+        classExp.LoadedProperties = propsList.ToArray();
+
+        // 2. Add ChildActor_GEN_VARIABLE NormalExport
+        var childComp = new NormalExport(asset, Array.Empty<byte>())
+        {
+            ObjectName = FName.FromString(asset, "ChildActor_GEN_VARIABLE"),
+            ClassIndex = new FPackageIndex(clsImportIdx),
+            SuperIndex = new FPackageIndex(0),
+            TemplateIndex = new FPackageIndex(cdoImportIdx),
+            OuterIndex = new FPackageIndex(classExpIdx + 1),
+            ObjectFlags = tplComp.ObjectFlags,
+            bForcedExport = tplComp.bForcedExport,
+            bNotForClient = tplComp.bNotForClient,
+            bNotForServer = tplComp.bNotForServer,
+            bNotAlwaysLoadedForEditorGame = tplComp.bNotAlwaysLoadedForEditorGame,
+            bIsAsset = false,
+            GeneratePublicHash = tplComp.GeneratePublicHash,
+            Data = new List<PropertyData>(),
+        };
+        if (x != 0.0 || y != 0.0 || z != 0.0)
+        {
+            childComp.Data.Add(new StructPropertyData(FName.FromString(asset, "RelativeLocation"), FName.FromString(asset, "Vector"))
+            {
+                PropertyTypeName = MakeTypeName(asset, new FString("StructProperty")),
+                Value = new List<PropertyData>
+                {
+                    new VectorPropertyData(FName.FromString(asset, "RelativeLocation")) { Value = new FVector(x, y, z) }
+                }
+            });
+        }
+        // Copy Mobility=Static enum property from tplComp if present
+        foreach (var p in tplComp.Data)
+        {
+            if (p.Name.Value.Value == "Mobility")
+            {
+                childComp.Data.Add((PropertyData)p.Clone());
+                break;
+            }
+        }
+        childComp.SerializationBeforeCreateDependencies.Add(new FPackageIndex(clsImportIdx));
+        childComp.SerializationBeforeCreateDependencies.Add(new FPackageIndex(cdoImportIdx));
+        childComp.CreateBeforeCreateDependencies.Add(new FPackageIndex(classExpIdx + 1));
+        asset.Exports.Add(childComp);
+        int childCompExportIdx = asset.Exports.Count; // 1-based FPackageIndex
+
+        // 3. Add SCS_Node_99 NormalExport cloned from StaticMesh's SCS_Node
+        var newScsNode = new NormalExport(asset, Array.Empty<byte>())
+        {
+            ObjectName = FName.FromString(asset, "SCS_Node_99"),
+            ClassIndex = new FPackageIndex(tplScsNode.ClassIndex.Index),
+            SuperIndex = new FPackageIndex(0),
+            TemplateIndex = new FPackageIndex(tplScsNode.TemplateIndex.Index),
+            OuterIndex = new FPackageIndex(scsExpIdx + 1),
+            ObjectFlags = tplScsNode.ObjectFlags,
+            bForcedExport = tplScsNode.bForcedExport,
+            bNotForClient = tplScsNode.bNotForClient,
+            bNotForServer = tplScsNode.bNotForServer,
+            bNotAlwaysLoadedForEditorGame = tplScsNode.bNotAlwaysLoadedForEditorGame,
+            bIsAsset = false,
+            GeneratePublicHash = tplScsNode.GeneratePublicHash,
+            Data = new List<PropertyData>(),
+        };
+        foreach (var p in tplScsNode.Data)
+        {
+            var cp = (PropertyData)p.Clone();
+            string pn = cp.Name.Value.Value;
+            if (pn == "ComponentClass" && cp is ObjectPropertyData oc) oc.Value = new FPackageIndex(clsImportIdx);
+            else if (pn == "ComponentTemplate" && cp is ObjectPropertyData ot) ot.Value = new FPackageIndex(childCompExportIdx);
+            else if (pn == "InternalVariableName" && cp is NamePropertyData np) np.Value = FName.FromString(asset, "ChildActor");
+            else if (pn == "VariableGuid" && cp is StructPropertyData sp && sp.Value.Count > 0 && sp.Value[0] is GuidPropertyData gp) gp.Value = Guid.NewGuid();
+            newScsNode.Data.Add(cp);
+        }
+        foreach (var d in tplScsNode.SerializationBeforeCreateDependencies)
+            newScsNode.SerializationBeforeCreateDependencies.Add(new FPackageIndex(d.Index));
+        newScsNode.CreateBeforeSerializationDependencies.Add(new FPackageIndex(clsImportIdx));
+        newScsNode.CreateBeforeSerializationDependencies.Add(new FPackageIndex(childCompExportIdx));
+        newScsNode.CreateBeforeCreateDependencies.Add(new FPackageIndex(scsExpIdx + 1));
+        asset.Exports.Add(newScsNode);
+        int newScsNodeExportIdx = asset.Exports.Count; // 1-based FPackageIndex
+
+        // 4. Register SCS_Node_4 in SimpleConstructionScript_0 (RootNodes + AllNodes + EDL deps)
+        foreach (var p in scsExp.Data)
+        {
+            if ((p.Name.Value.Value == "RootNodes" || p.Name.Value.Value == "AllNodes") && p is ArrayPropertyData arr)
+            {
+                var list = arr.Value.ToList();
+                var elem = new ObjectPropertyData(FName.FromString(asset, list.Count.ToString()))
+                {
+                    Value = new FPackageIndex(newScsNodeExportIdx)
+                };
+                list.Add(elem);
+                arr.Value = list.ToArray();
+            }
+        }
+        scsExp.CreateBeforeSerializationDependencies.Add(new FPackageIndex(newScsNodeExportIdx));
+        classExp.SerializationBeforeSerializationDependencies.Add(new FPackageIndex(clsImportIdx));
+        classExp.CreateBeforeSerializationDependencies.Add(new FPackageIndex(clsImportIdx));
+
+        asset.Write(targetPath);
+        Console.WriteLine($"Added MTServerSpawnedChildActorComponent (ChildActor_GEN_VARIABLE at ({x},{y},{z}), SCS_Node_4) to {targetPath}");
     }
 
     // DEBUG: Print MTVehicleColorSlot schema info

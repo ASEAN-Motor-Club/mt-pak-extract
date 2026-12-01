@@ -237,6 +237,23 @@ def build_flavor(
                     dst_dir / f"{actor['new_name']}{ext}",
                 )
 
+        if actor.get("add_child_actor_comp"):
+            cac = actor["add_child_actor_comp"]
+            final_uasset = dst_dir / f"{actor['new_name']}.uasset"
+            out = run_uassettool(
+                uassettool_dll,
+                [
+                    "--add-child-actor-comp",
+                    str(final_uasset),
+                    str(cac.get("x", 0.0)),
+                    str(cac.get("y", 0.0)),
+                    str(cac.get("z", 0.0)),
+                ],
+            )
+            for line in out.splitlines():
+                if line.strip():
+                    print(f"    {line}")
+
     # Clone and configure custom DeliveryPoint sink actors
     for idx, dp in enumerate(delivery_points):
         tpl_name = Path(dp["template_asset"]).name

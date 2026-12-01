@@ -1,6 +1,6 @@
 {
   "mod_name": "AMC_Pyramid",
-  "version": "0.3.4",
+  "version": "0.3.5",
   "game_version": "0.7.20",
   "prefix": "zzz_",
   "delivery_points": [
@@ -47,6 +47,7 @@
       "new_name": "AMC_Pyramid_01",
       "new_path": "/Game/Objects/Housing/Furnitures/AMC_Pyramid_01",
       "pak_dir": "MotorTown/Content/Objects/Housing/Furnitures",
+      "add_child_actor_comp": { "x": 0.0, "y": -2100.0, "z": 50.0 },
       "exports": [
         {
           "export_name": "Default__AMC_Pyramid_01_C",
