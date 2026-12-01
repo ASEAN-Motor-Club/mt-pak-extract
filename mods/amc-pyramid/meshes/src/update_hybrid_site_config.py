@@ -170,7 +170,7 @@ exports_list = [{"export_name": k, "patches": v} for k, v in final_exports.items
 print(f"Placed {len(final_exports) - hidden_count} components (skipped {len(skipped)}: {skipped}), hidden {hidden_count} unused SMCs")
 
 cfg = json.load(open(ENTRIES))
-cfg["version"] = "0.4.2"
+cfg["version"] = "0.4.3"
 
 # Replace AMC_Pyramid_01_Construction cloned_actor entry
 new_const_actor = {
@@ -195,7 +195,26 @@ for i, ca in enumerate(cfg["cloned_actors"]):
         break
 assert replaced, "AMC_Pyramid_01_Construction not found in cloned_actors!"
 
-# Update Steps[0].ActorClass (top-level package/asset!) and Steps[0].StaticMeshes key in Buildings_Houses
+# Realistic modern-pyramid recipe (15 cargos, 4,987 units, all verified island-wide reachable)
+REALISTIC_MATERIALS = {
+    "LimestoneRock": 1400,
+    "Limestone": 900,
+    "Sand": 600,
+    "Fuel": 500,
+    "QuicklimePallet": 400,
+    "WoodPlank_14ft_5t": 350,
+    "Log_Oak_12ft": 300,
+    "Cement": 250,
+    "PlasticPallete": 140,
+    "PlasticPipes_6m": 70,
+    "Concrete": 25,
+    "lHBeam_6m": 20,
+    "CopperRodCoil_2t": 16,
+    "SteelCoil_10t": 12,
+    "Transformer_20MVA": 4,
+}
+
+# Update Steps[0].ActorClass, Steps[0].StaticMeshes, and Steps[0].Materials in Buildings_Houses
 for b in cfg["buildings"]:
     if b.get("row_name") == "AMC_Pyramid_01":
         for p in b["patches"]:
@@ -207,13 +226,16 @@ for b in cfg["buildings"]:
                 p["key"] = "SM_Bld_Concrete_Floor_01"
                 p["package"] = "/Game/AMC/Buildings/SM_AMC_Pyramid_01_Construction"
                 p["asset"] = "SM_AMC_Pyramid_01_Construction"
+            elif p.get("path") == "Steps[0].Materials":
+                p.pop("entries", None)
+                p["value"] = REALISTIC_MATERIALS
 
 with open(ENTRIES, "w") as f:
     json.dump(cfg, f, indent=2)
 
 mj = json.load(open(MOD_JSON))
-mj["version"] = "0.4.2"
+mj["version"] = "0.4.3"
 with open(MOD_JSON, "w") as f:
     json.dump(mj, f, indent=2)
 
-print("Updated building_entries.json and mod.json to v0.4.2!")
+print("Updated building_entries.json and mod.json to v0.4.3!")
