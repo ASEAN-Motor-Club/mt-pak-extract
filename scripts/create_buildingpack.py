@@ -270,7 +270,22 @@ def build_flavor(
                 if line.strip():
                     print(f"    {line}")
 
+        # DEPRECATED / BROKEN PATH — kept only so old configs fail loudly instead of silently.
+        #
+        # `add_child_actor_comp` synthesizes a MTServerSpawnedChildActorComponent export +
+        # FObjectProperty + SCS_Node into a cooked Blueprint. UE 5.5's UClass::Serialize
+        # rejects that: missing EDL deps crash FAsyncLoadingThread at boot, and refreshing
+        # Mappings.Schemas afterwards only moves the failure to a misaligned CDO (build
+        # boots, mesh missing, child actor alone renders).
+        #
+        # Use `set_child_actor_class` against a vanilla UE-cooked Blueprint that already
+        # owns a ChildActorComponent — proven donor: ParkingSpace_Small.
         if actor.get("add_child_actor_comp"):
+            print(
+                "    WARNING: add_child_actor_comp is deprecated and produces a "
+                "boot-crashing asset; use set_child_actor_class on a template that "
+                "already has a ChildActorComponent (e.g. ParkingSpace_Small)."
+            )
             cac = actor["add_child_actor_comp"]
             final_uasset = dst_dir / f"{actor['new_name']}.uasset"
             out = run_uassettool(

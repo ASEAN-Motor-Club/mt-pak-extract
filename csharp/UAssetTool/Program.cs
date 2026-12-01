@@ -3506,6 +3506,28 @@ class Program
         return tags;
     }
 
+    /// <summary>
+    /// Repoint an existing cooked StaticMeshComponent export at a new StaticMesh package.
+    ///
+    /// This is the supported way to give a cloned vanilla Blueprint our geometry:
+    /// patch a component the cooked asset ALREADY owns. Never mint a new component
+    /// export for it — see the warning on <see cref="AddChildActorComponent"/>.
+    ///
+    /// Why the imports are added by hand:
+    ///   * the mesh lives in a package the template never referenced, so `Package` +
+    ///     `StaticMesh` imports must be appended and indexed from the end of
+    ///     `asset.Imports` (`-(count)`), which is how UE numbers negative indices;
+    ///   * `IsZero` must be cleared on a UE 5.5 `HasUnversioned=True` asset, otherwise
+    ///     the unversioned serializer skips the payload and the property reads back as
+    ///     its previous (vanilla) value;
+    ///   * `CreateBeforeSerializationDependencies` must name the mesh import, or the
+    ///     async loading thread can deserialize the component before the mesh package
+    ///     exists (EXCEPTION_ACCESS_VIOLATION at SecondsSinceStart=0).
+    ///
+    /// Note this writes through the export's own `StaticMesh` property, so a
+    /// DataTable `Steps[].StaticMeshes` override for that component is NOT needed and
+    /// in fact does nothing — a component holding a hardcoded mesh import wins.
+    /// </summary>
     static void SetStaticMesh(string targetPath, string exportName, string pkgPath, string assetName)
     {
         if (!Path.IsPathRooted(targetPath)) targetPath = Path.Combine(RootDir, targetPath);
@@ -3547,6 +3569,32 @@ class Program
         Console.WriteLine($"Set {exportName}.StaticMesh = {pkgPath}.{assetName} (Import {meshImpIdx})");
     }
 
+    /// <summary>
+    /// Repoint an existing cooked ChildActorComponent export (`ChildActor_GEN_VARIABLE`)
+    /// at a new BlueprintGeneratedClass, so the spawn happens through the engine's own
+    /// SCS path instead of us fabricating one. This is the supported replacement for
+    /// <see cref="AddChildActorComponent"/>.
+    ///
+    /// Requirements on the template asset (verified donor:
+    /// MotorTown/Content/Objects/Housing/Building/ParkingSpace_Small):
+    ///   * it must be a UE-cooked Blueprint that already owns a
+    ///     `MTServerSpawnedChildActorComponent` export — `Steps[i].ChildActorClass` is
+    ///     spawned by the native `AMTBuilding` onto that component type, so a clone of
+    ///     `_Common_Prop` (StaticMesh only) loads the sink class and never spawns it;
+    ///   * it should be an `MTBuilding` already, so `AreaBoudingBox` / `DeliveryLocator`
+    ///     / `InteractionLocator` / `MTInteractable` are present to patch.
+    ///
+    /// Three details that are load-bearing:
+    ///   * `ChildActorClass` needs `IsZero = false` (unversioned asset, previously
+    ///     `None`) or the new class reference is silently not written;
+    ///   * `ChildActorTemplate` is set to `None` on purpose — the template points at a
+    ///     cooked archetype of the OLD child class; leaving it would spawn that class's
+    ///     CDO instead of our class. The unused `*_CAT` subobject export is left in
+    ///     place so the asset still deserializes cleanly;
+    ///   * the class import must be listed in `CreateBeforeSerializationDependencies`,
+    ///     otherwise FAsyncLoadingThread deserializes the component ahead of the class
+    ///     package and the client crashes at boot (`SecondsSinceStart=0`).
+    /// </summary>
     static void SetChildActorClass(string targetPath, string pkgPath, string clsName)
     {
         if (!Path.IsPathRooted(targetPath)) targetPath = Path.Combine(RootDir, targetPath);
@@ -3589,6 +3637,31 @@ class Program
         Console.WriteLine($"Set ChildActor_GEN_VARIABLE.ChildActorClass = {pkgPath}.{clsName} (Import {clsImpIdx}), ChildActorTemplate = None");
     }
 
+    // ===========================================================================
+    // ⛔ DO NOT USE. Kept only as a documented dead end — see the note below.
+    //
+    // This routes around the engine by minting a new component into a cooked
+    // Blueprint: it appends an FObjectProperty to ClassExport.LoadedProperties,
+    // fabricates a `ChildActor_GEN_VARIABLE` NormalExport, and injects a matching
+    // SCS_Node. Every one of those three is a place to get the asset subtly wrong,
+    // and UE 5.5's UClass::Serialize punishes all three:
+    //
+    //   * missing EDL dependency → FAsyncLoadingThread EXCEPTION_ACCESS_VIOLATION
+    //     at SecondsSinceStart=0 (client dies on launch);
+    //   * appending to LoadedProperties without refreshing
+    //     Mappings.Schemas[className] via Usmap.GetSchemaFromStructExport → the
+    //     Default__<Class> CDO serializes with the stale property count, so every
+    //     subsequent pointer is off by one (RootScene→ChildActor, ...) — the build
+    //     boots but the mesh is gone and only the child actor shows;
+    //   * copying `Extras` from StaticMeshComponent (16-byte LODData) onto a
+    //     0-byte component → corrupt tail bytes.
+    //
+    // Even with schema refresh + EDL + Extras all fixed, UClass::Serialize still
+    // crashed FAsyncLoadingThread at boot. The working answer is to clone a vanilla
+    // UE-cooked Blueprint that already declares both components and repoint the
+    // existing properties (see SetStaticMesh / SetChildActorClass), rather than to
+    // synthesize exports. Do not re-attempt this path for a new building.
+    // ===========================================================================
     static void AddChildActorComponent(string targetPath, double x, double y, double z)
     {
         if (!Path.IsPathRooted(targetPath)) targetPath = Path.Combine(RootDir, targetPath);
