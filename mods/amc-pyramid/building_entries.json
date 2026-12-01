@@ -1,6 +1,6 @@
 {
   "mod_name": "AMC_Pyramid",
-  "version": "0.3.10",
+  "version": "0.3.11",
   "game_version": "0.7.20",
   "prefix": "zzz_",
   "delivery_points": [
@@ -28,14 +28,14 @@
         }
       ],
       "sinks": [
-        { "cargo": "Limestone", "consume_count": 1, "production_time": 1800, "max_storage": 60 },
-        { "cargo": "Oil", "consume_count": 1, "production_time": 2400, "max_storage": 60 },
-        { "cargo": "CheesePallet", "consume_count": 1, "production_time": 2400, "max_storage": 30 },
-        { "cargo": "BreadPallet", "consume_count": 1, "production_time": 3600, "max_storage": 20 },
-        { "cargo": "CircuitBoardPallet", "consume_count": 1, "production_time": 5400, "max_storage": 16 },
-        { "cargo": "CopperRodCoil_2t", "consume_count": 1, "production_time": 7200, "max_storage": 16 },
-        { "cargo": "Transformer_20MVA", "consume_count": 1, "production_time": 14400, "max_storage": 6 },
-        { "cargo": "GiftBox_01", "consume_count": 1, "production_time": 14400, "max_storage": 6 }
+        { "cargo": "Limestone", "consume_count": 1, "production_time": 4800, "max_storage": 60 },
+        { "cargo": "Oil", "consume_count": 1, "production_time": 6300, "max_storage": 60 },
+        { "cargo": "CheesePallet", "consume_count": 1, "production_time": 6300, "max_storage": 30 },
+        { "cargo": "BreadPallet", "consume_count": 1, "production_time": 9600, "max_storage": 20 },
+        { "cargo": "CircuitBoardPallet", "consume_count": 1, "production_time": 14400, "max_storage": 16 },
+        { "cargo": "CopperRodCoil_2t", "consume_count": 1, "production_time": 18000, "max_storage": 16 },
+        { "cargo": "Transformer_20MVA", "consume_count": 1, "production_time": 36000, "max_storage": 6 },
+        { "cargo": "GiftBox_01", "consume_count": 1, "production_time": 36000, "max_storage": 6 }
       ],
       "exports": []
     }
@@ -293,18 +293,18 @@
           "path": "Steps[0].Materials",
           "op": "set_fname_int_map",
           "value": {
-            "Limestone": 1500,
-            "Sand": 1000,
-            "FineSand": 600,
-            "Cement": 800,
-            "QuicklimePallet": 450,
-            "Concrete": 240,
-            "WoodPlank_14ft_5t": 400,
-            "PlasticPallete": 450,
-            "lHBeam_6m": 180,
-            "SteelCoil_10t": 180,
-            "PlasticPipes_6m": 160,
-            "CopperRodCoil_2t": 180
+            "Limestone": 800,
+            "WoodPlank_14ft_5t": 600,
+            "QuicklimePallet": 500,
+            "Cement": 250,
+            "Sand": 200,
+            "PlasticPallete": 200,
+            "PlasticPipes_6m": 100,
+            "Concrete": 100,
+            "lHBeam_6m": 60,
+            "FineSand": 50,
+            "SteelCoil_10t": 50,
+            "CopperRodCoil_2t": 40
           }
         },
         {
