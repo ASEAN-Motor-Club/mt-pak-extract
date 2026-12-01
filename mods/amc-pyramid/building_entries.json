@@ -1,6 +1,6 @@
 {
   "mod_name": "AMC_Pyramid",
-  "version": "0.4.4",
+  "version": "0.4.5",
   "game_version": "0.7.20",
   "prefix": "zzz_",
   "delivery_points": [
@@ -14,7 +14,7 @@
         {
           "path": "MissionPointType",
           "op": "set_enum",
-          "value": "EDeliveryMissionPointType::DropOff"
+          "value": "EDeliveryMissionPointType::None"
         },
         {
           "path": "MissionPointName",
@@ -71,7 +71,7 @@
           "max_storage": 6
         },
         {
-          "cargo": "GiftBox_01",
+          "cargo": "ToyBoxes",
           "consume_count": 1,
           "production_time": 36000,
           "max_storage": 6
