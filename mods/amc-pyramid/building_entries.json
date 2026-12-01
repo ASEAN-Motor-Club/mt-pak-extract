@@ -1,12 +1,12 @@
 {
   "mod_name": "AMC_Pyramid",
-  "version": "0.4.3",
+  "version": "0.4.4",
   "game_version": "0.7.20",
   "prefix": "zzz_",
   "delivery_points": [
     {
-      "template_asset": "MotorTown/Content/Objects/Mission/Delivery/DeliveryPoint/Supermarket",
-      "old_name": "Supermarket",
+      "template_asset": "MotorTown/Content/Objects/Mission/Delivery/DeliveryPoint/Factory_Toy",
+      "old_name": "Factory_Toy",
       "new_name": "AMC_Pyramid_Sink",
       "new_path": "/Game/Objects/Mission/Delivery/DeliveryPoint/AMC_Pyramid_Sink",
       "pak_dir": "MotorTown/Content/Objects/Mission/Delivery/DeliveryPoint",
@@ -14,7 +14,7 @@
         {
           "path": "MissionPointType",
           "op": "set_enum",
-          "value": "EDeliveryMissionPointType::Supermarket"
+          "value": "EDeliveryMissionPointType::DropOff"
         },
         {
           "path": "MissionPointName",

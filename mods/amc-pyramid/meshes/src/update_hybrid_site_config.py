@@ -170,7 +170,16 @@ exports_list = [{"export_name": k, "patches": v} for k, v in final_exports.items
 print(f"Placed {len(final_exports) - hidden_count} components (skipped {len(skipped)}: {skipped}), hidden {hidden_count} unused SMCs")
 
 cfg = json.load(open(ENTRIES))
-cfg["version"] = "0.4.3"
+# Swap AMC_Pyramid_Sink template from Supermarket -> neutral Factory_Toy with MissionPointType=DropOff (zero Food/town bonus)
+for dp in cfg.get("delivery_points", []):
+    if dp.get("new_name") == "AMC_Pyramid_Sink":
+        dp["template_asset"] = "MotorTown/Content/Objects/Mission/Delivery/DeliveryPoint/Factory_Toy"
+        dp["old_name"] = "Factory_Toy"
+        for cp in dp.get("cdo_patches", []):
+            if cp.get("path") == "MissionPointType":
+                cp["value"] = "EDeliveryMissionPointType::DropOff"
+
+cfg["version"] = "0.4.4"
 
 # Replace AMC_Pyramid_01_Construction cloned_actor entry
 new_const_actor = {
@@ -234,8 +243,8 @@ with open(ENTRIES, "w") as f:
     json.dump(cfg, f, indent=2)
 
 mj = json.load(open(MOD_JSON))
-mj["version"] = "0.4.3"
+mj["version"] = "0.4.4"
 with open(MOD_JSON, "w") as f:
     json.dump(mj, f, indent=2)
 
-print("Updated building_entries.json and mod.json to v0.4.3!")
+print("Updated building_entries.json and mod.json to v0.4.4!")
