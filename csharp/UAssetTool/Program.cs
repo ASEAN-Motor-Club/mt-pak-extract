@@ -1973,6 +1973,48 @@ class Program
                 }
                 break;
             }
+
+            case "set_rotator":
+            {
+                var (container, prop) = ResolvePropertyWithContainer(properties, path);
+                var pitch = patch.GetProperty("pitch").GetDouble();
+                var yaw = patch.GetProperty("yaw").GetDouble();
+                var roll = patch.GetProperty("roll").GetDouble();
+                var leafName = path.Split('.').Last();
+                if (prop is StructPropertyData rotStruct)
+                {
+                    rotStruct.IsZero = false;
+                    var rp = rotStruct.Value.OfType<RotatorPropertyData>().FirstOrDefault();
+                    if (rp != null)
+                        rp.Value = new FRotator(pitch, yaw, roll);
+                    else
+                    {
+                        rotStruct.Value.Clear();
+                        rotStruct.Value.Add(new RotatorPropertyData(FName.FromString(asset, leafName))
+                        {
+                            Value = new FRotator(pitch, yaw, roll)
+                        });
+                    }
+                }
+                else if (prop == null && container != null)
+                {
+                    var newStruct = new StructPropertyData(
+                        FName.FromString(asset, leafName),
+                        FName.FromString(asset, "Rotator"))
+                    {
+                        PropertyTypeName = MakeTypeName(asset, new FString("StructProperty")),
+                        Value = new List<PropertyData>
+                        {
+                            new RotatorPropertyData(FName.FromString(asset, leafName))
+                            {
+                                Value = new FRotator(pitch, yaw, roll)
+                            }
+                        }
+                    };
+                    container.Add(newStruct);
+                }
+                break;
+            }
             
             case "set_soft_ref":
             {
