@@ -3566,7 +3566,7 @@ class Program
         propsList.Add(newProp);
         classExp.LoadedProperties = propsList.ToArray();
 
-        // 2. Add ChildActor_GEN_VARIABLE NormalExport
+        // 2. Add ChildActor_GEN_VARIABLE NormalExport (MTServerSpawnedChildActorComponent has 0-byte Extras, unlike StaticMeshComponent's 16-byte LODData!)
         var childComp = new NormalExport(asset, Array.Empty<byte>())
         {
             ObjectName = FName.FromString(asset, "ChildActor_GEN_VARIABLE"),
@@ -3605,11 +3605,12 @@ class Program
         }
         childComp.SerializationBeforeCreateDependencies.Add(new FPackageIndex(clsImportIdx));
         childComp.SerializationBeforeCreateDependencies.Add(new FPackageIndex(cdoImportIdx));
+        childComp.SerializationBeforeSerializationDependencies.Add(new FPackageIndex(classExpIdx + 1));
         childComp.CreateBeforeCreateDependencies.Add(new FPackageIndex(classExpIdx + 1));
         asset.Exports.Add(childComp);
         int childCompExportIdx = asset.Exports.Count; // 1-based FPackageIndex
 
-        // 3. Add SCS_Node_99 NormalExport cloned from StaticMesh's SCS_Node
+        // 3. Add SCS_Node_99 NormalExport cloned from StaticMesh's SCS_Node (0-byte Extras!)
         var newScsNode = new NormalExport(asset, Array.Empty<byte>())
         {
             ObjectName = FName.FromString(asset, "SCS_Node_99"),
