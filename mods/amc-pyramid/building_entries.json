@@ -1,6 +1,6 @@
 {
   "mod_name": "AMC_Pyramid",
-  "version": "0.4.1",
+  "version": "0.4.2",
   "game_version": "0.7.20",
   "prefix": "zzz_",
   "delivery_points": [
@@ -325,8 +325,27 @@
               "path": "RelativeLocation",
               "op": "set_vector",
               "x": 0.0,
-              "y": -2350.0,
-              "z": 50.0
+              "y": -2450.0,
+              "z": 0.0
+            }
+          ]
+        },
+        {
+          "export_name": "InteractionLocator",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": -480.0,
+              "y": -2180.0,
+              "z": 0.0
+            },
+            {
+              "path": "RelativeRotation",
+              "op": "set_rotator",
+              "pitch": 0.0,
+              "yaw": -90.0,
+              "roll": 0.0
             }
           ]
         },
@@ -1064,9 +1083,9 @@
             {
               "path": "RelativeLocation",
               "op": "set_vector",
-              "x": 2180,
-              "y": 1820,
-              "z": 25
+              "x": 2850,
+              "y": 1650,
+              "z": 0
             },
             {
               "path": "RelativeRotation",
@@ -1090,9 +1109,9 @@
             {
               "path": "RelativeLocation",
               "op": "set_vector",
-              "x": 1720,
-              "y": 1960,
-              "z": 25
+              "x": 2800,
+              "y": 1050,
+              "z": 0
             },
             {
               "path": "RelativeRotation",
@@ -1870,7 +1889,7 @@
             {
               "path": "RelativeLocation",
               "op": "set_vector",
-              "x": -680,
+              "x": -780,
               "y": -2030,
               "z": 25
             },
@@ -1896,7 +1915,7 @@
             {
               "path": "RelativeLocation",
               "op": "set_vector",
-              "x": 680,
+              "x": 780,
               "y": -2030,
               "z": 25
             },
@@ -1948,8 +1967,8 @@
             {
               "path": "RelativeLocation",
               "op": "set_vector",
-              "x": -620,
-              "y": -2140,
+              "x": -740,
+              "y": -2100,
               "z": 25
             },
             {
@@ -1974,8 +1993,8 @@
             {
               "path": "RelativeLocation",
               "op": "set_vector",
-              "x": 620,
-              "y": -2140,
+              "x": 740,
+              "y": -2100,
               "z": 25
             },
             {
@@ -2026,7 +2045,7 @@
             {
               "path": "RelativeLocation",
               "op": "set_vector",
-              "x": -640,
+              "x": -720,
               "y": -1980,
               "z": 25
             },
@@ -2052,7 +2071,7 @@
             {
               "path": "RelativeLocation",
               "op": "set_vector",
-              "x": 640,
+              "x": 720,
               "y": -1980,
               "z": 25
             },
@@ -2104,8 +2123,8 @@
             {
               "path": "RelativeLocation",
               "op": "set_vector",
-              "x": -780,
-              "y": -2080,
+              "x": -880,
+              "y": -2060,
               "z": 25
             },
             {
@@ -2130,8 +2149,8 @@
             {
               "path": "RelativeLocation",
               "op": "set_vector",
-              "x": 780,
-              "y": -2080,
+              "x": 880,
+              "y": -2060,
               "z": 25
             },
             {
@@ -2208,8 +2227,8 @@
             {
               "path": "RelativeLocation",
               "op": "set_vector",
-              "x": -580,
-              "y": -2180,
+              "x": -700,
+              "y": -2140,
               "z": 25
             },
             {
@@ -2234,8 +2253,8 @@
             {
               "path": "RelativeLocation",
               "op": "set_vector",
-              "x": 580,
-              "y": -2180,
+              "x": 700,
+              "y": -2140,
               "z": 25
             },
             {

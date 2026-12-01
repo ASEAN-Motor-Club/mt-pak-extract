@@ -40,7 +40,11 @@ layout = {
         {"path": "RelativeScale3D", "op": "set_vector", "x": 1.0, "y": 1.0, "z": 1.0},
     ],
     "DeliveryLocator": [
-        {"path": "RelativeLocation", "op": "set_vector", "x": 0.0, "y": -2350.0, "z": 50.0},
+        {"path": "RelativeLocation", "op": "set_vector", "x": 0.0, "y": -2450.0, "z": 0.0},
+    ],
+    "InteractionLocator": [
+        {"path": "RelativeLocation", "op": "set_vector", "x": -480.0, "y": -2180.0, "z": 0.0},
+        {"path": "RelativeRotation", "op": "set_rotator", "pitch": 0.0, "yaw": -90.0, "roll": 0.0},
     ],
 
     # Main custom mesh: matte WIP 5-tier pyramid + 35.6m lattice tower crane + upper scaffolding
@@ -76,8 +80,8 @@ layout = {
     "SM_Prop_Wirespool_01_GEN_VARIABLE": place(2020, 1280, 25, yaw=0),
     "SM_Prop_Wirespool_02_GEN_VARIABLE": place(2280, 1340, 25, yaw=40),
     "SM_Prop_Wirespool_03_GEN_VARIABLE": place(2420, 1120, 25, yaw=-25),
-    "SM_Env_Dirt_Pile_01_GEN_VARIABLE": place(2180, 1820, 25, yaw=0, sx=1.5, sy=1.5, sz=1.4),
-    "SM_Env_Dirt_Pile_02_GEN_VARIABLE": place(1720, 1960, 25, yaw=60, sx=1.3, sy=1.3, sz=1.2),
+    "SM_Env_Dirt_Pile_01_GEN_VARIABLE": place(2850, 1650, 0, yaw=0, sx=1.5, sy=1.5, sz=1.4),
+    "SM_Env_Dirt_Pile_02_GEN_VARIABLE": place(2800, 1050, 0, yaw=60, sx=1.3, sy=1.3, sz=1.2),
 
     # --- Vanilla PolygonConstruction Scaffolding along lower -Y & +X apron ---
     "SM_Prop_Scaffold_01_GEN_VARIABLE": place(-820, -1810, 25, yaw=0),
@@ -113,23 +117,23 @@ layout = {
     "SM_Prop_Fence_Wire_08_GEN_VARIABLE": place(-1980, 1600, 25, yaw=90, sx=1.6, sy=1.0, sz=1.0),
     "SM_Prop_Fence_Wire_09_GEN_VARIABLE": place(0, 2180, 25, yaw=0, sx=2.0, sy=1.0, sz=1.0),
 
-    "SM_Prop_Barrier_Long_01_GEN_VARIABLE": place(-680, -2030, 25, yaw=0),
-    "SM_Prop_Barrier_Long_02_GEN_VARIABLE": place(680, -2030, 25, yaw=0),
+    "SM_Prop_Barrier_Long_01_GEN_VARIABLE": place(-780, -2030, 25, yaw=0),
+    "SM_Prop_Barrier_Long_02_GEN_VARIABLE": place(780, -2030, 25, yaw=0),
     "SM_Prop_Barrier_Long_03_GEN_VARIABLE": place(2150, -2030, 25, yaw=0),
-    "SM_Prop_Barrier_Plastic_01_GEN_VARIABLE": place(-620, -2140, 25, yaw=90),
-    "SM_Prop_Barrier_Plastic_02_GEN_VARIABLE": place(620, -2140, 25, yaw=90),
+    "SM_Prop_Barrier_Plastic_01_GEN_VARIABLE": place(-740, -2100, 25, yaw=90),
+    "SM_Prop_Barrier_Plastic_02_GEN_VARIABLE": place(740, -2100, 25, yaw=90),
     "SM_Prop_Barrier_Plastic_03_GEN_VARIABLE": place(1860, -1720, 25, yaw=45),
-    "SM_Prop_Sign_01_GEN_VARIABLE": place(-640, -1980, 25, yaw=-90),
-    "SM_Prop_Sign_02_GEN_VARIABLE": place(640, -1980, 25, yaw=-90),
+    "SM_Prop_Sign_01_GEN_VARIABLE": place(-720, -1980, 25, yaw=-90),
+    "SM_Prop_Sign_02_GEN_VARIABLE": place(720, -1980, 25, yaw=-90),
     "SM_Prop_Sign_03_GEN_VARIABLE": place(1940, 180, 25, yaw=180),
 
     # --- Native ChildActorComponents (barriers, cones, animated workers, spotlight, sound) ---
-    "Barrier_01_GEN_VARIABLE": place(-780, -2080, 25, yaw=0),
-    "Barrier_02_GEN_VARIABLE": place(780, -2080, 25, yaw=0),
+    "Barrier_01_GEN_VARIABLE": place(-880, -2060, 25, yaw=0),
+    "Barrier_02_GEN_VARIABLE": place(880, -2060, 25, yaw=0),
     "Barrier_03_GEN_VARIABLE": place(-1920, -1920, 25, yaw=45),
     "Barrier_04_GEN_VARIABLE": place(2520, -1920, 25, yaw=-45),
-    "Cone_02_GEN_VARIABLE": place(-580, -2180, 25, yaw=0),
-    "Cone_03_GEN_VARIABLE": place(580, -2180, 25, yaw=0),
+    "Cone_02_GEN_VARIABLE": place(-700, -2140, 25, yaw=0),
+    "Cone_03_GEN_VARIABLE": place(700, -2140, 25, yaw=0),
     "Char_09_GEN_VARIABLE": place(-1250, -1580, 25, yaw=-45),
     "Char_010_GEN_VARIABLE": place(1920, -1420, 25, yaw=160),
     "Char_011_GEN_VARIABLE": place(680, -1860, 25, yaw=-110),
@@ -139,7 +143,7 @@ layout = {
 
 # Only keep keys that actually exist in Garage_01_Construction, and hide all other SMCs!
 existing_all = set(all_smcs) | {
-    "AreaBoudingBox", "CollisionBox", "DeliveryLocator",
+    "AreaBoudingBox", "CollisionBox", "DeliveryLocator", "InteractionLocator",
     "Barrier_01_GEN_VARIABLE", "Barrier_02_GEN_VARIABLE", "Barrier_03_GEN_VARIABLE", "Barrier_04_GEN_VARIABLE",
     "Cone_02_GEN_VARIABLE", "Cone_03_GEN_VARIABLE",
     "Char_09_GEN_VARIABLE", "Char_010_GEN_VARIABLE", "Char_011_GEN_VARIABLE",
@@ -166,7 +170,7 @@ exports_list = [{"export_name": k, "patches": v} for k, v in final_exports.items
 print(f"Placed {len(final_exports) - hidden_count} components (skipped {len(skipped)}: {skipped}), hidden {hidden_count} unused SMCs")
 
 cfg = json.load(open(ENTRIES))
-cfg["version"] = "0.4.1"
+cfg["version"] = "0.4.2"
 
 # Replace AMC_Pyramid_01_Construction cloned_actor entry
 new_const_actor = {
@@ -208,8 +212,8 @@ with open(ENTRIES, "w") as f:
     json.dump(cfg, f, indent=2)
 
 mj = json.load(open(MOD_JSON))
-mj["version"] = "0.4.1"
+mj["version"] = "0.4.2"
 with open(MOD_JSON, "w") as f:
     json.dump(mj, f, indent=2)
 
-print("Updated building_entries.json and mod.json to v0.4.1!")
+print("Updated building_entries.json and mod.json to v0.4.2!")
