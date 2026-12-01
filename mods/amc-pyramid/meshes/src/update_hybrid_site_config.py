@@ -242,12 +242,27 @@ for b in cfg["buildings"]:
                 p.pop("entries", None)
                 p["value"] = REALISTIC_MATERIALS
 
+import copy
+
 with open(ENTRIES, "w") as f:
     json.dump(cfg, f, indent=2)
+
+# Also generate the production release config (removes Dev variant, sets Cost = 50,000,000)
+RELEASE_ENTRIES = ENTRIES.replace("building_entries.json", "building_entries.release.json")
+rel_cfg = copy.deepcopy(cfg)
+rel_cfg["buildings"] = [b for b in rel_cfg.get("buildings", []) if b.get("row_name") != "AMC_Pyramid_01_Dev"]
+rel_cfg["items"] = [it for it in rel_cfg.get("items", []) if it.get("row_name") != "Blueprint_AMC_Pyramid_01_Dev"]
+for it in rel_cfg["items"]:
+    if it.get("row_name") == "Blueprint_AMC_Pyramid_01":
+        for p in it.get("patches", []):
+            if p.get("path") == "Cost":
+                p["value"] = 50000000
+with open(RELEASE_ENTRIES, "w") as f:
+    json.dump(rel_cfg, f, indent=2)
 
 mj = json.load(open(MOD_JSON))
 mj["version"] = "0.4.5"
 with open(MOD_JSON, "w") as f:
     json.dump(mj, f, indent=2)
 
-print("Updated building_entries.json and mod.json to v0.4.5!")
+print("Updated building_entries.json, building_entries.release.json, and mod.json to v0.4.5!")
