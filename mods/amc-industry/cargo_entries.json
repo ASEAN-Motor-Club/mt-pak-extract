@@ -84,25 +84,6 @@
       "allow_stacking": true,
       "mesh_path": "/Game/Env/Meshes/Refinery/SM_Refinery_OilBarrel_Pallet_02",
       "remove_merged_meshes": true
-    },
-    {
-      "row_name": "Vulcan",
-      "display_name": [
-        "Vulcan"
-      ],
-      "cargo_type": "None",
-      "cargo_space_types": [],
-      "weight_min": 0,
-      "weight_max": 0,
-      "volume_size": 1,
-      "payment_per_km": 1,
-      "payment_multiplier": 2.0,
-      "spawn_probability": 0,
-      "mass_kg": 0,
-      "no_blueprint": true,
-      "cargo_flags": 1,
-      "num_cargo_min": 0,
-      "num_cargo_max": 1
     }
   ],
   "child_table_name": "Cargos_AMCIndustry"

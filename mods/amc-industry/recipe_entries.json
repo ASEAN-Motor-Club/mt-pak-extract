@@ -15,15 +15,6 @@
           "output_count": 4,
           "production_time": 600,
           "hidden": false
-        },
-        {
-          "input_cargos": {
-            "Fuel": 1
-          },
-          "output_cargo": "Vulcan",
-          "output_count": 1,
-          "production_time": 60,
-          "hidden": false
         }
       ]
     },
@@ -84,10 +75,6 @@
         {
           "cargo_key": "Fuel",
           "max_storage": 10
-        },
-        {
-          "cargo_key": "Vulcan",
-          "max_storage": 5
         }
       ]
     },
