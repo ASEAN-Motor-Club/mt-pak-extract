@@ -3436,14 +3436,6 @@ class Program
         if (!Path.IsPathRooted(targetPath)) targetPath = Path.Combine(RootDir, targetPath);
         var asset = new UAsset(targetPath, EngineVersion.VER_UE5_5, Mappings);
 
-        var pkgImp = new Import("/Script/CoreUObject", "Package", new FPackageIndex(0), pkgPath, false, asset);
-        asset.Imports.Add(pkgImp);
-        int pkgImpIdx = -asset.Imports.Count;
-
-        var meshImp = new Import("/Script/Engine", "StaticMesh", new FPackageIndex(pkgImpIdx), assetName, false, asset);
-        asset.Imports.Add(meshImp);
-        int meshImpIdx = -asset.Imports.Count;
-
         NormalExport? smc = null;
         foreach (var exp in asset.Exports)
         {
@@ -3455,18 +3447,50 @@ class Program
         }
         if (smc == null) throw new InvalidOperationException($"{exportName} not found");
 
-        bool patched = false;
+        ObjectPropertyData? om = null;
         foreach (var p in smc.Data)
         {
-            if (p.Name.Value.Value == "StaticMesh" && p is ObjectPropertyData om)
+            if (p.Name.Value.Value == "StaticMesh" && p is ObjectPropertyData opd)
             {
-                om.IsZero = false;
-                om.Value = new FPackageIndex(meshImpIdx);
-                patched = true;
+                om = opd;
                 break;
             }
         }
-        if (!patched) throw new InvalidOperationException($"StaticMesh property not found on {exportName}");
+        if (om == null) throw new InvalidOperationException($"StaticMesh property not found on {exportName}");
+
+        // "None" clears the slot: no imports are added, the object reference is zeroed
+        // with IsZero set (required on a HasUnversioned=True UE5.5 asset, otherwise the
+        // unversioned serializer skips it and the old mesh reads back), and the old mesh
+        // import is removed from CreateBeforeSerializationDependencies.
+        bool clearing = string.Equals(pkgPath, "None", StringComparison.OrdinalIgnoreCase)
+                     || string.Equals(assetName, "None", StringComparison.OrdinalIgnoreCase);
+        if (clearing)
+        {
+            if (!om.Value.IsNull())
+                smc.CreateBeforeSerializationDependencies.Remove(om.Value);
+            om.IsZero = true;
+            om.Value = new FPackageIndex(0);
+            asset.Write(targetPath);
+            Console.WriteLine($"Cleared {exportName}.StaticMesh = None");
+            return;
+        }
+
+        // Replacing an existing mesh: drop the stale dependency on the old import so the
+        // component does not keep a dangling CreateBeforeSerializationDependencies entry
+        // for a mesh it no longer references (e.g. a /Engine/BasicShapes/Cube placeholder).
+        if (!om.Value.IsNull())
+            smc.CreateBeforeSerializationDependencies.Remove(om.Value);
+
+        var pkgImp = new Import("/Script/CoreUObject", "Package", new FPackageIndex(0), pkgPath, false, asset);
+        asset.Imports.Add(pkgImp);
+        int pkgImpIdx = -asset.Imports.Count;
+
+        var meshImp = new Import("/Script/Engine", "StaticMesh", new FPackageIndex(pkgImpIdx), assetName, false, asset);
+        asset.Imports.Add(meshImp);
+        int meshImpIdx = -asset.Imports.Count;
+
+        om.IsZero = false;
+        om.Value = new FPackageIndex(meshImpIdx);
         smc.CreateBeforeSerializationDependencies.Add(new FPackageIndex(meshImpIdx));
         asset.Write(targetPath);
         Console.WriteLine($"Set {exportName}.StaticMesh = {pkgPath}.{assetName} (Import {meshImpIdx})");
@@ -3523,10 +3547,12 @@ class Program
         }
         if (cac == null) throw new InvalidOperationException($"{compName} not found");
 
+        FPackageIndex? oldClassRef = null;
         foreach (var p in cac.Data)
         {
             if (p.Name.Value.Value == "ChildActorClass" && p is ObjectPropertyData oc)
             {
+                if (!oc.Value.IsNull()) oldClassRef = oc.Value;
                 oc.IsZero = false;
                 oc.Value = new FPackageIndex(clsImpIdx);
             }
@@ -3535,6 +3561,8 @@ class Program
                 ot.Value = new FPackageIndex(0);
             }
         }
+        if (oldClassRef != null)
+            cac.CreateBeforeSerializationDependencies.Remove(oldClassRef);
         cac.CreateBeforeSerializationDependencies.Add(new FPackageIndex(clsImpIdx));
         asset.Write(targetPath);
         Console.WriteLine($"Set ChildActor_GEN_VARIABLE.ChildActorClass = {pkgPath}.{clsName} (Import {clsImpIdx}), ChildActorTemplate = None");

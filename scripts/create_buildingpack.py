@@ -11,6 +11,10 @@ import tempfile
 from pathlib import Path
 
 
+# Local actor templates (`template_file`) are resolved relative to the repo root.
+REPO_ROOT = Path(__file__).resolve().parent.parent
+
+
 def find_gcc_lib() -> str:
     hits = sorted(glob.glob("/nix/store/*-gcc-*-lib/lib"))
     return hits[0] if hits else ""
@@ -125,22 +129,32 @@ def build_flavor(
     for entry in cfg.get("buildings", []) + cfg.get("items", []):
         tables.setdefault(entry["target_table"], []).append(entry)
 
-    # Collect all assets to extract (tables + cloned actor templates + delivery point templates)
+    # Collect all assets to extract (tables + pak-backed actor templates + DP templates).
+    # An actor with `template_file` supplies its own cooked .uasset/.uexp pair and is never
+    # looked up in the game pak.
     cloned_actors = cfg.get("cloned_actors", [])
     delivery_points = cfg.get("delivery_points", [])
     extract_list = sorted(
         set(tables.keys())
-        | {a["template_asset"] for a in cloned_actors}
+        | {
+            a["template_asset"]
+            for a in cloned_actors
+            if not a.get("template_file") and a.get("template_asset")
+        }
         | {dp["template_asset"] for dp in delivery_points}
     )
 
-    extracted_out = extract_assets(
-        pak_path=pak_path,
-        env_file=env_file,
-        mt_pak_extract=mt_pak_extract,
-        asset_paths=extract_list,
-        work_dir=extract_dir,
-    )
+    extracted_out = extract_dir / "out"
+    if extract_list:
+        extracted_out = extract_assets(
+            pak_path=pak_path,
+            env_file=env_file,
+            mt_pak_extract=mt_pak_extract,
+            asset_paths=extract_list,
+            work_dir=extract_dir,
+        )
+    else:
+        extracted_out.mkdir(parents=True, exist_ok=True)
 
     for table_path, entries in tables.items():
         asset_name = Path(table_path).name
@@ -185,10 +199,20 @@ def build_flavor(
 
     # Clone and patch Blueprint actors
     for idx, actor in enumerate(cloned_actors):
-        tpl_name = Path(actor["template_asset"]).name
-        tpl_uasset = extracted_out / f"{tpl_name}.uasset"
+        if actor.get("template_file"):
+            # Local cooked template: resolves relative to the repo root (or absolute).
+            tpl_uasset = Path(actor["template_file"])
+            if not tpl_uasset.is_absolute():
+                tpl_uasset = REPO_ROOT / tpl_uasset
+            tpl_name = tpl_uasset.stem
+            if not tpl_uasset.with_suffix(".uexp").exists():
+                raise FileNotFoundError(f"Actor template .uexp missing: {tpl_uasset.with_suffix('.uexp')}")
+        else:
+            # Existing path: extract the pak-backed `template_asset` as before.
+            tpl_name = Path(actor["template_asset"]).name
+            tpl_uasset = extracted_out / f"{tpl_name}.uasset"
         if not tpl_uasset.exists():
-            raise FileNotFoundError(f"Extracted actor template missing: {tpl_uasset}")
+            raise FileNotFoundError(f"Actor template missing: {tpl_uasset}")
 
         clone_cfg = flavor_dir / f"clone_actor_{idx}.json"
         clone_cfg.write_text(
@@ -251,16 +275,25 @@ def build_flavor(
         if actor.get("set_static_mesh"):
             ssm_list.append(actor["set_static_mesh"])
         ssm_list.extend(actor.get("set_static_meshes") or [])
+        # Convenience: empty unused slots by export name only.
+        for export_name in actor.get("clear_static_meshes") or []:
+            ssm_list.append(
+                {"export_name": export_name, "package": "None", "asset": "None"}
+            )
         for ssm in ssm_list:
             final_uasset = dst_dir / f"{actor['new_name']}.uasset"
+            # "None"/"None" clears the slot: UAssetTool adds no imports and writes a
+            # zeroed FPackageIndex with IsZero set. Missing keys default to None.
+            pkg = str(ssm.get("package", "None"))
+            mesh = str(ssm.get("asset", "None"))
             out = run_uassettool(
                 uassettool_dll,
                 [
                     "--set-static-mesh",
                     str(final_uasset),
                     ssm["export_name"],
-                    ssm["package"],
-                    ssm["asset"],
+                    pkg,
+                    mesh,
                 ],
             )
             for line in out.splitlines():
