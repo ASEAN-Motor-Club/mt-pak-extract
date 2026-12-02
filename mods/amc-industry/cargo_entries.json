@@ -1,0 +1,109 @@
+{
+  "entries": [
+    {
+      "row_name": "BrickPallet",
+      "display_name": [
+        "Brick",
+        "Pallet"
+      ],
+      "cargo_type": "None",
+      "cargo_space_types": [
+        "Flatbed",
+        "Box"
+      ],
+      "weight_min": 900,
+      "weight_max": 1100,
+      "volume_size": 3,
+      "payment_per_km": 260,
+      "payment_multiplier": 2.0,
+      "spawn_probability": 0,
+      "mass_kg": 1000,
+      "blueprint_name": "BrickPallet",
+      "cargo_flags": 11,
+      "num_cargo_min": 10,
+      "num_cargo_max": 20,
+      "blueprint_template": "out/BoxPalletA.uasset",
+      "clone_old_name": "BoxPalletA",
+      "allow_stacking": true,
+      "mesh_path": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_Brick_Stack_01",
+      "remove_merged_meshes": true
+    },
+    {
+      "row_name": "GlassPanePallet",
+      "display_name": [
+        "Glass Pane",
+        "Pallet"
+      ],
+      "cargo_type": "None",
+      "cargo_space_types": [
+        "Flatbed",
+        "Box"
+      ],
+      "weight_min": 700,
+      "weight_max": 900,
+      "volume_size": 3,
+      "payment_per_km": 300,
+      "payment_multiplier": 2.0,
+      "spawn_probability": 0,
+      "mass_kg": 800,
+      "blueprint_name": "GlassPanePallet",
+      "cargo_flags": 11,
+      "num_cargo_min": 10,
+      "num_cargo_max": 20,
+      "blueprint_template": "out/BoxPalletA.uasset",
+      "clone_old_name": "BoxPalletA",
+      "allow_stacking": true,
+      "mesh_path": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_CardboardBox_Stack_01",
+      "remove_merged_meshes": true
+    },
+    {
+      "row_name": "FishSaucePallet",
+      "display_name": [
+        "Fish",
+        "Sauce",
+        "Pallet"
+      ],
+      "cargo_type": "None",
+      "cargo_space_types": [
+        "Flatbed",
+        "Box"
+      ],
+      "weight_min": 900,
+      "weight_max": 1100,
+      "volume_size": 3,
+      "payment_per_km": 300,
+      "payment_multiplier": 2.0,
+      "spawn_probability": 0,
+      "mass_kg": 1000,
+      "blueprint_name": "FishSaucePallet",
+      "cargo_flags": 11,
+      "num_cargo_min": 8,
+      "num_cargo_max": 16,
+      "blueprint_template": "out/BoxPalletA.uasset",
+      "clone_old_name": "BoxPalletA",
+      "allow_stacking": true,
+      "mesh_path": "/Game/Env/Meshes/Refinery/SM_Refinery_OilBarrel_Pallet_02",
+      "remove_merged_meshes": true
+    },
+    {
+      "row_name": "Vulcan",
+      "display_name": [
+        "Vulcan"
+      ],
+      "cargo_type": "None",
+      "cargo_space_types": [],
+      "weight_min": 0,
+      "weight_max": 0,
+      "volume_size": 1,
+      "payment_per_km": 1,
+      "payment_multiplier": 2.0,
+      "spawn_probability": 0,
+      "mass_kg": 0,
+      "no_blueprint": true,
+      "cargo_flags": 1,
+      "num_cargo_min": 0,
+      "num_cargo_max": 1
+    }
+  ],
+  "child_table_name": "Cargos_AMCIndustry"
+}

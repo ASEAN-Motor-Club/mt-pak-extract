@@ -53,6 +53,12 @@ def run_uassettool(uassettool_dll: Path, args: list[str]) -> str:
         capture_output=True,
         text=True,
     )
+    # UAssetTool exits 0 even when it refuses an operation (e.g. missing
+    # mappings); a swallowed error used to yield a mesh-only "successful" pak.
+    if res.returncode == 0 and "\nError:" in ("\n" + (res.stdout or "")):
+        raise RuntimeError(
+            f"UAssetTool reported an error (exit 0): {' '.join(args)}\nSTDOUT:\n{res.stdout}"
+        )
     if res.returncode != 0:
         raise RuntimeError(
             f"UAssetTool failed ({res.returncode}): {' '.join(args)}\nSTDOUT:\n{res.stdout}\nSTDERR:\n{res.stderr}"
@@ -237,8 +243,15 @@ def build_flavor(
                     dst_dir / f"{actor['new_name']}{ext}",
                 )
 
+        # `set_static_mesh` (single) and `set_static_meshes` (list) both bind meshes onto
+        # components of the cloned actor. Binding here is what actually renders: the row's
+        # Steps[i].StaticMeshes map only overwrites keys that already exist, so new props
+        # added through the table silently vanish.
+        ssm_list = []
         if actor.get("set_static_mesh"):
-            ssm = actor["set_static_mesh"]
+            ssm_list.append(actor["set_static_mesh"])
+        ssm_list.extend(actor.get("set_static_meshes") or [])
+        for ssm in ssm_list:
             final_uasset = dst_dir / f"{actor['new_name']}.uasset"
             out = run_uassettool(
                 uassettool_dll,
@@ -264,6 +277,7 @@ def build_flavor(
                     str(final_uasset),
                     sac["package"],
                     sac["asset"],
+                    sac.get("export_name", "ChildActor_GEN_VARIABLE"),
                 ],
             )
             for line in out.splitlines():

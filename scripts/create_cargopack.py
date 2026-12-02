@@ -29,8 +29,13 @@ class CargoModBuilder(ModBuilder):
     """Builds cargo mod PAKs with new cargo types and delivery routes."""
 
     CARGOS_PAK_PATH = "MotorTown/Content/DataAsset/Cargos.uasset"
-    # Name for the child DataTable added to the CompositeDataTable
+    # Name for the child DataTable added to the CompositeDataTable.
+    # Override per mod via mod.json "child_table_name" so two cargo mods
+    # (schedule-i + amc-industry) can coexist without clobbering each other.
     CHILD_TABLE_NAME = "Cargos_ScheduleI"
+
+    def _child_table_name(self):
+        return (self.config or {}).get("child_table_name") or self.CHILD_TABLE_NAME
 
     def __init__(self, config_path, output_path, recipes_path,
                  compat_mods=None, cargos_template=None,
@@ -43,6 +48,8 @@ class CargoModBuilder(ModBuilder):
         # and "out/server" for server-facing builds (client and server builds
         # ship DIFFERENT vanilla assets for delivery points / cargo tables).
         self.template_root = template_root or "out"
+        # Per-mod child table name (from cargo_entries.json "child_table_name")
+        self.CHILD_TABLE_NAME = self._child_table_name()
         self.cargos_template = cargos_template or os.path.join(
             self.repo_root, self.template_root, "Cargos.uasset")
         self.child_table_template = os.path.join(
@@ -91,7 +98,9 @@ class CargoModBuilder(ModBuilder):
             self.item_names = [e["row_name"] for e in self.item_entries]
             self.log(f"  Items: {', '.join(self.item_names)}")
 
-        self.cargo_names = [e["blueprint_name"] for e in self.config["entries"]]
+        self.cargo_names = [e.get("blueprint_name", e["row_name"])
+                            for e in self.config["entries"]
+                            if not e.get("no_blueprint")]
 
         # Outputs
         self.cargos_output_dir: str | None = None
@@ -185,14 +194,25 @@ class CargoModBuilder(ModBuilder):
         groups = defaultdict(list)
 
         for entry in self.config["entries"]:
+            if entry.get("no_blueprint"):
+                # Vehicle-stub cargo (vanilla Raven/FormulaSCM/Terra pattern):
+                # a row with ActorClass = None; the key resolves to a Vehicles
+                # row, so there is no cargo blueprint to clone.
+                continue
             bp_name = entry["blueprint_name"]
             mesh_path = entry.get("mesh_path")
             mass_kg = entry["mass_kg"]
 
             template = entry.get("blueprint_template",
                                  self.blueprint_template)
-            template = os.path.join(self.repo_root, template) \
-                if not os.path.isabs(template) else template
+            if not os.path.isabs(template):
+                # "out/<asset>.uasset" is the historical spelling; it must
+                # resolve inside the ACTIVE template root (out/client vs
+                # out/server ship different vanilla assets).
+                template = os.path.join(self.repo_root, self.template_root,
+                                        os.path.basename(template)) \
+                    if template.startswith("out/") \
+                    else os.path.join(self.repo_root, template)
             template_name = os.path.splitext(os.path.basename(template))[0]
 
             asset_spec = {
@@ -212,7 +232,9 @@ class CargoModBuilder(ModBuilder):
 
             cargo_flags = entry.get("cargo_flags", 0)
             is_loadable = bool(cargo_flags & (1 | 2 | 8))
-            if is_loadable:
+            # Server-cooked SmallBox has no BodyInstance.CollisionResponse
+            # schema; set_collision_profile throws NameMapOutOfRange there.
+            if is_loadable and "server" not in str(self.template_root):
                 asset_spec["export_patches"][0]["patches"].append({
                     "path": "BodyInstance",
                     "op": "set_collision_profile",
@@ -306,9 +328,12 @@ class CargoModBuilder(ModBuilder):
                 # ObjectPropertyData here silently breaks class resolution and every
                 # cargo renders as the default cube (v0.4.6/v0.4.7 bug, fixed in
                 # v0.4.8 via set_soft_object). Keep the full package+asset form.
-                {"path": "ActorClass", "op": "set_soft_object",
-                 "package": f"/Game/Objects/Mission/Delivery/{entry['blueprint_name']}",
-                 "asset": f"{entry['blueprint_name']}_C"},
+                ({"path": "ActorClass", "op": "set_soft_object",
+                  "package": "None", "asset": "None"}
+                 if entry.get("no_blueprint") else
+                 {"path": "ActorClass", "op": "set_soft_object",
+                  "package": f"/Game/Objects/Mission/Delivery/{entry['blueprint_name']}",
+                  "asset": f"{entry['blueprint_name']}_C"}),
                 {"path": "DumpPileActorClass", "op": "set_soft_object",
                  "package": "None", "asset": "None"},
                 {"path": "BasePayment", "op": "set",
@@ -364,6 +389,9 @@ class CargoModBuilder(ModBuilder):
                     "enum_type": "EMTCargoSpaceType",
                     "values": entry["cargo_space_types"],
                 })
+            elif entry.get("no_blueprint"):
+                # Vehicle-only placeholder: no cargo space accepts it.
+                patches.append({"path": "CargoSpaceTypes", "op": "clear_array"})
 
             row = {
                 "row_name": entry["row_name"],
@@ -600,7 +628,8 @@ class CargoModBuilder(ModBuilder):
     def _recipe_cdo_config(self, dp_name, recipes, storage_entries,
                           demand_entries=None, cdo_patches=None,
                           replace_production_configs=False,
-                          replace_storage=True):
+                          replace_storage=True, passive_entries=None,
+                          replace_passive=False):
         """Generate --patch-cdo-arrays config for a delivery point."""
         arrays = []
 
@@ -670,6 +699,44 @@ class CargoModBuilder(ModBuilder):
                 # (CourierService: SmallPackage 50 / LargePackage 6). A storage
                 # section can opt into append mode via "replace_storage": false.
                 "replace": replace_storage,
+                "entries": entries,
+            })
+
+        # PassiveSupplies is what actually registers board jobs for a source:
+        # ProductionConfigs only fills OutputInventory. A converter without a
+        # matching PassiveSupply produces cargo nobody can be asked to haul.
+        # Template MUST be an asset whose cooked CDO really serialises a
+        # PassiveSupplies array under the 0.7.20 mappings. Factory_Cement does
+        # NOT: with the 0.7.19 mappings its ProductionConfigs array is
+        # mislabeled PassiveSupplies (schema index 21/22 shuffle). Only six
+        # 0.7.20 DPs carry the real property; Factory_Bottle is a factory with
+        # a CargoKey-based PassiveSupply entry, matching our recipe shape.
+        if passive_entries:
+            entries = []
+            for entry in passive_entries:
+                patches = [
+                    {"path": "CargoType", "op": "set_enum",
+                     "value": entry.get("cargo_type", "None")},
+                    {"path": "CargoKey", "op": "set_name",
+                     "value": entry["cargo_key"]},
+                    {"path": "MinNumCargoPerDelivery", "op": "set",
+                     "value": entry.get("min_cargo", 1)},
+                    {"path": "MaxNumCargoPerDelivery", "op": "set",
+                     "value": entry.get("max_cargo", 2)},
+                    {"path": "MaxDeliveries", "op": "set",
+                     "value": entry.get("max_deliveries", 3)},
+                    {"path": "Priority", "op": "set",
+                     "value": entry.get("priority", 0)},
+                ]
+                entries.append({"patches": patches})
+
+            arrays.append({
+                "property_name": "PassiveSupplies",
+                "template_source": os.path.join(
+                    self.repo_root, self.template_root,
+                    passive_entries[0].get("template_asset", "Factory_Bottle.uasset")
+                    if isinstance(passive_entries[0], dict) else "Factory_Bottle.uasset"),
+                "replace": replace_passive,
                 "entries": entries,
             })
 
@@ -878,7 +945,8 @@ class CargoModBuilder(ModBuilder):
         def get_work(dp_name, template_entry):
             return work_by_dp.setdefault(dp_name, {
                 "template": resolve_tp(template_entry), "recipes": [],
-                "storage": [], "demand": [], "cdo": None,
+                "storage": [], "demand": [], "cdo": None, "supplies": [],
+                "replace_passive": False,
                 "replace_production_configs": template_entry.get("replace_production_configs", False),
                 "replace_storage": True})
 
@@ -903,6 +971,13 @@ class CargoModBuilder(ModBuilder):
             work = get_work(dp_name, dp)
             for entry in dp["entries"]:
                 work["demand"].append(entry)
+
+        for dp in self.recipe_config.get("passive_supplies", []):
+            dp_name = dp["delivery_point"]
+            work = get_work(dp_name, dp)
+            work["replace_passive"] = dp.get("replace", True)
+            for entry in dp["entries"]:
+                work["supplies"].append(entry)
 
         for dp in self.recipe_config.get("cdo_patches", []):
             dp_name = dp["delivery_point"]
@@ -941,7 +1016,9 @@ class CargoModBuilder(ModBuilder):
                 demand_entries=work["demand"] if work["demand"] else None,
                 cdo_patches=work["cdo"] if work["cdo"] else None,
                 replace_production_configs=work.get("replace_production_configs", False),
-                replace_storage=work.get("replace_storage", True))
+                replace_storage=work.get("replace_storage", True),
+                passive_entries=work["supplies"] if work["supplies"] else None,
+                replace_passive=work.get("replace_passive", False))
             self.run_generic("--patch-cdo-arrays", config,
                              template, self.recipes_output_dir,
                              f"recipes-{dp_name}")

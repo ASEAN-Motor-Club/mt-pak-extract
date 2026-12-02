@@ -1,0 +1,252 @@
+{
+  "transforms": [
+    {
+      "delivery_point": "AMC_Brickworks_DP",
+      "template_path": "Factory_Bottle.uasset",
+      "replace_production_configs": true,
+      "recipes": [
+        {
+          "input_cargos": {
+            "Limestone": 8,
+            "Sand": 6,
+            "Fuel": 1
+          },
+          "output_cargo": "BrickPallet",
+          "output_count": 4,
+          "production_time": 600,
+          "hidden": false
+        },
+        {
+          "input_cargos": {
+            "Fuel": 1
+          },
+          "output_cargo": "Vulcan",
+          "output_count": 1,
+          "production_time": 60,
+          "hidden": false
+        }
+      ]
+    },
+    {
+      "delivery_point": "AMC_Glassworks_DP",
+      "template_path": "Factory_Bottle.uasset",
+      "replace_production_configs": true,
+      "recipes": [
+        {
+          "input_cargos": {
+            "Sand": 8,
+            "QuicklimePallet": 1,
+            "Fuel": 1
+          },
+          "output_cargo": "GlassPanePallet",
+          "output_count": 3,
+          "production_time": 900,
+          "hidden": false
+        }
+      ]
+    },
+    {
+      "delivery_point": "AMC_FishSauce_DP",
+      "template_path": "Factory_Bottle.uasset",
+      "replace_production_configs": true,
+      "recipes": [
+        {
+          "input_cargos": {
+            "LiveFish_01": 6,
+            "Fuel": 1
+          },
+          "output_cargo": "FishSaucePallet",
+          "output_count": 3,
+          "production_time": 900,
+          "hidden": false
+        }
+      ]
+    }
+  ],
+  "storage": [
+    {
+      "delivery_point": "AMC_Brickworks_DP",
+      "template_path": "Factory_Bottle.uasset",
+      "replace_storage": true,
+      "entries": [
+        {
+          "cargo_key": "BrickPallet",
+          "max_storage": 40
+        },
+        {
+          "cargo_key": "Limestone",
+          "max_storage": 40
+        },
+        {
+          "cargo_key": "Sand",
+          "max_storage": 30
+        },
+        {
+          "cargo_key": "Fuel",
+          "max_storage": 10
+        },
+        {
+          "cargo_key": "Vulcan",
+          "max_storage": 5
+        }
+      ]
+    },
+    {
+      "delivery_point": "AMC_Glassworks_DP",
+      "template_path": "Factory_Bottle.uasset",
+      "replace_storage": true,
+      "entries": [
+        {
+          "cargo_key": "GlassPanePallet",
+          "max_storage": 30
+        },
+        {
+          "cargo_key": "Sand",
+          "max_storage": 30
+        },
+        {
+          "cargo_key": "QuicklimePallet",
+          "max_storage": 10
+        },
+        {
+          "cargo_key": "Fuel",
+          "max_storage": 10
+        }
+      ]
+    },
+    {
+      "delivery_point": "AMC_FishSauce_DP",
+      "template_path": "Factory_Bottle.uasset",
+      "replace_storage": true,
+      "entries": [
+        {
+          "cargo_key": "FishSaucePallet",
+          "max_storage": 30
+        },
+        {
+          "cargo_key": "LiveFish_01",
+          "max_storage": 30
+        },
+        {
+          "cargo_key": "Fuel",
+          "max_storage": 10
+        }
+      ]
+    }
+  ],
+  "cdo_patches": [
+    {
+      "delivery_point": "AMC_Brickworks_DP",
+      "patches": [
+        {
+          "path": "MissionPointType",
+          "op": "set_enum",
+          "value": "EDeliveryMissionPointType::Factory"
+        },
+        {
+          "path": "PaymentMultiplier",
+          "op": "set",
+          "value": 1.0
+        },
+        {
+          "path": "MaxStorage",
+          "op": "set",
+          "value": 40
+        }
+      ],
+      "template_path": "Factory_Bottle.uasset"
+    },
+    {
+      "delivery_point": "AMC_Glassworks_DP",
+      "patches": [
+        {
+          "path": "MissionPointType",
+          "op": "set_enum",
+          "value": "EDeliveryMissionPointType::Factory"
+        },
+        {
+          "path": "PaymentMultiplier",
+          "op": "set",
+          "value": 1.0
+        },
+        {
+          "path": "MaxStorage",
+          "op": "set",
+          "value": 30
+        }
+      ],
+      "template_path": "Factory_Bottle.uasset"
+    },
+    {
+      "delivery_point": "AMC_FishSauce_DP",
+      "template_path": "Factory_Bottle.uasset",
+      "patches": [
+        {
+          "path": "MissionPointType",
+          "op": "set_enum",
+          "value": "EDeliveryMissionPointType::Factory"
+        },
+        {
+          "path": "PaymentMultiplier",
+          "op": "set",
+          "value": 1.0
+        },
+        {
+          "path": "MaxStorage",
+          "op": "set",
+          "value": 30
+        }
+      ]
+    }
+  ],
+  "passive_supplies": [
+    {
+      "delivery_point": "AMC_Brickworks_DP",
+      "template_path": "Factory_Bottle.uasset",
+      "template_asset": "Factory_Bottle.uasset",
+      "replace": true,
+      "entries": [
+        {
+          "cargo_key": "BrickPallet",
+          "cargo_type": "None",
+          "min_cargo": 1,
+          "max_cargo": 2,
+          "max_deliveries": 3,
+          "priority": 0
+        }
+      ]
+    },
+    {
+      "delivery_point": "AMC_Glassworks_DP",
+      "template_path": "Factory_Bottle.uasset",
+      "template_asset": "Factory_Bottle.uasset",
+      "replace": true,
+      "entries": [
+        {
+          "cargo_key": "GlassPanePallet",
+          "cargo_type": "None",
+          "min_cargo": 1,
+          "max_cargo": 2,
+          "max_deliveries": 3,
+          "priority": 0
+        }
+      ]
+    },
+    {
+      "delivery_point": "AMC_FishSauce_DP",
+      "template_path": "Factory_Bottle.uasset",
+      "template_asset": "Factory_Bottle.uasset",
+      "replace": true,
+      "entries": [
+        {
+          "cargo_key": "FishSaucePallet",
+          "cargo_type": "None",
+          "min_cargo": 1,
+          "max_cargo": 2,
+          "max_deliveries": 3,
+          "priority": 0
+        }
+      ]
+    }
+  ]
+}

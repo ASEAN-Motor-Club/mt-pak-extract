@@ -1,0 +1,13 @@
+{
+  "name": "amc-industry",
+  "display_name": "AMC_Industry",
+  "version": "0.2.0",
+  "type": "cargo",
+  "prefix": "zzz_",
+  "script": "scripts/create_cargopack.py",
+  "configs": [
+    "cargo_entries.json",
+    "recipe_entries.json"
+  ],
+  "child_table_name": "Cargos_AMCIndustry"
+}

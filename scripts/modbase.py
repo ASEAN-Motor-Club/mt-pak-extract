@@ -205,6 +205,12 @@ class ModBuilder:
             )
         if result.stdout.strip():
             print(result.stdout.strip())
+        # UAssetTool exits 0 even when it refuses an operation (e.g. missing
+        # Mappings.usmap); unchecked, that silently produced empty mod paks.
+        if result.returncode == 0 and "\nError:" in "\n" + (result.stdout or ""):
+            print(f"Error: {label} reported an error (exit 0):\n{result.stdout}",
+                  file=sys.stderr)
+            sys.exit(1)
         if result.returncode != 0:
             print(f"Error: {label} failed:\n{result.stderr}", file=sys.stderr)
             sys.exit(1)

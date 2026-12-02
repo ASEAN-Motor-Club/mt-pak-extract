@@ -189,7 +189,8 @@ class Program
             var targetPath = args.ElementAtOrDefault(idx + 1) ?? throw new ArgumentException("Missing target path");
             var pkgPath = args.ElementAtOrDefault(idx + 2) ?? throw new ArgumentException("Missing package path");
             var clsName = args.ElementAtOrDefault(idx + 3) ?? throw new ArgumentException("Missing class name");
-            SetChildActorClass(targetPath, pkgPath, clsName);
+            var compName = args.ElementAtOrDefault(idx + 4) ?? "ChildActor_GEN_VARIABLE";
+            SetChildActorClass(targetPath, pkgPath, clsName, compName);
         }
         else if (args.Contains("--add-child-actor-comp"))
         {
@@ -387,6 +388,15 @@ class Program
         
         switch (prop)
         {
+            // Numeric payloads: --dump used to print the property tree without values, which made
+            // mesh bounds (ExtendedBounds / BoundingBox) unreadable and left every prop placement
+            // an eyeballed guess.
+            case UAssetAPI.PropertyTypes.Structs.VectorPropertyData vpd:
+                Console.WriteLine($"{indent}{name} (Vector) = ({vpd.Value.X}, {vpd.Value.Y}, {vpd.Value.Z})");
+                break;
+            case UAssetAPI.PropertyTypes.Structs.RotatorPropertyData rpd:
+                Console.WriteLine($"{indent}{name} (Rotator) = (P={rpd.Value.Pitch}, Y={rpd.Value.Yaw}, R={rpd.Value.Roll})");
+                break;
             case UAssetAPI.PropertyTypes.Structs.FontDataPropertyData fd:
                 Console.WriteLine($"{indent}{name} (FontData):");
                 if (fd.Value != null)
@@ -421,6 +431,9 @@ class Program
                 break;
             case UAssetAPI.PropertyTypes.Objects.NamePropertyData np:
                 Console.WriteLine($"{indent}{name} (Name): {np.Value?.Value?.Value ?? "(null)"}");
+                break;
+            case UAssetAPI.PropertyTypes.Objects.DoublePropertyData dpd2:
+                Console.WriteLine($"{indent}{name} (Double): {dpd2.Value}");
                 break;
             case UAssetAPI.PropertyTypes.Objects.IntPropertyData ip:
                 Console.WriteLine($"{indent}{name} (Int): {ip.Value}");
@@ -1904,21 +1917,39 @@ class Program
                 }
                 else if (prop == null && container != null)
                 {
-                    var newStruct = new StructPropertyData(
-                        FName.FromString(asset, leafName),
-                        FName.FromString(asset, "Vector"))
+                    // A property that is absent from a cooked export must be created as a faithful
+                    // clone of one the asset already serialises: hand-built StructPropertyData gets
+                    // its tag written but no payload, so the value silently disappears.
+                    StructPropertyData? donor = null;
+                    foreach (var ex in asset.Exports)
                     {
-                        PropertyTypeName = MakeTypeName(asset, new FString("StructProperty")),
-                        Value = new List<PropertyData>
+                        if (ex is not NormalExport ne2) continue;
+                        foreach (var p2 in ne2.Data)
                         {
-                            new VectorPropertyData(FName.FromString(asset, leafName))
+                            if (p2 is StructPropertyData sp2
+                                && sp2.Name.Value.Value == leafName
+                                && sp2.StructType?.Value?.Value == "Vector")
                             {
-                                Value = new FVector(x, y, z)
+                                donor = sp2;
+                                break;
                             }
                         }
-                    };
-                    container.Add(newStruct);
-                    Console.WriteLine($"    set_vector (added): {path} = ({x}, {y}, {z})");
+                        if (donor != null) break;
+                    }
+
+                    if (donor != null)
+                    {
+                        var clone = (StructPropertyData)donor.Clone();
+                        clone.Name = FName.FromString(asset, leafName);
+                        clone.IsZero = false;
+                        SetVector(clone, x, y, z, asset, leafName);
+                        container.Add(clone);
+                        Console.WriteLine($"    set_vector (cloned from donor): {path} = ({x}, {y}, {z})");
+                    }
+                    else
+                    {
+                        Console.WriteLine($"    set_vector FAILED: {path} has no donor Vector property in this asset");
+                    }
                 }
                 break;
             }
@@ -3036,13 +3067,21 @@ class Program
     {
         if (prop is TextPropertyData nameTxt)
         {
+            // Custom text has no entry in the game's localisation tables, so a Base
+            // (localised-string) history resolves to EMPTY in game - the menu shows a blank
+            // label even though the source string sits in the .uexp. Invariant text
+            // (HistoryType None + CultureInvariantString) renders verbatim.
+            if (displayText != null)
+            {
+                nameTxt.HistoryType = TextHistoryType.None;
+                nameTxt.Namespace = FString.FromString("");
+                nameTxt.Value = FString.FromString("");
+                nameTxt.CultureInvariantString = FString.FromString(displayText);
+                return;
+            }
             var guid = Guid.NewGuid().ToString("N").ToUpper();
             nameTxt.Value = FString.FromString(guid.Substring(0, 32));
             nameTxt.HistoryType = TextHistoryType.Base;
-            if (displayText != null)
-            {
-                nameTxt.CultureInvariantString = FString.FromString(displayText);
-            }
         }
     }
     
@@ -3459,7 +3498,7 @@ class Program
     ///     otherwise FAsyncLoadingThread deserializes the component ahead of the class
     ///     package and the client crashes at boot (`SecondsSinceStart=0`).
     /// </summary>
-    static void SetChildActorClass(string targetPath, string pkgPath, string clsName)
+    static void SetChildActorClass(string targetPath, string pkgPath, string clsName, string compName)
     {
         if (!Path.IsPathRooted(targetPath)) targetPath = Path.Combine(RootDir, targetPath);
         var asset = new UAsset(targetPath, EngineVersion.VER_UE5_5, Mappings);
@@ -3476,13 +3515,13 @@ class Program
         NormalExport? cac = null;
         foreach (var exp in asset.Exports)
         {
-            if (exp is NormalExport ne && ne.ObjectName.Value.Value == "ChildActor_GEN_VARIABLE")
+            if (exp is NormalExport ne && ne.ObjectName.Value.Value == compName)
             {
                 cac = ne;
                 break;
             }
         }
-        if (cac == null) throw new InvalidOperationException("ChildActor_GEN_VARIABLE not found");
+        if (cac == null) throw new InvalidOperationException($"{compName} not found");
 
         foreach (var p in cac.Data)
         {
