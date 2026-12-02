@@ -118,6 +118,8 @@ def build_flavor(
     uassettool_dll: Path,
     out_pak: Path,
     work_root: Path,
+    dtf_pak: Path | None = None,
+    mod_explore: Path | None = None,
 ) -> Path:
     flavor_dir = work_root / flavor.lower()
     extract_dir = flavor_dir / "extract"
@@ -129,7 +131,19 @@ def build_flavor(
     for entry in cfg.get("buildings", []) + cfg.get("items", []):
         tables.setdefault(entry["target_table"], []).append(entry)
 
-    # Collect all assets to extract (tables + pak-backed actor templates + DP templates).
+    # Optional: ship our rows in NEW standalone child tables (a clone of the
+    # vanilla child table with only our rows) instead of patching the vanilla
+    # child table wholesale. Keyed by the *vanilla* target_table path, because
+    # that is the template we clone from.
+    standalone_tables = cfg.get("standalone_tables", {})
+    # Do NOT ship patched parent composites by default: under the DataTable
+    # Framework those paths are owned by another mod. The test flavor opts in
+    # with "skip_parent_composite": false in its config.
+    skip_parent_composite = cfg.get("skip_parent_composite", True)
+    parent_composites = cfg.get("parent_composites", {})
+
+    # Collect all assets to extract (tables + parent composites when enabled +
+    # pak-backed actor templates + DP templates).
     # An actor with `template_file` supplies its own cooked .uasset/.uexp pair and is never
     # looked up in the game pak.
     cloned_actors = cfg.get("cloned_actors", [])
@@ -142,6 +156,7 @@ def build_flavor(
             if not a.get("template_file") and a.get("template_asset")
         }
         | {dp["template_asset"] for dp in delivery_points}
+        | (set(parent_composites.keys()) if not skip_parent_composite else set())
     )
 
     extracted_out = extract_dir / "out"
@@ -163,26 +178,66 @@ def build_flavor(
         if not template_uasset.exists():
             raise FileNotFoundError(f"Extracted template missing: {template_uasset}")
 
-        add_cfg_path = flavor_dir / f"add_{asset_name}.json"
         # Group entries by template_row and chain passes if multiple templates are used
         by_template: dict[str, list[dict]] = {}
         for entry in entries:
             by_template.setdefault(entry["template_row"], []).append(entry)
 
-        target_stage_dir = stage_dir / rel_dir
-        target_stage_dir.mkdir(parents=True, exist_ok=True)
+        out_name = asset_name
+        stage_rel = rel_dir
         current_in = template_uasset
-        for idx, (tpl_row, tpl_entries) in enumerate(by_template.items()):
-            step_cfg = flavor_dir / f"add_{asset_name}_{idx}.json"
-            step_cfg.write_text(
+        standalone = table_path in standalone_tables
+        if standalone:
+            spec = standalone_tables[table_path]
+            out_name = spec["new_name"]
+            # Clone the vanilla child table: keeps its RowStruct, property
+            # schema and import table; then rename to our own asset path.
+            clone_dir = flavor_dir / f"child_clone_{out_name}"
+            clone_dir.mkdir(parents=True, exist_ok=True)
+            clone_cfg = flavor_dir / f"child_clone_{out_name}.json"
+            clone_cfg.write_text(
                 json.dumps(
-                    build_add_rows_config(tpl_entries, asset_name, tpl_row), indent=2
+                    {
+                        "assets": [
+                            {
+                                "new_name": out_name,
+                                "old_name": asset_name,
+                                "new_path": spec["new_path"],
+                                "rename_exports": True,
+                                "rename_imports": True,
+                            }
+                        ]
+                    },
+                    indent=2,
                 )
             )
+            out = run_uassettool(
+                uassettool_dll,
+                ["--clone-asset", str(clone_cfg), str(template_uasset), str(clone_dir)],
+            )
+            print(f"[{flavor}] Cloned child table {asset_name} -> {out_name}:\n{out.strip()}")
+            current_in = clone_dir / out_name / f"{out_name}.uasset"
+            if not current_in.exists():
+                raise FileNotFoundError(f"Cloned child table missing: {current_in}")
+            game_rel = spec["new_path"].lstrip("/")
+            if game_rel.startswith("Game/"):
+                game_rel = game_rel[len("Game/") :]
+            stage_rel = spec.get("pak_dir") or str(Path("MotorTown/Content") / Path(game_rel).parent)
+
+        target_stage_dir = stage_dir / stage_rel
+        target_stage_dir.mkdir(parents=True, exist_ok=True)
+        for idx, (tpl_row, tpl_entries) in enumerate(by_template.items()):
+            step_cfg = flavor_dir / f"add_{out_name}_{idx}.json"
+            row_cfg = build_add_rows_config(tpl_entries, out_name, tpl_row)
+            if standalone and idx == len(by_template) - 1:
+                # Drop every vanilla row from the cloned table; only our rows
+                # survive, with the vanilla RowStruct/properties intact.
+                row_cfg["keep_only_rows"] = [e["row_name"] for e in entries]
+            step_cfg.write_text(json.dumps(row_cfg, indent=2))
             step_out_dir = (
                 target_stage_dir
                 if idx == len(by_template) - 1
-                else flavor_dir / f"inter_{asset_name}_{idx}"
+                else flavor_dir / f"inter_{out_name}_{idx}"
             )
             step_out_dir.mkdir(parents=True, exist_ok=True)
             out = run_uassettool(
@@ -194,8 +249,59 @@ def build_flavor(
                     str(step_out_dir),
                 ],
             )
-            print(f"[{flavor}] Patched {asset_name} (template={tpl_row}):\n{out.strip()}")
-            current_in = step_out_dir / f"{asset_name}.uasset"
+            print(f"[{flavor}] Patched {out_name} (template={tpl_row}):\n{out.strip()}")
+            current_in = step_out_dir / f"{out_name}.uasset"
+
+    # Optional: patch parent CompositeDataTables to append our new child tables
+    # to ParentTables (create_cargopack.py step-2c pattern). When --dtf-pak is
+    # supplied, extract parent composites from DataTable Framework first so all
+    # third-party DTF child tables are preserved alongside ours.
+    if not skip_parent_composite:
+        dtf_extract_dir = None
+        if dtf_pak and mod_explore and parent_composites:
+            dtf_extract_dir = flavor_dir / "dtf_extract"
+            dtf_extract_dir.mkdir(parents=True, exist_ok=True)
+            subprocess.run(
+                [str(mod_explore), str(dtf_pak), "--extract-all", "."],
+                cwd=str(dtf_extract_dir),
+                check=True,
+                capture_output=True,
+                text=True,
+            )
+        for parent_path, parent_spec in parent_composites.items():
+            parent_name = Path(parent_path).name
+            parent_uasset = None
+            if dtf_extract_dir is not None:
+                cand = dtf_extract_dir / "mod_out" / f"{parent_path}.uasset"
+                if not cand.exists():
+                    cand = dtf_extract_dir / f"{parent_path}.uasset"
+                if cand.exists():
+                    parent_uasset = cand
+                    print(f"[{flavor}] Using DTF parent composite: {parent_uasset}")
+            if parent_uasset is None:
+                parent_uasset = extracted_out / f"{parent_name}.uasset"
+            if not parent_uasset.exists():
+                raise FileNotFoundError(f"Extracted parent composite missing: {parent_uasset}")
+            patches = [
+                {
+                    "path": "ParentTables",
+                    "op": "append_import_to_array",
+                    "class_package": "/Script/Engine",
+                    "class_name": "DataTable",
+                    "package_path": child["new_path"],
+                    "asset_name": child["new_name"],
+                }
+                for child in parent_spec["children"]
+            ]
+            parent_cfg = flavor_dir / f"parent_{parent_name}.json"
+            parent_cfg.write_text(json.dumps({"patches": patches}, indent=2))
+            parent_stage = stage_dir / Path(parent_path).parent
+            parent_stage.mkdir(parents=True, exist_ok=True)
+            out = run_uassettool(
+                uassettool_dll,
+                ["--patch-export-props", str(parent_cfg), str(parent_uasset), str(parent_stage)],
+            )
+            print(f"[{flavor}] Patched parent composite {parent_name}:\n{out.strip()}")
 
     # Clone and patch Blueprint actors
     for idx, actor in enumerate(cloned_actors):
@@ -401,7 +507,11 @@ def build_flavor(
                         {
                             "path": "OutputCargos",
                             "op": "set_fname_int_map",
-                            "value": {},
+                            "value": (
+                                {s["output_cargo"]: s.get("output_count", 1)}
+                                if s.get("output_cargo")
+                                else {}
+                            ),
                         },
                         {"path": "InputCargoTypes", "op": "clear_map"},
                         {"path": "OutputCargoTypes", "op": "clear_map"},
@@ -433,6 +543,22 @@ def build_flavor(
                     ]
                 }
             )
+
+        # An explicit `storage` list on the delivery point overrides the
+        # input-only storage derived from `sinks`, so a producing DP can also
+        # declare storage for its output cargo (e.g. Vulcan).
+        if dp.get("storage"):
+            storage_entries = [
+                {
+                    "patches": [
+                        {"path": "CargoKey", "op": "set_name", "value": e["cargo"]},
+                        {"path": "MaxStorage", "op": "set", "value": e.get("max_storage", 50)},
+                        {"path": "MaxStorageRandomRange.X", "op": "set", "value": 0},
+                        {"path": "MaxStorageRandomRange.Y", "op": "set", "value": 0},
+                    ]
+                }
+                for e in dp["storage"]
+            ]
 
         cdo_arrays_cfg = {
             "output_filename": dp["new_name"],
@@ -539,15 +665,22 @@ def main() -> None:
         default=None,
         help="Directory for built _P.pak files (defaults to <config_dir>/builds)",
     )
+    parser.add_argument(
+        "--dtf-pak",
+        default=None,
+        help="Optional DataTable Framework _P.pak to use as base for parent_composites",
+    )
     args = parser.parse_args()
 
     cfg_path = Path(args.config).resolve()
     cfg = json.loads(cfg_path.read_text())
     out_dir = Path(args.output_dir).resolve() if args.output_dir else cfg_path.parent / "builds"
     mesh_dir = Path(args.mesh_dir).resolve() if args.mesh_dir else None
+    dtf_pak = Path(args.dtf_pak).resolve() if args.dtf_pak else None
     rust_dir = Path(args.rust_bin_dir).resolve()
     mt_pak_extract = rust_dir / "mt-pak-extract"
     mod_pack = rust_dir / "mod_pack"
+    mod_explore = rust_dir / "mod_explore"
     uassettool_dll = Path(args.uassettool_dll).resolve()
 
     prefix = cfg.get("prefix", "zzz_")
@@ -573,6 +706,8 @@ def main() -> None:
                 uassettool_dll=uassettool_dll,
                 out_pak=out_pak,
                 work_root=work_root,
+                dtf_pak=dtf_pak,
+                mod_explore=mod_explore,
             )
 
 

@@ -3,6 +3,35 @@
   "version": "0.7.0",
   "game_version": "0.7.20",
   "prefix": "zzz_",
+  "skip_parent_composite": false,
+  "standalone_tables": {
+    "MotorTown/Content/DataAsset/Buildings/Buildings_Houses": {
+      "new_name": "Buildings_AMCIndustry",
+      "new_path": "/Game/DataAsset/Buildings/Buildings_AMCIndustry"
+    },
+    "MotorTown/Content/DataAsset/Items/Items_Buildings": {
+      "new_name": "Items_AMCIndustry",
+      "new_path": "/Game/DataAsset/Items/Items_AMCIndustry"
+    }
+  },
+  "parent_composites": {
+    "MotorTown/Content/DataAsset/Buildings/Buildings": {
+      "children": [
+        {
+          "new_name": "Buildings_AMCIndustry",
+          "new_path": "/Game/DataAsset/Buildings/Buildings_AMCIndustry"
+        }
+      ]
+    },
+    "MotorTown/Content/DataAsset/Items/Items": {
+      "children": [
+        {
+          "new_name": "Items_AMCIndustry",
+          "new_path": "/Game/DataAsset/Items/Items_AMCIndustry"
+        }
+      ]
+    }
+  },
   "delivery_points": [
     {
       "template_asset": "MotorTown/Content/Objects/Mission/Delivery/DeliveryPoint/Factory_Toy",
