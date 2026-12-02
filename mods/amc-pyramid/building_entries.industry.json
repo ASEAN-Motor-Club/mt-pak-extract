@@ -10727,36 +10727,5 @@
       "source_name": "SM_AMC_Pyramid_01_Construction",
       "pak_dir": "MotorTown/Content/AMC/Buildings"
     }
-  ],
-  "standalone_tables": {
-    "MotorTown/Content/DataAsset/Buildings/Buildings_Houses": {
-      "new_name": "Buildings_AMCPyramid",
-      "new_path": "/Game/DataAsset/Buildings/Buildings_AMCPyramid",
-      "pak_dir": "MotorTown/Content/DataAsset/Buildings"
-    },
-    "MotorTown/Content/DataAsset/Items/Items_Buildings": {
-      "new_name": "Items_AMCPyramid",
-      "new_path": "/Game/DataAsset/Items/Items_AMCPyramid",
-      "pak_dir": "MotorTown/Content/DataAsset/Items"
-    }
-  },
-  "skip_parent_composite": true,
-  "parent_composites": {
-    "MotorTown/Content/DataAsset/Buildings/Buildings": {
-      "children": [
-        {
-          "new_name": "Buildings_AMCPyramid",
-          "new_path": "/Game/DataAsset/Buildings/Buildings_AMCPyramid"
-        }
-      ]
-    },
-    "MotorTown/Content/DataAsset/Items/Items": {
-      "children": [
-        {
-          "new_name": "Items_AMCPyramid",
-          "new_path": "/Game/DataAsset/Items/Items_AMCPyramid"
-        }
-      ]
-    }
-  }
+  ]
 }
