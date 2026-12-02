@@ -55,7 +55,7 @@
       "blueprint_template": "out/BoxPalletA.uasset",
       "clone_old_name": "BoxPalletA",
       "allow_stacking": true,
-      "mesh_path": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_CardboardBox_Stack_01",
+      "mesh_path": "/Game/AMC/Cargo/SM_AMC_GlassPanePallet",
       "remove_merged_meshes": true
     },
     {
@@ -84,7 +84,7 @@
       "blueprint_template": "out/BoxPalletA.uasset",
       "clone_old_name": "BoxPalletA",
       "allow_stacking": true,
-      "mesh_path": "/Game/Env/Meshes/Refinery/SM_Refinery_OilBarrel_Pallet_02",
+      "mesh_path": "/Game/AMC/Cargo/SM_AMC_FishSaucePallet",
       "remove_merged_meshes": true
     }
   ],

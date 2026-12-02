@@ -1063,6 +1063,19 @@ class CargoModBuilder(ModBuilder):
                     name=dp_name,
                 )
 
+        # Custom cooked cargo meshes/materials in <config_dir>/meshes/ -> AMC/Cargo/
+        mesh_dir = os.path.join(os.path.dirname(os.path.abspath(self.config_path)), "meshes")
+        if os.path.isdir(mesh_dir):
+            staged_meshes = 0
+            for fname in sorted(os.listdir(mesh_dir)):
+                if fname.endswith(".uasset"):
+                    asset_path = os.path.join(mesh_dir, fname)
+                    asset_name = fname[:-7]
+                    self.stage_asset(asset_path, "AMC/Cargo", name=asset_name)
+                    staged_meshes += 1
+            if staged_meshes:
+                self.log(f"  Staged {staged_meshes} custom cooked mesh/material asset(s) to AMC/Cargo")
+
         # Items_Furnitures child table (vanilla 441 rows + our collectibles).
         # The master Items composite is NOT shipped — it already lists
         # Items_Furnitures in ParentTables, so the vanilla master resolves
