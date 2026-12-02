@@ -1,6 +1,6 @@
 {
   "mod_name": "AMC_Pyramid",
-  "version": "0.6.6",
+  "version": "0.6.7",
   "game_version": "0.7.20",
   "prefix": "zzz_",
   "delivery_points": [
@@ -6541,43 +6541,27 @@
       ]
     },
     {
-      "template_asset": "MotorTown/Content/Objects/Housing/Building/ParkingSpace_Small",
-      "old_name": "ParkingSpace_Small",
+      "old_name": "AMC_FactoryBase",
       "new_name": "AMC_Glassworks_01",
       "new_path": "/Game/Objects/Housing/Building/AMC_Glassworks_01",
       "pak_dir": "MotorTown/Content/Objects/Housing/Building",
-      "set_static_mesh": {
-        "export_name": "SM_Env_Ground_Manhole_01_GEN_VARIABLE",
-        "package": "/Game/AssetsvilleTown2/Meshes/Buildings/SM_WarehouseLarge_02",
-        "asset": "SM_WarehouseLarge_02"
-      },
       "exports": [
-        {
-          "export_name": "Default__AMC_Glassworks_01_C",
-          "patches": [
-            {
-              "path": "BuildingType",
-              "op": "set_enum",
-              "value": "EMTBuildingType::Building"
-            }
-          ]
-        },
         {
           "export_name": "AreaBoudingBox",
           "patches": [
             {
               "path": "BoxExtent",
               "op": "set_vector",
-              "x": 1200.0,
-              "y": 1200.0,
-              "z": 900.0
+              "x": 1800.0,
+              "y": 1800.0,
+              "z": 1200.0
             },
             {
               "path": "RelativeLocation",
               "op": "set_vector",
               "x": 0.0,
               "y": 0.0,
-              "z": 900.0
+              "z": 1200.0
             }
           ]
         },
@@ -6588,7 +6572,7 @@
               "path": "RelativeLocation",
               "op": "set_vector",
               "x": 0.0,
-              "y": -1550.0,
+              "y": -1800.0,
               "z": 50.0
             }
           ]
@@ -6599,8 +6583,8 @@
             {
               "path": "RelativeLocation",
               "op": "set_vector",
-              "x": 1500.0,
-              "y": 0.0,
+              "x": 850.0,
+              "y": -1550.0,
               "z": 50.0
             }
           ]
@@ -6612,7 +6596,7 @@
               "path": "RelativeLocation",
               "op": "set_vector",
               "x": 0.0,
-              "y": -1550.0,
+              "y": -1800.0,
               "z": 50.0
             },
             {
@@ -6625,94 +6609,480 @@
           ]
         },
         {
-          "export_name": "SM_Env_Ground_Manhole_01_GEN_VARIABLE",
+          "export_name": "Default__AMC_Glassworks_01_C",
           "patches": [
             {
-              "path": "RelativeLocation",
-              "op": "set_vector",
-              "x": 0,
-              "y": 0,
-              "z": 0
-            },
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 1.0,
-              "y": 1.0,
-              "z": 1.0
+              "path": "BuildingType",
+              "op": "set_enum",
+              "value": "EMTBuildingType::Building"
             }
           ]
         },
         {
-          "export_name": "Line_White1_GEN_VARIABLE",
+          "export_name": "MTInteractable_GEN_VARIABLE",
           "patches": [
             {
               "path": "RelativeLocation",
               "op": "set_vector",
-              "x": 0,
-              "y": 0,
-              "z": -500
-            },
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
+              "x": 850.0,
+              "y": -1550.0,
+              "z": 50.0
             }
           ]
         },
         {
-          "export_name": "Line_White2_GEN_VARIABLE",
+          "export_name": "Prop_00_GEN_VARIABLE",
           "patches": [
             {
               "path": "RelativeLocation",
               "op": "set_vector",
-              "x": 0,
-              "y": 0,
-              "z": -500
-            },
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
+              "x": -350.0,
+              "y": 250.0,
+              "z": 0.0
             }
           ]
         },
         {
-          "export_name": "Stop_GEN_VARIABLE",
+          "export_name": "Prop_01_GEN_VARIABLE",
           "patches": [
             {
               "path": "RelativeLocation",
               "op": "set_vector",
-              "x": 0,
-              "y": 0,
-              "z": -500
+              "x": 950.0,
+              "y": 200.0,
+              "z": 0.0
+            }
+          ]
+        },
+        {
+          "export_name": "Prop_02_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": -1200.0,
+              "y": 1000.0,
+              "z": 0.0
+            }
+          ]
+        },
+        {
+          "export_name": "Prop_03_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": -650.0,
+              "y": -1150.0,
+              "z": 0.0
+            }
+          ]
+        },
+        {
+          "export_name": "Prop_04_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 0.0,
+              "y": 1400.0,
+              "z": 0.0
             },
             {
-              "path": "RelativeScale3D",
+              "path": "RelativeRotation",
+              "op": "set_rotator",
+              "pitch": 0.0,
+              "yaw": 90.0,
+              "roll": 0.0
+            }
+          ]
+        },
+        {
+          "export_name": "Prop_05_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
               "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
+              "x": 1050.0,
+              "y": 1250.0,
+              "z": 0.0
+            }
+          ]
+        },
+        {
+          "export_name": "Prop_06_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 1470.0,
+              "y": -500.0,
+              "z": 0.0
+            }
+          ]
+        },
+        {
+          "export_name": "Prop_07_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 750.0,
+              "y": -600.0,
+              "z": 0.0
+            }
+          ]
+        },
+        {
+          "export_name": "Prop_08_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 1450.0,
+              "y": -1200.0,
+              "z": 0.0
+            }
+          ]
+        },
+        {
+          "export_name": "Prop_09_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 400.0,
+              "y": 900.0,
+              "z": 0.0
+            }
+          ]
+        },
+        {
+          "export_name": "Prop_10_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": -1450.0,
+              "y": 350.0,
+              "z": 0.0
+            }
+          ]
+        },
+        {
+          "export_name": "Prop_11_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": -1450.0,
+              "y": -100.0,
+              "z": 0.0
+            }
+          ]
+        },
+        {
+          "export_name": "Prop_12_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": -1450.0,
+              "y": -350.0,
+              "z": 0.0
+            }
+          ]
+        },
+        {
+          "export_name": "Prop_13_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": -1450.0,
+              "y": -600.0,
+              "z": 0.0
+            }
+          ]
+        },
+        {
+          "export_name": "Prop_14_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 1550.0,
+              "y": 800.0,
+              "z": 0.0
+            }
+          ]
+        },
+        {
+          "export_name": "Prop_15_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 500.0,
+              "y": -1100.0,
+              "z": 0.0
+            }
+          ]
+        },
+        {
+          "export_name": "Prop_16_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 800.0,
+              "y": -1100.0,
+              "z": 0.0
+            }
+          ]
+        },
+        {
+          "export_name": "Prop_17_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 1100.0,
+              "y": -1100.0,
+              "z": 0.0
+            }
+          ]
+        },
+        {
+          "export_name": "Prop_18_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 500.0,
+              "y": -1350.0,
+              "z": 0.0
+            }
+          ]
+        },
+        {
+          "export_name": "Prop_19_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 800.0,
+              "y": -1350.0,
+              "z": 0.0
+            }
+          ]
+        },
+        {
+          "export_name": "Prop_20_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 1100.0,
+              "y": -1350.0,
+              "z": 0.0
+            }
+          ]
+        },
+        {
+          "export_name": "Prop_21_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 0.0,
+              "y": 900.0,
+              "z": 0.0
+            }
+          ]
+        },
+        {
+          "export_name": "Prop_22_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": -800.0,
+              "y": 800.0,
+              "z": 0.0
+            }
+          ]
+        },
+        {
+          "export_name": "Prop_23_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": -1650.0,
+              "y": 1550.0,
+              "z": 0.0
+            }
+          ]
+        },
+        {
+          "export_name": "Prop_24_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 1650.0,
+              "y": 1550.0,
+              "z": 0.0
+            }
+          ]
+        },
+        {
+          "export_name": "Prop_25_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": -1650.0,
+              "y": -1650.0,
+              "z": 0.0
+            }
+          ]
+        },
+        {
+          "export_name": "Prop_26_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 1650.0,
+              "y": -1650.0,
+              "z": 0.0
+            }
+          ]
+        },
+        {
+          "export_name": "Prop_27_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": -1200.0,
+              "y": -1500.0,
+              "z": 0.0
+            }
+          ]
+        },
+        {
+          "export_name": "Prop_28_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": -950.0,
+              "y": -1500.0,
+              "z": 0.0
+            }
+          ]
+        },
+        {
+          "export_name": "Prop_29_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": -700.0,
+              "y": -1550.0,
+              "z": 0.0
+            }
+          ]
+        },
+        {
+          "export_name": "Prop_30_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 350.0,
+              "y": -1500.0,
+              "z": 0.0
+            }
+          ]
+        },
+        {
+          "export_name": "Prop_31_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 1250.0,
+              "y": -1550.0,
+              "z": 0.0
+            }
+          ]
+        },
+        {
+          "export_name": "Prop_32_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 900.0,
+              "y": 700.0,
+              "z": 0.0
+            }
+          ]
+        },
+        {
+          "export_name": "Prop_33_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 1000.0,
+              "y": 700.0,
+              "z": 0.0
+            }
+          ]
+        },
+        {
+          "export_name": "Prop_34_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": -100.0,
+              "y": 700.0,
+              "z": 0.0
+            }
+          ]
+        },
+        {
+          "export_name": "Prop_35_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 600.0,
+              "y": 700.0,
+              "z": 0.0
             }
           ]
         }
       ],
       "set_child_actor_class": {
-        "package": "/Game/Objects/Mission/Delivery/DeliveryPoint/AMC_Glassworks_DP",
-        "asset": "AMC_Glassworks_DP_C"
+        "export_name": "ChildActor_GEN_VARIABLE",
+        "package": "/Game/Objects/Mission/Delivery/AMC_Glassworks_DP",
+        "asset": "AMC_Glassworks_DP"
       },
       "layout": {
         "units": "cm",
-        "notes": "declarative placement; regenerate exports with scripts/amc_layout.py apply",
+        "notes": "compact 36x36m Glassworks on AMC_FactoryBase (36 measured props; furnace/annealing hall + chimney, sand/quicklime silos, fuel tanks, overhead pipe bridge, unloading bay with 3.95m ramp-to-DP clearance, MTInteractable aligned with InteractionLocator)",
         "door": {
           "export": "ChildActor_GEN_VARIABLE",
           "offset": [
             0,
-            -1550,
+            -1800,
             50
           ],
           "scale": [
@@ -6724,46 +7094,296 @@
         "area": {
           "export": "AreaBoudingBox",
           "extent": [
-            1200,
-            1200,
-            900
+            1800,
+            1800,
+            1200
           ],
           "center": [
             0,
             0,
-            900
+            1200
           ]
         },
         "delivery_locator": {
           "export": "DeliveryLocator",
           "offset": [
             0,
-            -1550,
+            -1800,
             50
           ]
         },
         "interaction_locator": {
           "export": "InteractionLocator",
           "offset": [
-            1500,
-            0,
+            850,
+            -1550,
             50
           ]
         }
-      }
+      },
+      "set_static_meshes": [
+        {
+          "export_name": "Prop_00_GEN_VARIABLE",
+          "package": "/Game/PolygonFarm/Meshes/Buildings/SM_Bld_Barn_02",
+          "asset": "SM_Bld_Barn_02"
+        },
+        {
+          "export_name": "Prop_01_GEN_VARIABLE",
+          "package": "/Game/AssetsvilleTown2/Meshes/Buildings/SM_Shed_01",
+          "asset": "SM_Shed_01"
+        },
+        {
+          "export_name": "Prop_02_GEN_VARIABLE",
+          "package": "/Game/AssetsvilleTown2/Meshes/Buildings/SM_FactoryChimney",
+          "asset": "SM_FactoryChimney"
+        },
+        {
+          "export_name": "Prop_03_GEN_VARIABLE",
+          "package": "/Game/Env/Meshes/Warehouse/SM_UnloadingBay_01",
+          "asset": "SM_UnloadingBay_01"
+        },
+        {
+          "export_name": "Prop_04_GEN_VARIABLE",
+          "package": "/Game/Env/Meshes/Refinery/SM_Refinery_PipeBridge_01",
+          "asset": "SM_Refinery_PipeBridge_01"
+        },
+        {
+          "export_name": "Prop_05_GEN_VARIABLE",
+          "package": "/Game/AssetsvilleTown2/Meshes/Buildings/SM_FactoryWaterTower",
+          "asset": "SM_FactoryWaterTower"
+        },
+        {
+          "export_name": "Prop_06_GEN_VARIABLE",
+          "package": "/Game/Env/Meshes/Cement/SM_Silo_01",
+          "asset": "SM_Silo_01"
+        },
+        {
+          "export_name": "Prop_07_GEN_VARIABLE",
+          "package": "/Game/Env/Meshes/Cement/SM_Silo_03",
+          "asset": "SM_Silo_03"
+        },
+        {
+          "export_name": "Prop_08_GEN_VARIABLE",
+          "package": "/Game/Models/PolygonStreetRacer/Meshes/Environment/SM_Env_Silo_Grain_01",
+          "asset": "SM_Env_Silo_Grain_01"
+        },
+        {
+          "export_name": "Prop_09_GEN_VARIABLE",
+          "package": "/Game/Env/Meshes/Cement/SM_Silo_Arm_01",
+          "asset": "SM_Silo_Arm_01"
+        },
+        {
+          "export_name": "Prop_10_GEN_VARIABLE",
+          "package": "/Game/AssetsvilleTown2/Meshes/StreetProps/SM_Water_Tank_01",
+          "asset": "SM_Water_Tank_01"
+        },
+        {
+          "export_name": "Prop_11_GEN_VARIABLE",
+          "package": "/Game/Env/Meshes/Refinery/SM_Refinery_OilBarrel_Stack_02",
+          "asset": "SM_Refinery_OilBarrel_Stack_02"
+        },
+        {
+          "export_name": "Prop_12_GEN_VARIABLE",
+          "package": "/Game/Env/Meshes/Refinery/SM_Refinery_OilBarrel_Stack_02",
+          "asset": "SM_Refinery_OilBarrel_Stack_02"
+        },
+        {
+          "export_name": "Prop_13_GEN_VARIABLE",
+          "package": "/Game/Env/Meshes/Refinery/SM_Refinery_OilBarrel_Stack_02",
+          "asset": "SM_Refinery_OilBarrel_Stack_02"
+        },
+        {
+          "export_name": "Prop_14_GEN_VARIABLE",
+          "package": "/Game/AssetsvilleTown2/Meshes/StreetProps/SM_CargoContainerShort",
+          "asset": "SM_CargoContainerShort"
+        },
+        {
+          "export_name": "Prop_15_GEN_VARIABLE",
+          "package": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_PalletStack_01",
+          "asset": "SM_Prop_PalletStack_01"
+        },
+        {
+          "export_name": "Prop_16_GEN_VARIABLE",
+          "package": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_PalletStack_01",
+          "asset": "SM_Prop_PalletStack_01"
+        },
+        {
+          "export_name": "Prop_17_GEN_VARIABLE",
+          "package": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_PalletStack_01",
+          "asset": "SM_Prop_PalletStack_01"
+        },
+        {
+          "export_name": "Prop_18_GEN_VARIABLE",
+          "package": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_PalletStack_02",
+          "asset": "SM_Prop_PalletStack_02"
+        },
+        {
+          "export_name": "Prop_19_GEN_VARIABLE",
+          "package": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_PalletStack_02",
+          "asset": "SM_Prop_PalletStack_02"
+        },
+        {
+          "export_name": "Prop_20_GEN_VARIABLE",
+          "package": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_PalletStack_02",
+          "asset": "SM_Prop_PalletStack_02"
+        },
+        {
+          "export_name": "Prop_21_GEN_VARIABLE",
+          "package": "/Game/Env/Meshes/Prop/Decoration/SM_WoodPallet_01",
+          "asset": "SM_WoodPallet_01"
+        },
+        {
+          "export_name": "Prop_22_GEN_VARIABLE",
+          "package": "/Game/Env/Meshes/Refinery/SM_Refinery_PipeGround_01",
+          "asset": "SM_Refinery_PipeGround_01"
+        },
+        {
+          "export_name": "Prop_23_GEN_VARIABLE",
+          "package": "/Game/Models/PolygonApocalypse/Meshes/Props/SM_Prop_Wall_Brick_Pillar_01",
+          "asset": "SM_Prop_Wall_Brick_Pillar_01"
+        },
+        {
+          "export_name": "Prop_24_GEN_VARIABLE",
+          "package": "/Game/Models/PolygonApocalypse/Meshes/Props/SM_Prop_Wall_Brick_Pillar_01",
+          "asset": "SM_Prop_Wall_Brick_Pillar_01"
+        },
+        {
+          "export_name": "Prop_25_GEN_VARIABLE",
+          "package": "/Game/Models/PolygonApocalypse/Meshes/Props/SM_Prop_Wall_Brick_Pillar_01",
+          "asset": "SM_Prop_Wall_Brick_Pillar_01"
+        },
+        {
+          "export_name": "Prop_26_GEN_VARIABLE",
+          "package": "/Game/Models/PolygonApocalypse/Meshes/Props/SM_Prop_Wall_Brick_Pillar_01",
+          "asset": "SM_Prop_Wall_Brick_Pillar_01"
+        },
+        {
+          "export_name": "Prop_27_GEN_VARIABLE",
+          "package": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_Brick_Stack_01",
+          "asset": "SM_Prop_Brick_Stack_01"
+        },
+        {
+          "export_name": "Prop_28_GEN_VARIABLE",
+          "package": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_Brick_Stack_02",
+          "asset": "SM_Prop_Brick_Stack_02"
+        },
+        {
+          "export_name": "Prop_29_GEN_VARIABLE",
+          "package": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_Brick_Stack_03",
+          "asset": "SM_Prop_Brick_Stack_03"
+        },
+        {
+          "export_name": "Prop_30_GEN_VARIABLE",
+          "package": "/Game/AssetsvilleTown/Meshes/StreetProps/SM_crate_bottles",
+          "asset": "SM_crate_bottles"
+        },
+        {
+          "export_name": "Prop_31_GEN_VARIABLE",
+          "package": "/Game/AssetsvilleTown/Meshes/StreetProps/SM_crate_bottles",
+          "asset": "SM_crate_bottles"
+        },
+        {
+          "export_name": "Prop_32_GEN_VARIABLE",
+          "package": "/Game/AssetsvilleTown2/Meshes/StreetProps/SM_barrel_2",
+          "asset": "SM_barrel_2"
+        },
+        {
+          "export_name": "Prop_33_GEN_VARIABLE",
+          "package": "/Game/AssetsvilleTown2/Meshes/StreetProps/SM_barrel_3",
+          "asset": "SM_barrel_3"
+        },
+        {
+          "export_name": "Prop_34_GEN_VARIABLE",
+          "package": "/Game/AssetsvilleTown2/Meshes/StreetProps/SM_keg",
+          "asset": "SM_keg"
+        },
+        {
+          "export_name": "Prop_35_GEN_VARIABLE",
+          "package": "/Game/Models/PolygonWestern/Meshes/Props/SM_Prop_Sack_01",
+          "asset": "SM_Prop_Sack_01"
+        }
+      ],
+      "template_file": "mods/amc-pyramid/templates/AMC_FactoryBase.uasset",
+      "clear_static_meshes": [
+        "Prop_36_GEN_VARIABLE",
+        "Prop_37_GEN_VARIABLE",
+        "Prop_38_GEN_VARIABLE",
+        "Prop_39_GEN_VARIABLE",
+        "Prop_40_GEN_VARIABLE",
+        "Prop_41_GEN_VARIABLE",
+        "Prop_42_GEN_VARIABLE",
+        "Prop_43_GEN_VARIABLE",
+        "Prop_44_GEN_VARIABLE",
+        "Prop_45_GEN_VARIABLE",
+        "Prop_46_GEN_VARIABLE",
+        "Prop_47_GEN_VARIABLE",
+        "Prop_48_GEN_VARIABLE",
+        "Prop_49_GEN_VARIABLE",
+        "Prop_50_GEN_VARIABLE",
+        "Prop_51_GEN_VARIABLE",
+        "Prop_52_GEN_VARIABLE",
+        "Prop_53_GEN_VARIABLE",
+        "Prop_54_GEN_VARIABLE",
+        "Prop_55_GEN_VARIABLE",
+        "Prop_56_GEN_VARIABLE",
+        "Prop_57_GEN_VARIABLE",
+        "Prop_58_GEN_VARIABLE",
+        "Prop_59_GEN_VARIABLE",
+        "Prop_60_GEN_VARIABLE",
+        "Prop_61_GEN_VARIABLE",
+        "Prop_62_GEN_VARIABLE",
+        "Prop_63_GEN_VARIABLE"
+      ]
     },
     {
-      "template_asset": "MotorTown/Content/Objects/Housing/Building/ParkingSpace_Small",
-      "old_name": "ParkingSpace_Small",
+      "old_name": "AMC_FactoryBase",
       "new_name": "AMC_Exchange_01",
       "new_path": "/Game/Objects/Housing/Building/AMC_Exchange_01",
       "pak_dir": "MotorTown/Content/Objects/Housing/Building",
-      "set_static_mesh": {
-        "export_name": "SM_Env_Ground_Manhole_01_GEN_VARIABLE",
-        "package": "/Game/AssetsvilleTown2/Meshes/Buildings/SM_ShopLarge_02",
-        "asset": "SM_ShopLarge_02"
-      },
       "exports": [
+        {
+          "export_name": "AreaBoudingBox",
+          "patches": [
+            {
+              "path": "BoxExtent",
+              "op": "set_vector",
+              "x": 1800.0,
+              "y": 1800.0,
+              "z": 1200.0
+            },
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 0.0,
+              "y": 0.0,
+              "z": 1200.0
+            }
+          ]
+        },
+        {
+          "export_name": "DeliveryLocator",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 0.0,
+              "y": -1800.0,
+              "z": 50.0
+            }
+          ]
+        },
+        {
+          "export_name": "InteractionLocator",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 850.0,
+              "y": -1550.0,
+              "z": 50.0
+            }
+          ]
+        },
         {
           "export_name": "Default__AMC_Exchange_01_C",
           "patches": [
@@ -6775,13 +7395,740 @@
           ]
         },
         {
+          "export_name": "MTInteractable_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 850.0,
+              "y": -1550.0,
+              "z": 50.0
+            }
+          ]
+        },
+        {
+          "export_name": "Prop_00_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 0.0,
+              "y": 500.0,
+              "z": 0.0
+            }
+          ]
+        },
+        {
+          "export_name": "Prop_01_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 1320.0,
+              "y": 620.0,
+              "z": 0.0
+            },
+            {
+              "path": "RelativeRotation",
+              "op": "set_rotator",
+              "pitch": 0.0,
+              "yaw": 90.0,
+              "roll": 0.0
+            }
+          ]
+        },
+        {
+          "export_name": "Prop_02_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": -1320.0,
+              "y": 900.0,
+              "z": 0.0
+            }
+          ]
+        },
+        {
+          "export_name": "Prop_03_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 0.0,
+              "y": -1195.0,
+              "z": 100.0
+            }
+          ]
+        },
+        {
+          "export_name": "Prop_04_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 1400.0,
+              "y": -450.0,
+              "z": 0.0
+            }
+          ]
+        },
+        {
+          "export_name": "Prop_05_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 1400.0,
+              "y": -1150.0,
+              "z": 0.0
+            }
+          ]
+        },
+        {
+          "export_name": "Prop_06_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": -1400.0,
+              "y": -450.0,
+              "z": 0.0
+            }
+          ]
+        },
+        {
+          "export_name": "Prop_07_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": -1400.0,
+              "y": -1150.0,
+              "z": 0.0
+            }
+          ]
+        },
+        {
+          "export_name": "Prop_08_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 1050.0,
+              "y": -300.0,
+              "z": 0.0
+            }
+          ]
+        },
+        {
+          "export_name": "Prop_09_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 1050.0,
+              "y": -580.0,
+              "z": 0.0
+            }
+          ]
+        },
+        {
+          "export_name": "Prop_10_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": -1050.0,
+              "y": -300.0,
+              "z": 0.0
+            }
+          ]
+        },
+        {
+          "export_name": "Prop_11_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": -1050.0,
+              "y": -580.0,
+              "z": 0.0
+            }
+          ]
+        },
+        {
+          "export_name": "Prop_12_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 500.0,
+              "y": -600.0,
+              "z": 0.0
+            }
+          ]
+        },
+        {
+          "export_name": "Prop_13_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": -560.0,
+              "y": -600.0,
+              "z": 0.0
+            }
+          ]
+        },
+        {
+          "export_name": "Prop_14_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 250.0,
+              "y": -780.0,
+              "z": 0.0
+            }
+          ]
+        },
+        {
+          "export_name": "Prop_15_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 350.0,
+              "y": -780.0,
+              "z": 0.0
+            }
+          ]
+        },
+        {
+          "export_name": "Prop_16_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": -250.0,
+              "y": -780.0,
+              "z": 0.0
+            }
+          ]
+        },
+        {
+          "export_name": "Prop_17_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": -350.0,
+              "y": -780.0,
+              "z": 0.0
+            }
+          ]
+        },
+        {
+          "export_name": "Prop_18_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 750.0,
+              "y": -760.0,
+              "z": 0.0
+            }
+          ]
+        },
+        {
+          "export_name": "Prop_19_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": -750.0,
+              "y": -760.0,
+              "z": 0.0
+            }
+          ]
+        },
+        {
+          "export_name": "Prop_20_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 150.0,
+              "y": -880.0,
+              "z": 0.0
+            }
+          ]
+        },
+        {
+          "export_name": "Prop_21_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 50.0,
+              "y": -880.0,
+              "z": 0.0
+            }
+          ]
+        },
+        {
+          "export_name": "Prop_22_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": -150.0,
+              "y": -880.0,
+              "z": 0.0
+            }
+          ]
+        },
+        {
+          "export_name": "Prop_23_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": -50.0,
+              "y": -880.0,
+              "z": 0.0
+            }
+          ]
+        },
+        {
+          "export_name": "Prop_24_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 950.0,
+              "y": 80.0,
+              "z": 4.0
+            }
+          ]
+        },
+        {
+          "export_name": "Prop_25_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 1100.0,
+              "y": 80.0,
+              "z": 4.0
+            }
+          ]
+        },
+        {
+          "export_name": "Prop_26_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": -950.0,
+              "y": 80.0,
+              "z": 4.0
+            }
+          ]
+        },
+        {
+          "export_name": "Prop_27_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": -1100.0,
+              "y": 80.0,
+              "z": 4.0
+            }
+          ]
+        },
+        {
+          "export_name": "Prop_28_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 300.0,
+              "y": -680.0,
+              "z": 1.0
+            }
+          ]
+        },
+        {
+          "export_name": "Prop_29_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": -300.0,
+              "y": -680.0,
+              "z": 1.0
+            }
+          ]
+        },
+        {
+          "export_name": "Prop_30_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 0.0,
+              "y": -500.0,
+              "z": 1.0
+            }
+          ]
+        },
+        {
+          "export_name": "Prop_31_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 0.0,
+              "y": -260.0,
+              "z": 1.0
+            }
+          ]
+        },
+        {
+          "export_name": "Prop_32_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 620.0,
+              "y": -300.0,
+              "z": 1.0
+            }
+          ]
+        },
+        {
+          "export_name": "Prop_33_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 1100.0,
+              "y": -1600.0,
+              "z": 0.0
+            }
+          ]
+        },
+        {
+          "export_name": "Prop_34_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 1300.0,
+              "y": -1600.0,
+              "z": 0.0
+            }
+          ]
+        },
+        {
+          "export_name": "Prop_35_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": -1100.0,
+              "y": -1600.0,
+              "z": 0.0
+            }
+          ]
+        },
+        {
+          "export_name": "Prop_36_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": -1300.0,
+              "y": -1600.0,
+              "z": 0.0
+            }
+          ]
+        }
+      ],
+      "template_file": "mods/amc-pyramid/templates/AMC_FactoryBase.uasset",
+      "layout": {
+        "units": "cm",
+        "notes": "compact 36x36m Commodity Exchange on AMC_FactoryBase (37 measured props; 3.50m ramp-to-DP clearance; MTInteractable aligned with InteractionLocator). No door/DP: Exchange intentionally has no delivery point.",
+        "area": {
+          "export": "AreaBoudingBox",
+          "extent": [
+            1800,
+            1800,
+            1200
+          ],
+          "center": [
+            0,
+            0,
+            1200
+          ]
+        },
+        "delivery_locator": {
+          "export": "DeliveryLocator",
+          "offset": [
+            0,
+            -1800,
+            50
+          ]
+        },
+        "interaction_locator": {
+          "export": "InteractionLocator",
+          "offset": [
+            850,
+            -1550,
+            50
+          ]
+        }
+      },
+      "set_static_meshes": [
+        {
+          "export_name": "Prop_00_GEN_VARIABLE",
+          "package": "/Game/AssetsvilleTown2/Meshes/Buildings/SM_ShopBig_01",
+          "asset": "SM_ShopBig_01"
+        },
+        {
+          "export_name": "Prop_01_GEN_VARIABLE",
+          "package": "/Game/AssetsvilleTown2/Meshes/Buildings/SM_Shed_01",
+          "asset": "SM_Shed_01"
+        },
+        {
+          "export_name": "Prop_02_GEN_VARIABLE",
+          "package": "/Game/PolygonFarm/Meshes/Buildings/SM_Bld_Shelter_01",
+          "asset": "SM_Bld_Shelter_01"
+        },
+        {
+          "export_name": "Prop_03_GEN_VARIABLE",
+          "package": "/Game/Env/Meshes/Warehouse/SM_UnloadingBay_01",
+          "asset": "SM_UnloadingBay_01"
+        },
+        {
+          "export_name": "Prop_04_GEN_VARIABLE",
+          "package": "/Game/AssetsvilleTown2/Meshes/StreetProps/SM_CargoContainerShort",
+          "asset": "SM_CargoContainerShort"
+        },
+        {
+          "export_name": "Prop_05_GEN_VARIABLE",
+          "package": "/Game/AssetsvilleTown2/Meshes/StreetProps/SM_CargoContainerShort",
+          "asset": "SM_CargoContainerShort"
+        },
+        {
+          "export_name": "Prop_06_GEN_VARIABLE",
+          "package": "/Game/AssetsvilleTown2/Meshes/StreetProps/SM_CargoContainerShort",
+          "asset": "SM_CargoContainerShort"
+        },
+        {
+          "export_name": "Prop_07_GEN_VARIABLE",
+          "package": "/Game/AssetsvilleTown2/Meshes/StreetProps/SM_CargoContainerShort",
+          "asset": "SM_CargoContainerShort"
+        },
+        {
+          "export_name": "Prop_08_GEN_VARIABLE",
+          "package": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_PalletStack_01",
+          "asset": "SM_Prop_PalletStack_01"
+        },
+        {
+          "export_name": "Prop_09_GEN_VARIABLE",
+          "package": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_PalletStack_02",
+          "asset": "SM_Prop_PalletStack_02"
+        },
+        {
+          "export_name": "Prop_10_GEN_VARIABLE",
+          "package": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_PalletStack_01",
+          "asset": "SM_Prop_PalletStack_01"
+        },
+        {
+          "export_name": "Prop_11_GEN_VARIABLE",
+          "package": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_PalletStack_02",
+          "asset": "SM_Prop_PalletStack_02"
+        },
+        {
+          "export_name": "Prop_12_GEN_VARIABLE",
+          "package": "/Game/Env/Meshes/Prop/Decoration/SM_WoodPallet_01",
+          "asset": "SM_WoodPallet_01"
+        },
+        {
+          "export_name": "Prop_13_GEN_VARIABLE",
+          "package": "/Game/Env/Meshes/Prop/Decoration/SM_WoodPallet_01",
+          "asset": "SM_WoodPallet_01"
+        },
+        {
+          "export_name": "Prop_14_GEN_VARIABLE",
+          "package": "/Game/AssetsvilleTown2/Meshes/StreetProps/SM_barrel_2",
+          "asset": "SM_barrel_2"
+        },
+        {
+          "export_name": "Prop_15_GEN_VARIABLE",
+          "package": "/Game/AssetsvilleTown2/Meshes/StreetProps/SM_barrel_2",
+          "asset": "SM_barrel_2"
+        },
+        {
+          "export_name": "Prop_16_GEN_VARIABLE",
+          "package": "/Game/AssetsvilleTown2/Meshes/StreetProps/SM_barrel_3",
+          "asset": "SM_barrel_3"
+        },
+        {
+          "export_name": "Prop_17_GEN_VARIABLE",
+          "package": "/Game/AssetsvilleTown2/Meshes/StreetProps/SM_barrel_3",
+          "asset": "SM_barrel_3"
+        },
+        {
+          "export_name": "Prop_18_GEN_VARIABLE",
+          "package": "/Game/AssetsvilleTown2/Meshes/StreetProps/SM_barrel_2",
+          "asset": "SM_barrel_2"
+        },
+        {
+          "export_name": "Prop_19_GEN_VARIABLE",
+          "package": "/Game/AssetsvilleTown2/Meshes/StreetProps/SM_barrel_3",
+          "asset": "SM_barrel_3"
+        },
+        {
+          "export_name": "Prop_20_GEN_VARIABLE",
+          "package": "/Game/AssetsvilleTown/Meshes/StreetProps/SM_crate_bottles",
+          "asset": "SM_crate_bottles"
+        },
+        {
+          "export_name": "Prop_21_GEN_VARIABLE",
+          "package": "/Game/AssetsvilleTown/Meshes/StreetProps/SM_crate_bottles",
+          "asset": "SM_crate_bottles"
+        },
+        {
+          "export_name": "Prop_22_GEN_VARIABLE",
+          "package": "/Game/AssetsvilleTown/Meshes/StreetProps/SM_crate_bottles",
+          "asset": "SM_crate_bottles"
+        },
+        {
+          "export_name": "Prop_23_GEN_VARIABLE",
+          "package": "/Game/AssetsvilleTown/Meshes/StreetProps/SM_crate_bottles",
+          "asset": "SM_crate_bottles"
+        },
+        {
+          "export_name": "Prop_24_GEN_VARIABLE",
+          "package": "/Game/PolygonFarm/Meshes/Plants/SM_Prop_Sack_Rice_01",
+          "asset": "SM_Prop_Sack_Rice_01"
+        },
+        {
+          "export_name": "Prop_25_GEN_VARIABLE",
+          "package": "/Game/PolygonFarm/Meshes/Plants/SM_Prop_Sack_Rice_01",
+          "asset": "SM_Prop_Sack_Rice_01"
+        },
+        {
+          "export_name": "Prop_26_GEN_VARIABLE",
+          "package": "/Game/PolygonFarm/Meshes/Plants/SM_Prop_Sack_Rice_01",
+          "asset": "SM_Prop_Sack_Rice_01"
+        },
+        {
+          "export_name": "Prop_27_GEN_VARIABLE",
+          "package": "/Game/PolygonFarm/Meshes/Plants/SM_Prop_Sack_Rice_01",
+          "asset": "SM_Prop_Sack_Rice_01"
+        },
+        {
+          "export_name": "Prop_28_GEN_VARIABLE",
+          "package": "/Game/Models/PolygonWestern/Meshes/Props/SM_Prop_Sack_01",
+          "asset": "SM_Prop_Sack_01"
+        },
+        {
+          "export_name": "Prop_29_GEN_VARIABLE",
+          "package": "/Game/Models/PolygonWestern/Meshes/Props/SM_Prop_Sack_01",
+          "asset": "SM_Prop_Sack_01"
+        },
+        {
+          "export_name": "Prop_30_GEN_VARIABLE",
+          "package": "/Game/AssetsvilleTown2/Meshes/Props/SM_PicnicTable",
+          "asset": "SM_PicnicTable"
+        },
+        {
+          "export_name": "Prop_31_GEN_VARIABLE",
+          "package": "/Game/AssetsvilleTown2/Meshes/Props/SM_PicnicTable",
+          "asset": "SM_PicnicTable"
+        },
+        {
+          "export_name": "Prop_32_GEN_VARIABLE",
+          "package": "/Game/AssetsvilleTown2/Meshes/Props/SM_PicnicTable",
+          "asset": "SM_PicnicTable"
+        },
+        {
+          "export_name": "Prop_33_GEN_VARIABLE",
+          "package": "/Game/Env/Meshes/FishingVil/SM_Bollard_01",
+          "asset": "SM_Bollard_01"
+        },
+        {
+          "export_name": "Prop_34_GEN_VARIABLE",
+          "package": "/Game/Env/Meshes/FishingVil/SM_Bollard_02",
+          "asset": "SM_Bollard_02"
+        },
+        {
+          "export_name": "Prop_35_GEN_VARIABLE",
+          "package": "/Game/Env/Meshes/FishingVil/SM_Bollard_01",
+          "asset": "SM_Bollard_01"
+        },
+        {
+          "export_name": "Prop_36_GEN_VARIABLE",
+          "package": "/Game/Env/Meshes/FishingVil/SM_Bollard_02",
+          "asset": "SM_Bollard_02"
+        }
+      ],
+      "clear_static_meshes": [
+        "Prop_37_GEN_VARIABLE",
+        "Prop_38_GEN_VARIABLE",
+        "Prop_39_GEN_VARIABLE",
+        "Prop_40_GEN_VARIABLE",
+        "Prop_41_GEN_VARIABLE",
+        "Prop_42_GEN_VARIABLE",
+        "Prop_43_GEN_VARIABLE",
+        "Prop_44_GEN_VARIABLE",
+        "Prop_45_GEN_VARIABLE",
+        "Prop_46_GEN_VARIABLE",
+        "Prop_47_GEN_VARIABLE",
+        "Prop_48_GEN_VARIABLE",
+        "Prop_49_GEN_VARIABLE",
+        "Prop_50_GEN_VARIABLE",
+        "Prop_51_GEN_VARIABLE",
+        "Prop_52_GEN_VARIABLE",
+        "Prop_53_GEN_VARIABLE",
+        "Prop_54_GEN_VARIABLE",
+        "Prop_55_GEN_VARIABLE",
+        "Prop_56_GEN_VARIABLE",
+        "Prop_57_GEN_VARIABLE",
+        "Prop_58_GEN_VARIABLE",
+        "Prop_59_GEN_VARIABLE",
+        "Prop_60_GEN_VARIABLE",
+        "Prop_61_GEN_VARIABLE",
+        "Prop_62_GEN_VARIABLE",
+        "Prop_63_GEN_VARIABLE"
+      ],
+      "set_child_actor_class": {
+        "export_name": "ChildActor_GEN_VARIABLE",
+        "package": "None",
+        "asset": "None"
+      }
+    },
+    {
+      "old_name": "AMC_FactoryBase",
+      "new_name": "AMC_FishSauce_01",
+      "new_path": "/Game/Objects/Housing/Building/AMC_FishSauce_01",
+      "pak_dir": "MotorTown/Content/Objects/Housing/Building",
+      "template_file": "mods/amc-pyramid/templates/AMC_FactoryBase.uasset",
+      "exports": [
+        {
           "export_name": "AreaBoudingBox",
           "patches": [
             {
               "path": "BoxExtent",
               "op": "set_vector",
-              "x": 2000.0,
-              "y": 1400.0,
+              "x": 1800.0,
+              "y": 1800.0,
               "z": 1200.0
             },
             {
@@ -6800,7 +8147,7 @@
               "path": "RelativeLocation",
               "op": "set_vector",
               "x": 0.0,
-              "y": -1750.0,
+              "y": -1800.0,
               "z": 50.0
             }
           ]
@@ -6811,21 +8158,21 @@
             {
               "path": "RelativeLocation",
               "op": "set_vector",
-              "x": 2300.0,
-              "y": 0.0,
+              "x": 850.0,
+              "y": -1550.0,
               "z": 50.0
             }
           ]
         },
         {
-          "export_name": "SM_Env_Ground_Manhole_01_GEN_VARIABLE",
+          "export_name": "ChildActor_GEN_VARIABLE",
           "patches": [
             {
               "path": "RelativeLocation",
               "op": "set_vector",
-              "x": 0,
-              "y": 0,
-              "z": 0
+              "x": 0.0,
+              "y": -1800.0,
+              "z": 50.0
             },
             {
               "path": "RelativeScale3D",
@@ -6837,180 +8184,528 @@
           ]
         },
         {
-          "export_name": "Line_White1_GEN_VARIABLE",
+          "export_name": "Default__AMC_FishSauce_01_C",
+          "patches": [
+            {
+              "path": "BuildingType",
+              "op": "set_enum",
+              "value": "EMTBuildingType::Building"
+            }
+          ]
+        },
+        {
+          "export_name": "MTInteractable_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 850.0,
+              "y": -1550.0,
+              "z": 50.0
+            }
+          ]
+        },
+        {
+          "export_name": "Prop_00_GEN_VARIABLE",
           "patches": [
             {
               "path": "RelativeLocation",
               "op": "set_vector",
               "x": 0,
-              "y": 0,
-              "z": -500
-            },
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
+              "y": -1150,
+              "z": 0
             }
           ]
         },
         {
-          "export_name": "Line_White2_GEN_VARIABLE",
+          "export_name": "Prop_01_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 1450,
+              "y": -1250,
+              "z": 291
+            }
+          ]
+        },
+        {
+          "export_name": "Prop_02_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": -1400,
+              "y": -1150,
+              "z": 0
+            }
+          ]
+        },
+        {
+          "export_name": "Prop_03_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 1200,
+              "y": -950,
+              "z": 0
+            }
+          ]
+        },
+        {
+          "export_name": "Prop_04_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 1200,
+              "y": -700,
+              "z": 0
+            }
+          ]
+        },
+        {
+          "export_name": "Prop_05_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 1450,
+              "y": -850,
+              "z": 0
+            }
+          ]
+        },
+        {
+          "export_name": "Prop_06_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": -300,
+              "y": -550,
+              "z": 0
+            }
+          ]
+        },
+        {
+          "export_name": "Prop_07_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 300,
+              "y": -550,
+              "z": 0
+            }
+          ]
+        },
+        {
+          "export_name": "Prop_08_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": -300,
+              "y": -300,
+              "z": 0
+            }
+          ]
+        },
+        {
+          "export_name": "Prop_09_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": -150,
+              "y": -300,
+              "z": 0
+            }
+          ]
+        },
+        {
+          "export_name": "Prop_10_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 150,
+              "y": -300,
+              "z": 0
+            }
+          ]
+        },
+        {
+          "export_name": "Prop_11_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 300,
+              "y": -300,
+              "z": 0
+            }
+          ]
+        },
+        {
+          "export_name": "Prop_12_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": -450,
+              "y": -300,
+              "z": 0
+            }
+          ]
+        },
+        {
+          "export_name": "Prop_13_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": -600,
+              "y": -300,
+              "z": 0
+            }
+          ]
+        },
+        {
+          "export_name": "Prop_14_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": -660,
+              "y": 100,
+              "z": 0
+            }
+          ]
+        },
+        {
+          "export_name": "Prop_15_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": -330,
+              "y": 100,
+              "z": 0
+            }
+          ]
+        },
+        {
+          "export_name": "Prop_16_GEN_VARIABLE",
           "patches": [
             {
               "path": "RelativeLocation",
               "op": "set_vector",
               "x": 0,
-              "y": 0,
-              "z": -500
-            },
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
+              "y": 100,
+              "z": 0
             }
           ]
         },
         {
-          "export_name": "Stop_GEN_VARIABLE",
+          "export_name": "Prop_17_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 330,
+              "y": 100,
+              "z": 0
+            }
+          ]
+        },
+        {
+          "export_name": "Prop_18_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 660,
+              "y": 100,
+              "z": 0
+            }
+          ]
+        },
+        {
+          "export_name": "Prop_19_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": -660,
+              "y": 500,
+              "z": 0
+            }
+          ]
+        },
+        {
+          "export_name": "Prop_20_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": -330,
+              "y": 500,
+              "z": 0
+            }
+          ]
+        },
+        {
+          "export_name": "Prop_21_GEN_VARIABLE",
           "patches": [
             {
               "path": "RelativeLocation",
               "op": "set_vector",
               "x": 0,
-              "y": 0,
-              "z": -500
-            },
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
+              "y": 500,
+              "z": 0
             }
           ]
-        }
-      ],
-      "layout": {
-        "units": "cm",
-        "notes": "declarative placement; regenerate exports with scripts/amc_layout.py apply",
-        "area": {
-          "export": "AreaBoudingBox",
-          "extent": [
-            2000,
-            1400,
-            1200
-          ],
-          "center": [
-            0,
-            0,
-            1200
-          ]
         },
-        "delivery_locator": {
-          "export": "DeliveryLocator",
-          "offset": [
-            0,
-            -1750,
-            50
-          ]
-        },
-        "interaction_locator": {
-          "export": "InteractionLocator",
-          "offset": [
-            2300,
-            0,
-            50
-          ]
-        }
-      }
-    },
-    {
-      "template_asset": "MotorTown/Content/Objects/Housing/Building/Depot_01",
-      "old_name": "Depot_01",
-      "new_name": "AMC_FishSauce_01",
-      "new_path": "/Game/Objects/Housing/Building/AMC_FishSauce_01",
-      "pak_dir": "MotorTown/Content/Objects/Housing/Building",
-      "set_child_actor_class": {
-        "package": "/Game/Objects/Mission/Delivery/DeliveryPoint/AMC_FishSauce_DP",
-        "asset": "AMC_FishSauce_DP_C",
-        "export_name": "BaseDoor_01_GEN_VARIABLE"
-      },
-      "exports": [
         {
-          "export_name": "AreaBoudingBox",
+          "export_name": "Prop_22_GEN_VARIABLE",
           "patches": [
             {
-              "path": "BoxExtent",
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 330,
+              "y": 500,
+              "z": 0
+            }
+          ]
+        },
+        {
+          "export_name": "Prop_23_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 660,
+              "y": 500,
+              "z": 0
+            }
+          ]
+        },
+        {
+          "export_name": "Prop_24_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 1050,
+              "y": 150,
+              "z": 0
+            }
+          ]
+        },
+        {
+          "export_name": "Prop_25_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 1050,
+              "y": 650,
+              "z": 0
+            }
+          ]
+        },
+        {
+          "export_name": "Prop_26_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": -750,
+              "y": -300,
+              "z": 0
+            }
+          ]
+        },
+        {
+          "export_name": "Prop_27_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 1450,
+              "y": 1350,
+              "z": 0
+            }
+          ]
+        },
+        {
+          "export_name": "Prop_28_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": -1050,
+              "y": 1150,
+              "z": 0
+            }
+          ]
+        },
+        {
+          "export_name": "Prop_29_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": -1300,
+              "y": 300,
+              "z": 0
+            }
+          ]
+        },
+        {
+          "export_name": "Prop_30_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 400,
+              "y": 1150,
+              "z": 0
+            },
+            {
+              "path": "RelativeRotation",
+              "op": "set_rotator",
+              "pitch": 0.0,
+              "yaw": 90,
+              "roll": 0.0
+            }
+          ]
+        },
+        {
+          "export_name": "Prop_31_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 900,
+              "y": -350,
+              "z": 0
+            }
+          ]
+        },
+        {
+          "export_name": "Prop_32_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 1100,
+              "y": -350,
+              "z": 0
+            }
+          ]
+        },
+        {
+          "export_name": "Prop_33_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 1300,
+              "y": -350,
+              "z": 0
+            }
+          ]
+        },
+        {
+          "export_name": "Prop_34_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
               "op": "set_vector",
               "x": 1500,
-              "y": 1200,
-              "z": 800
-            },
-            {
-              "path": "RelativeLocation",
-              "op": "set_vector",
-              "x": 0,
-              "y": 0,
-              "z": 800
+              "y": -350,
+              "z": 0
             }
           ]
         },
         {
-          "export_name": "DeliveryLocator",
+          "export_name": "Prop_35_GEN_VARIABLE",
           "patches": [
             {
               "path": "RelativeLocation",
               "op": "set_vector",
-              "x": 0,
-              "y": -1200,
-              "z": 50
+              "x": 900,
+              "y": -550,
+              "z": 0
             }
           ]
         },
         {
-          "export_name": "InteractionLocator",
+          "export_name": "Prop_36_GEN_VARIABLE",
           "patches": [
             {
               "path": "RelativeLocation",
               "op": "set_vector",
-              "x": 500,
-              "y": -900,
-              "z": 50
+              "x": 1050,
+              "y": -550,
+              "z": 0
             }
           ]
         },
         {
-          "export_name": "BaseDoor_01_GEN_VARIABLE",
+          "export_name": "Prop_37_GEN_VARIABLE",
           "patches": [
             {
               "path": "RelativeLocation",
               "op": "set_vector",
-              "x": 0,
-              "y": -1200,
-              "z": 50
-            },
+              "x": 1200,
+              "y": -550,
+              "z": 0
+            }
+          ]
+        },
+        {
+          "export_name": "Prop_38_GEN_VARIABLE",
+          "patches": [
             {
-              "path": "RelativeScale3D",
+              "path": "RelativeLocation",
               "op": "set_vector",
-              "x": 1,
-              "y": 1,
-              "z": 1
+              "x": 1350,
+              "y": -550,
+              "z": 0
+            }
+          ]
+        },
+        {
+          "export_name": "Prop_39_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 1450,
+              "y": -550,
+              "z": 0
             }
           ]
         }
       ],
+      "set_child_actor_class": {
+        "export_name": "ChildActor_GEN_VARIABLE",
+        "package": "/Game/Objects/Mission/Delivery/AMC_FishSauce_DP",
+        "asset": "AMC_FishSauce_DP"
+      },
       "layout": {
         "units": "cm",
-        "notes": "declarative placement; regenerate exports with scripts/amc_layout.py apply",
+        "notes": "compact 36x36m Fish Sauce Plant on AMC_FactoryBase (40 props, 3.95m ramp-to-DP clearance, MTInteractable aligned with InteractionLocator)",
         "door": {
-          "export": "BaseDoor_01_GEN_VARIABLE",
+          "export": "ChildActor_GEN_VARIABLE",
           "offset": [
             0,
-            -1200,
+            -1800,
             50
           ],
           "scale": [
@@ -7022,33 +8717,261 @@
         "area": {
           "export": "AreaBoudingBox",
           "extent": [
-            1500,
-            1200,
-            800
+            1800,
+            1800,
+            1200
           ],
           "center": [
             0,
             0,
-            800
+            1200
           ]
         },
         "delivery_locator": {
           "export": "DeliveryLocator",
           "offset": [
             0,
-            -1200,
+            -1800,
             50
           ]
         },
         "interaction_locator": {
           "export": "InteractionLocator",
           "offset": [
-            500,
-            -900,
+            850,
+            -1550,
             50
           ]
         }
-      }
+      },
+      "set_static_meshes": [
+        {
+          "export_name": "Prop_00_GEN_VARIABLE",
+          "package": "/Game/Env/Meshes/Warehouse/SM_UnloadingBay_01",
+          "asset": "SM_UnloadingBay_01"
+        },
+        {
+          "export_name": "Prop_01_GEN_VARIABLE",
+          "package": "/Game/Models/PolygonCity/Meshes/Props/SM_Prop_LargeSign_Bottle_01",
+          "asset": "SM_Prop_LargeSign_Bottle_01"
+        },
+        {
+          "export_name": "Prop_02_GEN_VARIABLE",
+          "package": "/Game/AssetsvilleTown2/Meshes/StreetProps/SM_CargoContainerShort",
+          "asset": "SM_CargoContainerShort"
+        },
+        {
+          "export_name": "Prop_03_GEN_VARIABLE",
+          "package": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_PalletStack_01",
+          "asset": "SM_Prop_PalletStack_01"
+        },
+        {
+          "export_name": "Prop_04_GEN_VARIABLE",
+          "package": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_PalletStack_02",
+          "asset": "SM_Prop_PalletStack_02"
+        },
+        {
+          "export_name": "Prop_05_GEN_VARIABLE",
+          "package": "/Game/Env/Meshes/Prop/Decoration/SM_WoodPallet_01",
+          "asset": "SM_WoodPallet_01"
+        },
+        {
+          "export_name": "Prop_06_GEN_VARIABLE",
+          "package": "/Game/Env/Meshes/FishingVil/SM_FishPrepTable_01",
+          "asset": "SM_FishPrepTable_01"
+        },
+        {
+          "export_name": "Prop_07_GEN_VARIABLE",
+          "package": "/Game/Env/Meshes/FishingVil/SM_FishPrepTable_01",
+          "asset": "SM_FishPrepTable_01"
+        },
+        {
+          "export_name": "Prop_08_GEN_VARIABLE",
+          "package": "/Game/Env/Meshes/FishingVil/SM_FishBoxStack_01",
+          "asset": "SM_FishBoxStack_01"
+        },
+        {
+          "export_name": "Prop_09_GEN_VARIABLE",
+          "package": "/Game/Env/Meshes/FishingVil/SM_FishBoxStack_02",
+          "asset": "SM_FishBoxStack_02"
+        },
+        {
+          "export_name": "Prop_10_GEN_VARIABLE",
+          "package": "/Game/Env/Meshes/FishingVil/SM_FishBoxStack_03",
+          "asset": "SM_FishBoxStack_03"
+        },
+        {
+          "export_name": "Prop_11_GEN_VARIABLE",
+          "package": "/Game/Env/Meshes/FishingVil/SM_FishBoxStack_04",
+          "asset": "SM_FishBoxStack_04"
+        },
+        {
+          "export_name": "Prop_12_GEN_VARIABLE",
+          "package": "/Game/Env/Meshes/FishingVil/SM_FishBoxStack_01",
+          "asset": "SM_FishBoxStack_01"
+        },
+        {
+          "export_name": "Prop_13_GEN_VARIABLE",
+          "package": "/Game/Env/Meshes/FishingVil/SM_FishBoxStack_02",
+          "asset": "SM_FishBoxStack_02"
+        },
+        {
+          "export_name": "Prop_14_GEN_VARIABLE",
+          "package": "/Game/AssetsvilleTown2/Meshes/StreetProps/SM_Water_Tank_01",
+          "asset": "SM_Water_Tank_01"
+        },
+        {
+          "export_name": "Prop_15_GEN_VARIABLE",
+          "package": "/Game/AssetsvilleTown2/Meshes/StreetProps/SM_Water_Tank_01",
+          "asset": "SM_Water_Tank_01"
+        },
+        {
+          "export_name": "Prop_16_GEN_VARIABLE",
+          "package": "/Game/AssetsvilleTown2/Meshes/StreetProps/SM_Water_Tank_01",
+          "asset": "SM_Water_Tank_01"
+        },
+        {
+          "export_name": "Prop_17_GEN_VARIABLE",
+          "package": "/Game/AssetsvilleTown2/Meshes/StreetProps/SM_Water_Tank_01",
+          "asset": "SM_Water_Tank_01"
+        },
+        {
+          "export_name": "Prop_18_GEN_VARIABLE",
+          "package": "/Game/AssetsvilleTown2/Meshes/StreetProps/SM_Water_Tank_01",
+          "asset": "SM_Water_Tank_01"
+        },
+        {
+          "export_name": "Prop_19_GEN_VARIABLE",
+          "package": "/Game/AssetsvilleTown2/Meshes/StreetProps/SM_Water_Tank_01",
+          "asset": "SM_Water_Tank_01"
+        },
+        {
+          "export_name": "Prop_20_GEN_VARIABLE",
+          "package": "/Game/AssetsvilleTown2/Meshes/StreetProps/SM_Water_Tank_01",
+          "asset": "SM_Water_Tank_01"
+        },
+        {
+          "export_name": "Prop_21_GEN_VARIABLE",
+          "package": "/Game/AssetsvilleTown2/Meshes/StreetProps/SM_Water_Tank_01",
+          "asset": "SM_Water_Tank_01"
+        },
+        {
+          "export_name": "Prop_22_GEN_VARIABLE",
+          "package": "/Game/AssetsvilleTown2/Meshes/StreetProps/SM_Water_Tank_01",
+          "asset": "SM_Water_Tank_01"
+        },
+        {
+          "export_name": "Prop_23_GEN_VARIABLE",
+          "package": "/Game/AssetsvilleTown2/Meshes/StreetProps/SM_Water_Tank_01",
+          "asset": "SM_Water_Tank_01"
+        },
+        {
+          "export_name": "Prop_24_GEN_VARIABLE",
+          "package": "/Game/PolygonFarm/Meshes/Buildings/SM_Bld_Silo_Small_01",
+          "asset": "SM_Bld_Silo_Small_01"
+        },
+        {
+          "export_name": "Prop_25_GEN_VARIABLE",
+          "package": "/Game/PolygonFarm/Meshes/Buildings/SM_Bld_Silo_Small_01",
+          "asset": "SM_Bld_Silo_Small_01"
+        },
+        {
+          "export_name": "Prop_26_GEN_VARIABLE",
+          "package": "/Game/Env/Meshes/FishingVil/SM_FishBoxStack_03",
+          "asset": "SM_FishBoxStack_03"
+        },
+        {
+          "export_name": "Prop_27_GEN_VARIABLE",
+          "package": "/Game/Env/Meshes/Cement/SM_Silo_03",
+          "asset": "SM_Silo_03"
+        },
+        {
+          "export_name": "Prop_28_GEN_VARIABLE",
+          "package": "/Game/PolygonFarm/Meshes/Buildings/SM_Bld_Barn_02",
+          "asset": "SM_Bld_Barn_02"
+        },
+        {
+          "export_name": "Prop_29_GEN_VARIABLE",
+          "package": "/Game/AssetsvilleTown2/Meshes/Buildings/SM_Shed_01",
+          "asset": "SM_Shed_01"
+        },
+        {
+          "export_name": "Prop_30_GEN_VARIABLE",
+          "package": "/Game/Env/Meshes/Refinery/SM_Refinery_PipeBridge_01",
+          "asset": "SM_Refinery_PipeBridge_01"
+        },
+        {
+          "export_name": "Prop_31_GEN_VARIABLE",
+          "package": "/Game/Env/Meshes/Refinery/SM_Refinery_OilBarrel_Stack_02",
+          "asset": "SM_Refinery_OilBarrel_Stack_02"
+        },
+        {
+          "export_name": "Prop_32_GEN_VARIABLE",
+          "package": "/Game/Env/Meshes/Refinery/SM_Refinery_OilBarrel_Stack_02",
+          "asset": "SM_Refinery_OilBarrel_Stack_02"
+        },
+        {
+          "export_name": "Prop_33_GEN_VARIABLE",
+          "package": "/Game/Env/Meshes/Refinery/SM_Refinery_OilBarrel_Stack_02",
+          "asset": "SM_Refinery_OilBarrel_Stack_02"
+        },
+        {
+          "export_name": "Prop_34_GEN_VARIABLE",
+          "package": "/Game/Env/Meshes/Refinery/SM_Refinery_OilBarrel_Stack_02",
+          "asset": "SM_Refinery_OilBarrel_Stack_02"
+        },
+        {
+          "export_name": "Prop_35_GEN_VARIABLE",
+          "package": "/Game/AssetsvilleTown2/Meshes/StreetProps/SM_barrel_2",
+          "asset": "SM_barrel_2"
+        },
+        {
+          "export_name": "Prop_36_GEN_VARIABLE",
+          "package": "/Game/AssetsvilleTown2/Meshes/StreetProps/SM_barrel_3",
+          "asset": "SM_barrel_3"
+        },
+        {
+          "export_name": "Prop_37_GEN_VARIABLE",
+          "package": "/Game/AssetsvilleTown2/Meshes/StreetProps/SM_keg",
+          "asset": "SM_keg"
+        },
+        {
+          "export_name": "Prop_38_GEN_VARIABLE",
+          "package": "/Game/AssetsvilleTown/Meshes/StreetProps/SM_crate_bottles",
+          "asset": "SM_crate_bottles"
+        },
+        {
+          "export_name": "Prop_39_GEN_VARIABLE",
+          "package": "/Game/AssetsvilleTown/Meshes/StreetProps/SM_crate_bottles",
+          "asset": "SM_crate_bottles"
+        }
+      ],
+      "clear_static_meshes": [
+        "Prop_40_GEN_VARIABLE",
+        "Prop_41_GEN_VARIABLE",
+        "Prop_42_GEN_VARIABLE",
+        "Prop_43_GEN_VARIABLE",
+        "Prop_44_GEN_VARIABLE",
+        "Prop_45_GEN_VARIABLE",
+        "Prop_46_GEN_VARIABLE",
+        "Prop_47_GEN_VARIABLE",
+        "Prop_48_GEN_VARIABLE",
+        "Prop_49_GEN_VARIABLE",
+        "Prop_50_GEN_VARIABLE",
+        "Prop_51_GEN_VARIABLE",
+        "Prop_52_GEN_VARIABLE",
+        "Prop_53_GEN_VARIABLE",
+        "Prop_54_GEN_VARIABLE",
+        "Prop_55_GEN_VARIABLE",
+        "Prop_56_GEN_VARIABLE",
+        "Prop_57_GEN_VARIABLE",
+        "Prop_58_GEN_VARIABLE",
+        "Prop_59_GEN_VARIABLE",
+        "Prop_60_GEN_VARIABLE",
+        "Prop_61_GEN_VARIABLE",
+        "Prop_62_GEN_VARIABLE",
+        "Prop_63_GEN_VARIABLE"
+      ]
     }
   ],
   "buildings": [
@@ -7162,8 +9085,8 @@
         {
           "path": "Steps[0].ActorClass",
           "op": "set_soft_object",
-          "package": "/Game/Objects/Housing/Building/AMC_Glassworks_01",
-          "asset": "AMC_Glassworks_01_C"
+          "package": "/Game/Objects/Housing/Building/Depot_01_Construction",
+          "asset": "Depot_01_Construction_C"
         },
         {
           "path": "Steps[0].Materials",
@@ -7182,13 +9105,6 @@
           "asset": "AMC_Glassworks_01_C"
         },
         {
-          "path": "Steps[1].StaticMeshes",
-          "op": "set_map_entry_soft_object",
-          "key": "SM_Env_Ground_Manhole_01",
-          "package": "/Game/AssetsvilleTown2/Meshes/Buildings/SM_WarehouseLarge_02",
-          "asset": "SM_WarehouseLarge_02"
-        },
-        {
           "path": "Steps[1].ChildActorClass",
           "op": "set_soft_object",
           "package": "/Game/Objects/Mission/Delivery/DeliveryPoint/AMC_Glassworks_DP",
@@ -7204,8 +9120,8 @@
         {
           "path": "Steps[0].ActorClass",
           "op": "set_soft_object",
-          "package": "/Game/Objects/Housing/Building/AMC_Exchange_01",
-          "asset": "AMC_Exchange_01_C"
+          "package": "/Game/Objects/Housing/Building/Depot_01_Construction",
+          "asset": "Depot_01_Construction_C"
         },
         {
           "path": "Steps[0].Materials",
@@ -7222,19 +9138,12 @@
           "op": "set_soft_object",
           "package": "/Game/Objects/Housing/Building/AMC_Exchange_01",
           "asset": "AMC_Exchange_01_C"
-        },
-        {
-          "path": "Steps[1].StaticMeshes",
-          "op": "set_map_entry_soft_object",
-          "key": "SM_Env_Ground_Manhole_01",
-          "package": "/Game/AssetsvilleTown2/Meshes/Buildings/SM_ShopLarge_02",
-          "asset": "SM_ShopLarge_02"
         }
       ]
     },
     {
       "row_name": "AMC_FishSauce_01",
-      "template_row": "Depot_01",
+      "template_row": "LargeGarage_01",
       "target_table": "MotorTown/Content/DataAsset/Buildings/Buildings_Houses",
       "patches": [
         {
@@ -7260,37 +9169,9 @@
           "asset": "AMC_FishSauce_01_C"
         },
         {
-          "path": "Steps[1].StaticMeshes",
-          "op": "set_map_entry_soft_object",
-          "key": "SM_Prop_WorkTable_01_Preset",
-          "package": "/Game/Env/Meshes/FishingVil/SM_FishPrepTable_01",
-          "asset": "SM_FishPrepTable_01"
-        },
-        {
-          "path": "Steps[1].StaticMeshes",
-          "op": "set_map_entry_soft_object",
-          "key": "SM_Prop_Warehouse_Boxes_Stacked_02",
-          "package": "/Game/Env/Meshes/FishingVil/SM_FishBoxStack_02",
-          "asset": "SM_FishBoxStack_02"
-        },
-        {
-          "path": "Steps[1].StaticMeshes",
-          "op": "set_map_entry_soft_object",
-          "key": "SM_Prop_Warehouse_Boxes_Stacked_03",
-          "package": "/Game/Env/Meshes/FishingVil/SM_FishBoxStack_03",
-          "asset": "SM_FishBoxStack_03"
-        },
-        {
-          "path": "Steps[1].StaticMeshes",
-          "op": "set_map_entry_soft_object",
-          "key": "SM_Prop_Warehouse_Pallet_Stacked_01",
-          "package": "/Game/Env/Meshes/Refinery/SM_Refinery_OilBarrel_Stack_02",
-          "asset": "SM_Refinery_OilBarrel_Stack_02"
-        },
-        {
           "path": "Steps[1].ChildActorClass",
           "op": "set_soft_object",
-          "package": "/Game/Objects/Mission/Delivery/DeliveryPoint/AMC_FishSauce_DP",
+          "package": "/Game/Objects/Mission/Delivery/AMC_FishSauce_DP",
           "asset": "AMC_FishSauce_DP_C"
         }
       ]
@@ -7311,6 +9192,57 @@
           "op": "set_soft_object",
           "package": "/Game/Objects/Mission/Delivery/DeliveryPoint/AMC_Brickworks_DP",
           "asset": "AMC_Brickworks_DP_C"
+        }
+      ]
+    },
+    {
+      "row_name": "AMC_Glassworks_01_Dev",
+      "template_row": "SmallHouse_01",
+      "target_table": "MotorTown/Content/DataAsset/Buildings/Buildings_Houses",
+      "patches": [
+        {
+          "path": "Steps[0].ActorClass",
+          "op": "set_soft_object",
+          "package": "/Game/Objects/Housing/Building/AMC_Glassworks_01",
+          "asset": "AMC_Glassworks_01_C"
+        },
+        {
+          "path": "Steps[0].ChildActorClass",
+          "op": "set_soft_object",
+          "package": "/Game/Objects/Mission/Delivery/DeliveryPoint/AMC_Glassworks_DP",
+          "asset": "AMC_Glassworks_DP_C"
+        }
+      ]
+    },
+    {
+      "row_name": "AMC_FishSauce_01_Dev",
+      "template_row": "SmallHouse_01",
+      "target_table": "MotorTown/Content/DataAsset/Buildings/Buildings_Houses",
+      "patches": [
+        {
+          "path": "Steps[0].ActorClass",
+          "op": "set_soft_object",
+          "package": "/Game/Objects/Housing/Building/AMC_FishSauce_01",
+          "asset": "AMC_FishSauce_01_C"
+        },
+        {
+          "path": "Steps[0].ChildActorClass",
+          "op": "set_soft_object",
+          "package": "/Game/Objects/Mission/Delivery/AMC_FishSauce_DP",
+          "asset": "AMC_FishSauce_DP_C"
+        }
+      ]
+    },
+    {
+      "row_name": "AMC_Exchange_01_Dev",
+      "template_row": "SmallHouse_01",
+      "target_table": "MotorTown/Content/DataAsset/Buildings/Buildings_Houses",
+      "patches": [
+        {
+          "path": "Steps[0].ActorClass",
+          "op": "set_soft_object",
+          "package": "/Game/Objects/Housing/Building/AMC_Exchange_01",
+          "asset": "AMC_Exchange_01_C"
         }
       ]
     }
@@ -7495,6 +9427,102 @@
           "path": "ItemNameAndNumber.Name",
           "op": "set_localization_guid",
           "value": "Brickworks (Dev)"
+        },
+        {
+          "path": "Cost",
+          "op": "set",
+          "value": 1000
+        },
+        {
+          "path": "bNotForSale",
+          "op": "set",
+          "value": false
+        }
+      ]
+    },
+    {
+      "row_name": "Blueprint_AMC_Glassworks_01_Dev",
+      "template_row": "Blueprint_Garage_01",
+      "target_table": "MotorTown/Content/DataAsset/Items/Items_Buildings",
+      "patches": [
+        {
+          "path": "BuildingKey",
+          "op": "set_name",
+          "value": "AMC_Glassworks_01_Dev"
+        },
+        {
+          "path": "ItemName",
+          "op": "set_localization_guid",
+          "value": "Glassworks (Dev)"
+        },
+        {
+          "path": "ItemNameAndNumber.Name",
+          "op": "set_localization_guid",
+          "value": "Glassworks (Dev)"
+        },
+        {
+          "path": "Cost",
+          "op": "set",
+          "value": 1000
+        },
+        {
+          "path": "bNotForSale",
+          "op": "set",
+          "value": false
+        }
+      ]
+    },
+    {
+      "row_name": "Blueprint_AMC_FishSauce_01_Dev",
+      "template_row": "Blueprint_Garage_01",
+      "target_table": "MotorTown/Content/DataAsset/Items/Items_Buildings",
+      "patches": [
+        {
+          "path": "BuildingKey",
+          "op": "set_name",
+          "value": "AMC_FishSauce_01_Dev"
+        },
+        {
+          "path": "ItemName",
+          "op": "set_localization_guid",
+          "value": "Fish Sauce Plant (Dev)"
+        },
+        {
+          "path": "ItemNameAndNumber.Name",
+          "op": "set_localization_guid",
+          "value": "Fish Sauce Plant (Dev)"
+        },
+        {
+          "path": "Cost",
+          "op": "set",
+          "value": 1000
+        },
+        {
+          "path": "bNotForSale",
+          "op": "set",
+          "value": false
+        }
+      ]
+    },
+    {
+      "row_name": "Blueprint_AMC_Exchange_01_Dev",
+      "template_row": "Blueprint_Garage_01",
+      "target_table": "MotorTown/Content/DataAsset/Items/Items_Buildings",
+      "patches": [
+        {
+          "path": "BuildingKey",
+          "op": "set_name",
+          "value": "AMC_Exchange_01_Dev"
+        },
+        {
+          "path": "ItemName",
+          "op": "set_localization_guid",
+          "value": "Commodity Exchange (Dev)"
+        },
+        {
+          "path": "ItemNameAndNumber.Name",
+          "op": "set_localization_guid",
+          "value": "Commodity Exchange (Dev)"
         },
         {
           "path": "Cost",

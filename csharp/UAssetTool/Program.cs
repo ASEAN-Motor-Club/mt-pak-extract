@@ -3532,14 +3532,21 @@ class Program
         if (!Path.IsPathRooted(targetPath)) targetPath = Path.Combine(RootDir, targetPath);
         var asset = new UAsset(targetPath, EngineVersion.VER_UE5_5, Mappings);
 
-        // Add Package + BlueprintGeneratedClass imports for the target ChildActorClass
-        var pkgImp = new Import("/Script/CoreUObject", "Package", new FPackageIndex(0), pkgPath, false, asset);
-        asset.Imports.Add(pkgImp);
-        int pkgImpIdx = -asset.Imports.Count;
+        bool clear = string.Equals(pkgPath, "None", StringComparison.OrdinalIgnoreCase)
+                  || string.Equals(clsName, "None", StringComparison.OrdinalIgnoreCase);
 
-        var clsImp = new Import("/Script/Engine", "BlueprintGeneratedClass", new FPackageIndex(pkgImpIdx), clsName, false, asset);
-        asset.Imports.Add(clsImp);
-        int clsImpIdx = -asset.Imports.Count;
+        int clsImpIdx = 0;
+        if (!clear)
+        {
+            // Add Package + BlueprintGeneratedClass imports for the target ChildActorClass
+            var pkgImp = new Import("/Script/CoreUObject", "Package", new FPackageIndex(0), pkgPath, false, asset);
+            asset.Imports.Add(pkgImp);
+            int pkgImpIdx = -asset.Imports.Count;
+
+            var clsImp = new Import("/Script/Engine", "BlueprintGeneratedClass", new FPackageIndex(pkgImpIdx), clsName, false, asset);
+            asset.Imports.Add(clsImp);
+            clsImpIdx = -asset.Imports.Count;
+        }
 
         NormalExport? cac = null;
         foreach (var exp in asset.Exports)
@@ -3558,7 +3565,7 @@ class Program
             if (p.Name.Value.Value == "ChildActorClass" && p is ObjectPropertyData oc)
             {
                 if (!oc.Value.IsNull()) oldClassRef = oc.Value;
-                oc.IsZero = false;
+                oc.IsZero = clear;
                 oc.Value = new FPackageIndex(clsImpIdx);
             }
             else if (p.Name.Value.Value == "ChildActorTemplate" && p is ObjectPropertyData ot)
@@ -3568,9 +3575,12 @@ class Program
         }
         if (oldClassRef != null)
             cac.CreateBeforeSerializationDependencies.Remove(oldClassRef);
-        cac.CreateBeforeSerializationDependencies.Add(new FPackageIndex(clsImpIdx));
+        if (!clear)
+            cac.CreateBeforeSerializationDependencies.Add(new FPackageIndex(clsImpIdx));
         asset.Write(targetPath);
-        Console.WriteLine($"Set ChildActor_GEN_VARIABLE.ChildActorClass = {pkgPath}.{clsName} (Import {clsImpIdx}), ChildActorTemplate = None");
+        Console.WriteLine(clear
+            ? $"Cleared {compName}.ChildActorClass = None, ChildActorTemplate = None"
+            : $"Set {compName}.ChildActorClass = {pkgPath}.{clsName} (Import {clsImpIdx}), ChildActorTemplate = None");
     }
 
     // ===========================================================================
