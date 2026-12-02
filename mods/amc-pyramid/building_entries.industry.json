@@ -1,6 +1,6 @@
 {
   "mod_name": "AMC_Pyramid",
-  "version": "0.6.4",
+  "version": "0.6.5",
   "game_version": "0.7.20",
   "prefix": "zzz_",
   "delivery_points": [
@@ -5592,7 +5592,7 @@
               "path": "RelativeLocation",
               "op": "set_vector",
               "x": 0.0,
-              "y": -1750.0,
+              "y": -1800.0,
               "z": 50.0
             }
           ]
@@ -5603,8 +5603,8 @@
             {
               "path": "RelativeLocation",
               "op": "set_vector",
-              "x": 750.0,
-              "y": -1650.0,
+              "x": 850.0,
+              "y": -1550.0,
               "z": 50.0
             }
           ]
@@ -5616,7 +5616,7 @@
               "path": "RelativeLocation",
               "op": "set_vector",
               "x": 0.0,
-              "y": -1750.0,
+              "y": -1800.0,
               "z": 50.0
             },
             {
@@ -5639,13 +5639,25 @@
           ]
         },
         {
+          "export_name": "MTInteractable_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 850.0,
+              "y": -1550.0,
+              "z": 50.0
+            }
+          ]
+        },
+        {
           "export_name": "Prop_00_GEN_VARIABLE",
           "patches": [
             {
               "path": "RelativeLocation",
               "op": "set_vector",
               "x": -650.0,
-              "y": 600.0,
+              "y": 650.0,
               "z": 0.0
             }
           ]
@@ -5657,7 +5669,7 @@
               "path": "RelativeLocation",
               "op": "set_vector",
               "x": -1300.0,
-              "y": -350.0,
+              "y": -300.0,
               "z": 0.0
             },
             {
@@ -5676,7 +5688,7 @@
               "path": "RelativeLocation",
               "op": "set_vector",
               "x": 400.0,
-              "y": 750.0,
+              "y": 800.0,
               "z": 0.0
             }
           ]
@@ -5688,7 +5700,7 @@
               "path": "RelativeLocation",
               "op": "set_vector",
               "x": -1350.0,
-              "y": 1350.0,
+              "y": 1400.0,
               "z": 0.0
             }
           ]
@@ -5700,7 +5712,7 @@
               "path": "RelativeLocation",
               "op": "set_vector",
               "x": -600.0,
-              "y": 1350.0,
+              "y": 1400.0,
               "z": 0.0
             }
           ]
@@ -5712,7 +5724,7 @@
               "path": "RelativeLocation",
               "op": "set_vector",
               "x": -975.0,
-              "y": 1350.0,
+              "y": 1400.0,
               "z": 0.0
             }
           ]
@@ -5724,7 +5736,7 @@
               "path": "RelativeLocation",
               "op": "set_vector",
               "x": 1200.0,
-              "y": 1200.0,
+              "y": 1250.0,
               "z": 0.0
             }
           ]
@@ -5736,7 +5748,7 @@
               "path": "RelativeLocation",
               "op": "set_vector",
               "x": -250.0,
-              "y": -1450.0,
+              "y": -1200.0,
               "z": 0.0
             }
           ]
@@ -5748,7 +5760,7 @@
               "path": "RelativeLocation",
               "op": "set_vector",
               "x": 1450.0,
-              "y": -200.0,
+              "y": -150.0,
               "z": 0.0
             }
           ]
@@ -5760,7 +5772,7 @@
               "path": "RelativeLocation",
               "op": "set_vector",
               "x": 1450.0,
-              "y": -900.0,
+              "y": -850.0,
               "z": 0.0
             }
           ]
@@ -5772,7 +5784,7 @@
               "path": "RelativeLocation",
               "op": "set_vector",
               "x": 1000.0,
-              "y": -1400.0,
+              "y": -1200.0,
               "z": 0.0
             }
           ]
@@ -5784,7 +5796,7 @@
               "path": "RelativeLocation",
               "op": "set_vector",
               "x": 1300.0,
-              "y": -1400.0,
+              "y": -1300.0,
               "z": 0.0
             },
             {
@@ -5803,7 +5815,7 @@
               "path": "RelativeLocation",
               "op": "set_vector",
               "x": -1500.0,
-              "y": -1400.0,
+              "y": -1200.0,
               "z": 0.0
             }
           ]
@@ -5815,7 +5827,7 @@
               "path": "RelativeLocation",
               "op": "set_vector",
               "x": -700.0,
-              "y": -900.0,
+              "y": -720.0,
               "z": 0.0
             }
           ]
@@ -5827,7 +5839,7 @@
               "path": "RelativeLocation",
               "op": "set_vector",
               "x": -450.0,
-              "y": -900.0,
+              "y": -720.0,
               "z": 0.0
             },
             {
@@ -5846,7 +5858,7 @@
               "path": "RelativeLocation",
               "op": "set_vector",
               "x": -200.0,
-              "y": -900.0,
+              "y": -720.0,
               "z": 0.0
             }
           ]
@@ -5858,7 +5870,7 @@
               "path": "RelativeLocation",
               "op": "set_vector",
               "x": 50.0,
-              "y": -900.0,
+              "y": -720.0,
               "z": 0.0
             },
             {
@@ -5877,7 +5889,7 @@
               "path": "RelativeLocation",
               "op": "set_vector",
               "x": 300.0,
-              "y": -900.0,
+              "y": -720.0,
               "z": 0.0
             }
           ]
@@ -5889,7 +5901,7 @@
               "path": "RelativeLocation",
               "op": "set_vector",
               "x": 550.0,
-              "y": -900.0,
+              "y": -720.0,
               "z": 0.0
             },
             {
@@ -5908,7 +5920,7 @@
               "path": "RelativeLocation",
               "op": "set_vector",
               "x": 800.0,
-              "y": -900.0,
+              "y": -720.0,
               "z": 0.0
             }
           ]
@@ -5920,7 +5932,7 @@
               "path": "RelativeLocation",
               "op": "set_vector",
               "x": -700.0,
-              "y": -600.0,
+              "y": -470.0,
               "z": 0.0
             },
             {
@@ -5939,7 +5951,7 @@
               "path": "RelativeLocation",
               "op": "set_vector",
               "x": -450.0,
-              "y": -600.0,
+              "y": -470.0,
               "z": 0.0
             }
           ]
@@ -5951,7 +5963,7 @@
               "path": "RelativeLocation",
               "op": "set_vector",
               "x": -200.0,
-              "y": -600.0,
+              "y": -470.0,
               "z": 0.0
             },
             {
@@ -5970,7 +5982,7 @@
               "path": "RelativeLocation",
               "op": "set_vector",
               "x": 50.0,
-              "y": -600.0,
+              "y": -470.0,
               "z": 0.0
             }
           ]
@@ -5982,7 +5994,7 @@
               "path": "RelativeLocation",
               "op": "set_vector",
               "x": 300.0,
-              "y": -600.0,
+              "y": -470.0,
               "z": 0.0
             },
             {
@@ -6001,7 +6013,7 @@
               "path": "RelativeLocation",
               "op": "set_vector",
               "x": 550.0,
-              "y": -600.0,
+              "y": -470.0,
               "z": 0.0
             }
           ]
@@ -6013,7 +6025,7 @@
               "path": "RelativeLocation",
               "op": "set_vector",
               "x": 800.0,
-              "y": -600.0,
+              "y": -470.0,
               "z": 0.0
             },
             {
@@ -6032,7 +6044,7 @@
               "path": "RelativeLocation",
               "op": "set_vector",
               "x": -700.0,
-              "y": -300.0,
+              "y": -220.0,
               "z": 0.0
             }
           ]
@@ -6044,7 +6056,7 @@
               "path": "RelativeLocation",
               "op": "set_vector",
               "x": -450.0,
-              "y": -300.0,
+              "y": -220.0,
               "z": 0.0
             },
             {
@@ -6063,7 +6075,7 @@
               "path": "RelativeLocation",
               "op": "set_vector",
               "x": -200.0,
-              "y": -300.0,
+              "y": -220.0,
               "z": 0.0
             }
           ]
@@ -6075,7 +6087,7 @@
               "path": "RelativeLocation",
               "op": "set_vector",
               "x": 50.0,
-              "y": -300.0,
+              "y": -220.0,
               "z": 0.0
             },
             {
@@ -6094,7 +6106,7 @@
               "path": "RelativeLocation",
               "op": "set_vector",
               "x": 300.0,
-              "y": -300.0,
+              "y": -220.0,
               "z": 0.0
             }
           ]
@@ -6106,7 +6118,7 @@
               "path": "RelativeLocation",
               "op": "set_vector",
               "x": 550.0,
-              "y": -300.0,
+              "y": -220.0,
               "z": 0.0
             },
             {
@@ -6125,7 +6137,7 @@
               "path": "RelativeLocation",
               "op": "set_vector",
               "x": 800.0,
-              "y": -300.0,
+              "y": -220.0,
               "z": 0.0
             }
           ]
@@ -6218,7 +6230,7 @@
               "path": "RelativeLocation",
               "op": "set_vector",
               "x": 350.0,
-              "y": 1250.0,
+              "y": 1300.0,
               "z": 0.0
             }
           ]
@@ -6230,26 +6242,7 @@
               "path": "RelativeLocation",
               "op": "set_vector",
               "x": 600.0,
-              "y": 1250.0,
-              "z": 0.0
-            },
-            {
-              "path": "RelativeRotation",
-              "op": "set_rotator",
-              "pitch": 0.0,
-              "yaw": 90.0,
-              "roll": 0.0
-            }
-          ]
-        },
-        {
-          "export_name": "Prop_41_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeLocation",
-              "op": "set_vector",
-              "x": -950.0,
-              "y": -1000.0,
+              "y": 1300.0,
               "z": 0.0
             },
             {
@@ -6269,12 +6262,12 @@
       },
       "layout": {
         "units": "cm",
-        "notes": "compact 36x36m Brickworks on AMC_FactoryBase (42 measured props, 0 overlaps, fits 50x50m plot with 7m margin per side)",
+        "notes": "compact 36x36m Brickworks on AMC_FactoryBase (41 measured props, 3.45m ramp-to-DP clearance, MTInteractable aligned with InteractionLocator)",
         "door": {
           "export": "ChildActor_GEN_VARIABLE",
           "offset": [
             0,
-            -1750,
+            -1800,
             50
           ],
           "scale": [
@@ -6300,15 +6293,15 @@
           "export": "DeliveryLocator",
           "offset": [
             0,
-            -1750,
+            -1800,
             50
           ]
         },
         "interaction_locator": {
           "export": "InteractionLocator",
           "offset": [
-            750,
-            -1650,
+            850,
+            -1550,
             50
           ]
         }
@@ -6518,15 +6511,11 @@
           "export_name": "Prop_40_GEN_VARIABLE",
           "package": "/Game/Env/Meshes/Refinery/SM_Refinery_OilBarrel_Stack_02",
           "asset": "SM_Refinery_OilBarrel_Stack_02"
-        },
-        {
-          "export_name": "Prop_41_GEN_VARIABLE",
-          "package": "/Game/Env/Meshes/Prop/Decoration/SM_WoodPallet_01",
-          "asset": "SM_WoodPallet_01"
         }
       ],
       "template_file": "mods/amc-pyramid/templates/AMC_FactoryBase.uasset",
       "clear_static_meshes": [
+        "Prop_41_GEN_VARIABLE",
         "Prop_42_GEN_VARIABLE",
         "Prop_43_GEN_VARIABLE",
         "Prop_44_GEN_VARIABLE",
@@ -7138,8 +7127,8 @@
         {
           "path": "Steps[0].ActorClass",
           "op": "set_soft_object",
-          "package": "/Game/Objects/Housing/Building/AMC_Brickworks_01",
-          "asset": "AMC_Brickworks_01_C"
+          "package": "/Game/Objects/Housing/Building/Depot_01_Construction",
+          "asset": "Depot_01_Construction_C"
         },
         {
           "path": "Steps[0].Materials",
@@ -7251,8 +7240,8 @@
         {
           "path": "Steps[0].ActorClass",
           "op": "set_soft_object",
-          "package": "/Game/Objects/Housing/Building/AMC_FishSauce_01",
-          "asset": "AMC_FishSauce_01_C"
+          "package": "/Game/Objects/Housing/Building/Depot_01_Construction",
+          "asset": "Depot_01_Construction_C"
         },
         {
           "path": "Steps[0].Materials",
