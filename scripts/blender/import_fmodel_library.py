@@ -144,11 +144,16 @@ def create_designer_template(out_dir: Path):
     sun.rotation_euler = (math.radians(45), 0, math.radians(30))
     sun["amc_is_guide"] = True
 
-    # Load export_amc_layout.py into the blend file's Text Editor for 1-click Run
+    # Embed export_amc_layout.py and auto-registering amc_designer_panel.py (N-panel UI)
     export_script = Path(__file__).resolve().parent / "export_amc_layout.py"
     if export_script.exists():
         txt = bpy.data.texts.load(str(export_script))
         txt.name = "export_amc_layout.py"
+    panel_script = Path(__file__).resolve().parent / "amc_designer_panel.py"
+    if panel_script.exists():
+        ptxt = bpy.data.texts.load(str(panel_script))
+        ptxt.name = "amc_designer_panel.py"
+        ptxt.use_module = True  # Auto-runs on .blend open to show 'AMC Designer' N-panel!
 
     out_blend = out_dir / "AMC_BuildingDesigner.blend"
     bpy.ops.wm.save_as_mainfile(filepath=str(out_blend))

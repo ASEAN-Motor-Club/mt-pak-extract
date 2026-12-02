@@ -104,14 +104,18 @@ def main():
 
     lib_index = load_library_index(Path(args.library))
 
+    # Build mesh map from set_static_meshes (native AMC_FactoryBase schema)
+    mesh_map = {}
+    for m in actor.get("set_static_meshes", []):
+        mesh_map[m["export_name"]] = (m["package"], m["asset"])
+
     placed = 0
     placeholders = 0
     for exp in actor.get("exports", []):
         ename = exp.get("export_name", "")
         if not (ename.startswith("Prop_") and ename.endswith("_GEN_VARIABLE")):
             continue
-        mesh_path = None
-        mesh_name = None
+        mesh_path, mesh_name = mesh_map.get(ename, (None, None))
         pos = [0.0, 0.0, 0.0]
         rot = [0.0, 0.0, 0.0]
         scl = [1.0, 1.0, 1.0]

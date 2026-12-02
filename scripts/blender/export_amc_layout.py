@@ -169,19 +169,20 @@ def build_export_payload(args):
         },
     ]
 
+    set_static_meshes = []
+    clear_static_meshes = []
     for idx in range(64):
-        slot = f"Prop_{idx + 1:02d}_GEN_VARIABLE"
+        slot = f"Prop_{idx:02d}_GEN_VARIABLE"
         if idx < len(props):
             pr = props[idx]
-            patches = [
+            set_static_meshes.append(
                 {
-                    "path": "StaticMesh",
-                    "op": "set_import_ref",
-                    "class_package": "/Script/Engine",
-                    "class_name": "StaticMesh",
-                    "package_path": pr["mesh_path"],
-                    "asset_name": pr["mesh_name"],
-                },
+                    "export_name": slot,
+                    "package": pr["mesh_path"],
+                    "asset": pr["mesh_name"],
+                }
+            )
+            patches = [
                 {"path": "RelativeLocation", "op": "set_vector", "value": pr["location"]},
                 {"path": "RelativeRotation", "op": "set_rotator", "value": pr["rotation"]},
             ]
@@ -189,12 +190,7 @@ def build_export_payload(args):
                 patches.append({"path": "RelativeScale3D", "op": "set_vector", "value": pr["scale"]})
             exports.append({"export_name": slot, "patches": patches})
         else:
-            exports.append(
-                {
-                    "export_name": slot,
-                    "patches": [{"path": "StaticMesh", "op": "set_object_none"}],
-                }
-            )
+            clear_static_meshes.append(slot)
 
     return {
         "new_name": args.name,
@@ -207,12 +203,12 @@ def build_export_payload(args):
         "warnings": warnings,
         "set_child_actor_class": (
             {
-                "component_name": "ChildActor_GEN_VARIABLE",
-                "class_path": f"/Game/Objects/Mission/Delivery/{args.dp}",
-                "class_name": f"{args.dp}_C",
+                "export_name": "ChildActor_GEN_VARIABLE",
+                "package": f"/Game/Objects/Mission/Delivery/DeliveryPoint/{args.dp}",
+                "asset": args.dp,
             }
             if args.dp
-            else {"component_name": "ChildActor_GEN_VARIABLE", "class_path": "None", "class_name": "None"}
+            else {"export_name": "ChildActor_GEN_VARIABLE", "package": "None", "asset": "None"}
         ),
         "layout": {
             "footprint_half_cm": spec["half_cm"],
@@ -220,6 +216,8 @@ def build_export_payload(args):
             "upgrade_delivery": spec["upgrade_pos"],
             "interact": spec["interact_pos"],
         },
+        "set_static_meshes": set_static_meshes,
+        "clear_static_meshes": clear_static_meshes,
         "exports": exports,
     }
 
