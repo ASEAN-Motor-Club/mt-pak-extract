@@ -1,6 +1,6 @@
 {
   "mod_name": "AMC_Pyramid",
-  "version": "0.6.1",
+  "version": "0.6.3",
   "game_version": "0.7.20",
   "prefix": "zzz_",
   "delivery_points": [
@@ -5561,8 +5561,7 @@
       ]
     },
     {
-      "template_asset": "MotorTown/Content/Objects/Housing/Building/Depot_01",
-      "old_name": "Depot_01",
+      "old_name": "AMC_FactoryBase",
       "new_name": "AMC_Brickworks_01",
       "new_path": "/Game/Objects/Housing/Building/AMC_Brickworks_01",
       "pak_dir": "MotorTown/Content/Objects/Housing/Building",
@@ -5611,7 +5610,7 @@
           ]
         },
         {
-          "export_name": "BaseDoor_01_GEN_VARIABLE",
+          "export_name": "ChildActor_GEN_VARIABLE",
           "patches": [
             {
               "path": "RelativeLocation",
@@ -5640,7 +5639,7 @@
           ]
         },
         {
-          "export_name": "SM_billboardStand_02_small_GEN_VARIABLE",
+          "export_name": "Prop_00_GEN_VARIABLE",
           "patches": [
             {
               "path": "RelativeLocation",
@@ -5655,18 +5654,11 @@
               "pitch": 0.0,
               "yaw": 0.0,
               "roll": 0.0
-            },
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 1.0,
-              "y": 1.0,
-              "z": 1.0
             }
           ]
         },
         {
-          "export_name": "SM_Bld_Floor_Riser_03_GEN_VARIABLE",
+          "export_name": "Prop_01_GEN_VARIABLE",
           "patches": [
             {
               "path": "RelativeLocation",
@@ -5681,18 +5673,11 @@
               "pitch": 0.0,
               "yaw": 0.0,
               "roll": 0.0
-            },
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 1.0,
-              "y": 1.0,
-              "z": 1.0
             }
           ]
         },
         {
-          "export_name": "SM_Bld_Interior_Wall_CornerFlat_010_GEN_VARIABLE",
+          "export_name": "Prop_02_GEN_VARIABLE",
           "patches": [
             {
               "path": "RelativeLocation",
@@ -5707,18 +5692,11 @@
               "pitch": 0.0,
               "yaw": 0.0,
               "roll": 0.0
-            },
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 1.0,
-              "y": 1.0,
-              "z": 1.0
             }
           ]
         },
         {
-          "export_name": "SM_Bld_Interior_Wall_CornerFlat_011_GEN_VARIABLE",
+          "export_name": "Prop_03_GEN_VARIABLE",
           "patches": [
             {
               "path": "RelativeLocation",
@@ -5733,18 +5711,11 @@
               "pitch": 0.0,
               "yaw": 0.0,
               "roll": 0.0
-            },
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 1.0,
-              "y": 1.0,
-              "z": 1.0
             }
           ]
         },
         {
-          "export_name": "SM_Bld_Interior_Wall_CornerFlat_012_GEN_VARIABLE",
+          "export_name": "Prop_04_GEN_VARIABLE",
           "patches": [
             {
               "path": "RelativeLocation",
@@ -5759,18 +5730,11 @@
               "pitch": 0.0,
               "yaw": 0.0,
               "roll": 0.0
-            },
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 1.0,
-              "y": 1.0,
-              "z": 1.0
             }
           ]
         },
         {
-          "export_name": "SM_Bld_Interior_Wall_CornerFlat_013_GEN_VARIABLE",
+          "export_name": "Prop_05_GEN_VARIABLE",
           "patches": [
             {
               "path": "RelativeLocation",
@@ -5785,18 +5749,11 @@
               "pitch": 0.0,
               "yaw": 0.0,
               "roll": 0.0
-            },
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 1.0,
-              "y": 1.0,
-              "z": 1.0
             }
           ]
         },
         {
-          "export_name": "SM_Bld_Interior_Wall_CornerFlat_014_GEN_VARIABLE",
+          "export_name": "Prop_06_GEN_VARIABLE",
           "patches": [
             {
               "path": "RelativeLocation",
@@ -5811,18 +5768,11 @@
               "pitch": 0.0,
               "yaw": 0.0,
               "roll": 0.0
-            },
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 1.0,
-              "y": 1.0,
-              "z": 1.0
             }
           ]
         },
         {
-          "export_name": "SM_Bld_Interior_Wall_CornerFlat_015_GEN_VARIABLE",
+          "export_name": "Prop_07_GEN_VARIABLE",
           "patches": [
             {
               "path": "RelativeLocation",
@@ -5837,18 +5787,11 @@
               "pitch": 0.0,
               "yaw": 0.0,
               "roll": 0.0
-            },
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 1.0,
-              "y": 1.0,
-              "z": 1.0
             }
           ]
         },
         {
-          "export_name": "SM_Bld_Interior_Wall_CornerFlat_01_GEN_VARIABLE",
+          "export_name": "Prop_08_GEN_VARIABLE",
           "patches": [
             {
               "path": "RelativeLocation",
@@ -5863,18 +5806,11 @@
               "pitch": 0.0,
               "yaw": 90.0,
               "roll": 0.0
-            },
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 1.0,
-              "y": 1.0,
-              "z": 1.0
             }
           ]
         },
         {
-          "export_name": "SM_Bld_Interior_Wall_CornerFlat_02_GEN_VARIABLE",
+          "export_name": "Prop_09_GEN_VARIABLE",
           "patches": [
             {
               "path": "RelativeLocation",
@@ -5889,18 +5825,11 @@
               "pitch": 0.0,
               "yaw": 90.0,
               "roll": 0.0
-            },
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 1.0,
-              "y": 1.0,
-              "z": 1.0
             }
           ]
         },
         {
-          "export_name": "SM_Bld_Interior_Wall_CornerFlat_03_GEN_VARIABLE",
+          "export_name": "Prop_10_GEN_VARIABLE",
           "patches": [
             {
               "path": "RelativeLocation",
@@ -5915,18 +5844,11 @@
               "pitch": 0.0,
               "yaw": 90.0,
               "roll": 0.0
-            },
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 1.0,
-              "y": 1.0,
-              "z": 1.0
             }
           ]
         },
         {
-          "export_name": "SM_Bld_Interior_Wall_CornerFlat_04_GEN_VARIABLE",
+          "export_name": "Prop_11_GEN_VARIABLE",
           "patches": [
             {
               "path": "RelativeLocation",
@@ -5941,18 +5863,11 @@
               "pitch": 0.0,
               "yaw": 0.0,
               "roll": 0.0
-            },
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 1.0,
-              "y": 1.0,
-              "z": 1.0
             }
           ]
         },
         {
-          "export_name": "SM_Bld_Interior_Wall_CornerFlat_05_GEN_VARIABLE",
+          "export_name": "Prop_12_GEN_VARIABLE",
           "patches": [
             {
               "path": "RelativeLocation",
@@ -5967,18 +5882,11 @@
               "pitch": 0.0,
               "yaw": 0.0,
               "roll": 0.0
-            },
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 1.0,
-              "y": 1.0,
-              "z": 1.0
             }
           ]
         },
         {
-          "export_name": "SM_Bld_Interior_Wall_CornerFlat_06_GEN_VARIABLE",
+          "export_name": "Prop_13_GEN_VARIABLE",
           "patches": [
             {
               "path": "RelativeLocation",
@@ -5993,18 +5901,11 @@
               "pitch": 0.0,
               "yaw": 0.0,
               "roll": 0.0
-            },
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 1.0,
-              "y": 1.0,
-              "z": 1.0
             }
           ]
         },
         {
-          "export_name": "SM_Bld_Interior_Wall_CornerFlat_07_GEN_VARIABLE",
+          "export_name": "Prop_14_GEN_VARIABLE",
           "patches": [
             {
               "path": "RelativeLocation",
@@ -6019,18 +5920,11 @@
               "pitch": 0.0,
               "yaw": 0.0,
               "roll": 0.0
-            },
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 1.0,
-              "y": 1.0,
-              "z": 1.0
             }
           ]
         },
         {
-          "export_name": "SM_Bld_Interior_Wall_CornerFlat_08_GEN_VARIABLE",
+          "export_name": "Prop_15_GEN_VARIABLE",
           "patches": [
             {
               "path": "RelativeLocation",
@@ -6045,18 +5939,11 @@
               "pitch": 0.0,
               "yaw": 0.0,
               "roll": 0.0
-            },
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 1.0,
-              "y": 1.0,
-              "z": 1.0
             }
           ]
         },
         {
-          "export_name": "SM_Bld_Interior_Wall_CornerFlat_09_GEN_VARIABLE",
+          "export_name": "Prop_16_GEN_VARIABLE",
           "patches": [
             {
               "path": "RelativeLocation",
@@ -6071,18 +5958,11 @@
               "pitch": 0.0,
               "yaw": 0.0,
               "roll": 0.0
-            },
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 1.0,
-              "y": 1.0,
-              "z": 1.0
             }
           ]
         },
         {
-          "export_name": "SM_Bld_Roof_Connector_010_GEN_VARIABLE",
+          "export_name": "Prop_17_GEN_VARIABLE",
           "patches": [
             {
               "path": "RelativeLocation",
@@ -6097,18 +5977,11 @@
               "pitch": 0.0,
               "yaw": 90.0,
               "roll": 0.0
-            },
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 1.0,
-              "y": 1.0,
-              "z": 1.0
             }
           ]
         },
         {
-          "export_name": "SM_Bld_Roof_Connector_011_GEN_VARIABLE",
+          "export_name": "Prop_18_GEN_VARIABLE",
           "patches": [
             {
               "path": "RelativeLocation",
@@ -6123,18 +5996,11 @@
               "pitch": 0.0,
               "yaw": 0.0,
               "roll": 0.0
-            },
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 1.0,
-              "y": 1.0,
-              "z": 1.0
             }
           ]
         },
         {
-          "export_name": "SM_Bld_Roof_Connector_012_GEN_VARIABLE",
+          "export_name": "Prop_19_GEN_VARIABLE",
           "patches": [
             {
               "path": "RelativeLocation",
@@ -6149,18 +6015,11 @@
               "pitch": 0.0,
               "yaw": 90.0,
               "roll": 0.0
-            },
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 1.0,
-              "y": 1.0,
-              "z": 1.0
             }
           ]
         },
         {
-          "export_name": "SM_Bld_Roof_Connector_013_GEN_VARIABLE",
+          "export_name": "Prop_20_GEN_VARIABLE",
           "patches": [
             {
               "path": "RelativeLocation",
@@ -6175,18 +6034,11 @@
               "pitch": 0.0,
               "yaw": 0.0,
               "roll": 0.0
-            },
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 1.0,
-              "y": 1.0,
-              "z": 1.0
             }
           ]
         },
         {
-          "export_name": "SM_Bld_Roof_Connector_014_GEN_VARIABLE",
+          "export_name": "Prop_21_GEN_VARIABLE",
           "patches": [
             {
               "path": "RelativeLocation",
@@ -6201,18 +6053,11 @@
               "pitch": 0.0,
               "yaw": 90.0,
               "roll": 0.0
-            },
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 1.0,
-              "y": 1.0,
-              "z": 1.0
             }
           ]
         },
         {
-          "export_name": "SM_Bld_Roof_Connector_015_GEN_VARIABLE",
+          "export_name": "Prop_22_GEN_VARIABLE",
           "patches": [
             {
               "path": "RelativeLocation",
@@ -6227,18 +6072,11 @@
               "pitch": 0.0,
               "yaw": 0.0,
               "roll": 0.0
-            },
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 1.0,
-              "y": 1.0,
-              "z": 1.0
             }
           ]
         },
         {
-          "export_name": "SM_Bld_Roof_Connector_016_GEN_VARIABLE",
+          "export_name": "Prop_23_GEN_VARIABLE",
           "patches": [
             {
               "path": "RelativeLocation",
@@ -6253,18 +6091,11 @@
               "pitch": 0.0,
               "yaw": 90.0,
               "roll": 0.0
-            },
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 1.0,
-              "y": 1.0,
-              "z": 1.0
             }
           ]
         },
         {
-          "export_name": "SM_Bld_Roof_Connector_017_GEN_VARIABLE",
+          "export_name": "Prop_24_GEN_VARIABLE",
           "patches": [
             {
               "path": "RelativeLocation",
@@ -6279,18 +6110,11 @@
               "pitch": 0.0,
               "yaw": 90.0,
               "roll": 0.0
-            },
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 1.0,
-              "y": 1.0,
-              "z": 1.0
             }
           ]
         },
         {
-          "export_name": "SM_Bld_Roof_Connector_018_GEN_VARIABLE",
+          "export_name": "Prop_25_GEN_VARIABLE",
           "patches": [
             {
               "path": "RelativeLocation",
@@ -6305,18 +6129,11 @@
               "pitch": 0.0,
               "yaw": 0.0,
               "roll": 0.0
-            },
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 1.0,
-              "y": 1.0,
-              "z": 1.0
             }
           ]
         },
         {
-          "export_name": "SM_Bld_Roof_Connector_019_GEN_VARIABLE",
+          "export_name": "Prop_26_GEN_VARIABLE",
           "patches": [
             {
               "path": "RelativeLocation",
@@ -6331,18 +6148,11 @@
               "pitch": 0.0,
               "yaw": 90.0,
               "roll": 0.0
-            },
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 1.0,
-              "y": 1.0,
-              "z": 1.0
             }
           ]
         },
         {
-          "export_name": "SM_Bld_Roof_Connector_01_GEN_VARIABLE",
+          "export_name": "Prop_27_GEN_VARIABLE",
           "patches": [
             {
               "path": "RelativeLocation",
@@ -6357,18 +6167,11 @@
               "pitch": 0.0,
               "yaw": 0.0,
               "roll": 0.0
-            },
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 1.0,
-              "y": 1.0,
-              "z": 1.0
             }
           ]
         },
         {
-          "export_name": "SM_Bld_Roof_Connector_020_GEN_VARIABLE",
+          "export_name": "Prop_28_GEN_VARIABLE",
           "patches": [
             {
               "path": "RelativeLocation",
@@ -6383,18 +6186,11 @@
               "pitch": 0.0,
               "yaw": 90.0,
               "roll": 0.0
-            },
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 1.0,
-              "y": 1.0,
-              "z": 1.0
             }
           ]
         },
         {
-          "export_name": "SM_Bld_Roof_Connector_021_GEN_VARIABLE",
+          "export_name": "Prop_29_GEN_VARIABLE",
           "patches": [
             {
               "path": "RelativeLocation",
@@ -6409,18 +6205,11 @@
               "pitch": 0.0,
               "yaw": 0.0,
               "roll": 0.0
-            },
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 1.0,
-              "y": 1.0,
-              "z": 1.0
             }
           ]
         },
         {
-          "export_name": "SM_Bld_Roof_Connector_022_GEN_VARIABLE",
+          "export_name": "Prop_30_GEN_VARIABLE",
           "patches": [
             {
               "path": "RelativeLocation",
@@ -6435,18 +6224,11 @@
               "pitch": 0.0,
               "yaw": 90.0,
               "roll": 0.0
-            },
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 1.0,
-              "y": 1.0,
-              "z": 1.0
             }
           ]
         },
         {
-          "export_name": "SM_Bld_Roof_Connector_023_GEN_VARIABLE",
+          "export_name": "Prop_31_GEN_VARIABLE",
           "patches": [
             {
               "path": "RelativeLocation",
@@ -6461,18 +6243,11 @@
               "pitch": 0.0,
               "yaw": 0.0,
               "roll": 0.0
-            },
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 1.0,
-              "y": 1.0,
-              "z": 1.0
             }
           ]
         },
         {
-          "export_name": "SM_Bld_Roof_Connector_024_GEN_VARIABLE",
+          "export_name": "Prop_32_GEN_VARIABLE",
           "patches": [
             {
               "path": "RelativeLocation",
@@ -6487,18 +6262,11 @@
               "pitch": 0.0,
               "yaw": 0.0,
               "roll": 0.0
-            },
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 1.0,
-              "y": 1.0,
-              "z": 1.0
             }
           ]
         },
         {
-          "export_name": "SM_Bld_Roof_Connector_025_GEN_VARIABLE",
+          "export_name": "Prop_33_GEN_VARIABLE",
           "patches": [
             {
               "path": "RelativeLocation",
@@ -6513,18 +6281,11 @@
               "pitch": 0.0,
               "yaw": 90.0,
               "roll": 0.0
-            },
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 1.0,
-              "y": 1.0,
-              "z": 1.0
             }
           ]
         },
         {
-          "export_name": "SM_Bld_Roof_Connector_026_GEN_VARIABLE",
+          "export_name": "Prop_34_GEN_VARIABLE",
           "patches": [
             {
               "path": "RelativeLocation",
@@ -6539,18 +6300,11 @@
               "pitch": 0.0,
               "yaw": 0.0,
               "roll": 0.0
-            },
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 1.0,
-              "y": 1.0,
-              "z": 1.0
             }
           ]
         },
         {
-          "export_name": "SM_Bld_Roof_Connector_027_GEN_VARIABLE",
+          "export_name": "Prop_35_GEN_VARIABLE",
           "patches": [
             {
               "path": "RelativeLocation",
@@ -6565,18 +6319,11 @@
               "pitch": 0.0,
               "yaw": 90.0,
               "roll": 0.0
-            },
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 1.0,
-              "y": 1.0,
-              "z": 1.0
             }
           ]
         },
         {
-          "export_name": "SM_Bld_Roof_Connector_028_GEN_VARIABLE",
+          "export_name": "Prop_36_GEN_VARIABLE",
           "patches": [
             {
               "path": "RelativeLocation",
@@ -6591,18 +6338,11 @@
               "pitch": 0.0,
               "yaw": 0.0,
               "roll": 0.0
-            },
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 1.0,
-              "y": 1.0,
-              "z": 1.0
             }
           ]
         },
         {
-          "export_name": "SM_Bld_Roof_Connector_029_GEN_VARIABLE",
+          "export_name": "Prop_37_GEN_VARIABLE",
           "patches": [
             {
               "path": "RelativeLocation",
@@ -6617,18 +6357,11 @@
               "pitch": 0.0,
               "yaw": 90.0,
               "roll": 0.0
-            },
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 1.0,
-              "y": 1.0,
-              "z": 1.0
             }
           ]
         },
         {
-          "export_name": "SM_Bld_Roof_Connector_02_GEN_VARIABLE",
+          "export_name": "Prop_38_GEN_VARIABLE",
           "patches": [
             {
               "path": "RelativeLocation",
@@ -6643,18 +6376,11 @@
               "pitch": 0.0,
               "yaw": 0.0,
               "roll": 0.0
-            },
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 1.0,
-              "y": 1.0,
-              "z": 1.0
             }
           ]
         },
         {
-          "export_name": "SM_Bld_Roof_Connector_03_GEN_VARIABLE",
+          "export_name": "Prop_39_GEN_VARIABLE",
           "patches": [
             {
               "path": "RelativeLocation",
@@ -6669,18 +6395,11 @@
               "pitch": 0.0,
               "yaw": 90.0,
               "roll": 0.0
-            },
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 1.0,
-              "y": 1.0,
-              "z": 1.0
             }
           ]
         },
         {
-          "export_name": "SM_Bld_Roof_Connector_04_GEN_VARIABLE",
+          "export_name": "Prop_40_GEN_VARIABLE",
           "patches": [
             {
               "path": "RelativeLocation",
@@ -6695,18 +6414,11 @@
               "pitch": 0.0,
               "yaw": 0.0,
               "roll": 0.0
-            },
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 1.0,
-              "y": 1.0,
-              "z": 1.0
             }
           ]
         },
         {
-          "export_name": "SM_Bld_Roof_Connector_05_GEN_VARIABLE",
+          "export_name": "Prop_41_GEN_VARIABLE",
           "patches": [
             {
               "path": "RelativeLocation",
@@ -6721,18 +6433,11 @@
               "pitch": 0.0,
               "yaw": 20.0,
               "roll": 0.0
-            },
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 1.0,
-              "y": 1.0,
-              "z": 1.0
             }
           ]
         },
         {
-          "export_name": "SM_Bld_Roof_Connector_06_GEN_VARIABLE",
+          "export_name": "Prop_42_GEN_VARIABLE",
           "patches": [
             {
               "path": "RelativeLocation",
@@ -6747,18 +6452,11 @@
               "pitch": 0.0,
               "yaw": 40.0,
               "roll": 0.0
-            },
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 1.0,
-              "y": 1.0,
-              "z": 1.0
             }
           ]
         },
         {
-          "export_name": "SM_Bld_Roof_Connector_07_GEN_VARIABLE",
+          "export_name": "Prop_43_GEN_VARIABLE",
           "patches": [
             {
               "path": "RelativeLocation",
@@ -6773,18 +6471,11 @@
               "pitch": 0.0,
               "yaw": 60.0,
               "roll": 0.0
-            },
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 1.0,
-              "y": 1.0,
-              "z": 1.0
             }
           ]
         },
         {
-          "export_name": "SM_Bld_Roof_Connector_08_GEN_VARIABLE",
+          "export_name": "Prop_44_GEN_VARIABLE",
           "patches": [
             {
               "path": "RelativeLocation",
@@ -6799,18 +6490,11 @@
               "pitch": 0.0,
               "yaw": 0.0,
               "roll": 0.0
-            },
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 1.0,
-              "y": 1.0,
-              "z": 1.0
             }
           ]
         },
         {
-          "export_name": "SM_Bld_Roof_Connector_09_GEN_VARIABLE",
+          "export_name": "Prop_45_GEN_VARIABLE",
           "patches": [
             {
               "path": "RelativeLocation",
@@ -6825,18 +6509,11 @@
               "pitch": 0.0,
               "yaw": 0.0,
               "roll": 0.0
-            },
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 1.0,
-              "y": 1.0,
-              "z": 1.0
             }
           ]
         },
         {
-          "export_name": "SM_Bld_Roof_Connector_End_01_GEN_VARIABLE",
+          "export_name": "Prop_46_GEN_VARIABLE",
           "patches": [
             {
               "path": "RelativeLocation",
@@ -6851,18 +6528,11 @@
               "pitch": 0.0,
               "yaw": 0.0,
               "roll": 0.0
-            },
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 1.0,
-              "y": 1.0,
-              "z": 1.0
             }
           ]
         },
         {
-          "export_name": "SM_Bld_Roof_Connector_End_02_GEN_VARIABLE",
+          "export_name": "Prop_47_GEN_VARIABLE",
           "patches": [
             {
               "path": "RelativeLocation",
@@ -6877,4123 +6547,12 @@
               "pitch": 0.0,
               "yaw": 0.0,
               "roll": 0.0
-            },
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 1.0,
-              "y": 1.0,
-              "z": 1.0
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Bld_Roof_Flat_Closed_01_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Bld_Roof_Flat_L_01_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Bld_Roof_Flat_L_02_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Bld_Roof_Flat_L_03_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Bld_Roof_Flat_L_04_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Bld_Roof_Flat_L_05_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Bld_Roof_Flat_L_06_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Bld_Roof_Flat_L_07_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Bld_Roof_Flat_L_08_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Bld_Roof_Flat_Open_010_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Bld_Roof_Flat_Open_011_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Bld_Roof_Flat_Open_012_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Bld_Roof_Flat_Open_013_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Bld_Roof_Flat_Open_014_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Bld_Roof_Flat_Open_015_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Bld_Roof_Flat_Open_016_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Bld_Roof_Flat_Open_01_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Bld_Roof_Flat_Open_02_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Bld_Roof_Flat_Open_03_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Bld_Roof_Flat_Open_04_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Bld_Roof_Flat_Open_05_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Bld_Roof_Flat_Open_06_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Bld_Roof_Flat_Open_07_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Bld_Roof_Flat_Open_08_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Bld_Roof_Flat_Open_09_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Bld_Roof_Flat_Straight_010_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Bld_Roof_Flat_Straight_011_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Bld_Roof_Flat_Straight_012_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Bld_Roof_Flat_Straight_013_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Bld_Roof_Flat_Straight_014_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Bld_Roof_Flat_Straight_015_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Bld_Roof_Flat_Straight_016_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Bld_Roof_Flat_Straight_017_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Bld_Roof_Flat_Straight_018_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Bld_Roof_Flat_Straight_019_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Bld_Roof_Flat_Straight_01_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Bld_Roof_Flat_Straight_020_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Bld_Roof_Flat_Straight_021_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Bld_Roof_Flat_Straight_022_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Bld_Roof_Flat_Straight_023_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Bld_Roof_Flat_Straight_024_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Bld_Roof_Flat_Straight_02_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Bld_Roof_Flat_Straight_03_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Bld_Roof_Flat_Straight_04_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Bld_Roof_Flat_Straight_05_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Bld_Roof_Flat_Straight_06_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Bld_Roof_Flat_Straight_07_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Bld_Roof_Flat_Straight_08_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Bld_Roof_Flat_Straight_09_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Bld_Walkway_Double_01_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Bld_Walkway_Double_02_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Bld_Walkway_Double_03_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Bld_Walkway_Rail_03_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Bld_Walkway_Stairs_01_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Bld_Walkway_Support_01_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Bld_Walkway_Support_02_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Bld_Walkway_Support_03_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Bld_Walkway_Support_04_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Bld_Walkway_Support_05_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Bld_Walkway_Support_06_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Bld_Wall_Beam_Bare_010_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Bld_Wall_Beam_Bare_011_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Bld_Wall_Beam_Bare_012_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Bld_Wall_Beam_Bare_013_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Bld_Wall_Beam_Bare_014_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Bld_Wall_Beam_Bare_015_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Bld_Wall_Beam_Bare_016_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Bld_Wall_Beam_Bare_017_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Bld_Wall_Beam_Bare_018_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Bld_Wall_Beam_Bare_019_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Bld_Wall_Beam_Bare_01_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Bld_Wall_Beam_Bare_020_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Bld_Wall_Beam_Bare_021_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Bld_Wall_Beam_Bare_022_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Bld_Wall_Beam_Bare_023_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Bld_Wall_Beam_Bare_024_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Bld_Wall_Beam_Bare_025_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Bld_Wall_Beam_Bare_026_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Bld_Wall_Beam_Bare_027_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Bld_Wall_Beam_Bare_028_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Bld_Wall_Beam_Bare_029_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Bld_Wall_Beam_Bare_02_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Bld_Wall_Beam_Bare_030_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Bld_Wall_Beam_Bare_031_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Bld_Wall_Beam_Bare_032_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Bld_Wall_Beam_Bare_033_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Bld_Wall_Beam_Bare_03_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Bld_Wall_Beam_Bare_04_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Bld_Wall_Beam_Bare_05_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Bld_Wall_Beam_Bare_06_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Bld_Wall_Beam_Bare_07_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Bld_Wall_Beam_Bare_08_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Bld_Wall_Beam_Bare_09_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Bld_Wall_Beam_Support_01_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Bld_Wall_Beam_Support_02_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Bld_Wall_Beam_Support_03_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Bld_Wall_Beam_Support_04_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Bld_Wall_Brick_010_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Bld_Wall_Brick_011_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Bld_Wall_Brick_012_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Bld_Wall_Brick_013_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Bld_Wall_Brick_014_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Bld_Wall_Brick_015_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Bld_Wall_Brick_016_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Bld_Wall_Brick_017_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Bld_Wall_Brick_018_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Bld_Wall_Brick_019_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Bld_Wall_Brick_01_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Bld_Wall_Brick_020_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Bld_Wall_Brick_021_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Bld_Wall_Brick_022_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Bld_Wall_Brick_023_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Bld_Wall_Brick_024_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Bld_Wall_Brick_025_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Bld_Wall_Brick_026_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Bld_Wall_Brick_027_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Bld_Wall_Brick_028_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Bld_Wall_Brick_02_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Bld_Wall_Brick_030_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Bld_Wall_Brick_031_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Bld_Wall_Brick_032_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Bld_Wall_Brick_033_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Bld_Wall_Brick_034_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Bld_Wall_Brick_03_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Bld_Wall_Brick_04_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Bld_Wall_Brick_05_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Bld_Wall_Brick_06_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Bld_Wall_Brick_07_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Bld_Wall_Brick_08_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Bld_Wall_Brick_09_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Bld_Wall_Brick_Exterior_Corner_01_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Bld_Wall_Brick_Exterior_Corner_02_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Bld_Wall_Brick_Exterior_Corner_03_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Bld_Wall_Brick_Exterior_Corner_04_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Bld_Wall_Metal_010_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Bld_Wall_Metal_011_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Bld_Wall_Metal_012_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Bld_Wall_Metal_013_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Bld_Wall_Metal_014_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Bld_Wall_Metal_015_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Bld_Wall_Metal_016_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Bld_Wall_Metal_017_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Bld_Wall_Metal_018_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Bld_Wall_Metal_019_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Bld_Wall_Metal_01_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Bld_Wall_Metal_020_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Bld_Wall_Metal_021_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Bld_Wall_Metal_022_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Bld_Wall_Metal_023_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Bld_Wall_Metal_024_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Bld_Wall_Metal_025_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Bld_Wall_Metal_026_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Bld_Wall_Metal_027_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Bld_Wall_Metal_028_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Bld_Wall_Metal_029_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Bld_Wall_Metal_02_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Bld_Wall_Metal_030_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Bld_Wall_Metal_031_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Bld_Wall_Metal_032_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Bld_Wall_Metal_033_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Bld_Wall_Metal_034_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Bld_Wall_Metal_035_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Bld_Wall_Metal_036_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Bld_Wall_Metal_037_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Bld_Wall_Metal_038_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Bld_Wall_Metal_039_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Bld_Wall_Metal_03_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Bld_Wall_Metal_040_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Bld_Wall_Metal_041_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Bld_Wall_Metal_042_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Bld_Wall_Metal_04_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Bld_Wall_Metal_05_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Bld_Wall_Metal_06_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Bld_Wall_Metal_07_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Bld_Wall_Metal_08_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Bld_Wall_Metal_09_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Bld_Wall_Metal_Door_01_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Bld_Wall_Metal_Door_Slide_02_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Bld_Wall_Metal_Door_Slide_02A_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Bld_Wall_Metal_Exterior_Corner_01_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Bld_Wall_Metal_Exterior_Corner_02_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Bld_Wall_Metal_Exterior_Corner_03_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Bld_Wall_Metal_Exterior_Corner_04_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Bld_Wall_Metal_Exterior_Corner_05_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Bld_Wall_Metal_Exterior_Corner_06_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Bld_Wall_Metal_Exterior_Corner_07_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Bld_Wall_Metal_Exterior_Corner_08_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Bld_Wall_Metal_Exterior_Corner_09_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Bld_Wall_Metal_Slide_02_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Bld_Wall_Metal_Window_01_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Bld_Wall_Metal_Window_02_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Bld_Wall_Metal_Window_03_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Bld_Wall_Metal_Window_04_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Bld_Wall_Metal_Window_Glass_01_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Bld_Wall_Metal_Window_Glass_02_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Env_Ground_Detail_Grate_02_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Env_Ground_Pavement_010_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Env_Ground_Pavement_011_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Env_Ground_Pavement_013_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Env_Ground_Pavement_015_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Env_Ground_Pavement_017_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Env_Ground_Pavement_019_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Env_Ground_Pavement_020_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Env_Ground_Pavement_021_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Env_Ground_Pavement_022_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Env_Ground_Pavement_023_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Env_Ground_Pavement_025_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Env_Ground_Pavement_026_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Env_Ground_Pavement_027_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Env_Ground_Pavement_028_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Env_Ground_Pavement_029_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Env_Ground_Pavement_02_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Env_Ground_Pavement_030_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Env_Ground_Pavement_031_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Env_Ground_Pavement_03_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Env_Ground_Pavement_04_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Env_Ground_Pavement_05_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Env_Ground_Pavement_06_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Env_Ground_Pavement_07_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Env_Ground_Pavement_08_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Env_Ground_Pavement_09_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Env_Ground_Pavement_Corner_01_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Env_Ground_Pavement_Corner_02_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Env_Ground_Pavement_Corner_03_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Env_Ground_Pavement_Corner_04_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_ladder_01_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_ladder_01a_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Pipe_01_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Prop_AirCompressorTank_01_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Prop_AirFilter_01_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Prop_AirVent_02_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Prop_AirVent_03_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Prop_Barrel_Pump_01_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Prop_Barrier_Tyre_StackB_03_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Prop_Barrier_Tyre_StackB_04_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Prop_BoltCutters_01_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Prop_BoltCutters_01_Handle_01_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Prop_BoltCutters_01_Handle_02_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Prop_Bucket_01_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Prop_Buffer_01_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Prop_Camshaft_01_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Prop_CarBattery_01_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Prop_CarBattery_02_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Prop_CarBattery_03_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Prop_CarBattery_04_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Prop_CarRamp_01_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Prop_CarRamp_02_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Prop_Dumptser_02_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Prop_Dumptser_02_Insert_01_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Prop_Dumptser_02_Lid_01_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Prop_Dumptser_02_Lid_02_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Prop_EngineCrane_Arm_01_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Prop_EngineCrane_Arm_02_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Prop_EngineCrane_Arm_03_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Prop_Fan_02_Casing_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Prop_Fan_02_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Prop_Fan_02_Propeller_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Prop_Fan_03_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Prop_Fan_04_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Prop_Garage_Creeper_01_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Prop_GasCan_01_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Prop_GasCan_02_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Prop_GasCan_03_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Prop_GasCan_04_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Prop_GasCan_05_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Prop_GasCan_06_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Prop_HubCap_01_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Prop_HubCap_02_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Prop_HubCap_03_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Prop_HubCap_04_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Prop_OilCan_01_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Prop_OilCan_02_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Prop_OilCan_03_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Prop_Pallet_01_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Prop_Pallet_Stack_01_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Prop_PhoneStand_01_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Prop_Piston_01_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Prop_Piston_02_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Prop_Piston_03_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Prop_Piston_04_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Prop_Shelves_Tall_01_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Prop_Shelves_Tall_02_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Prop_Shelves_Tall_03_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Prop_Shelves_Tall_04_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Prop_Sink_01_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Prop_Speed_Bump_03_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Prop_Speed_Bump_04_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Prop_Speed_Bump_07_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Prop_Speed_Bump_08_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Prop_SprayBottle_01_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Prop_SprayBottle_02_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Prop_SprayBottle_03_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Prop_SprayCan_01_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Prop_SprayCan_02_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Prop_SprayCan_03_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Prop_SprayCan_04_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Prop_SprayCan_05_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Prop_SprayCan_06_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Prop_Suspension_01_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Prop_Suspension_02_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Prop_Suspension_03_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Prop_Suspension_04_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Prop_ToolCabinet_01_Preset_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Prop_ToolCabinet_Top_02_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Prop_ToolWall_01_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Prop_Turbo_01_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Prop_Turbo_02_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Prop_TyreSingle_01_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Prop_TyreStack_01_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Prop_TyreStack_02_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Prop_TyreStack_03_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Prop_Wall_Powerbox_01_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Prop_Wall_Powerbox_02_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Prop_Wall_Powerbox_03_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Prop_Wall_Powerbox_04_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Prop_Wall_Vent_01_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Prop_Wall_Vent_02_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Prop_Wall_Vent_03_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Prop_Wall_Vent_04_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Prop_Wall_Vent_05_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Prop_Wall_Vent_06_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Prop_Wall_Vent_07_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Prop_Wall_Vent_08_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Prop_WallCamera_01_Axle_01_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Prop_WallCamera_01_Axle_02_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Prop_WallCamera_01_Camera_01_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Prop_WallCamera_01_Camera_02_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Prop_WallCamera_01_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Prop_WallCamera_02_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Prop_WallShelves_01_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Prop_Warehouse_Boxes_Stacked_02_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Prop_Warehouse_Boxes_Stacked_03_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Prop_Warehouse_Fan_01_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Prop_Warehouse_Fan_02_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Prop_Warehouse_Pallet_Stacked_01_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Prop_Warehouse_Pallet_Stacked_02_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Prop_Warehouse_Wall_Switch_01_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Prop_WorkTable_01_Preset1_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_Prop_WorkTable_01_Preset_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_TrashPaper_02_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_TrashPaper_03_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
-            }
-          ]
-        },
-        {
-          "export_name": "SM_TrashSet_03_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeScale3D",
-              "op": "set_vector",
-              "x": 0.0001,
-              "y": 0.0001,
-              "z": 0.0001
             }
           ]
         }
       ],
       "set_child_actor_class": {
-        "export_name": "BaseDoor_01_GEN_VARIABLE",
+        "export_name": "ChildActor_GEN_VARIABLE",
         "package": "/Game/Objects/Mission/Delivery/AMC_Brickworks_DP",
         "asset": "AMC_Brickworks_DP"
       },
@@ -11001,7 +6560,7 @@
         "units": "cm",
         "notes": "measured layout: props sized from ExtendedBounds (m), 3-row brick yard, kiln barn 22.1x18.4, chimney 25 m, silos 21.5/13 m",
         "door": {
-          "export": "BaseDoor_01_GEN_VARIABLE",
+          "export": "ChildActor_GEN_VARIABLE",
           "offset": [
             0,
             -2350,
@@ -11045,245 +6604,264 @@
       },
       "set_static_meshes": [
         {
-          "export_name": "SM_billboardStand_02_small_GEN_VARIABLE",
+          "export_name": "Prop_00_GEN_VARIABLE",
           "package": "/Game/AssetsvilleTown2/Meshes/Buildings/SM_Barn_02",
           "asset": "SM_Barn_02"
         },
         {
-          "export_name": "SM_Bld_Floor_Riser_03_GEN_VARIABLE",
+          "export_name": "Prop_01_GEN_VARIABLE",
           "package": "/Game/AssetsvilleTown2/Meshes/Buildings/SM_FactoryChimney",
           "asset": "SM_FactoryChimney"
         },
         {
-          "export_name": "SM_Bld_Interior_Wall_CornerFlat_010_GEN_VARIABLE",
+          "export_name": "Prop_02_GEN_VARIABLE",
           "package": "/Game/Env/Meshes/Cement/SM_Silo_01",
           "asset": "SM_Silo_01"
         },
         {
-          "export_name": "SM_Bld_Interior_Wall_CornerFlat_011_GEN_VARIABLE",
+          "export_name": "Prop_03_GEN_VARIABLE",
           "package": "/Game/Env/Meshes/Cement/SM_Silo_03",
           "asset": "SM_Silo_03"
         },
         {
-          "export_name": "SM_Bld_Interior_Wall_CornerFlat_012_GEN_VARIABLE",
+          "export_name": "Prop_04_GEN_VARIABLE",
           "package": "/Game/Env/Meshes/Cement/SM_Silo_Arm_01",
           "asset": "SM_Silo_Arm_01"
         },
         {
-          "export_name": "SM_Bld_Interior_Wall_CornerFlat_013_GEN_VARIABLE",
+          "export_name": "Prop_05_GEN_VARIABLE",
           "package": "/Game/Env/Meshes/Refinery/SM_Refinery_PipeBridge_01",
           "asset": "SM_Refinery_PipeBridge_01"
         },
         {
-          "export_name": "SM_Bld_Interior_Wall_CornerFlat_014_GEN_VARIABLE",
+          "export_name": "Prop_06_GEN_VARIABLE",
           "package": "/Game/AssetsvilleTown2/Meshes/Buildings/SM_FactoryWaterTower",
           "asset": "SM_FactoryWaterTower"
         },
         {
-          "export_name": "SM_Bld_Interior_Wall_CornerFlat_015_GEN_VARIABLE",
+          "export_name": "Prop_07_GEN_VARIABLE",
           "package": "/Game/Env/Meshes/Warehouse/SM_UnloadingBay_01",
           "asset": "SM_UnloadingBay_01"
         },
         {
-          "export_name": "SM_Bld_Interior_Wall_CornerFlat_01_GEN_VARIABLE",
+          "export_name": "Prop_08_GEN_VARIABLE",
           "package": "/Game/AssetsvilleTown2/Meshes/StreetProps/SM_CargoContainer",
           "asset": "SM_CargoContainer"
         },
         {
-          "export_name": "SM_Bld_Interior_Wall_CornerFlat_02_GEN_VARIABLE",
+          "export_name": "Prop_09_GEN_VARIABLE",
           "package": "/Game/AssetsvilleTown2/Meshes/StreetProps/SM_CargoContainer",
           "asset": "SM_CargoContainer"
         },
         {
-          "export_name": "SM_Bld_Interior_Wall_CornerFlat_03_GEN_VARIABLE",
+          "export_name": "Prop_10_GEN_VARIABLE",
           "package": "/Game/AssetsvilleTown2/Meshes/StreetProps/SM_CargoContainerShort",
           "asset": "SM_CargoContainerShort"
         },
         {
-          "export_name": "SM_Bld_Interior_Wall_CornerFlat_04_GEN_VARIABLE",
+          "export_name": "Prop_11_GEN_VARIABLE",
           "package": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_PalletStack_01",
           "asset": "SM_Prop_PalletStack_01"
         },
         {
-          "export_name": "SM_Bld_Interior_Wall_CornerFlat_05_GEN_VARIABLE",
+          "export_name": "Prop_12_GEN_VARIABLE",
           "package": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_PalletStack_02",
           "asset": "SM_Prop_PalletStack_02"
         },
         {
-          "export_name": "SM_Bld_Interior_Wall_CornerFlat_06_GEN_VARIABLE",
+          "export_name": "Prop_13_GEN_VARIABLE",
           "package": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_PalletStack_01",
           "asset": "SM_Prop_PalletStack_01"
         },
         {
-          "export_name": "SM_Bld_Interior_Wall_CornerFlat_07_GEN_VARIABLE",
+          "export_name": "Prop_14_GEN_VARIABLE",
           "package": "/Game/Env/Meshes/Prop/Decoration/SM_WoodPallet_01",
           "asset": "SM_WoodPallet_01"
         },
         {
-          "export_name": "SM_Bld_Interior_Wall_CornerFlat_08_GEN_VARIABLE",
+          "export_name": "Prop_15_GEN_VARIABLE",
           "package": "/Game/Env/Meshes/Prop/Decoration/SM_WoodPallet_01",
           "asset": "SM_WoodPallet_01"
         },
         {
-          "export_name": "SM_Bld_Interior_Wall_CornerFlat_09_GEN_VARIABLE",
+          "export_name": "Prop_16_GEN_VARIABLE",
           "package": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_Brick_Stack_01",
           "asset": "SM_Prop_Brick_Stack_01"
         },
         {
-          "export_name": "SM_Bld_Roof_Connector_010_GEN_VARIABLE",
+          "export_name": "Prop_17_GEN_VARIABLE",
           "package": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_Brick_Stack_02",
           "asset": "SM_Prop_Brick_Stack_02"
         },
         {
-          "export_name": "SM_Bld_Roof_Connector_011_GEN_VARIABLE",
+          "export_name": "Prop_18_GEN_VARIABLE",
           "package": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_Brick_Stack_03",
           "asset": "SM_Prop_Brick_Stack_03"
         },
         {
-          "export_name": "SM_Bld_Roof_Connector_012_GEN_VARIABLE",
+          "export_name": "Prop_19_GEN_VARIABLE",
           "package": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_Brick_Stack_04",
           "asset": "SM_Prop_Brick_Stack_04"
         },
         {
-          "export_name": "SM_Bld_Roof_Connector_013_GEN_VARIABLE",
+          "export_name": "Prop_20_GEN_VARIABLE",
           "package": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_Brick_Stack_01",
           "asset": "SM_Prop_Brick_Stack_01"
         },
         {
-          "export_name": "SM_Bld_Roof_Connector_014_GEN_VARIABLE",
+          "export_name": "Prop_21_GEN_VARIABLE",
           "package": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_Brick_Stack_02",
           "asset": "SM_Prop_Brick_Stack_02"
         },
         {
-          "export_name": "SM_Bld_Roof_Connector_015_GEN_VARIABLE",
+          "export_name": "Prop_22_GEN_VARIABLE",
           "package": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_Brick_Stack_03",
           "asset": "SM_Prop_Brick_Stack_03"
         },
         {
-          "export_name": "SM_Bld_Roof_Connector_016_GEN_VARIABLE",
+          "export_name": "Prop_23_GEN_VARIABLE",
           "package": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_Brick_Stack_04",
           "asset": "SM_Prop_Brick_Stack_04"
         },
         {
-          "export_name": "SM_Bld_Roof_Connector_017_GEN_VARIABLE",
+          "export_name": "Prop_24_GEN_VARIABLE",
           "package": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_Brick_Stack_02",
           "asset": "SM_Prop_Brick_Stack_02"
         },
         {
-          "export_name": "SM_Bld_Roof_Connector_018_GEN_VARIABLE",
+          "export_name": "Prop_25_GEN_VARIABLE",
           "package": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_Brick_Stack_03",
           "asset": "SM_Prop_Brick_Stack_03"
         },
         {
-          "export_name": "SM_Bld_Roof_Connector_019_GEN_VARIABLE",
+          "export_name": "Prop_26_GEN_VARIABLE",
           "package": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_Brick_Stack_04",
           "asset": "SM_Prop_Brick_Stack_04"
         },
         {
-          "export_name": "SM_Bld_Roof_Connector_01_GEN_VARIABLE",
+          "export_name": "Prop_27_GEN_VARIABLE",
           "package": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_Brick_Stack_01",
           "asset": "SM_Prop_Brick_Stack_01"
         },
         {
-          "export_name": "SM_Bld_Roof_Connector_020_GEN_VARIABLE",
+          "export_name": "Prop_28_GEN_VARIABLE",
           "package": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_Brick_Stack_02",
           "asset": "SM_Prop_Brick_Stack_02"
         },
         {
-          "export_name": "SM_Bld_Roof_Connector_021_GEN_VARIABLE",
+          "export_name": "Prop_29_GEN_VARIABLE",
           "package": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_Brick_Stack_03",
           "asset": "SM_Prop_Brick_Stack_03"
         },
         {
-          "export_name": "SM_Bld_Roof_Connector_022_GEN_VARIABLE",
+          "export_name": "Prop_30_GEN_VARIABLE",
           "package": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_Brick_Stack_04",
           "asset": "SM_Prop_Brick_Stack_04"
         },
         {
-          "export_name": "SM_Bld_Roof_Connector_023_GEN_VARIABLE",
+          "export_name": "Prop_31_GEN_VARIABLE",
           "package": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_Brick_Stack_01",
           "asset": "SM_Prop_Brick_Stack_01"
         },
         {
-          "export_name": "SM_Bld_Roof_Connector_024_GEN_VARIABLE",
+          "export_name": "Prop_32_GEN_VARIABLE",
           "package": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_Brick_Stack_03",
           "asset": "SM_Prop_Brick_Stack_03"
         },
         {
-          "export_name": "SM_Bld_Roof_Connector_025_GEN_VARIABLE",
+          "export_name": "Prop_33_GEN_VARIABLE",
           "package": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_Brick_Stack_04",
           "asset": "SM_Prop_Brick_Stack_04"
         },
         {
-          "export_name": "SM_Bld_Roof_Connector_026_GEN_VARIABLE",
+          "export_name": "Prop_34_GEN_VARIABLE",
           "package": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_Brick_Stack_01",
           "asset": "SM_Prop_Brick_Stack_01"
         },
         {
-          "export_name": "SM_Bld_Roof_Connector_027_GEN_VARIABLE",
+          "export_name": "Prop_35_GEN_VARIABLE",
           "package": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_Brick_Stack_02",
           "asset": "SM_Prop_Brick_Stack_02"
         },
         {
-          "export_name": "SM_Bld_Roof_Connector_028_GEN_VARIABLE",
+          "export_name": "Prop_36_GEN_VARIABLE",
           "package": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_Brick_Stack_03",
           "asset": "SM_Prop_Brick_Stack_03"
         },
         {
-          "export_name": "SM_Bld_Roof_Connector_029_GEN_VARIABLE",
+          "export_name": "Prop_37_GEN_VARIABLE",
           "package": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_Brick_Stack_04",
           "asset": "SM_Prop_Brick_Stack_04"
         },
         {
-          "export_name": "SM_Bld_Roof_Connector_02_GEN_VARIABLE",
+          "export_name": "Prop_38_GEN_VARIABLE",
           "package": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_Brick_Stack_01",
           "asset": "SM_Prop_Brick_Stack_01"
         },
         {
-          "export_name": "SM_Bld_Roof_Connector_03_GEN_VARIABLE",
+          "export_name": "Prop_39_GEN_VARIABLE",
           "package": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_Brick_Stack_02",
           "asset": "SM_Prop_Brick_Stack_02"
         },
         {
-          "export_name": "SM_Bld_Roof_Connector_04_GEN_VARIABLE",
+          "export_name": "Prop_40_GEN_VARIABLE",
           "package": "/Game/Models/PolygonApocalypse/Meshes/Props/SM_Prop_Wall_Brick_Pile_01",
           "asset": "SM_Prop_Wall_Brick_Pile_01"
         },
         {
-          "export_name": "SM_Bld_Roof_Connector_05_GEN_VARIABLE",
+          "export_name": "Prop_41_GEN_VARIABLE",
           "package": "/Game/Models/PolygonApocalypse/Meshes/Props/SM_Prop_Wall_Brick_Pile_01",
           "asset": "SM_Prop_Wall_Brick_Pile_01"
         },
         {
-          "export_name": "SM_Bld_Roof_Connector_06_GEN_VARIABLE",
+          "export_name": "Prop_42_GEN_VARIABLE",
           "package": "/Game/Models/PolygonApocalypse/Meshes/Props/SM_Prop_Wall_Brick_Pile_01",
           "asset": "SM_Prop_Wall_Brick_Pile_01"
         },
         {
-          "export_name": "SM_Bld_Roof_Connector_07_GEN_VARIABLE",
+          "export_name": "Prop_43_GEN_VARIABLE",
           "package": "/Game/Models/PolygonApocalypse/Meshes/Props/SM_Prop_Wall_Brick_Pile_01",
           "asset": "SM_Prop_Wall_Brick_Pile_01"
         },
         {
-          "export_name": "SM_Bld_Roof_Connector_08_GEN_VARIABLE",
+          "export_name": "Prop_44_GEN_VARIABLE",
           "package": "/Game/Models/PolygonApocalypse/Meshes/Props/SM_Prop_Wall_Brick_Pillar_01",
           "asset": "SM_Prop_Wall_Brick_Pillar_01"
         },
         {
-          "export_name": "SM_Bld_Roof_Connector_09_GEN_VARIABLE",
+          "export_name": "Prop_45_GEN_VARIABLE",
           "package": "/Game/Models/PolygonApocalypse/Meshes/Props/SM_Prop_Wall_Brick_Pillar_01",
           "asset": "SM_Prop_Wall_Brick_Pillar_01"
         },
         {
-          "export_name": "SM_Bld_Roof_Connector_End_01_GEN_VARIABLE",
+          "export_name": "Prop_46_GEN_VARIABLE",
           "package": "/Game/Env/Meshes/Refinery/SM_Refinery_OilBarrel_Stack_02",
           "asset": "SM_Refinery_OilBarrel_Stack_02"
         },
         {
-          "export_name": "SM_Bld_Roof_Connector_End_02_GEN_VARIABLE",
+          "export_name": "Prop_47_GEN_VARIABLE",
           "package": "/Game/Env/Meshes/Refinery/SM_Refinery_OilBarrel_Stack_02",
           "asset": "SM_Refinery_OilBarrel_Stack_02"
         }
+      ],
+      "template_file": "mods/amc-pyramid/templates/AMC_FactoryBase.uasset",
+      "clear_static_meshes": [
+        "Prop_48_GEN_VARIABLE",
+        "Prop_49_GEN_VARIABLE",
+        "Prop_50_GEN_VARIABLE",
+        "Prop_51_GEN_VARIABLE",
+        "Prop_52_GEN_VARIABLE",
+        "Prop_53_GEN_VARIABLE",
+        "Prop_54_GEN_VARIABLE",
+        "Prop_55_GEN_VARIABLE",
+        "Prop_56_GEN_VARIABLE",
+        "Prop_57_GEN_VARIABLE",
+        "Prop_58_GEN_VARIABLE",
+        "Prop_59_GEN_VARIABLE",
+        "Prop_60_GEN_VARIABLE",
+        "Prop_61_GEN_VARIABLE",
+        "Prop_62_GEN_VARIABLE",
+        "Prop_63_GEN_VARIABLE"
       ]
     },
     {
@@ -11891,13 +7469,6 @@
           "op": "set_soft_object",
           "package": "/Game/Objects/Housing/Building/AMC_Brickworks_01",
           "asset": "AMC_Brickworks_01_C"
-        },
-        {
-          "path": "Steps[1].StaticMeshes",
-          "op": "set_map_entry_soft_object",
-          "key": "SM_Env_Ground_Manhole_01",
-          "package": "/Game/AssetsvilleTown2/Meshes/Buildings/SM_factory",
-          "asset": "SM_factory"
         },
         {
           "path": "Steps[1].ChildActorClass",

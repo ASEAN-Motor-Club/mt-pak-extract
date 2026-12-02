@@ -1921,21 +1921,26 @@ class Program
                     // clone of one the asset already serialises: hand-built StructPropertyData gets
                     // its tag written but no payload, so the value silently disappears.
                     StructPropertyData? donor = null;
+                    StructPropertyData? anyVectorDonor = null;
                     foreach (var ex in asset.Exports)
                     {
                         if (ex is not NormalExport ne2) continue;
                         foreach (var p2 in ne2.Data)
                         {
                             if (p2 is StructPropertyData sp2
-                                && sp2.Name.Value.Value == leafName
                                 && sp2.StructType?.Value?.Value == "Vector")
                             {
-                                donor = sp2;
-                                break;
+                                if (anyVectorDonor == null) anyVectorDonor = sp2;
+                                if (sp2.Name.Value.Value == leafName)
+                                {
+                                    donor = sp2;
+                                    break;
+                                }
                             }
                         }
                         if (donor != null) break;
                     }
+                    if (donor == null) donor = anyVectorDonor;
 
                     if (donor != null)
                     {
