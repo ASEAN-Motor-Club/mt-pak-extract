@@ -1,6 +1,6 @@
 {
   "mod_name": "AMC_Pyramid",
-  "version": "0.6.5",
+  "version": "0.6.6",
   "game_version": "0.7.20",
   "prefix": "zzz_",
   "delivery_points": [
@@ -7294,6 +7294,25 @@
           "asset": "AMC_FishSauce_DP_C"
         }
       ]
+    },
+    {
+      "row_name": "AMC_Brickworks_01_Dev",
+      "template_row": "SmallHouse_01",
+      "target_table": "MotorTown/Content/DataAsset/Buildings/Buildings_Houses",
+      "patches": [
+        {
+          "path": "Steps[0].ActorClass",
+          "op": "set_soft_object",
+          "package": "/Game/Objects/Housing/Building/AMC_Brickworks_01",
+          "asset": "AMC_Brickworks_01_C"
+        },
+        {
+          "path": "Steps[0].ChildActorClass",
+          "op": "set_soft_object",
+          "package": "/Game/Objects/Mission/Delivery/DeliveryPoint/AMC_Brickworks_DP",
+          "asset": "AMC_Brickworks_DP_C"
+        }
+      ]
     }
   ],
   "items": [
@@ -7444,6 +7463,38 @@
           "path": "ItemNameAndNumber.Name",
           "op": "set_localization_guid",
           "value": "Fish Sauce Plant"
+        },
+        {
+          "path": "Cost",
+          "op": "set",
+          "value": 1000
+        },
+        {
+          "path": "bNotForSale",
+          "op": "set",
+          "value": false
+        }
+      ]
+    },
+    {
+      "row_name": "Blueprint_AMC_Brickworks_01_Dev",
+      "template_row": "Blueprint_Garage_01",
+      "target_table": "MotorTown/Content/DataAsset/Items/Items_Buildings",
+      "patches": [
+        {
+          "path": "BuildingKey",
+          "op": "set_name",
+          "value": "AMC_Brickworks_01_Dev"
+        },
+        {
+          "path": "ItemName",
+          "op": "set_localization_guid",
+          "value": "Brickworks (Dev)"
+        },
+        {
+          "path": "ItemNameAndNumber.Name",
+          "op": "set_localization_guid",
+          "value": "Brickworks (Dev)"
         },
         {
           "path": "Cost",
