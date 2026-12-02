@@ -52,6 +52,23 @@
           "hidden": false
         }
       ]
+    },
+    {
+      "delivery_point": "AMC_Glasshouse_DP",
+      "template_path": "Factory_Bottle.uasset",
+      "replace_production_configs": true,
+      "recipes": [
+        {
+          "input_cargos": {
+            "Sand": 4,
+            "Fuel": 1
+          },
+          "output_cargo": "OrangeBoxes",
+          "output_count": 4,
+          "production_time": 600,
+          "hidden": false
+        }
+      ]
     }
   ],
   "storage": [
@@ -89,7 +106,7 @@
         },
         {
           "cargo_key": "Sand",
-          "max_storage": 30
+          "max_storage": 32
         },
         {
           "cargo_key": "QuicklimePallet",
@@ -117,6 +134,70 @@
         {
           "cargo_key": "Fuel",
           "max_storage": 10
+        }
+      ]
+    },
+    {
+      "delivery_point": "AMC_Glasshouse_DP",
+      "template_path": "Factory_Bottle.uasset",
+      "replace_storage": true,
+      "entries": [
+        {
+          "cargo_key": "OrangeBoxes",
+          "max_storage": 40
+        },
+        {
+          "cargo_key": "Sand",
+          "max_storage": 20
+        },
+        {
+          "cargo_key": "Fuel",
+          "max_storage": 10
+        }
+      ]
+    },
+    {
+      "delivery_point": "AMC_Exchange_DP",
+      "template_path": "Resident.uasset",
+      "replace_storage": true,
+      "entries": [
+        {
+          "cargo_key": "FishSaucePallet",
+          "max_storage": 40
+        },
+        {
+          "cargo_key": "GlassPanePallet",
+          "max_storage": 40
+        },
+        {
+          "cargo_key": "BrickPallet",
+          "max_storage": 60
+        }
+      ]
+    }
+  ],
+  "demand_configs": [
+    {
+      "delivery_point": "AMC_Exchange_DP",
+      "template_path": "Resident.uasset",
+      "entries": [
+        {
+          "cargo_key": "FishSaucePallet",
+          "cargo_type": "None",
+          "payment_multiplier": 1.5,
+          "max_storage": 40
+        },
+        {
+          "cargo_key": "GlassPanePallet",
+          "cargo_type": "None",
+          "payment_multiplier": 1.5,
+          "max_storage": 40
+        },
+        {
+          "cargo_key": "BrickPallet",
+          "cargo_type": "None",
+          "payment_multiplier": 1.2,
+          "max_storage": 60
         }
       ]
     }
@@ -184,6 +265,43 @@
           "value": 30
         }
       ]
+    },
+    {
+      "delivery_point": "AMC_Glasshouse_DP",
+      "template_path": "Factory_Bottle.uasset",
+      "patches": [
+        {
+          "path": "MissionPointType",
+          "op": "set_enum",
+          "value": "EDeliveryMissionPointType::Factory"
+        },
+        {
+          "path": "PaymentMultiplier",
+          "op": "set",
+          "value": 1.0
+        },
+        {
+          "path": "MaxStorage",
+          "op": "set",
+          "value": 40
+        }
+      ]
+    },
+    {
+      "delivery_point": "AMC_Exchange_DP",
+      "template_path": "Resident.uasset",
+      "patches": [
+        {
+          "path": "PaymentMultiplier",
+          "op": "set",
+          "value": 1.0
+        },
+        {
+          "path": "MaxStorage",
+          "op": "set",
+          "value": 60
+        }
+      ]
     }
   ],
   "passive_supplies": [
@@ -227,6 +345,22 @@
       "entries": [
         {
           "cargo_key": "FishSaucePallet",
+          "cargo_type": "None",
+          "min_cargo": 1,
+          "max_cargo": 2,
+          "max_deliveries": 3,
+          "priority": 0
+        }
+      ]
+    },
+    {
+      "delivery_point": "AMC_Glasshouse_DP",
+      "template_path": "Factory_Bottle.uasset",
+      "template_asset": "Factory_Bottle.uasset",
+      "replace": true,
+      "entries": [
+        {
+          "cargo_key": "OrangeBoxes",
           "cargo_type": "None",
           "min_cargo": 1,
           "max_cargo": 2,
