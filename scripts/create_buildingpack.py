@@ -455,6 +455,31 @@ def build_flavor(
                 if line.strip():
                     print(f"    {line}")
 
+        if actor.get("set_child_actor_class"):
+            sac = actor["set_child_actor_class"]
+            final_uasset = dst_dir / f"{actor['new_name']}.uasset"
+            dump = run_uassettool(uassettool_dll, ["--dump", str(final_uasset)])
+            warns = [l for l in dump.splitlines() if "WARNING:" in l]
+            if warns:
+                raise RuntimeError(
+                    f"[{flavor}] Dump-gate failed for {actor['new_name']}: "
+                    f"{len(warns)} UAssetTool warning(s): {warns[0]}"
+                )
+            want_cls = sac["asset"]
+            has_bpgc = any(
+                "Class=BlueprintGeneratedClass" in l and f"Name={want_cls}" in l
+                for l in dump.splitlines()
+            )
+            has_ref = any(
+                "ChildActorClass (Object): Index=-" in l for l in dump.splitlines()
+            )
+            if not (want_cls.endswith("_C") and has_bpgc and has_ref):
+                raise RuntimeError(
+                    f"[{flavor}] Dump-gate failed for {actor['new_name']}: "
+                    f"ChildActorClass binding invalid (want={want_cls}, "
+                    f"has_bpgc={has_bpgc}, has_ref={has_ref})"
+                )
+
     # Clone and configure custom DeliveryPoint sink actors
     for idx, dp in enumerate(delivery_points):
         tpl_name = Path(dp["template_asset"]).name
