@@ -1398,6 +1398,46 @@
     {
       "source_name": "SM_AMC_MissileFactory_T2",
       "pak_dir": "MotorTown/Content/AMC/Missile"
+    },
+    {
+      "source_name": "M_AMC_Concrete",
+      "pak_dir": "MotorTown/Content/AMC/Missile/Materials"
+    },
+    {
+      "source_name": "M_AMC_Steel",
+      "pak_dir": "MotorTown/Content/AMC/Missile/Materials"
+    },
+    {
+      "source_name": "M_AMC_PaintWhite",
+      "pak_dir": "MotorTown/Content/AMC/Missile/Materials"
+    },
+    {
+      "source_name": "M_AMC_HazardYellow",
+      "pak_dir": "MotorTown/Content/AMC/Missile/Materials"
+    },
+    {
+      "source_name": "M_AMC_HazardBlack",
+      "pak_dir": "MotorTown/Content/AMC/Missile/Materials"
+    },
+    {
+      "source_name": "M_AMC_MissileShell",
+      "pak_dir": "MotorTown/Content/AMC/Missile/Materials"
+    },
+    {
+      "source_name": "M_AMC_MissileCourse",
+      "pak_dir": "MotorTown/Content/AMC/Missile/Materials"
+    },
+    {
+      "source_name": "M_AMC_Glass",
+      "pak_dir": "MotorTown/Content/AMC/Missile/Materials"
+    },
+    {
+      "source_name": "M_AMC_Rust",
+      "pak_dir": "MotorTown/Content/AMC/Missile/Materials"
+    },
+    {
+      "source_name": "M_AMC_Gravel",
+      "pak_dir": "MotorTown/Content/AMC/Missile/Materials"
     }
   ]
 }
