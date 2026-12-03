@@ -57,6 +57,7 @@ class CargoModBuilder(ModBuilder):
 
         with open(self.recipes_path) as f:
             self.recipe_config = json.load(f)
+        self._validate_recipes_config()
 
         # Optional custom-item rows (--items / mod.json configs[2])
         self.items_path = os.path.abspath(items_path) if items_path else None
@@ -597,6 +598,55 @@ class CargoModBuilder(ModBuilder):
                     shutil.copy2(src, os.path.join(dest_dir, parent_name + ext))
             self.log(f"  Copied parent class asset {parent_name} for {dp_name}")
 
+    def _validate_recipes_config(self):
+        """Fail fast on schema mistakes in recipe_entries.json that would
+        otherwise be silently ignored and leave vanilla template recipes intact."""
+        cfg = self.recipe_config
+        errors = []
+        allowed_top = {
+            "sources", "sinks", "transforms", "catalysts",
+            "storage", "demand", "demand_configs",
+            "cdo_patches", "passive_supplies", "delivery_points",
+            "delivery_point_pak_dir",
+            "comment", "_comment", "description", "version",
+        }
+        for k in cfg:
+            if k not in allowed_top:
+                hint = " (use 'transforms' instead of 'recipes')" if k == "recipes" else ""
+                errors.append(f"Unknown top-level key {k!r} in {self.recipes_path}{hint}")
+
+        for section in ("sources", "sinks", "transforms"):
+            for i, entry in enumerate(cfg.get(section, [])):
+                dp = entry.get("delivery_point", f"#{i}")
+                if "transforms" in entry:
+                    errors.append(
+                        f"{section}[{dp}] uses 'transforms' instead of required 'recipes'"
+                    )
+                if "replace_production" in entry:
+                    errors.append(
+                        f"{section}[{dp}] uses 'replace_production' instead of "
+                        f"required 'replace_production_configs'"
+                    )
+                recipes = entry.get("recipes")
+                if entry.get("replace_production_configs") and not recipes:
+                    errors.append(
+                        f"{section}[{dp}] sets replace_production_configs=true but has no 'recipes'"
+                    )
+                if isinstance(recipes, list):
+                    for j, rec in enumerate(recipes):
+                        if "inputs" in rec:
+                            errors.append(
+                                f"{section}[{dp}].recipes[{j}] uses 'inputs' "
+                                f"instead of required 'input_cargos'"
+                            )
+                        if "outputs" in rec:
+                            errors.append(
+                                f"{section}[{dp}].recipes[{j}] uses 'outputs' "
+                                f"instead of required 'output_cargos'"
+                            )
+        if errors:
+            self.fail("Recipe config validation failed:\n  - " + "\n  - ".join(errors))
+
     def _recipe_cdo_config(self, dp_name, recipes, storage_entries,
                           demand_entries=None, cdo_patches=None,
                           replace_production_configs=False,
@@ -857,6 +907,7 @@ class CargoModBuilder(ModBuilder):
 
         # Step: Add production config recipes
         self.log_step(3, "Add delivery point recipes")
+        self._validate_recipes_config()
         self.recipes_output_dir = os.path.join(self.build_dir, "recipes")
         os.makedirs(self.recipes_output_dir)
 
@@ -945,6 +996,64 @@ class CargoModBuilder(ModBuilder):
             self.run_generic("--patch-cdo-arrays", config,
                              template, self.recipes_output_dir,
                              f"recipes-{dp_name}")
+            self._verify_dp_dump(dp_name, work)
+
+    def _verify_dp_dump(self, dp_name, work):
+        """Post-build dump-gate: assert 0 unversioned-schema warnings and that
+        patched ProductionConfigs / StorageConfigs actually landed in the CDO."""
+        assert self.recipes_output_dir is not None
+        dp_uasset = os.path.join(self.recipes_output_dir, f"{dp_name}.uasset")
+        if not os.path.isfile(dp_uasset):
+            self.fail(f"Dump-gate: expected built DP missing: {dp_uasset}")
+        prebuilt = os.path.join(self.csharp_dir, "bin", "Release", "net8.0", "UAssetTool")
+        cmd = (
+            [prebuilt, "--dump", dp_uasset]
+            if os.path.isfile(prebuilt)
+            else ["dotnet", "run", "--configuration", "Debug", "--verbosity", "quiet", "--", "--dump", dp_uasset]
+        )
+        res = subprocess.run(
+            cmd,
+            cwd=self.csharp_dir,
+            capture_output=True, text=True,
+        )
+        if res.returncode != 0:
+            self.fail(f"Dump-gate: UAssetTool --dump failed for {dp_name}: {res.stderr[:400]}")
+        out = res.stdout + "\n" + res.stderr
+        warns = [
+            l.strip() for l in out.splitlines()
+            if "WARNING:" in l and "MTDelivery" in l
+        ]
+        if warns:
+            self.fail(
+                f"Dump-gate failed for {dp_name}: {len(warns)} MTDelivery struct warning(s) "
+                f"(possible unversioned struct / Mappings.usmap mismatch): {warns[0]}"
+            )
+        if work.get("recipes"):
+            lines = out.splitlines()
+            prod_block = []
+            in_prod = False
+            for l in lines:
+                if "ProductionConfigs (Array[" in l:
+                    in_prod = True
+                    prod_block.append(l)
+                elif in_prod:
+                    if l.startswith("    ") and not l.startswith("      ") and l.strip():
+                        in_prod = False
+                    else:
+                        prod_block.append(l)
+            prod_text = "\n".join(prod_block)
+            if not prod_block or "ProductionConfigs (Array[0])" in prod_text:
+                self.fail(f"Dump-gate failed for {dp_name}: ProductionConfigs empty after patching")
+            for item in work["recipes"]:
+                rec = item[1] if isinstance(item, tuple) else item
+                for out_cargo in (rec.get("output_cargos") or {}):
+                    if out_cargo not in prod_text:
+                        self.fail(
+                            f"Dump-gate failed for {dp_name}: expected output cargo "
+                            f"{out_cargo!r} missing from ProductionConfigs"
+                        )
+        if work.get("storage") and "StorageConfigs (Array[0])" in out:
+            self.fail(f"Dump-gate failed for {dp_name}: StorageConfigs is Array[0]")
 
     def assemble_pak(self):
         """Stage DataTables, blueprints, and delivery point assets."""

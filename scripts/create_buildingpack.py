@@ -458,6 +458,31 @@ def build_flavor(
                 if line.strip():
                     print(f"    {line}")
 
+        if actor.get("set_child_actor_class"):
+            sac = actor["set_child_actor_class"]
+            final_uasset = dst_dir / f"{actor['new_name']}.uasset"
+            dump = run_uassettool(uassettool_dll, ["--dump", str(final_uasset)])
+            warns = [l for l in dump.splitlines() if "WARNING:" in l]
+            if warns:
+                raise RuntimeError(
+                    f"[{flavor}] Dump-gate failed for {actor['new_name']}: "
+                    f"{len(warns)} UAssetTool warning(s): {warns[0]}"
+                )
+            want_cls = sac["asset"]
+            has_bpgc = any(
+                "Class=BlueprintGeneratedClass" in l and f"Name={want_cls}" in l
+                for l in dump.splitlines()
+            )
+            has_ref = any(
+                "ChildActorClass (Object): Index=-" in l for l in dump.splitlines()
+            )
+            if not (want_cls.endswith("_C") and has_bpgc and has_ref):
+                raise RuntimeError(
+                    f"[{flavor}] Dump-gate failed for {actor['new_name']}: "
+                    f"ChildActorClass binding invalid (want={want_cls}, "
+                    f"has_bpgc={has_bpgc}, has_ref={has_ref})"
+                )
+
     # Clone and configure custom DeliveryPoint sink actors
     for idx, dp in enumerate(delivery_points):
         tpl_name = Path(dp["template_asset"]).name
@@ -632,6 +657,45 @@ def build_flavor(
     return out_pak
 
 
+def validate_config(cfg: dict, dtf_pak: Path | None) -> None:
+    """Fail fast on schema mistakes that silently break built actors/tables."""
+    errors: list[str] = []
+    for actor in cfg.get("cloned_actors", []):
+        name = actor.get("name", "<unnamed>")
+        sac = actor.get("set_child_actor_class")
+        if sac:
+            asset = sac.get("asset", "")
+            pkg = sac.get("package", "")
+            if not asset.endswith("_C"):
+                errors.append(
+                    f"cloned_actors[{name}].set_child_actor_class.asset={asset!r} "
+                    f"must end with '_C' (BlueprintGeneratedClass), otherwise UE5 "
+                    f"silently falls back to bare MTDeliveryPoint (produces Water)"
+                )
+            if not pkg.startswith("/Game/"):
+                errors.append(
+                    f"cloned_actors[{name}].set_child_actor_class.package={pkg!r} "
+                    f"must start with '/Game/'"
+                )
+        for i, ep in enumerate(actor.get("export_patches", [])):
+            if "export" in ep and "export_name" not in ep:
+                errors.append(
+                    f"cloned_actors[{name}].export_patches[{i}] uses 'export' "
+                    f"instead of required 'export_name'"
+                )
+    if dtf_pak or cfg.get("parent_composites"):
+        for section in ("buildings", "items"):
+            for i, row in enumerate(cfg.get(section, [])):
+                if not row.get("target_table"):
+                    errors.append(
+                        f"{section}[{i}] ({row.get('row_name', '?')}) missing "
+                        f"required 'target_table' for DTF composite build"
+                    )
+    if errors:
+        msg = "Building config validation failed:\n  - " + "\n  - ".join(errors)
+        raise SystemExit(msg)
+
+
 def main() -> None:
     repo_root = Path(__file__).resolve().parent.parent
     parser = argparse.ArgumentParser(description=__doc__)
@@ -677,9 +741,10 @@ def main() -> None:
 
     cfg_path = Path(args.config).resolve()
     cfg = json.loads(cfg_path.read_text())
+    dtf_pak = Path(args.dtf_pak).resolve() if args.dtf_pak else None
+    validate_config(cfg, dtf_pak)
     out_dir = Path(args.output_dir).resolve() if args.output_dir else cfg_path.parent / "builds"
     mesh_dir = Path(args.mesh_dir).resolve() if args.mesh_dir else None
-    dtf_pak = Path(args.dtf_pak).resolve() if args.dtf_pak else None
     rust_dir = Path(args.rust_bin_dir).resolve()
     mt_pak_extract = rust_dir / "mt-pak-extract"
     mod_pack = rust_dir / "mod_pack"
