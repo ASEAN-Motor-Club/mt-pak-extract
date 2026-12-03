@@ -996,6 +996,64 @@ class CargoModBuilder(ModBuilder):
             self.run_generic("--patch-cdo-arrays", config,
                              template, self.recipes_output_dir,
                              f"recipes-{dp_name}")
+            self._verify_dp_dump(dp_name, work)
+
+    def _verify_dp_dump(self, dp_name, work):
+        """Post-build dump-gate: assert 0 unversioned-schema warnings and that
+        patched ProductionConfigs / StorageConfigs actually landed in the CDO."""
+        assert self.recipes_output_dir is not None
+        dp_uasset = os.path.join(self.recipes_output_dir, f"{dp_name}.uasset")
+        if not os.path.isfile(dp_uasset):
+            self.fail(f"Dump-gate: expected built DP missing: {dp_uasset}")
+        prebuilt = os.path.join(self.csharp_dir, "bin", "Release", "net8.0", "UAssetTool")
+        cmd = (
+            [prebuilt, "--dump", dp_uasset]
+            if os.path.isfile(prebuilt)
+            else ["dotnet", "run", "--configuration", "Debug", "--verbosity", "quiet", "--", "--dump", dp_uasset]
+        )
+        res = subprocess.run(
+            cmd,
+            cwd=self.csharp_dir,
+            capture_output=True, text=True,
+        )
+        if res.returncode != 0:
+            self.fail(f"Dump-gate: UAssetTool --dump failed for {dp_name}: {res.stderr[:400]}")
+        out = res.stdout + "\n" + res.stderr
+        warns = [
+            l.strip() for l in out.splitlines()
+            if "WARNING:" in l and "MTDelivery" in l
+        ]
+        if warns:
+            self.fail(
+                f"Dump-gate failed for {dp_name}: {len(warns)} MTDelivery struct warning(s) "
+                f"(possible unversioned struct / Mappings.usmap mismatch): {warns[0]}"
+            )
+        if work.get("recipes"):
+            lines = out.splitlines()
+            prod_block = []
+            in_prod = False
+            for l in lines:
+                if "ProductionConfigs (Array[" in l:
+                    in_prod = True
+                    prod_block.append(l)
+                elif in_prod:
+                    if l.startswith("    ") and not l.startswith("      ") and l.strip():
+                        in_prod = False
+                    else:
+                        prod_block.append(l)
+            prod_text = "\n".join(prod_block)
+            if not prod_block or "ProductionConfigs (Array[0])" in prod_text:
+                self.fail(f"Dump-gate failed for {dp_name}: ProductionConfigs empty after patching")
+            for item in work["recipes"]:
+                rec = item[1] if isinstance(item, tuple) else item
+                for out_cargo in (rec.get("output_cargos") or {}):
+                    if out_cargo not in prod_text:
+                        self.fail(
+                            f"Dump-gate failed for {dp_name}: expected output cargo "
+                            f"{out_cargo!r} missing from ProductionConfigs"
+                        )
+        if work.get("storage") and "StorageConfigs (Array[0])" in out:
+            self.fail(f"Dump-gate failed for {dp_name}: StorageConfigs is Array[0]")
 
     def assemble_pak(self):
         """Stage DataTables, blueprints, and delivery point assets."""
