@@ -346,6 +346,20 @@ class CargoModBuilder(ModBuilder):
                 {"path": "Fragile", "op": "set", "value": entry.get("fragile", 0)},
                 {"path": "CargoFlags", "op": "set",
                  "value": entry.get("cargo_flags", 11)},
+                *(
+                    [
+                        {"path": "bTimer", "op": "set", "value": True},
+                        {"path": "BaseTimeSeconds", "op": "set",
+                         "value": entry.get("base_time_seconds", 30)},
+                        {"path": "TimerBySpeedKPH", "op": "set",
+                         "value": entry.get("timer_by_speed_kph", 40)},
+                        {"path": "InTimeTipRange", "op": "set_vector2d",
+                         "x": entry.get("tip_min", 1.0),
+                         "y": entry.get("tip_max", 3.0)},
+                    ]
+                    if entry.get("timer")
+                    else []
+                ),
                 # Dump surface mesh/material: only meaningful for Dump-space
                 # cargos — the game projects this mesh+material over the dump
                 # bed volume (vanilla Coal/Sand/Limestone pattern). Leaving

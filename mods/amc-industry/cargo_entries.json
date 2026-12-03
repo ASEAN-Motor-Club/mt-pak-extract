@@ -1,4 +1,5 @@
 {
+  "child_table_name": "Cargos_AMCIndustry",
   "entries": [
     {
       "row_name": "BrickPallet",
@@ -18,10 +19,10 @@
       "payment_multiplier": 2.0,
       "spawn_probability": 0,
       "mass_kg": 1000,
-      "blueprint_name": "BrickPallet",
       "cargo_flags": 11,
       "num_cargo_min": 10,
       "num_cargo_max": 20,
+      "blueprint_name": "BrickPallet",
       "blueprint_template": "out/BoxPalletA.uasset",
       "clone_old_name": "BoxPalletA",
       "allow_stacking": true,
@@ -46,12 +47,12 @@
       "payment_multiplier": 2.0,
       "spawn_probability": 0,
       "mass_kg": 800,
-      "blueprint_name": "GlassPanePallet",
       "cargo_flags": 11,
       "fragile": 0.7,
       "use_damage": true,
       "num_cargo_min": 10,
       "num_cargo_max": 20,
+      "blueprint_name": "GlassPanePallet",
       "blueprint_template": "out/BoxPalletA.uasset",
       "clone_old_name": "BoxPalletA",
       "allow_stacking": true,
@@ -59,34 +60,254 @@
       "remove_merged_meshes": true
     },
     {
-      "row_name": "FishSaucePallet",
+      "row_name": "Takeaway_StreetFood",
       "display_name": [
-        "Fish",
-        "Sauce",
-        "Pallet"
+        "Street Food",
+        "Takeaway"
+      ],
+      "cargo_type": "Food",
+      "cargo_space_types": [
+        "Box",
+        "Flatbed"
+      ],
+      "weight_min": 5,
+      "weight_max": 10,
+      "volume_size": 1,
+      "payment_per_km": 240,
+      "base_payment": 120,
+      "payment_multiplier": 1.0,
+      "spawn_probability": 0,
+      "mass_kg": 8,
+      "cargo_flags": 1,
+      "timer": true,
+      "base_time_seconds": 30,
+      "timer_by_speed_kph": 40,
+      "tip_min": 1.0,
+      "tip_max": 3.0,
+      "num_cargo_min": 4,
+      "num_cargo_max": 12,
+      "blueprint_name": "Takeaway_StreetFood",
+      "blueprint_template": "out/SmallBox.uasset",
+      "clone_old_name": "SmallBox",
+      "allow_stacking": true,
+      "mesh_path": "/Game/Models/PolygonShops/Meshes/Food/SM_Prop_Food_Burger_Box_01",
+      "remove_merged_meshes": true
+    },
+    {
+      "row_name": "Takeaway_BistroMeal",
+      "display_name": [
+        "Bistro Meal",
+        "Takeaway"
+      ],
+      "cargo_type": "Food",
+      "cargo_space_types": [
+        "Box",
+        "Flatbed"
+      ],
+      "weight_min": 6,
+      "weight_max": 12,
+      "volume_size": 1,
+      "payment_per_km": 380,
+      "base_payment": 200,
+      "payment_multiplier": 1.0,
+      "spawn_probability": 0,
+      "mass_kg": 10,
+      "cargo_flags": 1,
+      "timer": true,
+      "base_time_seconds": 30,
+      "timer_by_speed_kph": 45,
+      "tip_min": 1.0,
+      "tip_max": 4.0,
+      "num_cargo_min": 4,
+      "num_cargo_max": 12,
+      "blueprint_name": "Takeaway_BistroMeal",
+      "blueprint_template": "out/SmallBox.uasset",
+      "clone_old_name": "SmallBox",
+      "allow_stacking": true,
+      "mesh_path": "/Game/Models/PolygonPoliceStation/Meshes/Props/SM_Prop_Pizza_Box_01",
+      "remove_merged_meshes": true
+    },
+    {
+      "row_name": "Takeaway_FineDining",
+      "display_name": [
+        "Fine Dining",
+        "Catering"
+      ],
+      "cargo_type": "Food",
+      "cargo_space_types": [
+        "Box",
+        "Flatbed"
+      ],
+      "weight_min": 8,
+      "weight_max": 15,
+      "volume_size": 1,
+      "payment_per_km": 550,
+      "base_payment": 350,
+      "payment_multiplier": 1.0,
+      "spawn_probability": 0,
+      "mass_kg": 12,
+      "cargo_flags": 1,
+      "fragile": 0.4,
+      "use_damage": true,
+      "timer": true,
+      "base_time_seconds": 30,
+      "timer_by_speed_kph": 50,
+      "tip_min": 2.0,
+      "tip_max": 6.0,
+      "num_cargo_min": 3,
+      "num_cargo_max": 10,
+      "blueprint_name": "Takeaway_FineDining",
+      "blueprint_template": "out/SmallBox.uasset",
+      "clone_old_name": "SmallBox",
+      "allow_stacking": true,
+      "mesh_path": "/Game/AssetsvilleTown2/Meshes/Props/SM_foodPizza",
+      "remove_merged_meshes": true
+    },
+    {
+      "row_name": "IndPump",
+      "display_name": [
+        "Industrial",
+        "Pump"
       ],
       "cargo_type": "None",
       "cargo_space_types": [
         "Flatbed",
         "Box"
       ],
-      "weight_min": 900,
-      "weight_max": 1100,
+      "weight_min": 1600,
+      "weight_max": 2000,
       "volume_size": 3,
-      "payment_per_km": 300,
+      "payment_per_km": 550,
+      "base_payment": 200,
       "payment_multiplier": 2.0,
       "spawn_probability": 0,
-      "mass_kg": 1000,
-      "blueprint_name": "FishSaucePallet",
+      "mass_kg": 1800,
       "cargo_flags": 11,
-      "num_cargo_min": 8,
-      "num_cargo_max": 16,
+      "num_cargo_min": 4,
+      "num_cargo_max": 10,
+      "blueprint_name": "IndPump",
       "blueprint_template": "out/BoxPalletA.uasset",
       "clone_old_name": "BoxPalletA",
-      "allow_stacking": true,
-      "mesh_path": "/Game/AMC/Cargo/SM_AMC_FishSaucePallet",
+      "allow_stacking": false,
+      "mesh_path": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_Compressor_01",
+      "remove_merged_meshes": true
+    },
+    {
+      "row_name": "IndRefrigerator",
+      "display_name": [
+        "Commercial",
+        "Refrigerator"
+      ],
+      "cargo_type": "None",
+      "cargo_space_types": [
+        "Flatbed",
+        "Box"
+      ],
+      "weight_min": 2000,
+      "weight_max": 2400,
+      "volume_size": 3,
+      "payment_per_km": 600,
+      "base_payment": 250,
+      "payment_multiplier": 2.0,
+      "spawn_probability": 0,
+      "mass_kg": 2200,
+      "cargo_flags": 11,
+      "fragile": 0.3,
+      "use_damage": true,
+      "num_cargo_min": 4,
+      "num_cargo_max": 10,
+      "blueprint_name": "IndRefrigerator",
+      "blueprint_template": "out/BoxPalletA.uasset",
+      "clone_old_name": "BoxPalletA",
+      "allow_stacking": false,
+      "mesh_path": "/Game/AssetsvilleTown/Meshes/InteriorProps/Other/SM_shopFreezer_01",
+      "remove_merged_meshes": true
+    },
+    {
+      "row_name": "IndGenerator",
+      "display_name": [
+        "Diesel",
+        "Generator"
+      ],
+      "cargo_type": "None",
+      "cargo_space_types": [
+        "Flatbed"
+      ],
+      "weight_min": 5000,
+      "weight_max": 6000,
+      "volume_size": 4,
+      "payment_per_km": 950,
+      "base_payment": 500,
+      "payment_multiplier": 2.0,
+      "spawn_probability": 0,
+      "mass_kg": 5500,
+      "cargo_flags": 11,
+      "fragile": 0.2,
+      "use_damage": true,
+      "num_cargo_min": 2,
+      "num_cargo_max": 8,
+      "blueprint_name": "IndGenerator",
+      "blueprint_template": "out/BoxPalletA.uasset",
+      "clone_old_name": "BoxPalletA",
+      "allow_stacking": false,
+      "mesh_path": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_Generator_Large_01",
+      "remove_merged_meshes": true
+    },
+    {
+      "row_name": "ConstructionEquip",
+      "display_name": [
+        "Construction",
+        "Equipment"
+      ],
+      "cargo_type": "None",
+      "cargo_space_types": [
+        "Flatbed"
+      ],
+      "weight_min": 26000,
+      "weight_max": 30000,
+      "volume_size": 6,
+      "payment_per_km": 3000,
+      "base_payment": 2500,
+      "payment_multiplier": 1.0,
+      "spawn_probability": 0,
+      "mass_kg": 28000,
+      "cargo_flags": 67,
+      "num_cargo_min": 1,
+      "num_cargo_max": 3,
+      "blueprint_name": "ConstructionEquip",
+      "blueprint_template": "out/BoxPalletA.uasset",
+      "clone_old_name": "BoxPalletA",
+      "allow_stacking": false,
+      "mesh_path": "/Game/Models/PolygonConstruction/Meshes/Vehicles/SM_Veh_Bulldozer_01",
+      "remove_merged_meshes": true
+    },
+    {
+      "row_name": "MiningEquip",
+      "display_name": [
+        "Mining",
+        "Equipment"
+      ],
+      "cargo_type": "None",
+      "cargo_space_types": [
+        "Flatbed"
+      ],
+      "weight_min": 40000,
+      "weight_max": 44000,
+      "volume_size": 6,
+      "payment_per_km": 3800,
+      "base_payment": 4500,
+      "payment_multiplier": 1.0,
+      "spawn_probability": 0,
+      "mass_kg": 42000,
+      "cargo_flags": 67,
+      "num_cargo_min": 1,
+      "num_cargo_max": 3,
+      "blueprint_name": "MiningEquip",
+      "blueprint_template": "out/BoxPalletA.uasset",
+      "clone_old_name": "BoxPalletA",
+      "allow_stacking": false,
+      "mesh_path": "/Game/Models/PolygonConstruction/Meshes/Vehicles/SM_Veh_Excavator_01",
       "remove_merged_meshes": true
     }
-  ],
-  "child_table_name": "Cargos_AMCIndustry"
+  ]
 }
