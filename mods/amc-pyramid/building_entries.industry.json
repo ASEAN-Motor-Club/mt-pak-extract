@@ -1,6 +1,6 @@
 {
   "mod_name": "AMC_Pyramid",
-  "version": "0.9.2",
+  "version": "0.9.3",
   "game_version": "0.7.20",
   "prefix": "zzz_",
   "skip_parent_composite": false,
@@ -5598,7 +5598,7 @@
       "set_child_actor_class": {
         "export_name": "ChildActor_GEN_VARIABLE",
         "package": "/Game/Objects/Mission/Delivery/DeliveryPoint/AMC_Brickworks_T1_DP",
-        "asset": "AMC_Brickworks_T1_DP"
+        "asset": "AMC_Brickworks_T1_DP_C"
       },
       "set_static_meshes": [
         {
@@ -6090,7 +6090,7 @@
       "set_child_actor_class": {
         "export_name": "ChildActor_GEN_VARIABLE",
         "package": "/Game/Objects/Mission/Delivery/DeliveryPoint/AMC_Brickworks_T2_DP",
-        "asset": "AMC_Brickworks_T2_DP"
+        "asset": "AMC_Brickworks_T2_DP_C"
       },
       "set_static_meshes": [
         {
@@ -6690,7 +6690,7 @@
       "set_child_actor_class": {
         "export_name": "ChildActor_GEN_VARIABLE",
         "package": "/Game/Objects/Mission/Delivery/DeliveryPoint/AMC_Brickworks_T3_DP",
-        "asset": "AMC_Brickworks_T3_DP"
+        "asset": "AMC_Brickworks_T3_DP_C"
       },
       "set_static_meshes": [
         {
@@ -7504,7 +7504,7 @@
       "set_child_actor_class": {
         "export_name": "ChildActor_GEN_VARIABLE",
         "package": "/Game/Objects/Mission/Delivery/DeliveryPoint/AMC_Glassworks_T3_DP",
-        "asset": "AMC_Glassworks_T3_DP"
+        "asset": "AMC_Glassworks_T3_DP_C"
       },
       "set_static_meshes": [
         {
@@ -8226,7 +8226,7 @@
       "set_child_actor_class": {
         "export_name": "ChildActor_GEN_VARIABLE",
         "package": "/Game/Objects/Mission/Delivery/DeliveryPoint/AMC_Glasshouse_T1_DP",
-        "asset": "AMC_Glasshouse_T1_DP"
+        "asset": "AMC_Glasshouse_T1_DP_C"
       },
       "set_static_meshes": [
         {
@@ -8789,7 +8789,7 @@
       "set_child_actor_class": {
         "export_name": "ChildActor_GEN_VARIABLE",
         "package": "/Game/Objects/Mission/Delivery/DeliveryPoint/AMC_Glasshouse_T2_DP",
-        "asset": "AMC_Glasshouse_T2_DP"
+        "asset": "AMC_Glasshouse_T2_DP_C"
       },
       "set_static_meshes": [
         {
@@ -9490,7 +9490,7 @@
       "set_child_actor_class": {
         "export_name": "ChildActor_GEN_VARIABLE",
         "package": "/Game/Objects/Mission/Delivery/DeliveryPoint/AMC_Glasshouse_T3_DP",
-        "asset": "AMC_Glasshouse_T3_DP"
+        "asset": "AMC_Glasshouse_T3_DP_C"
       },
       "set_static_meshes": [
         {
@@ -10306,7 +10306,7 @@
       "set_child_actor_class": {
         "export_name": "ChildActor_GEN_VARIABLE",
         "package": "/Game/Objects/Mission/Delivery/DeliveryPoint/AMC_Restaurant_T1_DP",
-        "asset": "AMC_Restaurant_T1_DP"
+        "asset": "AMC_Restaurant_T1_DP_C"
       },
       "set_static_meshes": [
         {
@@ -10863,7 +10863,7 @@
       "set_child_actor_class": {
         "export_name": "ChildActor_GEN_VARIABLE",
         "package": "/Game/Objects/Mission/Delivery/DeliveryPoint/AMC_Restaurant_T2_DP",
-        "asset": "AMC_Restaurant_T2_DP"
+        "asset": "AMC_Restaurant_T2_DP_C"
       },
       "set_static_meshes": [
         {
@@ -11581,7 +11581,7 @@
       "set_child_actor_class": {
         "export_name": "ChildActor_GEN_VARIABLE",
         "package": "/Game/Objects/Mission/Delivery/DeliveryPoint/AMC_Restaurant_T3_DP",
-        "asset": "AMC_Restaurant_T3_DP"
+        "asset": "AMC_Restaurant_T3_DP_C"
       },
       "set_static_meshes": [
         {
@@ -12572,7 +12572,7 @@
       "set_child_actor_class": {
         "export_name": "ChildActor_GEN_VARIABLE",
         "package": "/Game/Objects/Mission/Delivery/DeliveryPoint/AMC_EquipmentWorkshop_T1_DP",
-        "asset": "AMC_EquipmentWorkshop_T1_DP"
+        "asset": "AMC_EquipmentWorkshop_T1_DP_C"
       },
       "set_static_meshes": [
         {
@@ -13221,7 +13221,7 @@
       "set_child_actor_class": {
         "export_name": "ChildActor_GEN_VARIABLE",
         "package": "/Game/Objects/Mission/Delivery/DeliveryPoint/AMC_EquipmentWorkshop_T2_DP",
-        "asset": "AMC_EquipmentWorkshop_T2_DP"
+        "asset": "AMC_EquipmentWorkshop_T2_DP_C"
       },
       "set_static_meshes": [
         {
@@ -13989,7 +13989,7 @@
       "set_child_actor_class": {
         "export_name": "ChildActor_GEN_VARIABLE",
         "package": "/Game/Objects/Mission/Delivery/DeliveryPoint/AMC_EquipmentWorkshop_T3_DP",
-        "asset": "AMC_EquipmentWorkshop_T3_DP"
+        "asset": "AMC_EquipmentWorkshop_T3_DP_C"
       },
       "set_static_meshes": [
         {
