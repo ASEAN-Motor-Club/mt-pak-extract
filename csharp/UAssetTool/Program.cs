@@ -683,6 +683,20 @@ class Program
             Console.WriteLine($"Added {added} constructed rows.");
         }
         
+        // Optional: keep only the listed row names. Lets a clone of a vanilla
+        // child DataTable serve as a new standalone table with the SAME
+        // RowStruct/property schema but only our rows. Applied after row
+        // construction so template rows stay available while cloning.
+        if (root.TryGetProperty("keep_only_rows", out var keepRows))
+        {
+            var keep = new HashSet<string>();
+            foreach (var nameEl in keepRows.EnumerateArray())
+                keep.Add(nameEl.GetString()!);
+            int beforePrune = dtExport.Table.Data.Count;
+            dtExport.Table.Data.RemoveAll(r => !keep.Contains(r.Name.Value.Value));
+            Console.WriteLine($"Kept only {dtExport.Table.Data.Count} rows (removed {beforePrune - dtExport.Table.Data.Count})");
+        }
+
         Console.WriteLine($"Total rows: {dtExport.Table.Data.Count}");
         asset.ResolveAncestries();
         
@@ -2872,7 +2886,17 @@ class Program
                 {
                     if (prop.Name.Value.Value == propName && prop is ArrayPropertyData arr)
                     {
-                        if (index < 0 || index >= arr.Value.Length) return (null, null);
+                        if (index < 0) return (null, null);
+                        if (index >= arr.Value.Length)
+                        {
+                            if (arr.Value.Length == 0) return (null, null);
+                            var grown = new PropertyData[index + 1];
+                            Array.Copy(arr.Value, grown, arr.Value.Length);
+                            var templateElem = arr.Value[arr.Value.Length - 1];
+                            for (int g = arr.Value.Length; g <= index; g++)
+                                grown[g] = DeepCloneProperty(templateElem);
+                            arr.Value = grown;
+                        }
                         found = arr.Value[index];
                         break;
                     }
