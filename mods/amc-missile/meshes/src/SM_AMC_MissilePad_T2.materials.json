@@ -1,0 +1,43 @@
+{
+  "mesh": "SM_AMC_MissilePad_T2",
+  "verts": 24804,
+  "tris": 8268,
+  "degenerate_tris_skipped": 0,
+  "signed_volume_cm3": 2302424749.7,
+  "material_slots": [
+    "M_AMC_Concrete",
+    "M_AMC_Steel",
+    "M_AMC_PaintWhite",
+    "M_AMC_HazardYellow",
+    "M_AMC_HazardBlack",
+    "M_AMC_MissileShell",
+    "M_AMC_MissileCourse",
+    "M_AMC_Glass",
+    "M_AMC_Rust"
+  ],
+  "tris_per_material": {
+    "M_AMC_Concrete": 212,
+    "M_AMC_Steel": 2960,
+    "M_AMC_PaintWhite": 300,
+    "M_AMC_HazardYellow": 208,
+    "M_AMC_HazardBlack": 72,
+    "M_AMC_MissileShell": 1540,
+    "M_AMC_MissileCourse": 404,
+    "M_AMC_Glass": 48,
+    "M_AMC_Rust": 2524
+  },
+  "bounds_cm": {
+    "x": [
+      -2200.0,
+      2200.0
+    ],
+    "y": [
+      -2200.0,
+      2200.0
+    ],
+    "z": [
+      0.0,
+      5413.0
+    ]
+  }
+}
