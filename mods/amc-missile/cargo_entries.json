@@ -26,8 +26,7 @@
       "clone_old_name": "BoxPalletA",
       "allow_stacking": false,
       "mesh_path": "/Game/AMC/Cargo/SM_AMC_Missile",
-      "remove_merged_meshes": true,
-      "mesh_scale": 0.33
+      "remove_merged_meshes": true
     }
   ]
 }

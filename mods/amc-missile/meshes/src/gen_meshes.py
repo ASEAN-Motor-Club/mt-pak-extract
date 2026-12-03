@@ -1,15 +1,19 @@
 #!/usr/bin/env python3
-"""AMC Nuclear Missile Program — 100% custom mesh generator.
+"""AMC Nuclear Missile Program — 100% custom mesh generator (v2 redesign).
 
-Merged OBJ meshes (one static mesh, several material slots) in UE centimetres,
-base at Z = 0, centred on (0, 0).
+Merged OBJ meshes (one static mesh, up to 10 M_AMC_* material slots) in UE
+centimetres, base at Z = 0, centred on (0, 0).
+
+Orientation convention (matches Motor Town building_entries.json):
+  -Y = front / street / drive-in apron (DeliveryLocator, ChildActor, InteractionLocator)
+  +Y = rear of plot
+  +X = right (east) when facing the building from the street
+  +Z = up
+  Cargo mesh SM_AMC_Missile is HORIZONTAL along X (nose +X, tail -X) on a heavy
+  steel flatbed shipping cradle so it sits cleanly on flatbed/lowboy trailers.
 
 Run:  python3 mods/amc-missile/meshes/src/gen_meshes.py [mesh_name ...]
 Out:  mods/amc-missile/meshes/src/<mesh>.obj + <mesh>.materials.json
-
-Hull-like bodies are lathes (closed manifold, outward normals). Bolt-on parts
-(fins, braces, pipes, clamps) are separate closed solids that intersect each
-other — normal game-art practice; every solid is individually outward-facing.
 """
 
 import json
@@ -47,7 +51,9 @@ def _norm(v):
 
 
 def _cross(a, b):
-    return (a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0])
+    return (a[1] * b[2] - a[2] * b[1],
+            a[2] * b[0] - a[0] * b[2],
+            a[0] * b[1] - a[1] * b[0])
 
 
 def _sub(a, b):
@@ -69,24 +75,35 @@ class Mesh:
         self.degenerate = 0
 
     # ---- low level ----
-    def tri(self, mat, p0, p1, p2, uvs=((0, 0), (1, 0), (0, 1))):
-        n = _norm(_cross(_sub(p1, p0), _sub(p2, p0)))
-        if n == (0.0, 0.0, 0.0):
+    def tri(self, mat, p0, p1, p2, uvs=((0, 0), (1, 0), (0, 1)), norms=None):
+        fn = _norm(_cross(_sub(p1, p0), _sub(p2, p0)))
+        if fn == (0.0, 0.0, 0.0):
             self.degenerate += 1
             return
         i = len(self.verts) + 1
         self.verts.extend([p0, p1, p2])
         self.uvs.extend(uvs)
         j = len(self.normals) + 1
-        self.normals.extend([n, n, n])
+        if norms is None:
+            self.normals.extend([fn, fn, fn])
+        else:
+            self.normals.extend(norms)
         self.tris.setdefault(mat, []).append(
-            ((i, i, j), (i + 1, i + 1, j), (i + 2, i + 2, j)))
+            ((i, i, j), (i + 1, i + 1, j + 1), (i + 2, i + 2, j + 2)))
 
     def face(self, mat, pts, uv_scale=200.0):
+        # Compute planar UVs from the dominant face axis
+        fn = _norm(_cross(_sub(pts[1], pts[0]), _sub(pts[2], pts[0])))
+        ax, ay, az = abs(fn[0]), abs(fn[1]), abs(fn[2])
+        def _uv(p):
+            if az >= ax and az >= ay:
+                return (p[0] / uv_scale, p[1] / uv_scale)
+            elif ax >= ay:
+                return (p[1] / uv_scale, p[2] / uv_scale)
+            return (p[0] / uv_scale, p[2] / uv_scale)
         for k in range(1, len(pts) - 1):
             a, b, c = pts[0], pts[k], pts[k + 1]
-            uv = tuple((p[0] / uv_scale, p[1] / uv_scale) for p in (a, b, c))
-            self.tri(mat, a, b, c, uv)
+            self.tri(mat, a, b, c, (_uv(a), _uv(b), _uv(c)))
 
     def hexa(self, mat, c, uv_scale=200.0):
         """8 corners; winding auto-resolved to face away from the centroid."""
@@ -107,6 +124,12 @@ class Mesh:
             self.face(mat, quad, uv_scale)
 
     def box(self, mat, x0, x1, y0, y1, z0, z1, uv_scale=200.0):
+        if x1 < x0:
+            x0, x1 = x1, x0
+        if y1 < y0:
+            y0, y1 = y1, y0
+        if z1 < z0:
+            z0, z1 = z1, z0
         self.hexa(mat, [(x0, y0, z0), (x1, y0, z0), (x1, y1, z0), (x0, y1, z0),
                         (x0, y0, z1), (x1, y0, z1), (x1, y1, z1), (x0, y1, z1)], uv_scale)
 
@@ -128,56 +151,125 @@ class Mesh:
                   _add(_add(p, _mul(w, h)), _mul(v, -h))]
         self.hexa(mat, c, uv_scale)
 
-    def lathe(self, profile, segs=28, cap_bottom=True, cap_top=True):
+    def lathe(self, profile, cx=0.0, cy=0.0, segs=28, cap_bottom=True, cap_top=True,
+              axis='z', smooth=True):
+        """Lathe a list of (r, z_along_axis, mat) around (cx, cy).
+
+        axis='z': revolves around vertical Z at (cx, cy).
+        axis='x': revolves around horizontal X; cx is X-origin, cy is Y-center,
+                  and profile z_along_axis maps to X, with vertical offset passed via
+                  separate helper or cx/cy/cz.
+        Uses smooth analytical vertex normals across the meridian to eliminate seams.
+        """
         rings = []
+        rdirs = [(math.cos(TAU * s / segs), math.sin(TAU * s / segs)) for s in range(segs)]
         for r, z, _m in profile:
-            rings.append([(r * math.cos(TAU * s / segs),
-                           r * math.sin(TAU * s / segs), z) for s in range(segs)])
+            if axis == 'z':
+                rings.append([(cx + r * ca, cy + r * sa, z) for ca, sa in rdirs])
+            else:  # horizontal along X, centered at (Y=cx, Z=cy)
+                rings.append([(z, cx + r * ca, cy + r * sa) for ca, sa in rdirs])
+
         for k in range(len(profile) - 1):
-            mat = profile[k][2]
+            r0, z0, mat = profile[k]
+            r1, z1, _ = profile[k + 1]
+            dr = r1 - r0
+            dz = z1 - z0
+            seg_len = math.hypot(dr, dz)
+            if seg_len < 1e-6:
+                continue
+            # Outward profile slope normal in (r, z) plane: (dz, -dr)
+            nr = dz / seg_len
+            nz = -dr / seg_len
             lo, hi = rings[k], rings[k + 1]
             for s in range(segs):
                 n = (s + 1) % segs
                 u0, u1 = s / segs, (s + 1) / segs
-                self.tri(mat, lo[s], lo[n], hi[n], ((u0, 0), (u1, 0), (u1, 1)))
-                self.tri(mat, lo[s], hi[n], hi[s], ((u0, 0), (u1, 1), (u0, 1)))
+                if smooth:
+                    c0, s0 = rdirs[s]
+                    c1, s1 = rdirs[n]
+                    if axis == 'z':
+                        n0 = _norm((c0 * nr, s0 * nr, nz))
+                        n1 = _norm((c1 * nr, s1 * nr, nz))
+                    else:
+                        n0 = _norm((nz, c0 * nr, s0 * nr))
+                        n1 = _norm((nz, c1 * nr, s1 * nr))
+                    self.tri(mat, lo[s], lo[n], hi[n], ((u0, 0), (u1, 0), (u1, 1)), (n0, n1, n1))
+                    self.tri(mat, lo[s], hi[n], hi[s], ((u0, 0), (u1, 1), (u0, 1)), (n0, n1, n0))
+                else:
+                    self.tri(mat, lo[s], lo[n], hi[n], ((u0, 0), (u1, 0), (u1, 1)))
+                    self.tri(mat, lo[s], hi[n], hi[s], ((u0, 0), (u1, 1), (u0, 1)))
+
         if cap_bottom and profile[0][0] > 1e-6:
-            c = (0.0, 0.0, profile[0][1])
+            z = profile[0][1]
+            c = (cx, cy, z) if axis == 'z' else (z, cx, cy)
             for s in range(segs):
                 n = (s + 1) % segs
                 self.tri(profile[0][2], c, rings[0][n], rings[0][s])
         if cap_top and profile[-1][0] > 1e-6:
-            c = (0.0, 0.0, profile[-1][1])
+            z = profile[-1][1]
+            c = (cx, cy, z) if axis == 'z' else (z, cx, cy)
             for s in range(segs):
                 n = (s + 1) % segs
                 self.tri(profile[-2][2], c, rings[-1][s], rings[-1][n])
 
-    def cyl(self, mat, r, z0, z1, segs=20, caps=True, r0=None, r1=None):
+    def cyl(self, mat, r, z0, z1, cx=0.0, cy=0.0, segs=20, caps=True, r0=None, r1=None):
+        """Vertical cylinder/frustum centered at (cx, cy)."""
         r0 = r if r0 is None else r0
         r1 = r if r1 is None else r1
-        self.lathe([(r0, z0, mat), (r1, z1, mat)], segs=segs,
-                   cap_bottom=caps, cap_top=caps)
+        self.lathe([(r0, z0, mat), (r1, z1, mat)], cx=cx, cy=cy, segs=segs,
+                   cap_bottom=caps, cap_top=caps, axis='z', smooth=True)
 
-    def tank(self, mat, cx, cy, z, r, length, axis='x', segs=18):
-        """Horizontal cylindrical tank with dished ends."""
-        prof = [(0.0, -length / 2 - r * 0.6, mat),
-                (r * 0.55, -length / 2 - r * 0.35, mat),
-                (r, -length / 2, mat),
-                (r, length / 2, mat),
-                (r * 0.55, length / 2 + r * 0.35, mat),
-                (0.0, length / 2 + r * 0.6, mat)]
-        sub = Mesh()
-        sub.lathe(prof, segs=segs)
-        for tris in sub.tris.values():
-            for a, b, c in tris:
-                pts = [(sub.verts[a[0] - 1], sub.verts[b[0] - 1], sub.verts[c[0] - 1])][0]
-                out = []
-                for p in pts:
-                    if axis == 'x':          # lathe axis Z -> world X
-                        out.append((p[1] + cx, p[2] + cy, p[0] + z))
-                    else:                    # -> world Y
-                        out.append((p[0] + cx, p[2] + cy, p[1] + z))
-                self.tri(mat, out[0], out[1], out[2])
+    def sphere(self, mat, cx, cy, cz, r, segs=22, rings=10):
+        """Smooth UV sphere centered at (cx, cy, cz)."""
+        prof = []
+        for i in range(rings + 1):
+            phi = -math.pi / 2 + math.pi * i / rings
+            rr = max(0.5 if i in (0, rings) else 0.0, r * math.cos(phi))
+            zz = cz + r * math.sin(phi)
+            prof.append((rr, zz, mat))
+        self.lathe(prof, cx=cx, cy=cy, segs=segs, cap_bottom=True, cap_top=True,
+                   axis='z', smooth=True)
+
+    def tank_horiz(self, mat, cx, cy, cz, r, length, axis='x', segs=20, band_mat=None):
+        """Horizontal cylindrical propellant tank with dished ends and optional hazard bands."""
+        hl = length / 2.0
+        prof = [
+            (1.0, -hl - r * 0.55, mat),
+            (r * 0.52, -hl - r * 0.42, mat),
+            (r * 0.86, -hl - r * 0.20, mat),
+            (r, -hl, mat),
+        ]
+        if band_mat:
+            prof += [
+                (r, -hl * 0.55, mat),
+                (r + 4.0, -hl * 0.55, band_mat),
+                (r + 4.0, -hl * 0.35, band_mat),
+                (r, -hl * 0.35, mat),
+                (r, hl * 0.35, mat),
+                (r + 4.0, hl * 0.35, band_mat),
+                (r + 4.0, hl * 0.55, band_mat),
+                (r, hl * 0.55, mat),
+            ]
+        prof += [
+            (r, hl, mat),
+            (r * 0.86, hl + r * 0.20, mat),
+            (r * 0.52, hl + r * 0.42, mat),
+            (1.0, hl + r * 0.55, mat),
+        ]
+        if axis == 'x':
+            shifted = [(rr, z + cx, m) for rr, z, m in prof]
+            self.lathe(shifted, cx=cy, cy=cz, segs=segs, axis='x', smooth=True)
+        else:
+            # Build along X at origin then rotate 90 deg into Y
+            sub = Mesh()
+            sub.lathe(prof, cx=0.0, cy=0.0, segs=segs, axis='x', smooth=True)
+            for m_key, tris in sub.tris.items():
+                for a, b, c in tris:
+                    pts = [sub.verts[a[0] - 1], sub.verts[b[0] - 1], sub.verts[c[0] - 1]]
+                    nrm = [sub.normals[a[2] - 1], sub.normals[b[2] - 1], sub.normals[c[2] - 1]]
+                    out_p = [(cx - p[1], cy + p[0], cz + p[2]) for p in pts]
+                    out_n = [(-n[1], n[0], n[2]) for n in nrm]
+                    self.tri(m_key, out_p[0], out_p[1], out_p[2], norms=out_n)
 
     # ---- reporting ----
     def stats(self):
@@ -192,7 +284,11 @@ class Mesh:
                 ntris += 1
         return vol, ntris
 
-    def write(self, path, name):
+    def write(self, path, name, flip_y=False):
+        if flip_y:
+            self.verts = [(v[0], -v[1], v[2]) for v in self.verts]
+            self.normals = [(n[0], -n[1], n[2]) for n in self.normals]
+            self.tris = {mat: [(a, c, b) for a, b, c in tris] for mat, tris in self.tris.items()}
         vol, ntris = self.stats()
         lines = [f"# AMC {name}", "# units: centimetres"]
         lines += [f"v {v[0]:.3f} {v[1]:.3f} {v[2]:.3f}" for v in self.verts]
@@ -232,78 +328,383 @@ class Mesh:
 
 
 # ==========================================================================
-# SM_AMC_Missile — heavy ICBM, 34 m tall, 3.0 m diameter, three stages
+# ICBM geometry helpers (vertical 34 m for Launch Pad T2, horizontal 9.8 m
+# on flatbed transport cradle for SM_AMC_Missile cargo)
 # ==========================================================================
-R1, R2, R3 = 150.0, 142.0, 134.0
-SEGS = 28
-
-
-def _ogive_points(r0, z0, z1, rings=16, power=0.58):
+def _ogive_points(r0, z0, z1, rings=16, power=0.62):
     pts = []
     for k in range(1, rings):
         t = k / rings
         pts.append((r0 * (1.0 - t) ** power, z0 + (z1 - z0) * t))
-    pts.append((0.8, z1))
+    pts.append((1.2, z1))
     return pts
 
 
-def build_missile(z0=0.0, mesh=None):
-    m = mesh if mesh is not None else Mesh()
-    dz = z0
+def _icbm_profile(scale=1.0, z0=0.0):
+    """Multi-stage ICBM profile (34.0 m tall at scale=1.0, R1=155 cm, ogive ~2.6 dia)."""
+    s = scale
     prof = [
-        (196.0, -70.0, COURSE),
-        (150.0, 0.0, SHELL),
-        (150.0, 1300.0, SHELL),
-        (154.0, 1300.0, COURSE),
-        (154.0, 1340.0, COURSE),
-        (150.0, 1340.0, SHELL),
-        (150.0, 1400.0, SHELL),
-        (142.0, 1460.0, SHELL),
-        (142.0, 2440.0, SHELL),
-        (146.0, 2440.0, COURSE),
-        (146.0, 2480.0, COURSE),
-        (142.0, 2480.0, SHELL),
-        (142.0, 2500.0, SHELL),
-        (134.0, 2540.0, SHELL),
-        (134.0, 2960.0, SHELL),
-        (137.0, 2960.0, YELLOW),
-        (137.0, 3010.0, YELLOW),
-        (134.0, 3010.0, SHELL),
-        (134.0, 3080.0, SHELL),
+        # Aft thrust skirt & boattail flare
+        (178.0 * s, 0.0 * s + z0, COURSE),
+        (182.0 * s, 35.0 * s + z0, COURSE),
+        (160.0 * s, 110.0 * s + z0, COURSE),
+        (155.0 * s, 140.0 * s + z0, SHELL),
+        # Stage 1 body
+        (155.0 * s, 1220.0 * s + z0, SHELL),
+        (161.0 * s, 1220.0 * s + z0, COURSE),
+        (161.0 * s, 1275.0 * s + z0, COURSE),
+        (155.0 * s, 1275.0 * s + z0, SHELL),
+        (155.0 * s, 1340.0 * s + z0, SHELL),
+        # Stage 1->2 tapered interstage
+        (146.0 * s, 1450.0 * s + z0, COURSE),
+        (146.0 * s, 1490.0 * s + z0, SHELL),
+        # Stage 2 body
+        (146.0 * s, 2180.0 * s + z0, SHELL),
+        (151.0 * s, 2180.0 * s + z0, COURSE),
+        (151.0 * s, 2230.0 * s + z0, COURSE),
+        (146.0 * s, 2230.0 * s + z0, SHELL),
+        # Stage 2->3 tapered interstage
+        (134.0 * s, 2340.0 * s + z0, COURSE),
+        (134.0 * s, 2380.0 * s + z0, SHELL),
+        # Stage 3 + warhead bus + hazard instrumentation collar
+        (134.0 * s, 2660.0 * s + z0, SHELL),
+        (138.0 * s, 2660.0 * s + z0, BLACK),
+        (138.0 * s, 2710.0 * s + z0, BLACK),
+        (138.0 * s, 2710.0 * s + z0, YELLOW),
+        (138.0 * s, 2770.0 * s + z0, YELLOW),
+        (138.0 * s, 2770.0 * s + z0, BLACK),
+        (138.0 * s, 2810.0 * s + z0, BLACK),
+        (134.0 * s, 2810.0 * s + z0, SHELL),
     ]
-    prof += [(r, z, SHELL) for r, z in _ogive_points(134.0, 3080.0, 3400.0)]
-    m.lathe([(r, z + dz, mat) for r, z, mat in prof], segs=SEGS)
+    # Long 2.2-diameter ogive RV nose cone (590 cm at scale=1.0 -> total 3400 cm)
+    og = _ogive_points(134.0 * s, 2810.0 * s + z0, 3400.0 * s + z0, rings=18, power=0.62)
+    for r, z in og[:-2]:
+        prof.append((r, z, SHELL))
+    # Metallic ablation tip cap
+    for r, z in og[-2:]:
+        prof.append((r, z, COURSE))
+    return prof
 
-    m.box(COURSE, 140.0, 172.0, -22.0, 22.0, 120.0 + dz, 2980.0 + dz, uv_scale=150.0)
 
+def build_missile_vertical(m, z0=0.0, scale=1.0, segs=32):
+    """Full-scale vertical ICBM standing on a launch ring at Z = z0."""
+    s = scale
+    prof = _icbm_profile(scale=s, z0=z0)
+    m.lathe(prof, cx=0.0, cy=0.0, segs=segs, axis='z', smooth=True)
+
+    # 4 rocket engine nozzle bells recessed under the aft skirt
+    for k in range(4):
+        ang = TAU * k / 4 + math.pi / 4
+        nx = 72.0 * s * math.cos(ang)
+        ny = 72.0 * s * math.sin(ang)
+        m.cyl(COURSE, r=0, z0=z0 - 95.0 * s, z1=z0 + 15.0 * s,
+              cx=nx, cy=ny, segs=16, r0=56.0 * s, r1=30.0 * s)
+
+    # Dorsal avionics cable raceway + clamp bands
+    m.box(COURSE, 146.0 * s, 174.0 * s, -24.0 * s, 24.0 * s,
+          140.0 * s + z0, 2650.0 * s + z0, uv_scale=120.0)
+
+    # 4 thick, beveled cruciform tail fins (angled 45 deg) with root fairings
     for k in range(4):
         ang = TAU * k / 4 + math.pi / 4
         ca, sa = math.cos(ang), math.sin(ang)
 
         def rot(x, y, z):
-            return (x * ca - y * sa, x * sa + y * ca, z + dz)
+            return (x * ca - y * sa, x * sa + y * ca, z + z0)
 
-        inner = [rot(R1 - 8, -20.0, 40.0), rot(R1 - 8, 20.0, 40.0),
-                 rot(R1 - 8, 20.0, 640.0), rot(R1 - 8, -20.0, 640.0)]
-        outer = [rot(470.0, -8.0, 160.0), rot(470.0, 8.0, 160.0),
-                 rot(470.0, 8.0, 500.0), rot(470.0, -8.0, 500.0)]
-        m.hexa(BLACK, inner + outer, uv_scale=150.0)
+        # Beveled trapezoid fin (thick root 34 cm -> tapered tip 14 cm)
+        inner = [rot(150.0 * s, -17.0 * s, 50.0 * s),
+                 rot(150.0 * s, 17.0 * s, 50.0 * s),
+                 rot(150.0 * s, 17.0 * s, 660.0 * s),
+                 rot(150.0 * s, -17.0 * s, 660.0 * s)]
+        outer = [rot(390.0 * s, -7.0 * s, 130.0 * s),
+                 rot(390.0 * s, 7.0 * s, 130.0 * s),
+                 rot(390.0 * s, 7.0 * s, 470.0 * s),
+                 rot(390.0 * s, -7.0 * s, 470.0 * s)]
+        m.hexa(BLACK, inner + outer, uv_scale=120.0)
+        # Steel root fairing gusset
+        fair = [rot(148.0 * s, -24.0 * s, 35.0 * s),
+                rot(148.0 * s, 24.0 * s, 35.0 * s),
+                rot(148.0 * s, 24.0 * s, 690.0 * s),
+                rot(148.0 * s, -24.0 * s, 690.0 * s),
+                rot(200.0 * s, -14.0 * s, 85.0 * s),
+                rot(200.0 * s, 14.0 * s, 85.0 * s),
+                rot(200.0 * s, 14.0 * s, 610.0 * s),
+                rot(200.0 * s, -14.0 * s, 610.0 * s)]
+        m.hexa(COURSE, fair, uv_scale=100.0)
+    return m
+
+
+def build_missile():
+    """SM_AMC_Missile — HORIZONTAL flatbed oversized cargo on steel shipping cradle.
+
+    Length ~9.8 m along X (-480..+500 cm), width ~2.3 m along Y, height ~2.35 m.
+    Fits heavy flatbeds/lowboys cleanly without standing vertically into the sky.
+    """
+    m = Mesh()
+    # Build horizontal missile centerline at Z = 132 cm, X = -475..+495 cm (scale = 0.285 -> 9.69 m)
+    s = 0.285
+    x0 = -475.0
+    cz = 132.0
+    prof = _icbm_profile(scale=s, z0=x0)
+    m.lathe(prof, cx=0.0, cy=cz, segs=32, axis='x', smooth=True)
+
+    # 4 aft engine nozzle bells extending toward -X
+    for k in range(4):
+        ang = TAU * k / 4 + math.pi / 4
+        ny = 72.0 * s * math.cos(ang)
+        nz = cz + 72.0 * s * math.sin(ang)
+        bell = [(56.0 * s, x0 - 95.0 * s, COURSE), (30.0 * s, x0 + 15.0 * s, COURSE)]
+        m.lathe(bell, cx=ny, cy=nz, segs=14, axis='x', smooth=True)
+
+    # Dorsal cable raceway along top (+Z) of hull
+    m.box(COURSE, x0 + 140.0 * s, x0 + 2650.0 * s, -10.0, 10.0,
+          cz + 146.0 * s, cz + 174.0 * s, uv_scale=80.0)
+
+    # 4 beveled cruciform fins at 45 deg (so bottom pair clears flatbed deck cleanly)
+    for k in range(4):
+        ang = TAU * k / 4 + math.pi / 4
+        ca, sa = math.cos(ang), math.sin(ang)
+
+        def rot_x(x_along, r_rad, t_tan):
+            return (x0 + x_along, r_rad * ca - t_tan * sa, cz + r_rad * sa + t_tan * ca)
+
+        inner = [rot_x(50.0 * s, 148.0 * s, -16.0 * s),
+                 rot_x(50.0 * s, 148.0 * s, 16.0 * s),
+                 rot_x(660.0 * s, 148.0 * s, 16.0 * s),
+                 rot_x(660.0 * s, 148.0 * s, -16.0 * s)]
+        outer = [rot_x(130.0 * s, 355.0 * s, -6.0 * s),
+                 rot_x(130.0 * s, 355.0 * s, 6.0 * s),
+                 rot_x(470.0 * s, 355.0 * s, 6.0 * s),
+                 rot_x(470.0 * s, 355.0 * s, -6.0 * s)]
+        m.hexa(BLACK, inner + outer, uv_scale=80.0)
+
+    # ---- Heavy steel shipping skid / transport cradle (Z = 0..132 cm) ----
+    # Two longitudinal I-beam skids
+    for sy in (-1, 1):
+        m.box(STEEL, -420.0, 380.0, sy * 92.0 - 14.0, sy * 92.0 + 14.0, 0.0, 22.0, uv_scale=120.0)
+        # Side forklift pockets / tie-down brackets
+        for tx in (-340.0, -110.0, 120.0, 320.0):
+            m.box(YELLOW, tx - 18.0, tx + 18.0, sy * 106.0 - 8.0, sy * 106.0 + 8.0,
+                  4.0, 28.0, uv_scale=60.0)
+
+    # 3 V-cradle support bolsters with rubberized black pads + yellow clamping arcs
+    for bx in (-270.0, 20.0, 270.0):
+        # Crossbeam
+        m.box(STEEL, bx - 20.0, bx + 20.0, -106.0, 106.0, 0.0, 28.0, uv_scale=100.0)
+        # Left/right angled cradle cheeks supporting the hull underside
+        for sy in (-1, 1):
+            c_pts = [
+                (bx - 16.0, sy * 96.0, 24.0), (bx + 16.0, sy * 96.0, 24.0),
+                (bx + 16.0, sy * 34.0, 24.0), (bx - 16.0, sy * 34.0, 24.0),
+                (bx - 16.0, sy * 88.0, 118.0), (bx + 16.0, sy * 88.0, 118.0),
+                (bx + 16.0, sy * 38.0, 92.0), (bx - 16.0, sy * 38.0, 92.0),
+            ]
+            m.hexa(YELLOW, c_pts, uv_scale=80.0)
+            # Center saddle chock
+            m.box(BLACK, bx - 14.0, bx + 14.0, -38.0, 38.0, 24.0, 90.0, uv_scale=60.0)
+        # Overhead tie-down strap arch over the hull
+        strap_r = 49.0
+        for s_i in range(10):
+            a0 = math.pi * s_i / 10.0
+            a1 = math.pi * (s_i + 1) / 10.0
+            p0 = (bx, strap_r * math.cos(a0), cz + strap_r * math.sin(a0))
+            p1 = (bx, strap_r * math.cos(a1), cz + strap_r * math.sin(a1))
+            m.member(YELLOW, p0, p1, t=8.0, uv_scale=40.0)
     return m
 
 
 # ==========================================================================
-# Launch pad — shared geometry
+# Shared industrial / architectural building components
 # ==========================================================================
 PAD = 2200.0
-MOUNT_TOP = 175.0
-TOWER_TOP = 4400.0
 
 
-def _apron(m, z0=0.0, size=PAD, thick=25.0, mat=CONCRETE):
-    m.box(mat, -size, size, -size, size, z0, z0 + thick, uv_scale=400.0)
+def _apron_with_curb(m, size=PAD, thick=26.0, mat=CONCRETE, curb_mat=STEEL):
+    """Beveled concrete/gravel pad with perimeter curb lip & front driveway lane."""
+    m.box(mat, -size, size, -size, size, 0.0, thick, uv_scale=400.0)
+    # Subtle stepped foundation plinth underneath for clean terrain grounding
+    m.box(CONCRETE, -size - 40, size + 40, -size - 40, size + 40, -18.0, 6.0, uv_scale=400.0)
+    # Yellow hazard striping flanking the -Y vehicle entrance lane
+    for sx in (-1, 1):
+        m.box(YELLOW, sx * 620.0 - 20.0, sx * 620.0 + 20.0, -size + 20.0, -size + 620.0,
+              thick, thick + 2.5, uv_scale=120.0)
 
 
-def _hazard_ring(m, cx, cy, r, w, z, segs=24):
+def _security_fence(m, half, z=26.0, post_h=260.0, step=350.0, gate_half_w=620.0):
+    """2.6 m industrial security fence with 12.4 m OPEN vehicle gate on -Y front."""
+    # Top/mid/bottom horizontal rails + barbed-wire outriggers
+    def _rail_seg(x0, x1, y0, y1):
+        for zz in (z + 45, z + 135, z + 225, z + 258):
+            if abs(y1 - y0) < 1e-3:
+                m.box(STEEL, x0, x1, y0 - 7, y0 + 7, zz, zz + 12, uv_scale=150.0)
+            else:
+                m.box(STEEL, x0 - 7, x0 + 7, y0, y1, zz, zz + 12, uv_scale=150.0)
+
+    def _post(x, y, out_dx, out_dy):
+        m.box(STEEL, x - 14, x + 14, y - 14, y + 14, z, z + post_h, uv_scale=100.0)
+        # Angled security outrigger arm at top
+        m.member(STEEL, (x, y, z + post_h - 6),
+                 (x + out_dx * 42, y + out_dy * 42, z + post_h + 38), t=14.0)
+
+    # Back (+Y), Left (-X), Right (+X) full runs
+    _rail_seg(-half, half, half, half)
+    _rail_seg(-half, -half, -half, half)
+    _rail_seg(half, half, -half, half)
+    # Front (-Y) split around the wide open vehicle gate
+    _rail_seg(-half, -gate_half_w, -half, -half)
+    _rail_seg(gate_half_w, half, -half, -half)
+
+    n = int((2 * half) // step)
+    for i in range(n + 1):
+        t = -half + i * (2 * half / n)
+        _post(t, half, 0, 1)
+        _post(-half, t, -1, 0)
+        _post(half, t, 1, 0)
+        if abs(t) >= gate_half_w - 10:
+            _post(t, -half, 0, -1)
+
+    # Concrete gate piers + yellow/black safety bollards flanking the -Y entrance
+    for sx in (-1, 1):
+        gx = sx * gate_half_w
+        m.box(CONCRETE, gx - 55, gx + 55, -half - 55, -half + 55, z, z + 300, uv_scale=180.0)
+        m.box(YELLOW, gx - 58, gx + 58, -half - 58, -half + 58, z + 260, z + 295, uv_scale=100.0)
+        # Protective steel bollard just inside gate
+        m.cyl(YELLOW, r=24, z0=z, z1=z + 110, cx=gx - sx * 75, cy=-half - 90, segs=12)
+        m.cyl(BLACK, r=25, z0=z + 75, z1=z + 95, cx=gx - sx * 75, cy=-half - 90, segs=12)
+
+
+def _site_trailer(m, x0, y0, z0, w=780.0, d=340.0, h=300.0):
+    """Detailed portable site office trailer with overhang roof, windows, door, stairs, AC."""
+    # Steel chassis skids
+    m.box(STEEL, x0 + 20, x0 + w - 20, y0 + 20, y0 + d - 20, z0, z0 + 35, uv_scale=150.0)
+    # Main body
+    m.box(WHITE, x0, x0 + w, y0, y0 + d, z0 + 35, z0 + h, uv_scale=240.0)
+    # Thick roof slab with overhang + fascia
+    m.box(STEEL, x0 - 25, x0 + w + 25, y0 - 25, y0 + d + 25, z0 + h, z0 + h + 28, uv_scale=200.0)
+    # Recessed ribbon windows on -Y face with steel mullions
+    for wx in (x0 + 90, x0 + 270, x0 + 450):
+        m.box(STEEL, wx - 8, wx + 138, y0 - 8, y0 + 10, z0 + 135, z0 + 245, uv_scale=80.0)
+        m.box(GLASS, wx, wx + 130, y0 - 12, y0 + 4, z0 + 143, z0 + 237, uv_scale=80.0)
+    # Entry door + concrete/steel steps on -Y face
+    dx = x0 + w - 135
+    m.box(STEEL, dx - 8, dx + 108, y0 - 10, y0 + 8, z0 + 35, z0 + 245, uv_scale=80.0)
+    m.box(COURSE, dx, dx + 100, y0 - 14, y0 + 4, z0 + 42, z0 + 238, uv_scale=80.0)
+    m.box(STEEL, dx - 20, dx + 120, y0 - 95, y0, z0 + 24, z0 + 38, uv_scale=80.0)
+    m.box(STEEL, dx - 20, dx + 120, y0 - 135, y0 - 85, z0, z0 + 20, uv_scale=80.0)
+    # Rooftop HVAC unit
+    m.box(STEEL, x0 + 120, x0 + 280, y0 + 80, y0 + 240, z0 + h + 28, z0 + h + 95, uv_scale=100.0)
+
+
+def _shipping_container(m, x0, y0, z0, length=600.0, width=245.0, height=260.0, mat=RUST, axis='x'):
+    """Corrugated industrial shipping container with corner castings & rib relief."""
+    if axis == 'x':
+        x1, y1 = x0 + length, y0 + width
+    else:
+        x1, y1 = x0 + width, y0 + length
+    m.box(mat, x0, x1, y0, y1, z0, z0 + height, uv_scale=200.0)
+    # Top/bottom perimeter steel frame rails
+    for zz in (z0, z0 + height - 18):
+        m.box(STEEL, x0 - 4, x1 + 4, y0 - 4, y1 + 4, zz, zz + 18, uv_scale=150.0)
+    # Corrugation ribs along long sides
+    if axis == 'x':
+        for rx in range(int(x0 + 45), int(x1 - 30), 65):
+            m.box(mat, rx, rx + 20, y0 - 6, y1 + 6, z0 + 20, z0 + height - 20, uv_scale=100.0)
+    else:
+        for ry in range(int(y0 + 45), int(y1 - 30), 65):
+            m.box(mat, x0 - 6, x1 + 6, ry, ry + 20, z0 + 20, z0 + height - 20, uv_scale=100.0)
+
+
+def _tower_crane(m, cx, cy, z0=26.0, mast_h=2200.0, jib_angle_deg=-30.0):
+    """Engineered construction tower crane: concrete ballast, lattice mast, cab, jib, hook."""
+    # Concrete ballast base block
+    m.box(CONCRETE, cx - 220, cx + 220, cy - 220, cy + 220, z0, z0 + 130, uv_scale=200.0)
+    # 4-leg lattice mast
+    half = 95.0
+    bays = 10
+    z_top = z0 + 130 + mast_h
+    step = mast_h / bays
+    legs = [(cx - half, cy - half), (cx + half, cy - half),
+            (cx + half, cy + half), (cx - half, cy + half)]
+    for lx, ly in legs:
+        m.box(YELLOW, lx - 16, lx + 16, ly - 16, ly + 16, z0 + 130, z_top, uv_scale=120.0)
+    for b in range(bays):
+        zb = z0 + 130 + b * step
+        for i in range(4):
+            p0 = (legs[i][0], legs[i][1], zb)
+            p1 = (legs[(i + 1) % 4][0], legs[(i + 1) % 4][1], zb)
+            p2 = (legs[(i + 1) % 4][0], legs[(i + 1) % 4][1], zb + step)
+            m.member(YELLOW, p0, p1, t=18.0)
+            m.member(YELLOW, p0, p2, t=14.0)
+
+    # Slewing ring + operator cab
+    m.cyl(STEEL, r=125, z0=z_top, z1=z_top + 65, cx=cx, cy=cy, segs=16)
+    ang = math.radians(jib_angle_deg)
+    ca, sa = math.cos(ang), math.sin(ang)
+
+    def _pt(u, v, dz):
+        return (cx + u * ca - v * sa, cy + u * sa + v * ca, z_top + dz)
+
+    # Operator cab beside slewing mast
+    cab_pts = [
+        _pt(-40, 105, -80), _pt(160, 105, -80), _pt(160, 245, -80), _pt(-40, 245, -80),
+        _pt(-40, 105, 130), _pt(160, 105, 130), _pt(160, 245, 130), _pt(-40, 245, 130),
+    ]
+    m.hexa(YELLOW, cab_pts, uv_scale=120.0)
+    cab_win = [
+        _pt(155, 118, -30), _pt(172, 118, -30), _pt(172, 232, -30), _pt(155, 232, -30),
+        _pt(155, 118, 105), _pt(172, 118, 105), _pt(172, 232, 105), _pt(155, 232, 105),
+    ]
+    m.hexa(GLASS, cab_win, uv_scale=80.0)
+
+    # Cathead apex + main jib (18 m) + counter-jib (6.5 m) with concrete blocks
+    apex = _pt(0, 0, 440)
+    for sx in (-80, 80):
+        for sy in (-80, 80):
+            m.member(YELLOW, _pt(sx, sy, 65), apex, t=22.0)
+
+    jib_len = 1750.0
+    cjib_len = 650.0
+    # Triangular jib truss (2 bottom chords + 1 top chord)
+    m.member(YELLOW, _pt(-cjib_len, -65, 65), _pt(jib_len, -65, 65), t=24.0)
+    m.member(YELLOW, _pt(-cjib_len, 65, 65), _pt(jib_len, 65, 65), t=24.0)
+    m.member(YELLOW, _pt(-cjib_len, 0, 185), _pt(jib_len, 0, 185), t=24.0)
+    for u in range(-600, 1750, 200):
+        m.member(YELLOW, _pt(u, -65, 65), _pt(u, 65, 65), t=14.0)
+        m.member(YELLOW, _pt(u, -65, 65), _pt(u, 0, 185), t=14.0)
+        m.member(YELLOW, _pt(u, 65, 65), _pt(u, 0, 185), t=14.0)
+        if u + 200 <= 1700:
+            m.member(YELLOW, _pt(u, -65, 65), _pt(u + 200, 0, 185), t=12.0)
+            m.member(YELLOW, _pt(u, 65, 65), _pt(u + 200, 0, 185), t=12.0)
+
+    # Stay pendants from apex to jib & counter-jib
+    m.member(STEEL, apex, _pt(1250, 0, 185), t=16.0)
+    m.member(STEEL, apex, _pt(-620, 0, 185), t=16.0)
+
+    # Concrete counterweight slabs at tail of counter-jib
+    cw = [
+        _pt(-630, -110, 40), _pt(-430, -110, 40), _pt(-430, 110, 40), _pt(-630, 110, 40),
+        _pt(-630, -110, 230), _pt(-430, -110, 230), _pt(-430, 110, 230), _pt(-630, 110, 230),
+    ]
+    m.hexa(CONCRETE, cw, uv_scale=150.0)
+
+    # Trolley + dual hoist cables + yellow hook block
+    tu = 1150.0
+    tr = [
+        _pt(tu - 65, -75, 25), _pt(tu + 65, -75, 25), _pt(tu + 65, 75, 25), _pt(tu - 65, 75, 25),
+        _pt(tu - 65, -75, 65), _pt(tu + 65, -75, 65), _pt(tu + 65, 75, 65), _pt(tu - 65, 75, 65),
+    ]
+    m.hexa(STEEL, tr, uv_scale=80.0)
+    m.member(STEEL, _pt(tu, -24, 25), _pt(tu, -24, -760), t=10.0)
+    m.member(STEEL, _pt(tu, 24, 25), _pt(tu, 24, -760), t=10.0)
+    hk = [
+        _pt(tu - 35, -35, -830), _pt(tu + 35, -35, -830), _pt(tu + 35, 35, -830), _pt(tu - 35, 35, -830),
+        _pt(tu - 35, -35, -755), _pt(tu + 35, -35, -755), _pt(tu + 35, 35, -755), _pt(tu - 35, 35, -755),
+    ]
+    m.hexa(YELLOW, hk, uv_scale=60.0)
+
+
+def _hazard_ring(m, cx, cy, r, w, z, segs=32):
     inner, outer = [], []
     for s in range(segs):
         t = TAU * s / segs
@@ -311,314 +712,658 @@ def _hazard_ring(m, cx, cy, r, w, z, segs=24):
         outer.append((cx + r * math.cos(t), cy + r * math.sin(t), z))
     for s in range(segs):
         n = (s + 1) % segs
-        m.face(YELLOW, [outer[s], outer[n], inner[n], inner[s]], uv_scale=100.0)
+        mat = YELLOW if s % 2 == 0 else BLACK
+        m.face(mat, [outer[s], outer[n], inner[n], inner[s]], uv_scale=100.0)
 
 
-def _fence(m, half, z=25.0, post_h=190.0, step=420.0):
-    n = int((2 * half) // step)
-    for i in range(n + 1):
-        t = -half + i * step
-        for x, y in ((t, -half), (t, half), (-half, t), (half, t)):
-            m.box(STEEL, x - 12, x + 12, y - 12, y + 12, z, z + post_h, uv_scale=100.0)
-    for y in (-half, half):
-        for zz in (z + 40, z + 100, z + 165):
-            m.box(STEEL, -half, half, y - 6, y + 6, zz, zz + 10, uv_scale=150.0)
-    for x in (-half, half):
-        for zz in (z + 40, z + 100, z + 165):
-            m.box(STEEL, x - 6, x + 6, -half, half, zz, zz + 10, uv_scale=150.0)
-
-
-def _lattice_tower(m, cx=-1050.0, half=450.0, z0=MOUNT_TOP, z1=4600.0, bays=10,
-                   t=55.0, open_face=1):
-    """Square lattice service gantry, offset from the vehicle, one face open."""
-    legs = [(cx - half, -half), (cx + half, -half), (cx + half, half), (cx - half, half)]
-    for x, y in legs:
-        m.box(STEEL, x - t / 2, x + t / 2, y - t / 2, y + t / 2, z0, z1, uv_scale=160.0)
-    step = (z1 - z0) / bays
-    for b in range(bays + 1):
-        z = z0 + b * step
-        for i in range(4):
-            x0, y0 = legs[i]
-            x1, y1 = legs[(i + 1) % 4]
-            if b % 2 == 0:
-                m.member(STEEL, (x0, y0, z), (x1, y1, z), t=40.0)
-        if b < bays:
-            for i in range(4):
-                if i == open_face:
-                    continue
-                x0, y0 = legs[i]
-                x1, y1 = legs[(i + 1) % 4]
-                m.member(STEEL, (x0, y0, z), (x1, y1, z + step), t=30.0)
-                m.member(STEEL, (x1, y1, z), (x0, y0, z + step), t=30.0)
-    # grating platforms at the two service levels
-    for z in (1500.0, 2750.0):
-        m.box(STEEL, cx - half, cx + half + 320.0, -half, half, z - 25, z, uv_scale=200.0)
-        # handrail on the open (vehicle) side
-        for yy in (-half, half):
-            m.box(STEEL, cx + half - 20, cx + half + 320.0, yy - 12, yy + 12,
-                  z, z + 120, uv_scale=100.0)
-        m.box(STEEL, cx + half + 300.0, cx + half + 320.0, -half, half, z, z + 120,
-              uv_scale=100.0)
-    # hammerhead crane on the mast head
-    m.box(STEEL, cx - 1080.0, cx + 700.0, -45, 45, z1, z1 + 110, uv_scale=200.0)
-    m.box(STEEL, cx - 1080.0, cx - 820.0, -160, 160, z1 - 260, z1 + 110, uv_scale=200.0)
-    m.box(STEEL, cx - 240.0, cx - 160.0, -30, 30, z1 - 900, z1, uv_scale=80.0)
-    # ladder up the back face
-    m.member(STEEL, (cx + half + 40, half - 60, z0), (cx + half + 40, half - 60, z1), t=26.0)
-    for b in range(0, 40):
-        zz = z0 + b * 110.0
-        if zz > z1 - 120:
-            break
-        m.box(STEEL, cx + half + 30, cx + half + 70, half - 100, half - 40, zz, zz + 14,
-              uv_scale=60.0)
-
-
-def _umbilical_mast(m, z0=MOUNT_TOP, z_top=3250.0):
-    """Fixed service mast with three swing arms onto the vehicle."""
-    m.box(STEEL, -330.0, -240.0, -70.0, 70.0, z0, z_top, uv_scale=160.0)
-    m.box(STEEL, -380.0, -190.0, -110.0, 110.0, z0, z0 + 40, uv_scale=120.0)
-    for z in (1150.0, 2000.0, 2900.0):
-        m.box(STEEL, -240.0, -160.0, -80.0, 80.0, z, z + 90, uv_scale=90.0)
-        m.box(COURSE, -200.0, -120.0, -55.0, 55.0, z + 20, z + 70, uv_scale=70.0)
-
-
-def _deluge(m):
-    """Water deluge risers around the launch mount."""
-    for k in range(4):
-        a = TAU * k / 4 + math.pi / 4
-        cx, cy = 640 * math.cos(a), 640 * math.sin(a)
-        m.cyl(RUST, r=45, z0=25, z1=780, segs=10)
-        m.member(RUST, (cx, cy, 780), (cx * 0.35, cy * 0.35, 330), t=40.0)
-
-
-def _service_arm(m, tower_edge, z, target=-150.0, w=140.0, h=110.0):
-    """Articulated boom from the gantry face to the vehicle skin."""
-    m.box(STEEL, tower_edge - 40, target + 60, -w / 2, w / 2, z, z + h, uv_scale=120.0)
-    m.box(STEEL, target + 20, target + 120, -w / 2 - 30, w / 2 + 30, z - 30, z + h + 30,
-          uv_scale=100.0)
-    # umbilical hose dropping onto the vehicle
-    m.member(COURSE, (target + 70, 0, z + h), (target + 10, 0, z + h + 160), t=34.0)
-
-
-def _mast(m, cx, cy, half, z0, z1, bays, t=45.0):
-    legs = [(-half, -half), (half, -half), (half, half), (-half, half)]
-    for x, y in legs:
-        m.box(RUST, cx + x - t / 2, cx + x + t / 2, cy + y - t / 2, cy + y + t / 2,
-              z0, z1, uv_scale=200.0)
-    step = (z1 - z0) / bays
-    for b in range(bays + 1):
-        z = z0 + b * step
-        for i in range(4):
-            x0, y0 = legs[i]
-            x1, y1 = legs[(i + 1) % 4]
-            m.member(RUST, (cx + x0, cy + y0, z), (cx + x1, cy + y1, z), t=26.0)
-        if b < bays:
-            for i in range(4):
-                x0, y0 = legs[i]
-                x1, y1 = legs[(i + 1) % 4]
-                m.member(RUST, (cx + x0, cy + y0, z), (cx + x1, cy + y1, z + step), t=20.0)
-
-
-def _light_head(m, cx, cy, z):
-    m.box(STEEL, cx - 70, cx + 70, cy - 40, cy + 40, z, z + 50, uv_scale=80.0)
-    m.box(GLASS, cx - 60, cx + 60, cy - 34, cy + 34, z + 50, z + 62, uv_scale=80.0)
-
-
-def _tank_farm(m, cx, cy, z=25.0):
-    """Bermed propellant farm, set well back from the launcher."""
-    m.box(CONCRETE, cx - 850, cx + 850, cy - 520, cy + 520, z, z + 60, uv_scale=300.0)
-    m.tank(WHITE, cx - 380, cy, z + 300, r=210, length=620, axis='x')
-    m.tank(WHITE, cx + 340, cy, z + 300, r=210, length=620, axis='x')
-    for dx in (-700, -80, 60, 660):
-        m.box(STEEL, cx + dx - 40, cx + dx + 40, cy - 150, cy + 150, z + 60, z + 130,
-              uv_scale=150.0)
-    # pipe run from the farm back toward the mount
-    m.box(RUST, cx - 30, cx + 30, cy - 900, cy - 40, z + 60, z + 88, uv_scale=100.0)
-
-
-def _blast_wall(m, y, width=2600.0, height=900.0):
-    m.box(CONCRETE, -width / 2, width / 2, y - 45, y + 45, 0.0, height, uv_scale=300.0)
-    for x in (-width / 2 + 60, width / 2 - 60):
-        m.box(CONCRETE, x - 90, x + 90, y - 120, y + 120, 0.0, height * 1.06, uv_scale=300.0)
-
-
-def _hold_down_clamps(m):
-    for sx in (-1, 1):
-        for sy in (-1, 1):
-            m.box(STEEL, sx * 300 - 65, sx * 300 + 65, sy * 300 - 65, sy * 300 + 65,
-                  MOUNT_TOP, MOUNT_TOP + 150, uv_scale=100.0)
-
-
+# ==========================================================================
+# Launch Pad — Stage 0: Construction Site
+# ==========================================================================
 def build_pad_site():
     m = Mesh()
-    _apron(m, mat=GRAVEL, thick=22.0)
-    _fence(m, PAD - 110)
-    m.box(WHITE, -1900, -1100, 900, 1500, 22, 320, uv_scale=300.0)
-    m.box(GLASS, -1720, -1180, 1460, 1500, 130, 270, uv_scale=120.0)
-    for x in (-1900, -1500):
-        m.box(RUST, x, x + 300, -1500, -1180, 22, 280, uv_scale=200.0)
-    for i in range(6):
-        m.member(STEEL, (-200 + i * 42, -700, 80), (1500, -700, 80), t=34.0)
-        m.member(STEEL, (-200 + i * 42, -760, 80), (1500, -760, 80), t=34.0)
-    for i in range(3):
-        m.box(STEEL, 900, 1600, 200 + i * 190, 380 + i * 190, 22, 62, uv_scale=200.0)
-    for i in range(4):
-        m.box(GRAVEL, -1700 + i * 40, -700 - i * 40, -300 - i * 40, 300 + i * 40,
-              22, 82 + i * 45, uv_scale=300.0)
-    m.box(STEEL, 1200, 2000, -900, -300, 22, 90, uv_scale=250.0)
-    m.box(STEEL, 1500, 1750, -750, -450, 90, 700, uv_scale=150.0)
-    m.member(STEEL, (1625, -600, 700), (500, -200, 1500), t=60.0)
+    _apron_with_curb(m, mat=GRAVEL, thick=24.0)
+    # Concrete entrance driveway apron on -Y front
+    m.box(CONCRETE, -660, 660, -PAD, -1100, 24.0, 30.0, uv_scale=300.0)
+    _security_fence(m, PAD - 90, z=24.0, gate_half_w=640.0)
+
+    # Centerpiece: Reinforced concrete launch-table foundation & flame trench under construction
+    # Circular outer foundation ring (poured concrete + formwork)
+    m.cyl(CONCRETE, r=620, z0=24, z1=160, cx=0, cy=0, segs=32)
+    m.cyl(BLACK, r=360, z0=158, z1=168, cx=0, cy=0, segs=24)  # dark excavated flame pit
+    # Flame trench excavation walls extending toward +Y
+    for sx in (-1, 1):
+        m.box(CONCRETE, sx * 320, sx * 520, 260, 1450, 24, 210, uv_scale=250.0)
+    m.box(BLACK, -320, 320, 260, 1450, 24, 52, uv_scale=200.0)
+    # Protruding rebar cages around the foundation ring
+    for k in range(16):
+        ang = TAU * k / 16
+        rx, ry = 480 * math.cos(ang), 480 * math.sin(ang)
+        m.box(RUST, rx - 10, rx + 10, ry - 10, ry + 10, 160, 340, uv_scale=60.0)
+    # Timber/steel formwork panels & yellow safety barriers around excavation
+    for sx in (-1, 1):
+        m.box(YELLOW, sx * 760 - 15, sx * 760 + 15, -760, 760, 24, 125, uv_scale=120.0)
+    m.box(YELLOW, -760, 760, -760 - 15, -760 + 15, 24, 125, uv_scale=120.0)
+
+    # Proper construction tower crane positioned beside the launch foundation
+    _tower_crane(m, cx=-1180.0, cy=280.0, z0=24.0, mast_h=2100.0, jib_angle_deg=-15.0)
+
+    # Site office trailer near -Y/+X front-right gate
+    _site_trailer(m, x0=900.0, y0=-1650.0, z0=24.0, w=820.0, d=340.0, h=300.0)
+
+    # Two corrugated shipping containers (tool crib / parts)
+    _shipping_container(m, x0=-1880.0, y0=-1580.0, z0=24.0, mat=RUST, axis='x')
+    _shipping_container(m, x0=-1880.0, y0=-1220.0, z0=24.0, mat=STEEL, axis='x')
+
+    # Material staging yard: stacked steel I-beams on dunnage & precast concrete slabs
+    for i in range(5):
+        by = -650.0 + i * 95.0
+        m.box(RUST, 920, 1820, by, by + 48, 44, 102, uv_scale=150.0)
+        m.box(RUST, 920, 1820, by, by + 48, 112, 170, uv_scale=150.0)
+    for bx in (1040, 1700):
+        m.box(CONCRETE, bx - 30, bx + 30, -680, -180, 24, 44, uv_scale=100.0)
+    # Stacked precast concrete foundation blocks
+    for layer in range(3):
+        m.box(CONCRETE, 1050 + layer * 25, 1780 - layer * 25, 420 + layer * 25, 1150 - layer * 25,
+              24 + layer * 78, 24 + (layer + 1) * 74, uv_scale=220.0)
     return m
 
 
-def build_pad_t1():
-    m = Mesh()
-    _apron(m)
-    _fence(m, PAD - 130)
-    _hazard_ring(m, 0, 0, 900.0, 90.0, 26.0)
-    _hazard_ring(m, 0, 0, 700.0, 60.0, 26.0)
-    # launch mount
-    m.cyl(CONCRETE, r=520, z0=25.0, z1=MOUNT_TOP - 25, segs=32)
-    m.cyl(STEEL, r=560, z0=MOUNT_TOP - 25, z1=MOUNT_TOP, segs=32)
-    # flame trench: shoulders + dark deflector chute running forward (-Y)
+# ==========================================================================
+# Launch Pad — Stage 1: Empty ICBM Launch Complex (38 m gantry, 44 m masts)
+# ==========================================================================
+MOUNT_TOP = 360.0
+GANTRY_TOP = 3850.0
+
+
+def _launch_table(m):
+    """Elevated reinforced concrete launch pedestal (Z=26..360 cm) + flame trench to +Y."""
+    # Sloped trapezoidal concrete launch table (12 m base -> 9.6 m top)
+    table = [
+        (-620, -620, 26), (620, -620, 26), (620, 620, 26), (-620, 620, 26),
+        (-480, -480, MOUNT_TOP), (480, -480, MOUNT_TOP),
+        (480, 480, MOUNT_TOP), (-480, 480, MOUNT_TOP),
+    ]
+    m.hexa(CONCRETE, table, uv_scale=300.0)
+    # Heavy steel launch deck ring & central exhaust aperture
+    m.cyl(STEEL, r=360, z0=MOUNT_TOP - 8, z1=MOUNT_TOP + 22, cx=0, cy=0, segs=32)
+    m.cyl(BLACK, r=210, z0=MOUNT_TOP + 18, z1=MOUNT_TOP + 26, cx=0, cy=0, segs=24)
+
+    # Deep flame trench channel exiting toward rear (+Y) into the angled blast deflector
     for sx in (-1, 1):
-        m.box(CONCRETE, sx * 300, sx * 560, -1250, -300, 25, 170, uv_scale=250.0)
-    m.box(BLACK, -300, 300, -1250, -300, 25, 60, uv_scale=200.0)
-    m.box(BLACK, -260, 260, -300, 200, 25, 150, uv_scale=150.0)
-    _hold_down_clamps(m)
-    _lattice_tower(m)
-    _service_arm(m, -600.0, 1500.0)
-    _service_arm(m, -600.0, 2750.0)
-    _umbilical_mast(m)
-    _deluge(m)
-    # three lightning masts at 120 deg, wires over the vehicle
-    tops = []
-    for k in range(3):
-        a = math.pi / 2 + TAU * k / 3
-        cx, cy = 1700 * math.cos(a), 1700 * math.sin(a)
-        _mast(m, cx, cy, 70, 25, 5400, 7)
-        tops.append((cx, cy, 5400))
-    for i in range(3):
-        m.member(STEEL, tops[i], tops[(i + 1) % 3], t=20.0)
-    for cx, cy, cz in tops:
-        m.member(STEEL, (cx, cy, cz), (0.0, 0.0, 4200.0), t=18.0)
-    # floodlight towers
-    for sx, sy in ((-1, -1), (1, -1), (-1, 1), (1, 1)):
-        cx, cy = sx * 1900, sy * 1900
-        m.cyl(STEEL, r=70, z0=25, z1=1250, segs=12)
-        _light_head(m, cx, cy, 1250)
-    _tank_farm(m, 1300.0, 1500.0)
-    # support building / equipment shelter
-    m.box(WHITE, -1900, -1300, 1100, 1600, 25, 330, uv_scale=300.0)
-    m.box(STEEL, -1850, -1350, 1550, 1620, 120, 260, uv_scale=120.0)
-    _blast_wall(m, 2050.0)
+        m.box(CONCRETE, sx * 290, sx * 520, 460, 1650, 26, 340, uv_scale=250.0)
+    m.box(BLACK, -290, 290, 460, 1650, 26, 75, uv_scale=200.0)
+
+    # Buttressed, angled concrete flame deflector wall at rear (+Y = 1750..1950)
+    # (Sloped ramp face deflects exhaust upward — NOT a flat billboard on the front!)
+    defl = [
+        (-950, 1620, 26), (950, 1620, 26), (950, 2000, 26), (-950, 2000, 26),
+        (-950, 1840, 740), (950, 1840, 740), (950, 2000, 740), (-950, 2000, 740),
+    ]
+    m.hexa(CONCRETE, defl, uv_scale=300.0)
+    # Heavy rear concrete buttresses supporting the deflector wall
+    for bx in (-750, -250, 250, 750):
+        m.box(CONCRETE, bx - 55, bx + 55, 1980, 2120, 26, 680, uv_scale=200.0)
+    # Scorched black steel blast plate on the deflector ramp
+    m.box(BLACK, -340, 340, 1640, 1810, 30, 520, uv_scale=200.0)
+
+    # 4 bold articulated hold-down clamp arms on the launch ring (0, 90, 180, 270 deg)
+    for k in range(4):
+        ang = TAU * k / 4
+        ca, sa = math.cos(ang), math.sin(ang)
+        cx, cy = 275 * ca, 275 * sa
+        m.box(STEEL, cx - 65, cx + 65, cy - 65, cy + 65, MOUNT_TOP + 18, MOUNT_TOP + 210, uv_scale=90.0)
+        # Yellow articulated clamp arm reaching inward to grip the missile skirt
+        jx, jy = 195 * ca, 195 * sa
+        m.member(YELLOW, (cx, cy, MOUNT_TOP + 185), (jx, jy, MOUNT_TOP + 260), t=58.0)
+        m.box(YELLOW, jx - 36, jx + 36, jy - 36, jy + 36, MOUNT_TOP + 225, MOUNT_TOP + 295, uv_scale=80.0)
+
+    # 4 water deluge spray risers PROPERLY positioned at the 4 corners of the launch table!
+    for k in range(4):
+        ang = TAU * k / 4 + math.pi / 4
+        dx, dy = 430 * math.cos(ang), 430 * math.sin(ang)
+        m.cyl(RUST, r=36, z0=MOUNT_TOP, z1=MOUNT_TOP + 420, cx=dx, cy=dy, segs=12)
+        m.cyl(STEEL, r=52, z0=MOUNT_TOP, z1=MOUNT_TOP + 35, cx=dx, cy=dy, segs=12)
+        # Angled spray manifold nozzle aimed at the launch ring
+        m.member(RUST, (dx, dy, MOUNT_TOP + 400), (dx * 0.58, dy * 0.58, MOUNT_TOP + 220), t=34.0)
+
+    # Access stairs climbing the -Y front-right face of the launch table (16 gentler risers)
+    for step_i in range(16):
+        sz = 26.0 + step_i * ((MOUNT_TOP - 26.0) / 16.0)
+        sy = -1140.0 + step_i * 40.0
+        m.box(STEEL, 240, 440, sy, sy + 44, sz, sz + 22, uv_scale=80.0)
+    # Handrails & stringers on stairs
+    for rx in (240, 440):
+        m.member(STEEL, (rx, -1140, 32), (rx, -500, MOUNT_TOP - 10), t=26.0)
+        m.member(YELLOW, (rx, -1140, 125), (rx, -500, MOUNT_TOP + 105), t=16.0)
+
+
+def _service_gantry(m, engaged=False):
+    """38.5 m engineered service gantry offset at X = -920 (clears missile cleanly).
+
+    Features: concrete foundation piers, tapered lower flare, heavy corner chords,
+    3-sided X-bracing, enclosed elevator core, 4 railed work platforms, hammerhead
+    crane, and 3 umbilical swing arms.
+    """
+    cx = -920.0
+    half_base = 440.0
+    half_top = 340.0
+    z0 = 26.0
+    z_flare = 750.0
+    z1 = GANTRY_TOP
+
+    # 4 heavy concrete foundation piers
+    for sx in (-1, 1):
+        for sy in (-1, 1):
+            px, py = cx + sx * half_base, sy * half_base
+            m.box(CONCRETE, px - 85, px + 85, py - 85, py + 85, z0, z0 + 110, uv_scale=150.0)
+
+    # Tapered lower flare (z0+110 -> z_flare)
+    base_legs = [(cx - half_base, -half_base), (cx + half_base, -half_base),
+                 (cx + half_base, half_base), (cx - half_base, half_base)]
+    main_legs = [(cx - half_top, -half_top), (cx + half_top, -half_top),
+                 (cx + half_top, half_top), (cx - half_top, half_top)]
+    for i in range(4):
+        m.member(STEEL, (base_legs[i][0], base_legs[i][1], z0 + 110),
+                 (main_legs[i][0], main_legs[i][1], z_flare), t=68.0)
+        j = (i + 1) % 4
+        if i != 1:  # +X vehicle-facing side stays open
+            m.member(STEEL, (base_legs[i][0], base_legs[i][1], z0 + 110),
+                     (main_legs[j][0], main_legs[j][1], z_flare), t=36.0)
+            m.member(STEEL, (base_legs[j][0], base_legs[j][1], z0 + 110),
+                     (main_legs[i][0], main_legs[i][1], z_flare), t=36.0)
+
+    # Main 4-leg vertical truss tower (z_flare -> z1)
+    for lx, ly in main_legs:
+        m.box(STEEL, lx - 34, lx + 34, ly - 34, ly + 34, z_flare, z1, uv_scale=160.0)
+
+    bays = 9
+    step = (z1 - z_flare) / bays
+    for b in range(bays + 1):
+        z = z_flare + b * step
+        for i in range(4):
+            j = (i + 1) % 4
+            m.member(STEEL, (main_legs[i][0], main_legs[i][1], z),
+                     (main_legs[j][0], main_legs[j][1], z), t=38.0)
+        if b < bays:
+            for i in range(4):
+                if i == 1:  # +X face open toward missile
+                    continue
+                j = (i + 1) % 4
+                m.member(STEEL, (main_legs[i][0], main_legs[i][1], z),
+                         (main_legs[j][0], main_legs[j][1], z + step), t=28.0)
+                m.member(STEEL, (main_legs[j][0], main_legs[j][1], z),
+                         (main_legs[i][0], main_legs[i][1], z + step), t=28.0)
+
+    # Enclosed personnel elevator core running up the rear (-X) face
+    m.box(WHITE, cx - half_top - 150, cx - half_top + 20, -140, 140, z0 + 110, z1 - 120, uv_scale=220.0)
+    m.box(STEEL, cx - half_top - 158, cx - half_top + 24, -148, 148, z1 - 120, z1 + 30, uv_scale=150.0)
+
+    # 4 cantilevered work platforms with yellow safety railings
+    plat_zs = (1150.0, 1950.0, 2750.0, 3500.0)
+    for pz in plat_zs:
+        m.box(STEEL, cx - half_top, cx + half_top + 210, -half_top - 20, half_top + 20,
+              pz - 28, pz, uv_scale=180.0)
+        # Yellow safety railings on all sides
+        for yy in (-half_top - 15, half_top + 15):
+            m.box(YELLOW, cx - half_top, cx + half_top + 210, yy - 8, yy + 8, pz + 95, pz + 112, uv_scale=100.0)
+        m.box(YELLOW, cx + half_top + 198, cx + half_top + 212, -half_top - 15, half_top + 15,
+              pz + 95, pz + 112, uv_scale=100.0)
+
+    # Top machinery house + balanced hammerhead service crane
+    m.box(WHITE, cx - 320, cx + 320, -280, 280, z1, z1 + 260, uv_scale=220.0)
+    m.box(STEEL, cx - 340, cx + 340, -300, 300, z1 + 260, z1 + 300, uv_scale=180.0)
+    # Crane boom reaching over the missile axis (0, 0) + counter-boom
+    m.box(YELLOW, cx - 720, 180, -65, 65, z1 + 260, z1 + 380, uv_scale=180.0)
+    m.box(CONCRETE, cx - 740, cx - 500, -145, 145, z1 + 140, z1 + 380, uv_scale=150.0)
+    # Diagonal crane stay struts from machinery roof
+    m.member(STEEL, (cx, 0, z1 + 540), (140, 0, z1 + 380), t=24.0)
+    m.member(STEEL, (cx, 0, z1 + 540), (cx - 640, 0, z1 + 380), t=24.0)
+    m.box(STEEL, cx - 45, cx + 45, -45, 45, z1 + 300, z1 + 560, uv_scale=100.0)
+    # Hoist block hanging over launch axis
+    m.member(STEEL, (0, 0, z1 + 260), (0, 0, z1 + 40), t=16.0)
+    m.box(YELLOW, -45, 45, -45, 45, z1 - 20, z1 + 45, uv_scale=80.0)
+
+    # 3 articulated umbilical swing arms (reaching to missile skin if engaged, else retracted)
+    arm_zs = (1580.0, 2450.0, 3100.0)
+    x_start = cx + half_top
+    x_end = -152.0 if engaged else -360.0
+    for az in arm_zs:
+        # Twin truss boom rails
+        m.box(STEEL, x_start - 30, x_end, -78, -42, az, az + 85, uv_scale=120.0)
+        m.box(STEEL, x_start - 30, x_end, 42, 78, az, az + 85, uv_scale=120.0)
+        m.box(STEEL, x_start - 30, x_end, -78, 78, az, az + 22, uv_scale=120.0)
+        # Yellow umbilical coupling head
+        m.box(YELLOW, x_end - 25, x_end + 35, -95, 95, az - 18, az + 105, uv_scale=80.0)
+        if engaged:
+            # Flexible propellant/avionics hoses curving into the missile collar
+            m.member(COURSE, (x_end + 15, -35, az + 65), (-142, -20, az + 20), t=24.0)
+            m.member(COURSE, (x_end + 15, 35, az + 65), (-142, 20, az + 20), t=24.0)
+
+
+def _propellant_farm(m):
+    """Bermed propellant tank farm at (+1380, +650) with concrete saddles, LOX sphere & pipe bridge."""
+    fx, fy = 1380.0, 650.0
+    z0 = 26.0
+    # Concrete containment basin with raised perimeter berm walls
+    m.box(CONCRETE, fx - 640, fx + 640, fy - 760, fy + 760, z0, z0 + 24, uv_scale=300.0)
+    for sx in (-1, 1):
+        m.box(CONCRETE, fx + sx * 615 - 25, fx + sx * 615 + 25, fy - 760, fy + 760, z0, z0 + 135, uv_scale=200.0)
+    for sy in (-1, 1):
+        m.box(CONCRETE, fx - 640, fx + 640, fy + sy * 735 - 25, fy + sy * 735 + 25, z0, z0 + 135, uv_scale=200.0)
+
+    # 2 horizontal cylindrical propellant tanks on concrete saddles
+    for ty in (fy - 360, fy + 80):
+        m.tank_horiz(WHITE, fx - 40, ty, z0 + 260, r=165, length=740, axis='x', segs=22, band_mat=YELLOW)
+        for sx in (-280, 200):
+            m.box(CONCRETE, fx + sx - 35, fx + sx + 35, ty - 145, ty + 145, z0 + 24, z0 + 140, uv_scale=120.0)
+
+    # 1 cryogenic LOX sphere at (fx + 50, fy + 500) on 6 braced steel legs
+    sx_c, sy_c, sz_c = fx + 50, fy + 480, z0 + 420
+    m.sphere(WHITE, sx_c, sy_c, sz_c, r=210, segs=22, rings=10)
+    for k in range(6):
+        a = TAU * k / 6
+        m.member(STEEL, (sx_c + 160 * math.cos(a), sy_c + 160 * math.sin(a), z0 + 24),
+                 (sx_c + 200 * math.cos(a), sy_c + 200 * math.sin(a), sz_c), t=24.0)
+
+    # Overhead steel pipe rack connecting the tank farm straight to the launch table!
+    m.box(RUST, 450, fx - 40, fy - 375, fy - 345, z0 + 360, z0 + 390, uv_scale=100.0)
+    m.box(WHITE, 450, fx - 40, fy - 335, fy - 305, z0 + 360, z0 + 390, uv_scale=100.0)
+    # Turn pipes toward the launch table at X = 480
+    m.box(RUST, 450, 480, 0, fy - 345, z0 + 360, z0 + 390, uv_scale=100.0)
+    m.box(WHITE, 490, 520, 0, fy - 305, z0 + 360, z0 + 390, uv_scale=100.0)
+    # Pipe-rack steel T-supports along both X and Y runs
+    for px in (660, 960):
+        m.box(STEEL, px - 18, px + 18, fy - 390, fy - 290, z0, z0 + 360, uv_scale=100.0)
+    for py in (140, 260):
+        m.box(STEEL, 440, 530, py - 18, py + 18, z0, z0 + 360, uv_scale=100.0)
+
+
+def _control_bunker(m, cx=-1540.0, cy=1320.0, z0=26.0):
+    """Sloped-wall reinforced concrete blockhouse with recessed blast door, slit window, radar."""
+    bunk = [
+        (cx - 420, cy - 320, z0), (cx + 420, cy - 320, z0),
+        (cx + 420, cy + 320, z0), (cx - 420, cy + 320, z0),
+        (cx - 350, cy - 260, z0 + 360), (cx + 350, cy - 260, z0 + 360),
+        (cx + 350, cy + 260, z0 + 360), (cx - 350, cy + 260, z0 + 360),
+    ]
+    m.hexa(CONCRETE, bunk, uv_scale=250.0)
+    # Thick roof parapet slab
+    m.box(CONCRETE, cx - 370, cx + 370, cy - 280, cy + 280, z0 + 360, z0 + 405, uv_scale=200.0)
+    # Armored slit observation window facing the launch pad (-Y/+X)
+    m.box(STEEL, cx - 220, cx + 220, cy - 312, cy - 255, z0 + 210, z0 + 305, uv_scale=100.0)
+    m.box(GLASS, cx - 205, cx + 205, cy - 318, cy - 260, z0 + 225, z0 + 290, uv_scale=100.0)
+    # Blast door on +X side
+    m.box(STEEL, cx + 345, cx + 415, cy - 95, cy + 95, z0, z0 + 230, uv_scale=100.0)
+    m.box(YELLOW, cx + 350, cx + 420, cy - 102, cy + 102, z0 + 225, z0 + 250, uv_scale=80.0)
+    # Rooftop telemetry radar mast & dish
+    m.cyl(STEEL, r=32, z0=z0 + 405, z1=z0 + 720, cx=cx - 120, cy=cy + 40, segs=12)
+    m.cyl(WHITE, r=0, z0=z0 + 710, z1=z0 + 810, cx=cx - 120, cy=cy + 40, segs=18, r0=25, r1=145)
+    # Roof HVAC exhaust box
+    m.box(STEEL, cx + 80, cx + 260, cy - 100, cy + 120, z0 + 405, z0 + 500, uv_scale=120.0)
+
+
+def _lightning_mast(m, cx, cy, z0=26.0, z1=4350.0):
+    """Tapered 4-leg steel lightning protection mast on a concrete pier."""
+    m.box(CONCRETE, cx - 120, cx + 120, cy - 120, cy + 120, z0, z0 + 90, uv_scale=150.0)
+    bays = 10
+    hb, ht = 85.0, 28.0
+    step = (z1 - (z0 + 90)) / bays
+    for b in range(bays):
+        t0 = b / bays
+        t1 = (b + 1) / bays
+        h0 = hb + (ht - hb) * t0
+        h1 = hb + (ht - hb) * t1
+        zb0 = z0 + 90 + b * step
+        zb1 = zb0 + step
+        p0s = [(cx - h0, cy - h0, zb0), (cx + h0, cy - h0, zb0),
+               (cx + h0, cy + h0, zb0), (cx - h0, cy + h0, zb0)]
+        p1s = [(cx - h1, cy - h1, zb1), (cx + h1, cy - h1, zb1),
+               (cx + h1, cy + h1, zb1), (cx - h1, cy + h1, zb1)]
+        for i in range(4):
+            j = (i + 1) % 4
+            m.member(RUST, p0s[i], p1s[i], t=26.0)
+            m.member(RUST, p0s[i], p0s[j], t=18.0)
+            m.member(RUST, p0s[i], p1s[j], t=15.0)
+    # Lightning rod finial at apex
+    m.cyl(STEEL, r=0, z0=z1, z1=z1 + 220, cx=cx, cy=cy, segs=10, r0=22, r1=4)
+
+
+def _floodlight_tower(m, cx, cy, z0=26.0, h=1450.0):
+    """Steel floodlight pole PROPERLY centered at (cx, cy) with cross-arm & light heads."""
+    m.box(CONCRETE, cx - 65, cx + 65, cy - 65, cy + 65, z0, z0 + 60, uv_scale=100.0)
+    m.cyl(STEEL, r=0, z0=z0 + 60, z1=z0 + h, cx=cx, cy=cy, segs=12, r0=38, r1=20)
+    # Cross-arm + twin floodlight housings with glass lenses
+    m.box(STEEL, cx - 130, cx + 130, cy - 22, cy + 22, z0 + h - 18, z0 + h + 18, uv_scale=80.0)
+    for dx in (-80, 80):
+        m.box(STEEL, cx + dx - 38, cx + dx + 38, cy - 30, cy + 30, z0 + h + 18, z0 + h + 75, uv_scale=60.0)
+        m.box(GLASS, cx + dx - 32, cx + dx + 32, cy - 34, cy + 34, z0 + h + 24, z0 + h + 68, uv_scale=60.0)
+
+
+def build_pad_t1(engaged=False):
+    m = Mesh()
+    _apron_with_curb(m, mat=CONCRETE, thick=26.0)
+    _security_fence(m, PAD - 90, z=26.0, gate_half_w=640.0)
+    _hazard_ring(m, 0.0, 0.0, 960.0, 75.0, 28.0)
+    _launch_table(m)
+    _service_gantry(m, engaged=engaged)
+    _propellant_farm(m)
+    _control_bunker(m)
+
+    # 4 perimeter lightning protection masts with clean catenary wires between tops
+    mast_coords = [(-1780, -1720), (1780, -1720), (1780, 1780), (-1780, 1780)]
+    for mx, my in mast_coords:
+        _lightning_mast(m, mx, my, z0=26.0, z1=4350.0)
+    for i in range(4):
+        x0, y0 = mast_coords[i]
+        x1, y1 = mast_coords[(i + 1) % 4]
+        m.member(STEEL, (x0, y0, 4340.0), (x1, y1, 4340.0), t=16.0)
+
+    # 4 floodlight towers inset from corners (properly grounded at cx, cy!)
+    for fx, fy in ((-1520, -1480), (1520, -1480), (1520, 1480), (-1520, 1480)):
+        _floodlight_tower(m, fx, fy, z0=26.0, h=1350.0)
+
+    # Small guardhouse beside the -Y entrance gate
+    m.box(WHITE, 680, 1020, -2060, -1760, 26, 300, uv_scale=200.0)
+    m.box(STEEL, 655, 1045, -2085, -1735, 300, 328, uv_scale=180.0)
+    m.box(GLASS, 720, 980, -2066, -2045, 145, 245, uv_scale=80.0)
     return m
 
 
 def build_pad_t2():
-    m = build_pad_t1()
-    build_missile(z0=MOUNT_TOP, mesh=m)
-    for z in (1500.0, 2750.0):
-        m.box(COURSE, -210, -140, -70, 70, z + 100, z + 150, uv_scale=80.0)
+    m = build_pad_t1(engaged=True)
+    # Full 34.0 m vertical ICBM standing on the elevated launch ring (Z = 380..3780 cm)
+    build_missile_vertical(m, z0=MOUNT_TOP + 20.0, scale=1.0, segs=32)
     return m
 
 
 # ==========================================================================
-# Missile assembly plant
+# Missile Assembly Plant — Stage 0: Construction Site
 # ==========================================================================
-def _roof(m, mat, x0, x1, y0, y1, z_eave, rise, overhang=60.0, uv_scale=300.0):
-    ym = (y0 + y1) / 2.0
-    xa, xb = x0 - overhang, x1 + overhang
-    ya, yb = y0 - overhang, y1 + overhang
-    slabs = [
-        [(xa, ya, z_eave), (xb, ya, z_eave), (xb, ym, z_eave + rise), (xa, ym, z_eave + rise)],
-        [(xa, ym, z_eave + rise), (xb, ym, z_eave + rise), (xb, yb, z_eave), (xa, yb, z_eave)],
-    ]
-    for sl in slabs:
-        top = [(p[0], p[1], p[2] + 18.0) for p in sl]
-        m.face(mat, sl, uv_scale)
-        m.face(mat, list(reversed(top)), uv_scale)
-        for i in range(4):
-            m.face(mat, [sl[i], sl[(i + 1) % 4], top[(i + 1) % 4], top[i]], uv_scale)
-
-
-def _hall(m, x0, x1, y0, y1, z0, eave, rise, door_w, door_h, wall=40.0):
-    m.box(WHITE, x0, x1, y1 - wall, y1, z0, eave, uv_scale=400.0)
-    m.box(WHITE, x0, x0 + wall, y0, y1, z0, eave, uv_scale=400.0)
-    m.box(WHITE, x1 - wall, x1, y0, y1, z0, eave, uv_scale=400.0)
-    xm = (x0 + x1) / 2.0
-    m.box(WHITE, x0, xm - door_w / 2, y0, y0 + wall, z0, eave, uv_scale=400.0)
-    m.box(WHITE, xm + door_w / 2, x1, y0, y0 + wall, z0, eave, uv_scale=400.0)
-    m.box(WHITE, xm - door_w / 2, xm + door_w / 2, y0, y0 + wall, z0 + door_h, eave, uv_scale=400.0)
-    m.box(STEEL, xm - door_w / 2 - 15, xm + door_w / 2 + 15, y0 - 15, y0 + wall + 15,
-          z0 + door_h, z0 + door_h + 45, uv_scale=200.0)
-    m.box(YELLOW, xm - door_w / 2 - 40, xm - door_w / 2, y0 - 30, y0 + wall + 30,
-          z0, z0 + door_h + 45, uv_scale=150.0)
-    m.box(YELLOW, xm + door_w / 2, xm + door_w / 2 + 40, y0 - 30, y0 + wall + 30,
-          z0, z0 + door_h + 45, uv_scale=150.0)
-    _roof(m, WHITE, x0, x1, y0, y1, eave, rise)
-
-
-def _rack(m, cx, cy, z0, w, d, h, levels=3):
-    for i in range(levels):
-        z = z0 + i * (h / levels)
-        m.box(STEEL, cx - w / 2, cx + w / 2, cy - d / 2, cy + d / 2, z, z + 12, uv_scale=120.0)
-    for sx in (-1, 1):
-        for sy in (-1, 1):
-            m.box(STEEL, cx + sx * w / 2 - 12, cx + sx * w / 2 + 12,
-                  cy + sy * d / 2 - 12, cy + sy * d / 2 + 12, z0, z0 + h, uv_scale=100.0)
-
-
 def build_factory_site():
     m = Mesh()
-    _apron(m, mat=GRAVEL, thick=22.0)
-    _fence(m, PAD - 110)
-    m.box(WHITE, -1900, -1200, 1000, 1560, 22, 330, uv_scale=300.0)
-    m.box(GLASS, -1720, -1260, 1520, 1560, 140, 280, uv_scale=120.0)
-    for x in (-1900, -1520):
-        m.box(RUST, x, x + 300, -1560, -1200, 22, 290, uv_scale=200.0)
-    for i in range(3):
-        m.box(STEEL, 700, 1500, 300 + i * 220, 480 + i * 220, 22, 72, uv_scale=200.0)
+    _apron_with_curb(m, mat=GRAVEL, thick=24.0)
+    m.box(CONCRETE, -660, 660, -PAD, -900, 24.0, 30.0, uv_scale=300.0)
+    _security_fence(m, PAD - 90, z=24.0, gate_half_w=640.0)
+
+    # Poured concrete assembly-hall floor slab (30 m x 16 m)
+    m.box(CONCRETE, -1520, 1520, -100, 1520, 24, 58, uv_scale=350.0)
+
+    # Half-erected steel portal frame (6 pairs of heavy steel I-beam columns + roof trusses)
+    eave = 1080.0
+    ridge = 1380.0
+    col_xs = [-1450, -870, -290, 290, 870, 1450]
+    for cx in col_xs:
+        for cy in (-40, 1460):
+            # Concrete pier + vertical steel column
+            m.box(CONCRETE, cx - 55, cx + 55, cy - 55, cy + 55, 58, 125, uv_scale=120.0)
+            m.box(STEEL, cx - 26, cx + 26, cy - 26, cy + 26, 125, eave, uv_scale=150.0)
+        # Pitched roof truss spanning Y = -40..1460
+        m.member(STEEL, (cx, -40, eave), (cx, 710, ridge), t=36.0)
+        m.member(STEEL, (cx, 1460, eave), (cx, 710, ridge), t=36.0)
+        m.member(STEEL, (cx, -40, eave - 40), (cx, 1460, eave - 40), t=28.0)
+        m.member(STEEL, (cx, 710, eave - 40), (cx, 710, ridge), t=26.0)
+        for ty in (240, 1180):
+            m.member(STEEL, (cx, ty, eave - 40), (cx, ty, eave + (ridge - eave) * 0.4), t=22.0)
+
+    # Longitudinal eave beams & ridge purlin
+    for cy in (-40, 1460):
+        m.member(STEEL, (-1450, cy, eave), (1450, cy, eave), t=32.0)
+    m.member(STEEL, (-1450, 710, ridge), (1450, 710, ridge), t=32.0)
+
+    # Partial corrugated wall cladding installed on rear + east bay (shows active progress!)
+    m.box(WHITE, 290, 1450, 1445, 1485, 58, eave, uv_scale=300.0)
+    m.box(WHITE, 1435, 1475, -40, 1460, 58, eave, uv_scale=300.0)
+
+    # Erection tower crane beside the steel frame
+    _tower_crane(m, cx=-1520.0, cy=-880.0, z0=24.0, mast_h=1850.0, jib_angle_deg=35.0)
+
+    # Site office trailer + 2 containers + material stacks
+    _site_trailer(m, x0=960.0, y0=-1660.0, z0=24.0, w=800.0, d=340.0, h=300.0)
+    _shipping_container(m, x0=-1880.0, y0=-1750.0, z0=24.0, mat=RUST, axis='x')
     for i in range(4):
-        m.box(CONCRETE, -300 + i * 30, 500 - i * 30, -900 - i * 30, -300 + i * 30,
-              22, 82 + i * 30, uv_scale=250.0)
+        by = -1020.0 + i * 95.0
+        m.box(RUST, 760, 1680, by, by + 46, 42, 98, uv_scale=150.0)
     return m
 
 
-def build_factory_t1():
+# ==========================================================================
+# Missile Assembly Plant — Stage 1 & Stage 2
+# ==========================================================================
+def _thick_gable_roof(m, mat, x0, x1, y0, y1, z_eave, rise, thick=38.0, overhang=75.0,
+                      fascia_mat=STEEL, clerestory=True, overhang_x0=None):
+    """Properly joined, thick gable roof with fascia beams, gable-end walls, and optional monitor."""
+    ym = (y0 + y1) / 2.0
+    ov0 = overhang if overhang_x0 is None else overhang_x0
+    xa, xb = x0 - ov0, x1 + overhang
+    ya, yb = y0 - overhang, y1 + overhang
+
+    # Two thick sloped roof slabs (8-corner hexahedra -> watertight, zero paper-thin edges!)
+    for (p_low_y, p_hi_y) in ((ya, ym), (yb, ym)):
+        c = [
+            (xa, p_low_y, z_eave), (xb, p_low_y, z_eave),
+            (xb, p_hi_y, z_eave + rise), (xa, p_hi_y, z_eave + rise),
+            (xa, p_low_y, z_eave + thick), (xb, p_low_y, z_eave + thick),
+            (xb, p_hi_y, z_eave + rise + thick), (xa, p_hi_y, z_eave + rise + thick),
+        ]
+        m.hexa(mat, c, uv_scale=350.0)
+
+    # Steel ridge cap & eave fascia trim
+    m.box(fascia_mat, xa - 10, xb + 10, ym - 35, ym + 35,
+          z_eave + rise + thick - 5, z_eave + rise + thick + 24, uv_scale=150.0)
+    for ey in (ya, yb):
+        m.box(fascia_mat, xa - 6, xb + 6, ey - 16, ey + 16,
+              z_eave - 12, z_eave + thick + 8, uv_scale=150.0)
+
+    # Solid gable-end triangles on x0 and x1 so the roof is completely enclosed
+    for gx, dx in ((x0, 42.0), (x1 - 42.0, 42.0)):
+        # Approximate triangle with narrow top ridge bar (6-face prism via hexa)
+        g_pts = [
+            (gx, y0, z_eave), (gx + dx, y0, z_eave),
+            (gx + dx, y1, z_eave), (gx, y1, z_eave),
+            (gx, ym - 12, z_eave + rise), (gx + dx, ym - 12, z_eave + rise),
+            (gx + dx, ym + 12, z_eave + rise), (gx, ym + 12, z_eave + rise),
+        ]
+        m.hexa(mat, g_pts, uv_scale=300.0)
+
+    # Optional industrial clerestory skylight monitor along the ridge
+    if clerestory:
+        mx0, mx1 = x0 + 260, x1 - 260
+        my0, my1 = ym - 240, ym + 240
+        mz0 = z_eave + rise * 0.72
+        mz1 = z_eave + rise + 210.0
+        m.box(STEEL, mx0, mx1, my0, my1, mz0, mz1, uv_scale=200.0)
+        m.box(GLASS, mx0 + 40, mx1 - 40, my0 - 8, my1 + 8, mz0 + 60, mz1 - 35, uv_scale=120.0)
+        m.box(STEEL, mx0 - 30, mx1 + 30, my0 - 35, my1 + 35, mz1, mz1 + 32, uv_scale=200.0)
+
+
+def _industrial_hall(m, x0, x1, y0, y1, z0, eave, rise, door_w, door_h, wall=45.0, overhang_x0=None):
+    """Detailed aerospace assembly hall with pilasters, ribbon windows, recessed hangar door, HVAC."""
+    # Rear (+Y) and side walls
+    m.box(WHITE, x0, x1, y1 - wall, y1, z0, eave, uv_scale=380.0)
+    m.box(WHITE, x0, x0 + wall, y0, y1, z0, eave, uv_scale=380.0)
+    m.box(WHITE, x1 - wall, x1, y0, y1, z0, eave, uv_scale=380.0)
+    # Concrete wainscot plinth around base of building (real industrial weight!)
+    m.box(CONCRETE, x0 - 14, x1 + 14, y1 - wall - 14, y1 + 14, z0, z0 + 180, uv_scale=250.0)
+    m.box(CONCRETE, x0 - 14, x0 + wall + 14, y0 - 14, y1 + 14, z0, z0 + 180, uv_scale=250.0)
+    m.box(CONCRETE, x1 - wall - 14, x1 + 14, y0 - 14, y1 + 14, z0, z0 + 180, uv_scale=250.0)
+
+    # Front (-Y) hero facade with massive hangar door opening + lintel + hazard jambs
+    xm = (x0 + x1) / 2.0
+    m.box(WHITE, x0, xm - door_w / 2, y0, y0 + wall, z0, eave, uv_scale=380.0)
+    m.box(WHITE, xm + door_w / 2, x1, y0, y0 + wall, z0, eave, uv_scale=380.0)
+    m.box(WHITE, xm - door_w / 2, xm + door_w / 2, y0, y0 + wall, z0 + door_h, eave, uv_scale=380.0)
+    # Front concrete wainscot flanking the door
+    m.box(CONCRETE, x0 - 14, xm - door_w / 2 - 40, y0 - 14, y0 + wall + 14, z0, z0 + 180, uv_scale=250.0)
+    m.box(CONCRETE, xm + door_w / 2 + 40, x1 + 14, y0 - 14, y0 + wall + 14, z0, z0 + 180, uv_scale=250.0)
+
+    # Recessed partially-raised ribbed steel hangar door + dark interior depth backing
+    m.box(BLACK, xm - door_w / 2, xm + door_w / 2, y0 + 28, y0 + 48, z0, z0 + door_h, uv_scale=200.0)
+    m.box(STEEL, xm - door_w / 2 + 10, xm + door_w / 2 - 10, y0 + 12, y0 + 30,
+          z0 + door_h * 0.58, z0 + door_h, uv_scale=160.0)
+    # Heavy steel lintel & yellow/black hazard jambs
+    m.box(STEEL, xm - door_w / 2 - 55, xm + door_w / 2 + 55, y0 - 28, y0 + wall + 20,
+          z0 + door_h, z0 + door_h + 60, uv_scale=180.0)
+    for sx in (-1, 1):
+        jx = xm + sx * (door_w / 2 + 24)
+        m.box(YELLOW, jx - 24, jx + 24, y0 - 28, y0 + wall + 20, z0, z0 + door_h + 60, uv_scale=120.0)
+        # Steel protective bollards outside door jambs
+        m.cyl(YELLOW, r=22, z0=z0, z1=z0 + 115, cx=jx + sx * 45, cy=y0 - 65, segs=10)
+
+    # Clerestory ribbon windows on front & sides (with steel frames)
+    wz0, wz1 = eave - 240, eave - 95
+    for wx0, wx1 in ((x0 + 110, xm - door_w / 2 - 110), (xm + door_w / 2 + 110, x1 - 110)):
+        if wx1 - wx0 > 180:
+            m.box(STEEL, wx0 - 12, wx1 + 12, y0 - 14, y0 + 8, wz0 - 12, wz1 + 12, uv_scale=120.0)
+            m.box(GLASS, wx0, wx1, y0 - 18, y0 + 4, wz0, wz1, uv_scale=120.0)
+
+    # External structural steel pilasters along front & rear walls every ~5 m
+    span = x1 - x0
+    n_bay = max(2, int(round(span / 520.0)))
+    for i in range(n_bay + 1):
+        px = x0 + i * span / n_bay
+        m.box(STEEL, px - 22, px + 22, y1 - 10, y1 + 36, z0, eave, uv_scale=180.0)
+        if abs(px - xm) > door_w / 2 + 45:
+            m.box(STEEL, px - 22, px + 22, y0 - 36, y0 + 10, z0, eave, uv_scale=180.0)
+
+    # Personnel entrance door + steel canopy awning on front-right facade
+    if x1 - (xm + door_w / 2) > 420:
+        px = x1 - 280
+        m.box(STEEL, px - 70, px + 70, y0 - 18, y0 + 10, z0, z0 + 235, uv_scale=80.0)
+        m.box(COURSE, px - 58, px + 58, y0 - 22, y0 + 6, z0 + 8, z0 + 225, uv_scale=80.0)
+        m.box(STEEL, px - 120, px + 120, y0 - 140, y0, z0 + 250, z0 + 275, uv_scale=100.0)
+
+    _thick_gable_roof(m, WHITE, x0, x1, y0, y1, eave, rise, thick=38.0, overhang=75.0,
+                      fascia_mat=STEEL, clerestory=True, overhang_x0=overhang_x0)
+
+
+def _bridge_gantry_crane(m, x0=-1250.0, x1=1250.0, y0=-1050.0, y1=-480.0, z0=26.0, h=1280.0):
+    """Heavy industrial A-frame overhead gantry crane spanning the loading apron."""
+    ym = (y0 + y1) / 2.0
+    for sx, x in ((-1, x0), (1, x1)):
+        # Concrete rail footings
+        m.box(CONCRETE, x - 90, x + 90, y0 - 80, y1 + 80, z0, z0 + 55, uv_scale=150.0)
+        # A-frame legs sloping inward to bridge girder
+        m.member(YELLOW, (x, y0, z0 + 55), (x, ym - 90, z0 + h), t=58.0)
+        m.member(YELLOW, (x, y1, z0 + 55), (x, ym + 90, z0 + h), t=58.0)
+        # Cross tie beam at mid-height
+        m.member(YELLOW, (x, y0 + 70, z0 + h * 0.45), (x, y1 - 70, z0 + h * 0.45), t=36.0)
+    # Twin box-girder bridge beams
+    m.box(YELLOW, x0 - 140, x1 + 140, ym - 135, ym - 55, z0 + h - 30, z0 + h + 115, uv_scale=200.0)
+    m.box(YELLOW, x0 - 140, x1 + 140, ym + 55, ym + 135, z0 + h - 30, z0 + h + 115, uv_scale=200.0)
+    # Catwalk + handrail atop bridge
+    m.box(STEEL, x0 - 120, x1 + 120, ym - 55, ym + 55, z0 + h + 100, z0 + h + 118, uv_scale=150.0)
+    # Underslung hoist trolley + hook beam
+    m.box(STEEL, -180, 180, ym - 150, ym + 150, z0 + h - 140, z0 + h - 25, uv_scale=100.0)
+    m.member(STEEL, (-70, ym, z0 + h - 140), (-70, ym, z0 + h - 380), t=14.0)
+    m.member(STEEL, (70, ym, z0 + h - 140), (70, ym, z0 + h - 380), t=14.0)
+    m.box(BLACK, -120, 120, ym - 35, ym + 35, z0 + h - 420, z0 + h - 370, uv_scale=80.0)
+
+
+def _storage_rack(m, cx, cy, z0, w=580.0, d=220.0, h=420.0, levels=3):
+    for i in range(levels):
+        z = z0 + 30 + i * ((h - 30) / levels)
+        m.box(STEEL, cx - w / 2, cx + w / 2, cy - d / 2, cy + d / 2, z, z + 16, uv_scale=120.0)
+    for sx in (-1, 1):
+        for sy in (-1, 1):
+            m.box(YELLOW, cx + sx * w / 2 - 14, cx + sx * w / 2 + 14,
+                  cy + sy * d / 2 - 14, cy + sy * d / 2 + 14, z0, z0 + h, uv_scale=100.0)
+
+
+def build_factory_t1(vab_join=False):
     m = Mesh()
-    _apron(m)
-    _hall(m, -1500, 1500, 200, 1500, 25, 1150, 380, door_w=1400, door_h=900)
-    for i in range(6):
-        m.box(STEEL, -1100 + i * 380, -980 + i * 380, -700, -250, 25, 85, uv_scale=120.0)
-    m.box(YELLOW, -1250, 1250, -760, -700, 25, 32, uv_scale=200.0)
-    for x in (-1250, 1250):
-        m.box(STEEL, x - 60, x + 60, -780, -180, 25, 1400, uv_scale=200.0)
-    m.box(STEEL, -1310, 1310, -720, -240, 1400, 1520, uv_scale=300.0)
-    m.box(STEEL, -180, 180, -560, -400, 1180, 1400, uv_scale=100.0)
-    for i in range(3):
-        _rack(m, 1050, -100 + i * 420, 25, 700, 320, 480)
-    _rack(m, -1200, -100, 25, 420, 700, 420)
+    _apron_with_curb(m, mat=CONCRETE, thick=26.0)
+    _security_fence(m, PAD - 90, z=26.0, gate_half_w=680.0)
+
+    # Main horizontal missile assembly hall (facing -Y street apron)
+    _industrial_hall(m, -1400, 1400, 180, 1580, 26, eave=1120, rise=360,
+                     door_w=1180, door_h=820, overhang_x0=0.0 if vab_join else None)
+
+    # Heavy A-frame overhead gantry crane spanning the -Y loading apron
+    _bridge_gantry_crane(m, x0=-1220, x1=1220, y0=-1080, y1=-440, z0=26, h=1240)
+
+    # Partially assembled missile stage resting on assembly cradle in the loading bay!
+    # (Immediately tells the player this is a MISSILE assembly plant!)
+    m.tank_horiz(SHELL, 0.0, -760.0, 165.0, r=86.0, length=740.0, axis='x', segs=22, band_mat=YELLOW)
+    for sx in (-260, 0, 260):
+        m.box(YELLOW, sx - 24, sx + 24, -860, -660, 26, 115, uv_scale=80.0)
+
+    # East logistics yard: component storage racks + industrial transformer cabinets
+    for i in range(2):
+        _storage_rack(m, 1680, -350 + i * 380, 26, w=480, d=210, h=420)
+    m.box(STEEL, 1560, 1920, 480, 760, 26, 260, uv_scale=120.0)
+    m.box(RUST, 1560, 1920, 820, 1100, 26, 260, uv_scale=120.0)
+
+    # Rooftop exhaust stacks on main hall
+    for sx in (-850, 850):
+        m.cyl(STEEL, r=42, z0=1250, z1=1680, cx=sx, cy=1280, segs=12)
+
+    # Gate guardhouse at front-right
+    m.box(WHITE, 720, 1060, -2060, -1760, 26, 300, uv_scale=200.0)
+    m.box(STEEL, 695, 1085, -2085, -1735, 300, 328, uv_scale=180.0)
+    m.box(GLASS, 760, 1020, -2066, -2045, 145, 245, uv_scale=80.0)
     return m
 
 
 def build_factory_t2():
-    m = build_factory_t1()
-    _hall(m, -2050, -700, 200, 1500, 25, 3000, 900, door_w=900, door_h=2400)
-    m.box(STEEL, -1700, -1000, 500, 1200, 25, 120, uv_scale=250.0)
-    for x in (-1650, -1050):
-        for y in (600, 1100):
-            m.cyl(STEEL, r=90, z0=120, z1=320, segs=10)
-    for cx in (1650, 1850):
-        m.cyl(WHITE, r=330, z0=420, z1=1080, segs=18)
-        m.cyl(WHITE, r=0, z0=200, z1=420, segs=18, r0=120, r1=330)
-        m.cyl(WHITE, r=0, z0=1080, z1=1300, segs=18, r0=330, r1=120)
-        for a in range(4):
-            t = TAU * a / 4 + math.pi / 4
-            m.member(STEEL, (cx + 200 * math.cos(t), 1000 + 200 * math.sin(t), 25),
-                     (cx + 300 * math.cos(t), 1000 + 300 * math.sin(t), 420), t=36.0)
-    m.box(CONCRETE, 600, 1400, 1200, 1800, 25, 700, uv_scale=300.0)
-    m.box(BLACK, 700, 1300, 1500, 1700, 700, 762, uv_scale=150.0)
+    m = build_factory_t1(vab_join=True)
+
+    # ---- High-Bay Vertical Integration Building (VAB) on west side (clean non-clipping join!) ----
+    # Positioned at X = -2060..-1400 (abuts T1 hall cleanly at X = -1400!), Y = 180..1580, H = 2500 cm
+    vx0, vx1 = -2060.0, -1400.0
+    vy0, vy1 = 180.0, 1580.0
+    vh = 2520.0
+    m.box(WHITE, vx0, vx1, vy0, vy1, 26.0, vh, uv_scale=400.0)
+    # Concrete base plinth
+    m.box(CONCRETE, vx0 - 16, vx1 + 10, vy0 - 16, vy1 + 16, 26.0, 220.0, uv_scale=250.0)
+    # Proper thick roof parapet wall (no paper-thin flap!)
+    m.box(STEEL, vx0 - 24, vx1 + 24, vy0 - 24, vy1 + 24, vh, vh + 75.0, uv_scale=200.0)
+    m.box(CONCRETE, vx0 + 25, vx1 - 25, vy0 + 25, vy1 - 25, vh - 10, vh + 25.0, uv_scale=250.0)
+    # Rooftop bridge-crane penthouse + telemetry mast
+    m.box(STEEL, vx0 + 90, vx1 - 90, vy0 + 220, vy1 - 220, vh + 25, vh + 240, uv_scale=180.0)
+    m.cyl(RUST, r=24, z0=vh + 240, z1=vh + 620, cx=(vx0 + vx1) / 2, cy=(vy0 + vy1) / 2, segs=10)
+
+    # Massive tall vertical hangar door facing -Y (5.2 m wide x 19.5 m tall) with ribbed steel panels
+    vxm = (vx0 + vx1) / 2.0
+    m.box(STEEL, vxm - 260, vxm + 260, vy0 - 22, vy0 + 18, 26.0, 1980.0, uv_scale=180.0)
+    m.box(COURSE, vxm - 240, vxm + 240, vy0 - 28, vy0 + 8, 36.0, 1960.0, uv_scale=160.0)
+    # Horizontal ribbed door panel lines
+    for dz in range(280, 1920, 260):
+        m.box(STEEL, vxm - 250, vxm + 250, vy0 - 34, vy0 - 18, dz, dz + 24, uv_scale=100.0)
+    # Yellow/black hazard door jambs & lintel
+    for sx in (-1, 1):
+        m.box(YELLOW, vxm + sx * 278 - 20, vxm + sx * 278 + 20, vy0 - 32, vy0 + 20, 26.0, 2020.0, uv_scale=120.0)
+    m.box(YELLOW, vxm - 298, vxm + 298, vy0 - 32, vy0 + 20, 1980.0, 2035.0, uv_scale=120.0)
+    # High-bay clerestory glazing band above door & on west wall
+    m.box(GLASS, vx0 + 50, vx1 - 50, vy0 - 16, vy0 + 8, 2180.0, 2380.0, uv_scale=120.0)
+    m.box(GLASS, vx0 - 16, vx0 + 8, vy0 + 120, vy1 - 120, 2180.0, 2380.0, uv_scale=120.0)
+    # Vertical structural steel ribs on west facade
+    for ry in (vy0 + 80, vy0 + 480, vy0 + 880, vy0 + 1280):
+        m.box(STEEL, vx0 - 32, vx0 + 12, ry - 20, ry + 20, 26.0, vh, uv_scale=180.0)
+
+    # ---- 2 Cryogenic Propellant Spheres PROPERLY positioned in the east yard! ----
+    for sy_c in (640.0, 1260.0):
+        sx_c, sz_c = 1830.0, 560.0
+        m.sphere(WHITE, sx_c, sy_c, sz_c, r=220.0, segs=22, rings=10)
+        # Concrete ring footing
+        m.cyl(CONCRETE, r=215, z0=26, z1=65, cx=sx_c, cy=sy_c, segs=18)
+        # 6 angled steel support legs properly anchored at (sx_c, sy_c)
+        for k in range(6):
+            a = TAU * k / 6
+            m.member(STEEL, (sx_c + 165 * math.cos(a), sy_c + 165 * math.sin(a), 65),
+                     (sx_c + 210 * math.cos(a), sy_c + 210 * math.sin(a), sz_c), t=24.0)
+        # Equatorial hazard band ring
+        m.cyl(YELLOW, r=226, z0=sz_c - 16, z1=sz_c + 16, cx=sx_c, cy=sy_c, segs=22, caps=False)
+        # Overhead cryo feed pipe + steel wall penetration flange into the east hall wall
+        m.box(WHITE, 1390, sx_c - 200, sy_c - 20, sy_c + 20, sz_c - 20, sz_c + 20, uv_scale=100.0)
+        m.box(STEEL, 1390, 1425, sy_c - 48, sy_c + 48, sz_c - 48, sz_c + 48, uv_scale=80.0)
+
+    # ---- Static Rocket Engine Test Cell (rear-east corner, X = 420..1280, Y = 1620..2060) ----
+    m.box(CONCRETE, 420, 1280, 1640, 2060, 26, 620, uv_scale=250.0)
+    m.box(BLACK, 540, 1160, 1740, 2070, 80, 540, uv_scale=200.0)
+    # Steel thrust frame + twin vertical exhaust stacks
+    m.box(STEEL, 520, 1180, 1680, 1980, 620, 740, uv_scale=180.0)
+    for ex in (660, 1040):
+        m.cyl(RUST, r=65, z0=620, z1=1180, cx=ex, cy=1880, segs=14)
     return m
 
 
@@ -637,9 +1382,9 @@ def main(argv):
     names = argv[1:] or list(BUILDERS)
     rc = 0
     for name in names:
-        info = BUILDERS[name]().write(OUT_DIR / f"{name}.obj", name)
+        info = BUILDERS[name]().write(OUT_DIR / f"{name}.obj", name, flip_y=(name != "SM_AMC_Missile"))
         if info["signed_volume_cm3"] <= 0 or info["degenerate_tris_skipped"]:
-            print(f"  !! CHECK FAILED for {name}")
+            print(f"  !! CHECK FAILED for {name} (vol={info['signed_volume_cm3']}, deg={info['degenerate_tris_skipped']})")
             rc = 1
     return rc
 

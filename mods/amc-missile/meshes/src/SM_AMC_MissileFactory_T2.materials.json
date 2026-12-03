@@ -1,35 +1,43 @@
 {
   "mesh": "SM_AMC_MissileFactory_T2",
-  "verts": 4404,
-  "tris": 1468,
+  "verts": 16200,
+  "tris": 5400,
   "degenerate_tris_skipped": 0,
-  "signed_volume_cm3": 2850525263.4,
+  "signed_volume_cm3": 5878587185.6,
   "material_slots": [
     "M_AMC_Concrete",
     "M_AMC_Steel",
     "M_AMC_PaintWhite",
     "M_AMC_HazardYellow",
-    "M_AMC_HazardBlack"
+    "M_AMC_HazardBlack",
+    "M_AMC_MissileShell",
+    "M_AMC_MissileCourse",
+    "M_AMC_Glass",
+    "M_AMC_Rust"
   ],
   "tris_per_material": {
-    "M_AMC_Concrete": 24,
-    "M_AMC_Steel": 748,
-    "M_AMC_PaintWhite": 624,
-    "M_AMC_HazardYellow": 60,
-    "M_AMC_HazardBlack": 12
+    "M_AMC_Concrete": 312,
+    "M_AMC_Steel": 2256,
+    "M_AMC_PaintWhite": 1136,
+    "M_AMC_HazardYellow": 776,
+    "M_AMC_HazardBlack": 132,
+    "M_AMC_MissileShell": 528,
+    "M_AMC_MissileCourse": 24,
+    "M_AMC_Glass": 72,
+    "M_AMC_Rust": 164
   },
   "bounds_cm": {
     "x": [
-      -2200.0,
-      2200.0
+      -2240.0,
+      2240.0
     ],
     "y": [
-      -2200.0,
-      2200.0
+      -2240.0,
+      2240.0
     ],
     "z": [
-      0.0,
-      3918.0
+      -18.0,
+      3140.0
     ]
   }
 }

@@ -42,18 +42,6 @@
           "hidden": false
         }
       ]
-    },
-    {
-      "delivery_point": "AMC_MissilePad_T1_DP",
-      "template_path": "Factory_Bottle.uasset",
-      "replace_production": true,
-      "transforms": []
-    },
-    {
-      "delivery_point": "AMC_MissilePad_T2_DP",
-      "template_path": "Factory_Bottle.uasset",
-      "replace_production": true,
-      "transforms": []
     }
   ],
   "storage": [

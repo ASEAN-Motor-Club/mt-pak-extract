@@ -91,58 +91,6 @@
         }
       ],
       "exports": []
-    },
-    {
-      "template_asset": "MotorTown/Content/Objects/Mission/Delivery/DeliveryPoint/Factory_Bottle",
-      "old_name": "Factory_Bottle",
-      "new_name": "AMC_MissileFactory_T1_DP",
-      "new_path": "/Game/Objects/Mission/Delivery/DeliveryPoint/AMC_MissileFactory_T1_DP",
-      "pak_dir": "MotorTown/Content/Objects/Mission/Delivery/DeliveryPoint",
-      "cdo_patches": [
-        {
-          "path": "MissionPointType",
-          "op": "set_enum",
-          "value": "EDeliveryMissionPointType::None"
-        },
-        {
-          "path": "MissionPointName",
-          "op": "set_localization_guid",
-          "value": "Missile Assembly"
-        },
-        {
-          "path": "PaymentMultiplier",
-          "op": "set",
-          "value": 1.0
-        }
-      ],
-      "sinks": [],
-      "exports": []
-    },
-    {
-      "template_asset": "MotorTown/Content/Objects/Mission/Delivery/DeliveryPoint/Factory_Bottle",
-      "old_name": "Factory_Bottle",
-      "new_name": "AMC_MissileFactory_T2_DP",
-      "new_path": "/Game/Objects/Mission/Delivery/DeliveryPoint/AMC_MissileFactory_T2_DP",
-      "pak_dir": "MotorTown/Content/Objects/Mission/Delivery/DeliveryPoint",
-      "cdo_patches": [
-        {
-          "path": "MissionPointType",
-          "op": "set_enum",
-          "value": "EDeliveryMissionPointType::None"
-        },
-        {
-          "path": "MissionPointName",
-          "op": "set_localization_guid",
-          "value": "Missile Assembly"
-        },
-        {
-          "path": "PaymentMultiplier",
-          "op": "set",
-          "value": 1.0
-        }
-      ],
-      "sinks": [],
-      "exports": []
     }
   ],
   "cloned_actors": [
@@ -1188,17 +1136,20 @@
         {
           "path": "Steps[0].ActorClass",
           "op": "set_soft_object",
-          "package": "/Game/Objects/Housing/Building/Depot_01_Construction",
-          "asset": "Depot_01_Construction_C"
+          "package": "/Game/Objects/Housing/Building/AMC_MissilePad_Site",
+          "asset": "AMC_MissilePad_Site_C"
         },
         {
           "path": "Steps[0].Materials",
           "op": "set_fname_int_map",
           "value": {
-            "Concrete": 24,
+            "Concrete": 36,
             "Sand": 12,
-            "lHBeam_6m": 10,
-            "SteelCoil_10t": 6
+            "lHBeam_6m": 24,
+            "SteelCoil_10t": 16,
+            "CopperRodCoil_2t": 8,
+            "CircuitBoardPallet": 4,
+            "Fuel": 40
           }
         },
         {
@@ -1217,12 +1168,7 @@
           "path": "Steps[1].Materials",
           "op": "set_fname_int_map",
           "value": {
-            "SteelCoil_10t": 14,
-            "lHBeam_6m": 24,
-            "Concrete": 24,
-            "CopperRodCoil_2t": 8,
-            "CircuitBoardPallet": 4,
-            "Fuel": 40
+            "Missile": 5
           }
         },
         {
@@ -1240,9 +1186,7 @@
         {
           "path": "Steps[2].Materials",
           "op": "set_fname_int_map",
-          "value": {
-            "Missile": 5
-          }
+          "value": {}
         }
       ]
     },
@@ -1254,8 +1198,8 @@
         {
           "path": "Steps[0].ActorClass",
           "op": "set_soft_object",
-          "package": "/Game/Objects/Housing/Building/Depot_01_Construction",
-          "asset": "Depot_01_Construction_C"
+          "package": "/Game/Objects/Housing/Building/AMC_MissileFactory_Site",
+          "asset": "AMC_MissileFactory_Site_C"
         },
         {
           "path": "Steps[0].Materials",

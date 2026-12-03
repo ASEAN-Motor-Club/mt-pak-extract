@@ -1,33 +1,35 @@
 {
   "mesh": "SM_AMC_Missile",
-  "verts": 6060,
-  "tris": 2020,
+  "verts": 10704,
+  "tris": 3568,
   "degenerate_tris_skipped": 0,
-  "signed_volume_cm3": 237264182.8,
+  "signed_volume_cm3": 8829603.3,
   "material_slots": [
+    "M_AMC_Steel",
     "M_AMC_HazardYellow",
     "M_AMC_HazardBlack",
     "M_AMC_MissileShell",
     "M_AMC_MissileCourse"
   ],
   "tris_per_material": {
-    "M_AMC_HazardYellow": 112,
-    "M_AMC_HazardBlack": 48,
-    "M_AMC_MissileShell": 1540,
-    "M_AMC_MissileCourse": 320
+    "M_AMC_Steel": 60,
+    "M_AMC_HazardYellow": 592,
+    "M_AMC_HazardBlack": 312,
+    "M_AMC_MissileShell": 1664,
+    "M_AMC_MissileCourse": 940
   },
   "bounds_cm": {
     "x": [
-      -338.0,
-      338.0
+      -502.1,
+      494.0
     ],
     "y": [
-      -338.0,
-      338.0
+      -114.0,
+      114.0
     ],
     "z": [
-      -70.0,
-      3400.0
+      0.0,
+      204.8
     ]
   }
 }
