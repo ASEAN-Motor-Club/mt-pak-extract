@@ -64,6 +64,7 @@ class CargoModBuilder(ModBuilder):
 
         with open(self.recipes_path) as f:
             self.recipe_config = json.load(f)
+        self._validate_recipes_config()
 
         # Optional custom-item rows (--items / mod.json configs[2])
         self.items_path = os.path.abspath(items_path) if items_path else None
@@ -640,6 +641,55 @@ class CargoModBuilder(ModBuilder):
                     shutil.copy2(src, os.path.join(dest_dir, parent_name + ext))
             self.log(f"  Copied parent class asset {parent_name} for {dp_name}")
 
+    def _validate_recipes_config(self):
+        """Fail fast on schema mistakes in recipe_entries.json that would
+        otherwise be silently ignored and leave vanilla template recipes intact."""
+        cfg = self.recipe_config
+        errors = []
+        allowed_top = {
+            "sources", "sinks", "transforms", "catalysts",
+            "storage", "demand", "demand_configs",
+            "cdo_patches", "passive_supplies", "delivery_points",
+            "delivery_point_pak_dir",
+            "comment", "_comment", "description", "version",
+        }
+        for k in cfg:
+            if k not in allowed_top:
+                hint = " (use 'transforms' instead of 'recipes')" if k == "recipes" else ""
+                errors.append(f"Unknown top-level key {k!r} in {self.recipes_path}{hint}")
+
+        for section in ("sources", "sinks", "transforms"):
+            for i, entry in enumerate(cfg.get(section, [])):
+                dp = entry.get("delivery_point", f"#{i}")
+                if "transforms" in entry:
+                    errors.append(
+                        f"{section}[{dp}] uses 'transforms' instead of required 'recipes'"
+                    )
+                if "replace_production" in entry:
+                    errors.append(
+                        f"{section}[{dp}] uses 'replace_production' instead of "
+                        f"required 'replace_production_configs'"
+                    )
+                recipes = entry.get("recipes")
+                if entry.get("replace_production_configs") and not recipes:
+                    errors.append(
+                        f"{section}[{dp}] sets replace_production_configs=true but has no 'recipes'"
+                    )
+                if isinstance(recipes, list):
+                    for j, rec in enumerate(recipes):
+                        if "inputs" in rec:
+                            errors.append(
+                                f"{section}[{dp}].recipes[{j}] uses 'inputs' "
+                                f"instead of required 'input_cargos'"
+                            )
+                        if "outputs" in rec:
+                            errors.append(
+                                f"{section}[{dp}].recipes[{j}] uses 'outputs' "
+                                f"instead of required 'output_cargos'"
+                            )
+        if errors:
+            self.fail("Recipe config validation failed:\n  - " + "\n  - ".join(errors))
+
     def _recipe_cdo_config(self, dp_name, recipes, storage_entries,
                           demand_entries=None, cdo_patches=None,
                           replace_production_configs=False,
@@ -939,6 +989,7 @@ class CargoModBuilder(ModBuilder):
 
         # Step: Add production config recipes
         self.log_step(3, "Add delivery point recipes")
+        self._validate_recipes_config()
         self.recipes_output_dir = os.path.join(self.build_dir, "recipes")
         os.makedirs(self.recipes_output_dir)
 
