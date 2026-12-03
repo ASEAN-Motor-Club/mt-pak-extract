@@ -1,6 +1,6 @@
 {
   "mod_name": "AMC_Pyramid",
-  "version": "0.9.0",
+  "version": "0.9.1",
   "game_version": "0.7.20",
   "prefix": "zzz_",
   "skip_parent_composite": false,
@@ -17827,25 +17827,6 @@
       ]
     },
     {
-      "row_name": "AMC_Brickworks_01_Dev",
-      "template_row": "SmallHouse_01",
-      "target_table": "MotorTown/Content/DataAsset/Buildings/Buildings_Houses",
-      "patches": [
-        {
-          "path": "Steps[0].ActorClass",
-          "op": "set_soft_object",
-          "package": "/Game/Objects/Housing/Building/AMC_Brickworks_T3",
-          "asset": "AMC_Brickworks_T3_C"
-        },
-        {
-          "path": "Steps[0].ChildActorClass",
-          "op": "set_soft_object",
-          "package": "/Game/Objects/Mission/Delivery/DeliveryPoint/AMC_Brickworks_T3_DP",
-          "asset": "AMC_Brickworks_T3_DP_C"
-        }
-      ]
-    },
-    {
       "row_name": "AMC_Glassworks_01",
       "template_row": "Depot_01",
       "target_table": "MotorTown/Content/DataAsset/Buildings/Buildings_Houses",
@@ -17882,25 +17863,6 @@
           "path": "Steps[1].Materials",
           "op": "set_fname_int_map",
           "value": {}
-        }
-      ]
-    },
-    {
-      "row_name": "AMC_Glassworks_01_Dev",
-      "template_row": "SmallHouse_01",
-      "target_table": "MotorTown/Content/DataAsset/Buildings/Buildings_Houses",
-      "patches": [
-        {
-          "path": "Steps[0].ActorClass",
-          "op": "set_soft_object",
-          "package": "/Game/Objects/Housing/Building/AMC_Glassworks_T3",
-          "asset": "AMC_Glassworks_T3_C"
-        },
-        {
-          "path": "Steps[0].ChildActorClass",
-          "op": "set_soft_object",
-          "package": "/Game/Objects/Mission/Delivery/DeliveryPoint/AMC_Glassworks_T3_DP",
-          "asset": "AMC_Glassworks_T3_DP_C"
         }
       ]
     },
@@ -17989,25 +17951,6 @@
       ]
     },
     {
-      "row_name": "AMC_Glasshouse_01_Dev",
-      "template_row": "SmallHouse_01",
-      "target_table": "MotorTown/Content/DataAsset/Buildings/Buildings_Houses",
-      "patches": [
-        {
-          "path": "Steps[0].ActorClass",
-          "op": "set_soft_object",
-          "package": "/Game/Objects/Housing/Building/AMC_Glasshouse_T3",
-          "asset": "AMC_Glasshouse_T3_C"
-        },
-        {
-          "path": "Steps[0].ChildActorClass",
-          "op": "set_soft_object",
-          "package": "/Game/Objects/Mission/Delivery/DeliveryPoint/AMC_Glasshouse_T3_DP",
-          "asset": "AMC_Glasshouse_T3_DP_C"
-        }
-      ]
-    },
-    {
       "row_name": "AMC_Restaurant_01",
       "template_row": "Depot_01",
       "target_table": "MotorTown/Content/DataAsset/Buildings/Buildings_Houses",
@@ -18089,25 +18032,6 @@
           "path": "Steps[3].Materials",
           "op": "set_fname_int_map",
           "value": {}
-        }
-      ]
-    },
-    {
-      "row_name": "AMC_Restaurant_01_Dev",
-      "template_row": "SmallHouse_01",
-      "target_table": "MotorTown/Content/DataAsset/Buildings/Buildings_Houses",
-      "patches": [
-        {
-          "path": "Steps[0].ActorClass",
-          "op": "set_soft_object",
-          "package": "/Game/Objects/Housing/Building/AMC_Restaurant_T3",
-          "asset": "AMC_Restaurant_T3_C"
-        },
-        {
-          "path": "Steps[0].ChildActorClass",
-          "op": "set_soft_object",
-          "package": "/Game/Objects/Mission/Delivery/DeliveryPoint/AMC_Restaurant_T3_DP",
-          "asset": "AMC_Restaurant_T3_DP_C"
         }
       ]
     },
@@ -18199,9 +18123,224 @@
       ]
     },
     {
-      "row_name": "AMC_EquipmentWorkshop_01_Dev",
+      "row_name": "AMC_Brickworks_T1_Dev",
       "template_row": "SmallHouse_01",
-      "target_table": "MotorTown/Content/DataAsset/Buildings/Buildings_Houses",
+      "patches": [
+        {
+          "path": "Steps[0].ActorClass",
+          "op": "set_soft_object",
+          "package": "/Game/Objects/Housing/Building/AMC_Brickworks_T1",
+          "asset": "AMC_Brickworks_T1_C"
+        },
+        {
+          "path": "Steps[0].ChildActorClass",
+          "op": "set_soft_object",
+          "package": "/Game/Objects/Mission/Delivery/DeliveryPoint/AMC_Brickworks_T1_DP",
+          "asset": "AMC_Brickworks_T1_DP_C"
+        }
+      ]
+    },
+    {
+      "row_name": "AMC_Brickworks_T2_Dev",
+      "template_row": "SmallHouse_01",
+      "patches": [
+        {
+          "path": "Steps[0].ActorClass",
+          "op": "set_soft_object",
+          "package": "/Game/Objects/Housing/Building/AMC_Brickworks_T2",
+          "asset": "AMC_Brickworks_T2_C"
+        },
+        {
+          "path": "Steps[0].ChildActorClass",
+          "op": "set_soft_object",
+          "package": "/Game/Objects/Mission/Delivery/DeliveryPoint/AMC_Brickworks_T2_DP",
+          "asset": "AMC_Brickworks_T2_DP_C"
+        }
+      ]
+    },
+    {
+      "row_name": "AMC_Brickworks_T3_Dev",
+      "template_row": "SmallHouse_01",
+      "patches": [
+        {
+          "path": "Steps[0].ActorClass",
+          "op": "set_soft_object",
+          "package": "/Game/Objects/Housing/Building/AMC_Brickworks_T3",
+          "asset": "AMC_Brickworks_T3_C"
+        },
+        {
+          "path": "Steps[0].ChildActorClass",
+          "op": "set_soft_object",
+          "package": "/Game/Objects/Mission/Delivery/DeliveryPoint/AMC_Brickworks_T3_DP",
+          "asset": "AMC_Brickworks_T3_DP_C"
+        }
+      ]
+    },
+    {
+      "row_name": "AMC_Glassworks_T3_Dev",
+      "template_row": "SmallHouse_01",
+      "patches": [
+        {
+          "path": "Steps[0].ActorClass",
+          "op": "set_soft_object",
+          "package": "/Game/Objects/Housing/Building/AMC_Glassworks_T3",
+          "asset": "AMC_Glassworks_T3_C"
+        },
+        {
+          "path": "Steps[0].ChildActorClass",
+          "op": "set_soft_object",
+          "package": "/Game/Objects/Mission/Delivery/DeliveryPoint/AMC_Glassworks_T3_DP",
+          "asset": "AMC_Glassworks_T3_DP_C"
+        }
+      ]
+    },
+    {
+      "row_name": "AMC_Glasshouse_T1_Dev",
+      "template_row": "SmallHouse_01",
+      "patches": [
+        {
+          "path": "Steps[0].ActorClass",
+          "op": "set_soft_object",
+          "package": "/Game/Objects/Housing/Building/AMC_Glasshouse_T1",
+          "asset": "AMC_Glasshouse_T1_C"
+        },
+        {
+          "path": "Steps[0].ChildActorClass",
+          "op": "set_soft_object",
+          "package": "/Game/Objects/Mission/Delivery/DeliveryPoint/AMC_Glasshouse_T1_DP",
+          "asset": "AMC_Glasshouse_T1_DP_C"
+        }
+      ]
+    },
+    {
+      "row_name": "AMC_Glasshouse_T2_Dev",
+      "template_row": "SmallHouse_01",
+      "patches": [
+        {
+          "path": "Steps[0].ActorClass",
+          "op": "set_soft_object",
+          "package": "/Game/Objects/Housing/Building/AMC_Glasshouse_T2",
+          "asset": "AMC_Glasshouse_T2_C"
+        },
+        {
+          "path": "Steps[0].ChildActorClass",
+          "op": "set_soft_object",
+          "package": "/Game/Objects/Mission/Delivery/DeliveryPoint/AMC_Glasshouse_T2_DP",
+          "asset": "AMC_Glasshouse_T2_DP_C"
+        }
+      ]
+    },
+    {
+      "row_name": "AMC_Glasshouse_T3_Dev",
+      "template_row": "SmallHouse_01",
+      "patches": [
+        {
+          "path": "Steps[0].ActorClass",
+          "op": "set_soft_object",
+          "package": "/Game/Objects/Housing/Building/AMC_Glasshouse_T3",
+          "asset": "AMC_Glasshouse_T3_C"
+        },
+        {
+          "path": "Steps[0].ChildActorClass",
+          "op": "set_soft_object",
+          "package": "/Game/Objects/Mission/Delivery/DeliveryPoint/AMC_Glasshouse_T3_DP",
+          "asset": "AMC_Glasshouse_T3_DP_C"
+        }
+      ]
+    },
+    {
+      "row_name": "AMC_Restaurant_T1_Dev",
+      "template_row": "SmallHouse_01",
+      "patches": [
+        {
+          "path": "Steps[0].ActorClass",
+          "op": "set_soft_object",
+          "package": "/Game/Objects/Housing/Building/AMC_Restaurant_T1",
+          "asset": "AMC_Restaurant_T1_C"
+        },
+        {
+          "path": "Steps[0].ChildActorClass",
+          "op": "set_soft_object",
+          "package": "/Game/Objects/Mission/Delivery/DeliveryPoint/AMC_Restaurant_T1_DP",
+          "asset": "AMC_Restaurant_T1_DP_C"
+        }
+      ]
+    },
+    {
+      "row_name": "AMC_Restaurant_T2_Dev",
+      "template_row": "SmallHouse_01",
+      "patches": [
+        {
+          "path": "Steps[0].ActorClass",
+          "op": "set_soft_object",
+          "package": "/Game/Objects/Housing/Building/AMC_Restaurant_T2",
+          "asset": "AMC_Restaurant_T2_C"
+        },
+        {
+          "path": "Steps[0].ChildActorClass",
+          "op": "set_soft_object",
+          "package": "/Game/Objects/Mission/Delivery/DeliveryPoint/AMC_Restaurant_T2_DP",
+          "asset": "AMC_Restaurant_T2_DP_C"
+        }
+      ]
+    },
+    {
+      "row_name": "AMC_Restaurant_T3_Dev",
+      "template_row": "SmallHouse_01",
+      "patches": [
+        {
+          "path": "Steps[0].ActorClass",
+          "op": "set_soft_object",
+          "package": "/Game/Objects/Housing/Building/AMC_Restaurant_T3",
+          "asset": "AMC_Restaurant_T3_C"
+        },
+        {
+          "path": "Steps[0].ChildActorClass",
+          "op": "set_soft_object",
+          "package": "/Game/Objects/Mission/Delivery/DeliveryPoint/AMC_Restaurant_T3_DP",
+          "asset": "AMC_Restaurant_T3_DP_C"
+        }
+      ]
+    },
+    {
+      "row_name": "AMC_EquipmentWorkshop_T1_Dev",
+      "template_row": "SmallHouse_01",
+      "patches": [
+        {
+          "path": "Steps[0].ActorClass",
+          "op": "set_soft_object",
+          "package": "/Game/Objects/Housing/Building/AMC_EquipmentWorkshop_T1",
+          "asset": "AMC_EquipmentWorkshop_T1_C"
+        },
+        {
+          "path": "Steps[0].ChildActorClass",
+          "op": "set_soft_object",
+          "package": "/Game/Objects/Mission/Delivery/DeliveryPoint/AMC_EquipmentWorkshop_T1_DP",
+          "asset": "AMC_EquipmentWorkshop_T1_DP_C"
+        }
+      ]
+    },
+    {
+      "row_name": "AMC_EquipmentWorkshop_T2_Dev",
+      "template_row": "SmallHouse_01",
+      "patches": [
+        {
+          "path": "Steps[0].ActorClass",
+          "op": "set_soft_object",
+          "package": "/Game/Objects/Housing/Building/AMC_EquipmentWorkshop_T2",
+          "asset": "AMC_EquipmentWorkshop_T2_C"
+        },
+        {
+          "path": "Steps[0].ChildActorClass",
+          "op": "set_soft_object",
+          "package": "/Game/Objects/Mission/Delivery/DeliveryPoint/AMC_EquipmentWorkshop_T2_DP",
+          "asset": "AMC_EquipmentWorkshop_T2_DP_C"
+        }
+      ]
+    },
+    {
+      "row_name": "AMC_EquipmentWorkshop_T3_Dev",
+      "template_row": "SmallHouse_01",
       "patches": [
         {
           "path": "Steps[0].ActorClass",
@@ -18284,38 +18423,6 @@
       ]
     },
     {
-      "row_name": "Blueprint_AMC_Brickworks_01_Dev",
-      "template_row": "Blueprint_Garage_01",
-      "target_table": "MotorTown/Content/DataAsset/Items/Items_Buildings",
-      "patches": [
-        {
-          "path": "BuildingKey",
-          "op": "set_name",
-          "value": "AMC_Brickworks_01_Dev"
-        },
-        {
-          "path": "ItemName",
-          "op": "set_localization_guid",
-          "value": "Brickworks (Dev)"
-        },
-        {
-          "path": "ItemNameAndNumber.Name",
-          "op": "set_localization_guid",
-          "value": "Brickworks (Dev)"
-        },
-        {
-          "path": "Cost",
-          "op": "set",
-          "value": 1000
-        },
-        {
-          "path": "bNotForSale",
-          "op": "set",
-          "value": false
-        }
-      ]
-    },
-    {
       "row_name": "Blueprint_AMC_Glassworks_01",
       "template_row": "Blueprint_Garage_01",
       "target_table": "MotorTown/Content/DataAsset/Items/Items_Buildings",
@@ -18334,38 +18441,6 @@
           "path": "ItemNameAndNumber.Name",
           "op": "set_localization_guid",
           "value": "Glassworks (45x45m)"
-        },
-        {
-          "path": "Cost",
-          "op": "set",
-          "value": 1000
-        },
-        {
-          "path": "bNotForSale",
-          "op": "set",
-          "value": false
-        }
-      ]
-    },
-    {
-      "row_name": "Blueprint_AMC_Glassworks_01_Dev",
-      "template_row": "Blueprint_Garage_01",
-      "target_table": "MotorTown/Content/DataAsset/Items/Items_Buildings",
-      "patches": [
-        {
-          "path": "BuildingKey",
-          "op": "set_name",
-          "value": "AMC_Glassworks_01_Dev"
-        },
-        {
-          "path": "ItemName",
-          "op": "set_localization_guid",
-          "value": "Glassworks (Dev)"
-        },
-        {
-          "path": "ItemNameAndNumber.Name",
-          "op": "set_localization_guid",
-          "value": "Glassworks (Dev)"
         },
         {
           "path": "Cost",
@@ -18412,38 +18487,6 @@
       ]
     },
     {
-      "row_name": "Blueprint_AMC_Glasshouse_01_Dev",
-      "template_row": "Blueprint_Garage_01",
-      "target_table": "MotorTown/Content/DataAsset/Items/Items_Buildings",
-      "patches": [
-        {
-          "path": "BuildingKey",
-          "op": "set_name",
-          "value": "AMC_Glasshouse_01_Dev"
-        },
-        {
-          "path": "ItemName",
-          "op": "set_localization_guid",
-          "value": "Glasshouse (Dev)"
-        },
-        {
-          "path": "ItemNameAndNumber.Name",
-          "op": "set_localization_guid",
-          "value": "Glasshouse (Dev)"
-        },
-        {
-          "path": "Cost",
-          "op": "set",
-          "value": 1000
-        },
-        {
-          "path": "bNotForSale",
-          "op": "set",
-          "value": false
-        }
-      ]
-    },
-    {
       "row_name": "Blueprint_AMC_Restaurant_01",
       "template_row": "Blueprint_Garage_01",
       "target_table": "MotorTown/Content/DataAsset/Items/Items_Buildings",
@@ -18462,38 +18505,6 @@
           "path": "ItemNameAndNumber.Name",
           "op": "set_localization_guid",
           "value": "Restaurant (25x25m)"
-        },
-        {
-          "path": "Cost",
-          "op": "set",
-          "value": 1000
-        },
-        {
-          "path": "bNotForSale",
-          "op": "set",
-          "value": false
-        }
-      ]
-    },
-    {
-      "row_name": "Blueprint_AMC_Restaurant_01_Dev",
-      "template_row": "Blueprint_Garage_01",
-      "target_table": "MotorTown/Content/DataAsset/Items/Items_Buildings",
-      "patches": [
-        {
-          "path": "BuildingKey",
-          "op": "set_name",
-          "value": "AMC_Restaurant_01_Dev"
-        },
-        {
-          "path": "ItemName",
-          "op": "set_localization_guid",
-          "value": "Restaurant (Dev)"
-        },
-        {
-          "path": "ItemNameAndNumber.Name",
-          "op": "set_localization_guid",
-          "value": "Restaurant (Dev)"
         },
         {
           "path": "Cost",
@@ -18540,24 +18551,395 @@
       ]
     },
     {
-      "row_name": "Blueprint_AMC_EquipmentWorkshop_01_Dev",
-      "template_row": "Blueprint_Garage_01",
-      "target_table": "MotorTown/Content/DataAsset/Items/Items_Buildings",
+      "row_name": "Blueprint_AMC_Brickworks_T1_Dev",
+      "template_row": "Blueprint_SmallHouse_01",
       "patches": [
         {
           "path": "BuildingKey",
           "op": "set_name",
-          "value": "AMC_EquipmentWorkshop_01_Dev"
+          "value": "AMC_Brickworks_T1_Dev"
         },
         {
           "path": "ItemName",
           "op": "set_localization_guid",
-          "value": "Equipment Workshop (Dev)"
+          "value": "Brickworks T1 (Dev)"
         },
         {
           "path": "ItemNameAndNumber.Name",
           "op": "set_localization_guid",
-          "value": "Equipment Workshop (Dev)"
+          "value": "Brickworks T1 (Dev)"
+        },
+        {
+          "path": "Cost",
+          "op": "set",
+          "value": 1000
+        },
+        {
+          "path": "bNotForSale",
+          "op": "set",
+          "value": false
+        }
+      ]
+    },
+    {
+      "row_name": "Blueprint_AMC_Brickworks_T2_Dev",
+      "template_row": "Blueprint_SmallHouse_01",
+      "patches": [
+        {
+          "path": "BuildingKey",
+          "op": "set_name",
+          "value": "AMC_Brickworks_T2_Dev"
+        },
+        {
+          "path": "ItemName",
+          "op": "set_localization_guid",
+          "value": "Brickworks T2 (Dev)"
+        },
+        {
+          "path": "ItemNameAndNumber.Name",
+          "op": "set_localization_guid",
+          "value": "Brickworks T2 (Dev)"
+        },
+        {
+          "path": "Cost",
+          "op": "set",
+          "value": 1000
+        },
+        {
+          "path": "bNotForSale",
+          "op": "set",
+          "value": false
+        }
+      ]
+    },
+    {
+      "row_name": "Blueprint_AMC_Brickworks_T3_Dev",
+      "template_row": "Blueprint_SmallHouse_01",
+      "patches": [
+        {
+          "path": "BuildingKey",
+          "op": "set_name",
+          "value": "AMC_Brickworks_T3_Dev"
+        },
+        {
+          "path": "ItemName",
+          "op": "set_localization_guid",
+          "value": "Brickworks T3 (Dev)"
+        },
+        {
+          "path": "ItemNameAndNumber.Name",
+          "op": "set_localization_guid",
+          "value": "Brickworks T3 (Dev)"
+        },
+        {
+          "path": "Cost",
+          "op": "set",
+          "value": 1000
+        },
+        {
+          "path": "bNotForSale",
+          "op": "set",
+          "value": false
+        }
+      ]
+    },
+    {
+      "row_name": "Blueprint_AMC_Glassworks_T3_Dev",
+      "template_row": "Blueprint_SmallHouse_01",
+      "patches": [
+        {
+          "path": "BuildingKey",
+          "op": "set_name",
+          "value": "AMC_Glassworks_T3_Dev"
+        },
+        {
+          "path": "ItemName",
+          "op": "set_localization_guid",
+          "value": "Glassworks (Dev)"
+        },
+        {
+          "path": "ItemNameAndNumber.Name",
+          "op": "set_localization_guid",
+          "value": "Glassworks (Dev)"
+        },
+        {
+          "path": "Cost",
+          "op": "set",
+          "value": 1000
+        },
+        {
+          "path": "bNotForSale",
+          "op": "set",
+          "value": false
+        }
+      ]
+    },
+    {
+      "row_name": "Blueprint_AMC_Glasshouse_T1_Dev",
+      "template_row": "Blueprint_SmallHouse_01",
+      "patches": [
+        {
+          "path": "BuildingKey",
+          "op": "set_name",
+          "value": "AMC_Glasshouse_T1_Dev"
+        },
+        {
+          "path": "ItemName",
+          "op": "set_localization_guid",
+          "value": "Glasshouse T1 (Dev)"
+        },
+        {
+          "path": "ItemNameAndNumber.Name",
+          "op": "set_localization_guid",
+          "value": "Glasshouse T1 (Dev)"
+        },
+        {
+          "path": "Cost",
+          "op": "set",
+          "value": 1000
+        },
+        {
+          "path": "bNotForSale",
+          "op": "set",
+          "value": false
+        }
+      ]
+    },
+    {
+      "row_name": "Blueprint_AMC_Glasshouse_T2_Dev",
+      "template_row": "Blueprint_SmallHouse_01",
+      "patches": [
+        {
+          "path": "BuildingKey",
+          "op": "set_name",
+          "value": "AMC_Glasshouse_T2_Dev"
+        },
+        {
+          "path": "ItemName",
+          "op": "set_localization_guid",
+          "value": "Glasshouse T2 (Dev)"
+        },
+        {
+          "path": "ItemNameAndNumber.Name",
+          "op": "set_localization_guid",
+          "value": "Glasshouse T2 (Dev)"
+        },
+        {
+          "path": "Cost",
+          "op": "set",
+          "value": 1000
+        },
+        {
+          "path": "bNotForSale",
+          "op": "set",
+          "value": false
+        }
+      ]
+    },
+    {
+      "row_name": "Blueprint_AMC_Glasshouse_T3_Dev",
+      "template_row": "Blueprint_SmallHouse_01",
+      "patches": [
+        {
+          "path": "BuildingKey",
+          "op": "set_name",
+          "value": "AMC_Glasshouse_T3_Dev"
+        },
+        {
+          "path": "ItemName",
+          "op": "set_localization_guid",
+          "value": "Glasshouse T3 (Dev)"
+        },
+        {
+          "path": "ItemNameAndNumber.Name",
+          "op": "set_localization_guid",
+          "value": "Glasshouse T3 (Dev)"
+        },
+        {
+          "path": "Cost",
+          "op": "set",
+          "value": 1000
+        },
+        {
+          "path": "bNotForSale",
+          "op": "set",
+          "value": false
+        }
+      ]
+    },
+    {
+      "row_name": "Blueprint_AMC_Restaurant_T1_Dev",
+      "template_row": "Blueprint_SmallHouse_01",
+      "patches": [
+        {
+          "path": "BuildingKey",
+          "op": "set_name",
+          "value": "AMC_Restaurant_T1_Dev"
+        },
+        {
+          "path": "ItemName",
+          "op": "set_localization_guid",
+          "value": "Restaurant T1 (Dev)"
+        },
+        {
+          "path": "ItemNameAndNumber.Name",
+          "op": "set_localization_guid",
+          "value": "Restaurant T1 (Dev)"
+        },
+        {
+          "path": "Cost",
+          "op": "set",
+          "value": 1000
+        },
+        {
+          "path": "bNotForSale",
+          "op": "set",
+          "value": false
+        }
+      ]
+    },
+    {
+      "row_name": "Blueprint_AMC_Restaurant_T2_Dev",
+      "template_row": "Blueprint_SmallHouse_01",
+      "patches": [
+        {
+          "path": "BuildingKey",
+          "op": "set_name",
+          "value": "AMC_Restaurant_T2_Dev"
+        },
+        {
+          "path": "ItemName",
+          "op": "set_localization_guid",
+          "value": "Restaurant T2 (Dev)"
+        },
+        {
+          "path": "ItemNameAndNumber.Name",
+          "op": "set_localization_guid",
+          "value": "Restaurant T2 (Dev)"
+        },
+        {
+          "path": "Cost",
+          "op": "set",
+          "value": 1000
+        },
+        {
+          "path": "bNotForSale",
+          "op": "set",
+          "value": false
+        }
+      ]
+    },
+    {
+      "row_name": "Blueprint_AMC_Restaurant_T3_Dev",
+      "template_row": "Blueprint_SmallHouse_01",
+      "patches": [
+        {
+          "path": "BuildingKey",
+          "op": "set_name",
+          "value": "AMC_Restaurant_T3_Dev"
+        },
+        {
+          "path": "ItemName",
+          "op": "set_localization_guid",
+          "value": "Restaurant T3 (Dev)"
+        },
+        {
+          "path": "ItemNameAndNumber.Name",
+          "op": "set_localization_guid",
+          "value": "Restaurant T3 (Dev)"
+        },
+        {
+          "path": "Cost",
+          "op": "set",
+          "value": 1000
+        },
+        {
+          "path": "bNotForSale",
+          "op": "set",
+          "value": false
+        }
+      ]
+    },
+    {
+      "row_name": "Blueprint_AMC_EquipmentWorkshop_T1_Dev",
+      "template_row": "Blueprint_SmallHouse_01",
+      "patches": [
+        {
+          "path": "BuildingKey",
+          "op": "set_name",
+          "value": "AMC_EquipmentWorkshop_T1_Dev"
+        },
+        {
+          "path": "ItemName",
+          "op": "set_localization_guid",
+          "value": "Equipment Workshop T1 (Dev)"
+        },
+        {
+          "path": "ItemNameAndNumber.Name",
+          "op": "set_localization_guid",
+          "value": "Equipment Workshop T1 (Dev)"
+        },
+        {
+          "path": "Cost",
+          "op": "set",
+          "value": 1000
+        },
+        {
+          "path": "bNotForSale",
+          "op": "set",
+          "value": false
+        }
+      ]
+    },
+    {
+      "row_name": "Blueprint_AMC_EquipmentWorkshop_T2_Dev",
+      "template_row": "Blueprint_SmallHouse_01",
+      "patches": [
+        {
+          "path": "BuildingKey",
+          "op": "set_name",
+          "value": "AMC_EquipmentWorkshop_T2_Dev"
+        },
+        {
+          "path": "ItemName",
+          "op": "set_localization_guid",
+          "value": "Equipment Workshop T2 (Dev)"
+        },
+        {
+          "path": "ItemNameAndNumber.Name",
+          "op": "set_localization_guid",
+          "value": "Equipment Workshop T2 (Dev)"
+        },
+        {
+          "path": "Cost",
+          "op": "set",
+          "value": 1000
+        },
+        {
+          "path": "bNotForSale",
+          "op": "set",
+          "value": false
+        }
+      ]
+    },
+    {
+      "row_name": "Blueprint_AMC_EquipmentWorkshop_T3_Dev",
+      "template_row": "Blueprint_SmallHouse_01",
+      "patches": [
+        {
+          "path": "BuildingKey",
+          "op": "set_name",
+          "value": "AMC_EquipmentWorkshop_T3_Dev"
+        },
+        {
+          "path": "ItemName",
+          "op": "set_localization_guid",
+          "value": "Equipment Workshop T3 (Dev)"
+        },
+        {
+          "path": "ItemNameAndNumber.Name",
+          "op": "set_localization_guid",
+          "value": "Equipment Workshop T3 (Dev)"
         },
         {
           "path": "Cost",
