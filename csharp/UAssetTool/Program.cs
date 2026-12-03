@@ -189,7 +189,8 @@ class Program
             var targetPath = args.ElementAtOrDefault(idx + 1) ?? throw new ArgumentException("Missing target path");
             var pkgPath = args.ElementAtOrDefault(idx + 2) ?? throw new ArgumentException("Missing package path");
             var clsName = args.ElementAtOrDefault(idx + 3) ?? throw new ArgumentException("Missing class name");
-            SetChildActorClass(targetPath, pkgPath, clsName);
+            var compName = args.ElementAtOrDefault(idx + 4) ?? "ChildActor_GEN_VARIABLE";
+            SetChildActorClass(targetPath, pkgPath, clsName, compName);
         }
         else if (args.Contains("--add-child-actor-comp"))
         {
@@ -668,6 +669,16 @@ class Program
                 added++;
             }
             Console.WriteLine($"Added {added} constructed rows.");
+        }
+
+        if (root.TryGetProperty("keep_only_rows", out var keepRows))
+        {
+            var keep = new HashSet<string>();
+            foreach (var nameEl in keepRows.EnumerateArray())
+                keep.Add(nameEl.GetString()!);
+            int beforePrune = dtExport.Table.Data.Count;
+            dtExport.Table.Data.RemoveAll(r => !keep.Contains(r.Name.Value.Value));
+            Console.WriteLine($"Kept only {dtExport.Table.Data.Count} rows (removed {beforePrune - dtExport.Table.Data.Count})");
         }
         
         Console.WriteLine($"Total rows: {dtExport.Table.Data.Count}");
@@ -1769,6 +1780,7 @@ class Program
                     }
                     if (prop != null)
                     {
+                        asset.AddNameReference(FString.FromString(prop.PropertyType.Value));
                         properties.Add(prop);
                         Console.WriteLine($"    Added missing property '{path}' ({prop.PropertyType})");
                     }
@@ -3459,7 +3471,7 @@ class Program
     ///     otherwise FAsyncLoadingThread deserializes the component ahead of the class
     ///     package and the client crashes at boot (`SecondsSinceStart=0`).
     /// </summary>
-    static void SetChildActorClass(string targetPath, string pkgPath, string clsName)
+    static void SetChildActorClass(string targetPath, string pkgPath, string clsName, string compName = "ChildActor_GEN_VARIABLE")
     {
         if (!Path.IsPathRooted(targetPath)) targetPath = Path.Combine(RootDir, targetPath);
         var asset = new UAsset(targetPath, EngineVersion.VER_UE5_5, Mappings);
@@ -3476,13 +3488,13 @@ class Program
         NormalExport? cac = null;
         foreach (var exp in asset.Exports)
         {
-            if (exp is NormalExport ne && ne.ObjectName.Value.Value == "ChildActor_GEN_VARIABLE")
+            if (exp is NormalExport ne && ne.ObjectName.Value.Value == compName)
             {
                 cac = ne;
                 break;
             }
         }
-        if (cac == null) throw new InvalidOperationException("ChildActor_GEN_VARIABLE not found");
+        if (cac == null) throw new InvalidOperationException($"{compName} not found");
 
         foreach (var p in cac.Data)
         {
@@ -3498,7 +3510,7 @@ class Program
         }
         cac.CreateBeforeSerializationDependencies.Add(new FPackageIndex(clsImpIdx));
         asset.Write(targetPath);
-        Console.WriteLine($"Set ChildActor_GEN_VARIABLE.ChildActorClass = {pkgPath}.{clsName} (Import {clsImpIdx}), ChildActorTemplate = None");
+        Console.WriteLine($"Set {compName}.ChildActorClass = {pkgPath}.{clsName} (Import {clsImpIdx}), ChildActorTemplate = None");
     }
 
     // ===========================================================================
