@@ -263,7 +263,7 @@
       "set_child_actor_class": {
         "export_name": "ChildActor_GEN_VARIABLE",
         "package": "/Game/Objects/Mission/Delivery/DeliveryPoint/AMC_MissilePad_T1_DP",
-        "asset": "AMC_MissilePad_T1_DP"
+        "asset": "AMC_MissilePad_T1_DP_C"
       }
     },
     {
@@ -435,7 +435,7 @@
       "set_child_actor_class": {
         "export_name": "ChildActor_GEN_VARIABLE",
         "package": "/Game/Objects/Mission/Delivery/DeliveryPoint/AMC_MissilePad_T1_DP",
-        "asset": "AMC_MissilePad_T1_DP"
+        "asset": "AMC_MissilePad_T1_DP_C"
       }
     },
     {
@@ -607,7 +607,7 @@
       "set_child_actor_class": {
         "export_name": "ChildActor_GEN_VARIABLE",
         "package": "/Game/Objects/Mission/Delivery/DeliveryPoint/AMC_MissilePad_T2_DP",
-        "asset": "AMC_MissilePad_T2_DP"
+        "asset": "AMC_MissilePad_T2_DP_C"
       }
     },
     {
@@ -778,8 +778,8 @@
       ],
       "set_child_actor_class": {
         "export_name": "ChildActor_GEN_VARIABLE",
-        "package": "/Game/Objects/Mission/Delivery/DeliveryPoint/AMC_MissileFactory_T1_DP",
-        "asset": "AMC_MissileFactory_T1_DP"
+        "package": "/Game/Objects/Mission/Delivery/DeliveryPoint/AMC_MissilePad_T1_DP",
+        "asset": "AMC_MissilePad_T1_DP_C"
       }
     },
     {
@@ -951,7 +951,7 @@
       "set_child_actor_class": {
         "export_name": "ChildActor_GEN_VARIABLE",
         "package": "/Game/Objects/Mission/Delivery/DeliveryPoint/AMC_MissileFactory_T1_DP",
-        "asset": "AMC_MissileFactory_T1_DP"
+        "asset": "AMC_MissileFactory_T1_DP_C"
       }
     },
     {
@@ -1123,7 +1123,7 @@
       "set_child_actor_class": {
         "export_name": "ChildActor_GEN_VARIABLE",
         "package": "/Game/Objects/Mission/Delivery/DeliveryPoint/AMC_MissileFactory_T2_DP",
-        "asset": "AMC_MissileFactory_T2_DP"
+        "asset": "AMC_MissileFactory_T2_DP_C"
       }
     }
   ],

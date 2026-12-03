@@ -1,49 +1,6 @@
 {
   "description": "AMC_Missile",
   "delivery_point_pak_dir": "MotorTown/Content/Objects/Mission/Delivery/DeliveryPoint",
-  "recipes": [
-    {
-      "delivery_point": "AMC_MissileFactory_T1_DP",
-      "template_path": "Factory_Bottle.uasset",
-      "replace_production": true,
-      "transforms": [
-        {
-          "inputs": {
-            "SteelCoil_10t": 3,
-            "lHBeam_6m": 4,
-            "CopperRodCoil_2t": 3,
-            "CircuitBoardPallet": 3,
-            "Fuel": 20
-          },
-          "output_cargo": "Missile",
-          "output_count": 1,
-          "production_time": 1200,
-          "hidden": false
-        }
-      ]
-    },
-    {
-      "delivery_point": "AMC_MissileFactory_T2_DP",
-      "template_path": "Factory_Bottle.uasset",
-      "replace_production": true,
-      "transforms": [
-        {
-          "inputs": {
-            "SteelCoil_10t": 4,
-            "lHBeam_6m": 6,
-            "CopperRodCoil_2t": 4,
-            "CircuitBoardPallet": 4,
-            "GlassPanePallet": 4,
-            "Fuel": 20
-          },
-          "output_cargo": "Missile",
-          "output_count": 1,
-          "production_time": 900,
-          "hidden": false
-        }
-      ]
-    }
-  ],
   "storage": [
     {
       "delivery_point": "AMC_MissileFactory_T1_DP",
@@ -113,5 +70,48 @@
     }
   ],
   "passive_supplies": [],
-  "demand_configs": []
+  "demand_configs": [],
+  "transforms": [
+    {
+      "delivery_point": "AMC_MissileFactory_T1_DP",
+      "template_path": "Factory_Bottle.uasset",
+      "replace_production_configs": true,
+      "recipes": [
+        {
+          "output_cargo": "Missile",
+          "output_count": 1,
+          "production_time": 1200,
+          "hidden": false,
+          "input_cargos": {
+            "SteelCoil_10t": 3,
+            "lHBeam_6m": 4,
+            "CopperRodCoil_2t": 3,
+            "CircuitBoardPallet": 3,
+            "Fuel": 20
+          }
+        }
+      ]
+    },
+    {
+      "delivery_point": "AMC_MissileFactory_T2_DP",
+      "template_path": "Factory_Bottle.uasset",
+      "replace_production_configs": true,
+      "recipes": [
+        {
+          "output_cargo": "Missile",
+          "output_count": 1,
+          "production_time": 900,
+          "hidden": false,
+          "input_cargos": {
+            "SteelCoil_10t": 4,
+            "lHBeam_6m": 6,
+            "CopperRodCoil_2t": 4,
+            "CircuitBoardPallet": 4,
+            "GlassPanePallet": 4,
+            "Fuel": 20
+          }
+        }
+      ]
+    }
+  ]
 }
