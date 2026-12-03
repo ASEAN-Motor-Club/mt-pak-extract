@@ -11,5 +11,29 @@
       "md5": "20e4da77e1f26c0a2ad60dbd7d724f88",
       "size": 1508101360
     }
+  },
+  "0.7.20": {
+    "client": {
+      "path": "v0.7.20.pak",
+      "md5": "17759c1033dc2fc72acd0eceb5f2d6bb",
+      "size": 2995219698
+    },
+    "server": {
+      "path": "server-0.7.20.pak",
+      "md5": "5c54c878904139e7c66d229c774f355d",
+      "size": 1503739666
+    }
+  },
+  "0.7.20-B1167": {
+    "client": {
+      "path": "v0.7.20-b1167-client.pak",
+      "md5": "569ddc30355f887c02fe64e6e4552c7a",
+      "size": 2995205362
+    },
+    "server": {
+      "path": "server-0.7.20-b1167.pak",
+      "md5": "0f7b70cb2fb1134beb2d311ae69057e7",
+      "size": 1503735586
+    }
   }
 }

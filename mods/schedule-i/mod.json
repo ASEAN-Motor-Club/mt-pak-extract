@@ -1,7 +1,7 @@
 {
   "name": "schedule-i",
   "display_name": "Schedule_I",
-  "version": "0.7.8",
+  "version": "0.8.0",
   "type": "cargo",
   "prefix": "",
   "script": "scripts/create_cargopack.py",
@@ -12,7 +12,7 @@
   ],
   "extra_args": {},
   "expected_sizes": {
-    "client": 719429,
-    "server": 1151780
+    "client": 754468,
+    "server": 2772346
   }
 }
