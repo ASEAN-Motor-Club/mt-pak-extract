@@ -15,7 +15,7 @@
       "weight_max": 36000,
       "volume_size": 1,
       "payment_per_km": 3200,
-      "payment_multiplier": 2.0,
+      "payment_multiplier": 1.5,
       "spawn_probability": 0,
       "mass_kg": 34000,
       "cargo_flags": 67,
