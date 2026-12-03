@@ -28,16 +28,13 @@ IND_BUILDCLIENT="mods/amc-pyramid/builds/zzz_AMC_Pyramid_v0.9.2_0.7.20_CLIENT_P.
 WORK=/opt/data/cache/scratch/amc-missile-build
 mkdir -p "$WORK"
 
-echo "=== 1/3 extract sibling composites from the industry paks ==="
-rm -rf "$WORK/cargos_base" "$WORK/buildings_base"
-mkdir -p "$WORK/cargos_base" "$WORK/buildings_base"
-( cd "$WORK/cargos_base" && "$REL/mod_explore" "$N/$IND_CLIENT" --extract-all . >/dev/null )
-( cd "$WORK/buildings_base" && "$REL/mod_explore" "$N/$IND_BUILDCLIENT" --extract-all . >/dev/null )
 CARGOS_TPL="$WORK/cargos_base/mod_out/MotorTown/Content/DataAsset/Cargos.uasset"
-BUILDINGS_TPL="$WORK/buildings_base/mod_out/MotorTown/Content/DataAsset/Buildings.uasset"
-ITEMS_TPL="$WORK/buildings_base/mod_out/MotorTown/Content/DataAsset/Items.uasset"
+BUILDINGS_TPL="$WORK/buildings_base/mod_out/MotorTown/Content/DataAsset/Buildings/Buildings.uasset"
+ITEMS_TPL="$WORK/buildings_base/mod_out/MotorTown/Content/DataAsset/Items/Items.uasset"
+# Composites are prepared by scripts/extract-composites.sh (run that first).
+ls -la "$WORK/buildings_base/mod_out/MotorTown/Content/DataAsset/Buildings/" 2>&1 | tail -4
 for f in "$CARGOS_TPL" "$BUILDINGS_TPL" "$ITEMS_TPL"; do
-  [ -f "$f" ] || { echo "MISSING composite: $f"; exit 1; }
+  [ -e "$f" ] || { echo "MISSING composite: $f"; exit 1; }
 done
 echo "OK composites: Cargos / Buildings / Items"
 

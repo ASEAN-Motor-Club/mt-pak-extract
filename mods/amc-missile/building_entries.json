@@ -86,7 +86,7 @@
         {
           "cargo": "Missile",
           "consume_count": 1,
-          "production_time": 3600,
+          "production_time": 7200,
           "max_storage": 4
         }
       ],
@@ -1221,7 +1221,8 @@
             "lHBeam_6m": 24,
             "Concrete": 24,
             "CopperRodCoil_2t": 8,
-            "CircuitBoardPallet": 4
+            "CircuitBoardPallet": 4,
+            "Fuel": 40
           }
         },
         {
@@ -1285,7 +1286,8 @@
             "lHBeam_6m": 16,
             "Concrete": 18,
             "CircuitBoardPallet": 4,
-            "GlassPanePallet": 8
+            "GlassPanePallet": 8,
+            "Fuel": 20
           }
         },
         {

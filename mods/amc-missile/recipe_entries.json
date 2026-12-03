@@ -13,7 +13,7 @@
             "lHBeam_6m": 4,
             "CopperRodCoil_2t": 3,
             "CircuitBoardPallet": 3,
-            "Fuel": 3
+            "Fuel": 20
           },
           "output_cargo": "Missile",
           "output_count": 1,
@@ -34,7 +34,7 @@
             "CopperRodCoil_2t": 4,
             "CircuitBoardPallet": 4,
             "GlassPanePallet": 4,
-            "Fuel": 4
+            "Fuel": 20
           },
           "output_cargo": "Missile",
           "output_count": 1,
@@ -80,7 +80,50 @@
       ]
     }
   ],
-  "cdo_patches": [],
+  "cdo_patches": [
+    {
+      "delivery_point": "AMC_MissileFactory_T1_DP",
+      "template_path": "Factory_Bottle.uasset",
+      "patches": [
+        {
+          "path": "MissionPointType",
+          "op": "set_enum",
+          "value": "EDeliveryMissionPointType::Factory"
+        },
+        {
+          "path": "PaymentMultiplier",
+          "op": "set",
+          "value": 1.0
+        },
+        {
+          "path": "MaxStorage",
+          "op": "set",
+          "value": 2
+        }
+      ]
+    },
+    {
+      "delivery_point": "AMC_MissileFactory_T2_DP",
+      "template_path": "Factory_Bottle.uasset",
+      "patches": [
+        {
+          "path": "MissionPointType",
+          "op": "set_enum",
+          "value": "EDeliveryMissionPointType::Factory"
+        },
+        {
+          "path": "PaymentMultiplier",
+          "op": "set",
+          "value": 1.0
+        },
+        {
+          "path": "MaxStorage",
+          "op": "set",
+          "value": 4
+        }
+      ]
+    }
+  ],
   "passive_supplies": [],
   "demand_configs": []
 }
