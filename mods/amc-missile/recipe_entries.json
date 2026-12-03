@@ -78,8 +78,6 @@
       "replace_production_configs": true,
       "recipes": [
         {
-          "output_cargo": "Missile",
-          "output_count": 1,
           "production_time": 1200,
           "hidden": false,
           "input_cargos": {
@@ -88,6 +86,9 @@
             "CopperRodCoil_2t": 3,
             "CircuitBoardPallet": 3,
             "Fuel": 20
+          },
+          "output_cargos": {
+            "Missile": 1
           }
         }
       ]
@@ -98,8 +99,6 @@
       "replace_production_configs": true,
       "recipes": [
         {
-          "output_cargo": "Missile",
-          "output_count": 1,
           "production_time": 900,
           "hidden": false,
           "input_cargos": {
@@ -109,6 +108,9 @@
             "CircuitBoardPallet": 4,
             "GlassPanePallet": 4,
             "Fuel": 20
+          },
+          "output_cargos": {
+            "Missile": 1
           }
         }
       ]
