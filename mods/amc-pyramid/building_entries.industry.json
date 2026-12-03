@@ -1,6 +1,6 @@
 {
   "mod_name": "AMC_Pyramid",
-  "version": "0.7.0",
+  "version": "0.9.0",
   "game_version": "0.7.20",
   "prefix": "zzz_",
   "skip_parent_composite": false,
