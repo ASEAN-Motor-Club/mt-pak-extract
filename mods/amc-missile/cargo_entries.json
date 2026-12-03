@@ -1,0 +1,33 @@
+{
+  "child_table_name": "Cargos_AMCMissile",
+  "entries": [
+    {
+      "row_name": "Missile",
+      "display_name": [
+        "Ballistic",
+        "Missile"
+      ],
+      "cargo_type": "None",
+      "cargo_space_types": [
+        "Flatbed"
+      ],
+      "weight_min": 32000,
+      "weight_max": 36000,
+      "volume_size": 1,
+      "payment_per_km": 3200,
+      "payment_multiplier": 2.0,
+      "spawn_probability": 0,
+      "mass_kg": 34000,
+      "cargo_flags": 67,
+      "num_cargo_min": 1,
+      "num_cargo_max": 1,
+      "blueprint_name": "Missile",
+      "blueprint_template": "out/BoxPalletA.uasset",
+      "clone_old_name": "BoxPalletA",
+      "allow_stacking": false,
+      "mesh_path": "/Game/AMC/Cargo/SM_AMC_Missile",
+      "remove_merged_meshes": true,
+      "mesh_scale": 0.33
+    }
+  ]
+}

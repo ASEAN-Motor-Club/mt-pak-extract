@@ -1,0 +1,84 @@
+{
+  "description": "AMC_Missile",
+  "delivery_point_pak_dir": "MotorTown/Content/Objects/Mission/Delivery/DeliveryPoint",
+  "recipes": [
+    {
+      "delivery_point": "AMC_MissileFactory_T1_DP",
+      "template_path": "Factory_Bottle.uasset",
+      "replace_production": true,
+      "transforms": [
+        {
+          "inputs": {
+            "SteelCoil_10t": 4,
+            "lHBeam_6m": 6,
+            "CircuitBoardPallet": 2,
+            "Fuel": 2
+          },
+          "output_cargo": "Missile",
+          "output_count": 1,
+          "production_time": 1200,
+          "hidden": false
+        }
+      ]
+    },
+    {
+      "delivery_point": "AMC_MissileFactory_T2_DP",
+      "template_path": "Factory_Bottle.uasset",
+      "replace_production": true,
+      "transforms": [
+        {
+          "inputs": {
+            "SteelCoil_10t": 6,
+            "lHBeam_6m": 8,
+            "CircuitBoardPallet": 4,
+            "CopperRodCoil_2t": 3,
+            "Fuel": 3
+          },
+          "output_cargo": "Missile",
+          "output_count": 1,
+          "production_time": 900,
+          "hidden": false
+        }
+      ]
+    },
+    {
+      "delivery_point": "AMC_MissilePad_T1_DP",
+      "template_path": "Factory_Bottle.uasset",
+      "replace_production": true,
+      "transforms": []
+    },
+    {
+      "delivery_point": "AMC_MissilePad_T2_DP",
+      "template_path": "Factory_Bottle.uasset",
+      "replace_production": true,
+      "transforms": []
+    }
+  ],
+  "storage": [
+    {
+      "delivery_point": "AMC_MissileFactory_T1_DP",
+      "template_path": "Factory_Bottle.uasset",
+      "replace_storage": true,
+      "entries": [
+        {
+          "cargo_key": "Missile",
+          "max_storage": 1
+        }
+      ]
+    },
+    {
+      "delivery_point": "AMC_MissileFactory_T2_DP",
+      "template_path": "Factory_Bottle.uasset",
+      "replace_storage": true,
+      "entries": [
+        {
+          "cargo_key": "Missile",
+          "max_storage": 2
+        }
+      ]
+    }
+  ],
+  "cdo_patches": [],
+  "passive_supplies": [],
+  "demand_configs": []
+}
