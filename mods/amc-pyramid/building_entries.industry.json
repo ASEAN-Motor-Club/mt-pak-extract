@@ -5654,23 +5654,23 @@
         },
         {
           "export_name": "Prop_01_GEN_VARIABLE",
-          "package": "/Game/PolygonFarm/Meshes/Buildings/SM_Bld_Silo_Small_01",
-          "asset": "SM_Bld_Silo_Small_01"
+          "package": "/Game/Env/Meshes/Cement/SM_PileSand_01",
+          "asset": "SM_PileSand_01"
         },
         {
           "export_name": "Prop_02_GEN_VARIABLE",
-          "package": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_Brick_Stack_01",
-          "asset": "SM_Prop_Brick_Stack_01"
+          "package": "/Game/Env/Meshes/Cement/SM_PileSand_02",
+          "asset": "SM_PileSand_02"
         },
         {
           "export_name": "Prop_03_GEN_VARIABLE",
-          "package": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_Brick_Stack_02",
-          "asset": "SM_Prop_Brick_Stack_02"
+          "package": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_Brick_Stack_01",
+          "asset": "SM_Prop_Brick_Stack_01"
         },
         {
           "export_name": "Prop_04_GEN_VARIABLE",
-          "package": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_Brick_Stack_01",
-          "asset": "SM_Prop_Brick_Stack_01"
+          "package": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_Brick_Stack_03",
+          "asset": "SM_Prop_Brick_Stack_03"
         },
         {
           "export_name": "Prop_05_GEN_VARIABLE",
@@ -5679,56 +5679,48 @@
         },
         {
           "export_name": "Prop_06_GEN_VARIABLE",
-          "package": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_PalletStack_01",
-          "asset": "SM_Prop_PalletStack_01"
+          "package": "/Game/Models/PolygonApocalypse/Meshes/Props/SM_Prop_Wall_Brick_Pile_01",
+          "asset": "SM_Prop_Wall_Brick_Pile_01"
         },
         {
           "export_name": "Prop_07_GEN_VARIABLE",
-          "package": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_PalletStack_02",
-          "asset": "SM_Prop_PalletStack_02"
+          "package": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_Brick_Stack_01",
+          "asset": "SM_Prop_Brick_Stack_01"
         },
         {
           "export_name": "Prop_08_GEN_VARIABLE",
-          "package": "/Game/Env/Meshes/Prop/Decoration/SM_WoodPallet_01",
-          "asset": "SM_WoodPallet_01"
+          "package": "/Game/Env/Meshes/Refinery/SM_Refinery_OilBarrel_Pallet_01",
+          "asset": "SM_Refinery_OilBarrel_Pallet_01"
         },
         {
           "export_name": "Prop_09_GEN_VARIABLE",
-          "package": "/Game/Env/Meshes/Prop/Decoration/SM_WoodPallet_01",
-          "asset": "SM_WoodPallet_01"
+          "package": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_Crate_01",
+          "asset": "SM_Prop_Crate_01"
         },
         {
           "export_name": "Prop_10_GEN_VARIABLE",
-          "package": "/Game/Env/Meshes/Prop/Decoration/SM_WoodPallet_01",
-          "asset": "SM_WoodPallet_01"
+          "package": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_Crate_01",
+          "asset": "SM_Prop_Crate_01"
         },
         {
           "export_name": "Prop_11_GEN_VARIABLE",
-          "package": "/Game/Env/Meshes/Prop/Decoration/SM_WoodPallet_01",
-          "asset": "SM_WoodPallet_01"
+          "package": "/Game/Models/PolygonGangWarfare/Meshes/Vehicles/SM_Veh_Forklift_01",
+          "asset": "SM_Veh_Forklift_01"
         },
         {
           "export_name": "Prop_12_GEN_VARIABLE",
-          "package": "/Game/Env/Meshes/Prop/Decoration/SM_WoodPallet_01",
-          "asset": "SM_WoodPallet_01"
+          "package": "/Game/Env/Meshes/Town/SM_StreetLamp_01",
+          "asset": "SM_StreetLamp_01"
         },
         {
           "export_name": "Prop_13_GEN_VARIABLE",
-          "package": "/Game/AssetsvilleTown2/Meshes/StreetProps/SM_barrel_2",
-          "asset": "SM_barrel_2"
-        },
-        {
-          "export_name": "Prop_14_GEN_VARIABLE",
-          "package": "/Game/AssetsvilleTown2/Meshes/StreetProps/SM_barrel_3",
-          "asset": "SM_barrel_3"
-        },
-        {
-          "export_name": "Prop_15_GEN_VARIABLE",
-          "package": "/Game/AssetsvilleTown2/Meshes/StreetProps/SM_keg",
-          "asset": "SM_keg"
+          "package": "/Game/Env/Meshes/Town/SM_StreetLamp_01",
+          "asset": "SM_StreetLamp_01"
         }
       ],
       "clear_static_meshes": [
+        "Prop_14_GEN_VARIABLE",
+        "Prop_15_GEN_VARIABLE",
         "Prop_16_GEN_VARIABLE",
         "Prop_17_GEN_VARIABLE",
         "Prop_18_GEN_VARIABLE",
@@ -6156,6 +6148,254 @@
               "roll": 0.0
             }
           ]
+        },
+        {
+          "export": "Prop_00_GEN_VARIABLE",
+          "set_vector": {
+            "RelativeLocation": {
+              "x": -1100.0,
+              "y": 1050.0,
+              "z": 0.0
+            }
+          },
+          "set_rotator": {
+            "RelativeRotation": {
+              "pitch": 0.0,
+              "yaw": 0.0,
+              "roll": 0.0
+            }
+          }
+        },
+        {
+          "export": "Prop_01_GEN_VARIABLE",
+          "set_vector": {
+            "RelativeLocation": {
+              "x": 950.0,
+              "y": 1150.0,
+              "z": 0.0
+            },
+            "RelativeScale3D": {
+              "x": 1.6,
+              "y": 1.6,
+              "z": 1.6
+            }
+          },
+          "set_rotator": {
+            "RelativeRotation": {
+              "pitch": 0.0,
+              "yaw": 18.0,
+              "roll": 0.0
+            }
+          }
+        },
+        {
+          "export": "Prop_02_GEN_VARIABLE",
+          "set_vector": {
+            "RelativeLocation": {
+              "x": 1350.0,
+              "y": 850.0,
+              "z": 0.0
+            },
+            "RelativeScale3D": {
+              "x": 1.5,
+              "y": 1.5,
+              "z": 1.5
+            }
+          },
+          "set_rotator": {
+            "RelativeRotation": {
+              "pitch": 0.0,
+              "yaw": -12.0,
+              "roll": 0.0
+            }
+          }
+        },
+        {
+          "export": "Prop_03_GEN_VARIABLE",
+          "set_vector": {
+            "RelativeLocation": {
+              "x": -420.0,
+              "y": 620.0,
+              "z": 0.0
+            }
+          },
+          "set_rotator": {
+            "RelativeRotation": {
+              "pitch": 0.0,
+              "yaw": 6.0,
+              "roll": 0.0
+            }
+          }
+        },
+        {
+          "export": "Prop_04_GEN_VARIABLE",
+          "set_vector": {
+            "RelativeLocation": {
+              "x": -420.0,
+              "y": 620.0,
+              "z": 104.82
+            }
+          },
+          "set_rotator": {
+            "RelativeRotation": {
+              "pitch": 0.0,
+              "yaw": -8.0,
+              "roll": 0.0
+            }
+          }
+        },
+        {
+          "export": "Prop_05_GEN_VARIABLE",
+          "set_vector": {
+            "RelativeLocation": {
+              "x": -220.0,
+              "y": 580.0,
+              "z": 0.0
+            }
+          },
+          "set_rotator": {
+            "RelativeRotation": {
+              "pitch": 0.0,
+              "yaw": -11.0,
+              "roll": 0.0
+            }
+          }
+        },
+        {
+          "export": "Prop_06_GEN_VARIABLE",
+          "set_vector": {
+            "RelativeLocation": {
+              "x": 20.0,
+              "y": 660.0,
+              "z": 0.0
+            }
+          },
+          "set_rotator": {
+            "RelativeRotation": {
+              "pitch": 0.0,
+              "yaw": 14.0,
+              "roll": 0.0
+            }
+          }
+        },
+        {
+          "export": "Prop_07_GEN_VARIABLE",
+          "set_vector": {
+            "RelativeLocation": {
+              "x": -340.0,
+              "y": 360.0,
+              "z": 0.0
+            }
+          },
+          "set_rotator": {
+            "RelativeRotation": {
+              "pitch": 0.0,
+              "yaw": 9.0,
+              "roll": 0.0
+            }
+          }
+        },
+        {
+          "export": "Prop_08_GEN_VARIABLE",
+          "set_vector": {
+            "RelativeLocation": {
+              "x": -1660.0,
+              "y": 720.0,
+              "z": 0.0
+            }
+          },
+          "set_rotator": {
+            "RelativeRotation": {
+              "pitch": 0.0,
+              "yaw": -6.0,
+              "roll": 0.0
+            }
+          }
+        },
+        {
+          "export": "Prop_09_GEN_VARIABLE",
+          "set_vector": {
+            "RelativeLocation": {
+              "x": -1660.0,
+              "y": 480.0,
+              "z": 0.0
+            }
+          },
+          "set_rotator": {
+            "RelativeRotation": {
+              "pitch": 0.0,
+              "yaw": 12.0,
+              "roll": 0.0
+            }
+          }
+        },
+        {
+          "export": "Prop_10_GEN_VARIABLE",
+          "set_vector": {
+            "RelativeLocation": {
+              "x": -1660.0,
+              "y": 480.0,
+              "z": 81.83
+            }
+          },
+          "set_rotator": {
+            "RelativeRotation": {
+              "pitch": 0.0,
+              "yaw": -5.0,
+              "roll": 0.0
+            }
+          }
+        },
+        {
+          "export": "Prop_11_GEN_VARIABLE",
+          "set_vector": {
+            "RelativeLocation": {
+              "x": 380.0,
+              "y": 220.0,
+              "z": 0.0
+            }
+          },
+          "set_rotator": {
+            "RelativeRotation": {
+              "pitch": 0.0,
+              "yaw": 24.0,
+              "roll": 0.0
+            }
+          }
+        },
+        {
+          "export": "Prop_12_GEN_VARIABLE",
+          "set_vector": {
+            "RelativeLocation": {
+              "x": -1750.0,
+              "y": -500.0,
+              "z": 0.0
+            }
+          },
+          "set_rotator": {
+            "RelativeRotation": {
+              "pitch": 0.0,
+              "yaw": 0.0,
+              "roll": 0.0
+            }
+          }
+        },
+        {
+          "export": "Prop_13_GEN_VARIABLE",
+          "set_vector": {
+            "RelativeLocation": {
+              "x": 1750.0,
+              "y": -500.0,
+              "z": 0.0
+            }
+          },
+          "set_rotator": {
+            "RelativeRotation": {
+              "pitch": 0.0,
+              "yaw": 0.0,
+              "roll": 0.0
+            }
+          }
         }
       ]
     },
@@ -6219,8 +6459,8 @@
       "set_static_meshes": [
         {
           "export_name": "Prop_00_GEN_VARIABLE",
-          "package": "/Game/PolygonFarm/Meshes/Buildings/SM_Bld_Barn_02",
-          "asset": "SM_Bld_Barn_02"
+          "package": "/Game/AssetsvilleTown2/Meshes/Buildings/SM_Barn_02",
+          "asset": "SM_Barn_02"
         },
         {
           "export_name": "Prop_01_GEN_VARIABLE",
@@ -6229,146 +6469,102 @@
         },
         {
           "export_name": "Prop_02_GEN_VARIABLE",
-          "package": "/Game/Env/Meshes/Cement/SM_Silo_01",
-          "asset": "SM_Silo_01"
+          "package": "/Game/AssetsvilleTown2/Meshes/Props/SM_SiloSmall_01",
+          "asset": "SM_SiloSmall_01"
         },
         {
           "export_name": "Prop_03_GEN_VARIABLE",
-          "package": "/Game/Models/PolygonStreetRacer/Meshes/Environment/SM_Env_Silo_Grain_01",
-          "asset": "SM_Env_Silo_Grain_01"
-        },
-        {
-          "export_name": "Prop_04_GEN_VARIABLE",
           "package": "/Game/AssetsvilleTown2/Meshes/Buildings/SM_Shed_01",
           "asset": "SM_Shed_01"
         },
         {
-          "export_name": "Prop_05_GEN_VARIABLE",
-          "package": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_Brick_Stack_01",
-          "asset": "SM_Prop_Brick_Stack_01"
-        },
-        {
-          "export_name": "Prop_06_GEN_VARIABLE",
-          "package": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_Brick_Stack_02",
-          "asset": "SM_Prop_Brick_Stack_02"
-        },
-        {
-          "export_name": "Prop_07_GEN_VARIABLE",
-          "package": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_Brick_Stack_03",
-          "asset": "SM_Prop_Brick_Stack_03"
-        },
-        {
-          "export_name": "Prop_08_GEN_VARIABLE",
-          "package": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_Brick_Stack_04",
-          "asset": "SM_Prop_Brick_Stack_04"
-        },
-        {
-          "export_name": "Prop_09_GEN_VARIABLE",
-          "package": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_PalletStack_01",
-          "asset": "SM_Prop_PalletStack_01"
-        },
-        {
-          "export_name": "Prop_10_GEN_VARIABLE",
-          "package": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_PalletStack_02",
-          "asset": "SM_Prop_PalletStack_02"
-        },
-        {
-          "export_name": "Prop_11_GEN_VARIABLE",
-          "package": "/Game/Env/Meshes/Prop/Decoration/SM_WoodPallet_01",
-          "asset": "SM_WoodPallet_01"
-        },
-        {
-          "export_name": "Prop_12_GEN_VARIABLE",
-          "package": "/Game/Env/Meshes/Prop/Decoration/SM_WoodPallet_01",
-          "asset": "SM_WoodPallet_01"
-        },
-        {
-          "export_name": "Prop_13_GEN_VARIABLE",
-          "package": "/Game/Env/Meshes/Refinery/SM_Refinery_OilBarrel_Stack_02",
-          "asset": "SM_Refinery_OilBarrel_Stack_02"
-        },
-        {
-          "export_name": "Prop_14_GEN_VARIABLE",
-          "package": "/Game/Env/Meshes/Refinery/SM_Refinery_OilBarrel_Stack_02",
-          "asset": "SM_Refinery_OilBarrel_Stack_02"
-        },
-        {
-          "export_name": "Prop_15_GEN_VARIABLE",
-          "package": "/Game/AssetsvilleTown2/Meshes/StreetProps/SM_barrel_2",
-          "asset": "SM_barrel_2"
-        },
-        {
-          "export_name": "Prop_16_GEN_VARIABLE",
-          "package": "/Game/AssetsvilleTown2/Meshes/StreetProps/SM_barrel_3",
-          "asset": "SM_barrel_3"
-        },
-        {
-          "export_name": "Prop_17_GEN_VARIABLE",
-          "package": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_Brick_Stack_01",
-          "asset": "SM_Prop_Brick_Stack_01"
-        },
-        {
-          "export_name": "Prop_18_GEN_VARIABLE",
-          "package": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_Brick_Stack_02",
-          "asset": "SM_Prop_Brick_Stack_02"
-        },
-        {
-          "export_name": "Prop_19_GEN_VARIABLE",
-          "package": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_Brick_Stack_03",
-          "asset": "SM_Prop_Brick_Stack_03"
-        },
-        {
-          "export_name": "Prop_20_GEN_VARIABLE",
-          "package": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_Brick_Stack_04",
-          "asset": "SM_Prop_Brick_Stack_04"
-        },
-        {
-          "export_name": "Prop_21_GEN_VARIABLE",
-          "package": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_PalletStack_01",
-          "asset": "SM_Prop_PalletStack_01"
-        },
-        {
-          "export_name": "Prop_22_GEN_VARIABLE",
-          "package": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_PalletStack_02",
-          "asset": "SM_Prop_PalletStack_02"
-        },
-        {
-          "export_name": "Prop_23_GEN_VARIABLE",
-          "package": "/Game/Env/Meshes/Prop/Decoration/SM_WoodPallet_01",
-          "asset": "SM_WoodPallet_01"
-        },
-        {
-          "export_name": "Prop_24_GEN_VARIABLE",
-          "package": "/Game/Env/Meshes/Prop/Decoration/SM_WoodPallet_01",
-          "asset": "SM_WoodPallet_01"
-        },
-        {
-          "export_name": "Prop_25_GEN_VARIABLE",
+          "export_name": "Prop_04_GEN_VARIABLE",
           "package": "/Game/Env/Meshes/Warehouse/SM_UnloadingBay_01",
           "asset": "SM_UnloadingBay_01"
         },
         {
-          "export_name": "Prop_26_GEN_VARIABLE",
+          "export_name": "Prop_05_GEN_VARIABLE",
           "package": "/Game/AssetsvilleTown2/Meshes/StreetProps/SM_CargoContainerShort",
           "asset": "SM_CargoContainerShort"
         },
         {
-          "export_name": "Prop_27_GEN_VARIABLE",
+          "export_name": "Prop_06_GEN_VARIABLE",
+          "package": "/Game/AssetsvilleTown2/Meshes/StreetProps/SM_CargoContainerShort",
+          "asset": "SM_CargoContainerShort"
+        },
+        {
+          "export_name": "Prop_07_GEN_VARIABLE",
+          "package": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_Brick_Stack_01",
+          "asset": "SM_Prop_Brick_Stack_01"
+        },
+        {
+          "export_name": "Prop_08_GEN_VARIABLE",
+          "package": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_Brick_Stack_03",
+          "asset": "SM_Prop_Brick_Stack_03"
+        },
+        {
+          "export_name": "Prop_09_GEN_VARIABLE",
+          "package": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_Brick_Stack_02",
+          "asset": "SM_Prop_Brick_Stack_02"
+        },
+        {
+          "export_name": "Prop_10_GEN_VARIABLE",
+          "package": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_Brick_Stack_01",
+          "asset": "SM_Prop_Brick_Stack_01"
+        },
+        {
+          "export_name": "Prop_11_GEN_VARIABLE",
+          "package": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_Brick_Stack_03",
+          "asset": "SM_Prop_Brick_Stack_03"
+        },
+        {
+          "export_name": "Prop_12_GEN_VARIABLE",
           "package": "/Game/Models/PolygonApocalypse/Meshes/Props/SM_Prop_Wall_Brick_Pile_01",
           "asset": "SM_Prop_Wall_Brick_Pile_01"
         },
         {
-          "export_name": "Prop_28_GEN_VARIABLE",
-          "package": "/Game/Models/PolygonApocalypse/Meshes/Props/SM_Prop_Wall_Brick_Pile_01",
-          "asset": "SM_Prop_Wall_Brick_Pile_01"
+          "export_name": "Prop_13_GEN_VARIABLE",
+          "package": "/Game/Env/Meshes/Cement/SM_PileSand_01",
+          "asset": "SM_PileSand_01"
         },
         {
-          "export_name": "Prop_29_GEN_VARIABLE",
-          "package": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_PalletStack_02",
-          "asset": "SM_Prop_PalletStack_02"
+          "export_name": "Prop_14_GEN_VARIABLE",
+          "package": "/Game/Env/Meshes/Refinery/SM_Refinery_OilBarrel_Stack_03",
+          "asset": "SM_Refinery_OilBarrel_Stack_03"
+        },
+        {
+          "export_name": "Prop_15_GEN_VARIABLE",
+          "package": "/Game/Env/Meshes/Refinery/SM_Refinery_OilBarrel_Pallet_01",
+          "asset": "SM_Refinery_OilBarrel_Pallet_01"
+        },
+        {
+          "export_name": "Prop_16_GEN_VARIABLE",
+          "package": "/Game/Models/PolygonGangWarfare/Meshes/Vehicles/SM_Veh_Forklift_01",
+          "asset": "SM_Veh_Forklift_01"
+        },
+        {
+          "export_name": "Prop_17_GEN_VARIABLE",
+          "package": "/Game/Env/Meshes/Refinery/SM_Refinery_Lamp_01",
+          "asset": "SM_Refinery_Lamp_01"
+        },
+        {
+          "export_name": "Prop_18_GEN_VARIABLE",
+          "package": "/Game/Env/Meshes/Refinery/SM_Refinery_Lamp_01",
+          "asset": "SM_Refinery_Lamp_01"
         }
       ],
       "clear_static_meshes": [
+        "Prop_19_GEN_VARIABLE",
+        "Prop_20_GEN_VARIABLE",
+        "Prop_21_GEN_VARIABLE",
+        "Prop_22_GEN_VARIABLE",
+        "Prop_23_GEN_VARIABLE",
+        "Prop_24_GEN_VARIABLE",
+        "Prop_25_GEN_VARIABLE",
+        "Prop_26_GEN_VARIABLE",
+        "Prop_27_GEN_VARIABLE",
+        "Prop_28_GEN_VARIABLE",
+        "Prop_29_GEN_VARIABLE",
         "Prop_30_GEN_VARIABLE",
         "Prop_31_GEN_VARIABLE",
         "Prop_32_GEN_VARIABLE",
@@ -7048,6 +7244,334 @@
               "roll": 0.0
             }
           ]
+        },
+        {
+          "export": "Prop_00_GEN_VARIABLE",
+          "set_vector": {
+            "RelativeLocation": {
+              "x": 200.0,
+              "y": 1480.0,
+              "z": 0.0
+            }
+          },
+          "set_rotator": {
+            "RelativeRotation": {
+              "pitch": 0.0,
+              "yaw": 180.0,
+              "roll": 0.0
+            }
+          }
+        },
+        {
+          "export": "Prop_01_GEN_VARIABLE",
+          "set_vector": {
+            "RelativeLocation": {
+              "x": 1680.0,
+              "y": 1650.0,
+              "z": 0.0
+            }
+          },
+          "set_rotator": {
+            "RelativeRotation": {
+              "pitch": 0.0,
+              "yaw": 0.0,
+              "roll": 0.0
+            }
+          }
+        },
+        {
+          "export": "Prop_02_GEN_VARIABLE",
+          "set_vector": {
+            "RelativeLocation": {
+              "x": 1680.0,
+              "y": 940.0,
+              "z": 0.0
+            }
+          },
+          "set_rotator": {
+            "RelativeRotation": {
+              "pitch": 0.0,
+              "yaw": 0.0,
+              "roll": 0.0
+            }
+          }
+        },
+        {
+          "export": "Prop_03_GEN_VARIABLE",
+          "set_vector": {
+            "RelativeLocation": {
+              "x": -1480.0,
+              "y": 1420.0,
+              "z": 0.0
+            }
+          },
+          "set_rotator": {
+            "RelativeRotation": {
+              "pitch": 0.0,
+              "yaw": 0.0,
+              "roll": 0.0
+            }
+          }
+        },
+        {
+          "export": "Prop_04_GEN_VARIABLE",
+          "set_vector": {
+            "RelativeLocation": {
+              "x": -1020.0,
+              "y": -380.0,
+              "z": 0.0
+            }
+          },
+          "set_rotator": {
+            "RelativeRotation": {
+              "pitch": 0.0,
+              "yaw": 0.0,
+              "roll": 0.0
+            }
+          }
+        },
+        {
+          "export": "Prop_05_GEN_VARIABLE",
+          "set_vector": {
+            "RelativeLocation": {
+              "x": -1680.0,
+              "y": 460.0,
+              "z": 0.0
+            }
+          },
+          "set_rotator": {
+            "RelativeRotation": {
+              "pitch": 0.0,
+              "yaw": 4.0,
+              "roll": 0.0
+            }
+          }
+        },
+        {
+          "export": "Prop_06_GEN_VARIABLE",
+          "set_vector": {
+            "RelativeLocation": {
+              "x": -1680.0,
+              "y": 460.0,
+              "z": 251.0
+            }
+          },
+          "set_rotator": {
+            "RelativeRotation": {
+              "pitch": 0.0,
+              "yaw": -2.0,
+              "roll": 0.0
+            }
+          }
+        },
+        {
+          "export": "Prop_07_GEN_VARIABLE",
+          "set_vector": {
+            "RelativeLocation": {
+              "x": -760.0,
+              "y": 120.0,
+              "z": 0.0
+            }
+          },
+          "set_rotator": {
+            "RelativeRotation": {
+              "pitch": 0.0,
+              "yaw": 7.0,
+              "roll": 0.0
+            }
+          }
+        },
+        {
+          "export": "Prop_08_GEN_VARIABLE",
+          "set_vector": {
+            "RelativeLocation": {
+              "x": -760.0,
+              "y": 120.0,
+              "z": 104.82
+            }
+          },
+          "set_rotator": {
+            "RelativeRotation": {
+              "pitch": 0.0,
+              "yaw": -9.0,
+              "roll": 0.0
+            }
+          }
+        },
+        {
+          "export": "Prop_09_GEN_VARIABLE",
+          "set_vector": {
+            "RelativeLocation": {
+              "x": -540.0,
+              "y": 90.0,
+              "z": 0.0
+            }
+          },
+          "set_rotator": {
+            "RelativeRotation": {
+              "pitch": 0.0,
+              "yaw": -8.0,
+              "roll": 0.0
+            }
+          }
+        },
+        {
+          "export": "Prop_10_GEN_VARIABLE",
+          "set_vector": {
+            "RelativeLocation": {
+              "x": -540.0,
+              "y": 90.0,
+              "z": 122.12
+            }
+          },
+          "set_rotator": {
+            "RelativeRotation": {
+              "pitch": 0.0,
+              "yaw": 11.0,
+              "roll": 0.0
+            }
+          }
+        },
+        {
+          "export": "Prop_11_GEN_VARIABLE",
+          "set_vector": {
+            "RelativeLocation": {
+              "x": -320.0,
+              "y": 130.0,
+              "z": 0.0
+            }
+          },
+          "set_rotator": {
+            "RelativeRotation": {
+              "pitch": 0.0,
+              "yaw": 5.0,
+              "roll": 0.0
+            }
+          }
+        },
+        {
+          "export": "Prop_12_GEN_VARIABLE",
+          "set_vector": {
+            "RelativeLocation": {
+              "x": 1280.0,
+              "y": 220.0,
+              "z": 0.0
+            }
+          },
+          "set_rotator": {
+            "RelativeRotation": {
+              "pitch": 0.0,
+              "yaw": -15.0,
+              "roll": 0.0
+            }
+          }
+        },
+        {
+          "export": "Prop_13_GEN_VARIABLE",
+          "set_vector": {
+            "RelativeLocation": {
+              "x": 1520.0,
+              "y": -240.0,
+              "z": 0.0
+            },
+            "RelativeScale3D": {
+              "x": 1.7,
+              "y": 1.7,
+              "z": 1.7
+            }
+          },
+          "set_rotator": {
+            "RelativeRotation": {
+              "pitch": 0.0,
+              "yaw": 14.0,
+              "roll": 0.0
+            }
+          }
+        },
+        {
+          "export": "Prop_14_GEN_VARIABLE",
+          "set_vector": {
+            "RelativeLocation": {
+              "x": 1680.0,
+              "y": 260.0,
+              "z": 0.0
+            }
+          },
+          "set_rotator": {
+            "RelativeRotation": {
+              "pitch": 0.0,
+              "yaw": -7.0,
+              "roll": 0.0
+            }
+          }
+        },
+        {
+          "export": "Prop_15_GEN_VARIABLE",
+          "set_vector": {
+            "RelativeLocation": {
+              "x": 1680.0,
+              "y": 40.0,
+              "z": 0.0
+            }
+          },
+          "set_rotator": {
+            "RelativeRotation": {
+              "pitch": 0.0,
+              "yaw": 9.0,
+              "roll": 0.0
+            }
+          }
+        },
+        {
+          "export": "Prop_16_GEN_VARIABLE",
+          "set_vector": {
+            "RelativeLocation": {
+              "x": 160.0,
+              "y": -280.0,
+              "z": 0.0
+            }
+          },
+          "set_rotator": {
+            "RelativeRotation": {
+              "pitch": 0.0,
+              "yaw": 26.0,
+              "roll": 0.0
+            }
+          }
+        },
+        {
+          "export": "Prop_17_GEN_VARIABLE",
+          "set_vector": {
+            "RelativeLocation": {
+              "x": -2060.0,
+              "y": -640.0,
+              "z": 0.0
+            }
+          },
+          "set_rotator": {
+            "RelativeRotation": {
+              "pitch": 0.0,
+              "yaw": 0.0,
+              "roll": 0.0
+            }
+          }
+        },
+        {
+          "export": "Prop_18_GEN_VARIABLE",
+          "set_vector": {
+            "RelativeLocation": {
+              "x": 1950.0,
+              "y": -560.0,
+              "z": 0.0
+            }
+          },
+          "set_rotator": {
+            "RelativeRotation": {
+              "pitch": 0.0,
+              "yaw": 0.0,
+              "roll": 0.0
+            }
+          }
         }
       ]
     },
@@ -7111,13 +7635,13 @@
       "set_static_meshes": [
         {
           "export_name": "Prop_00_GEN_VARIABLE",
-          "package": "/Game/PolygonFarm/Meshes/Buildings/SM_Bld_Barn_02",
-          "asset": "SM_Bld_Barn_02"
+          "package": "/Game/Env/Meshes/Warehouse/SM_OldWarehouse_01",
+          "asset": "SM_OldWarehouse_01"
         },
         {
           "export_name": "Prop_01_GEN_VARIABLE",
-          "package": "/Game/AssetsvilleTown2/Meshes/Buildings/SM_FactoryWaterTower",
-          "asset": "SM_FactoryWaterTower"
+          "package": "/Game/Env/Meshes/Cement/SM_RotatingKiln_01",
+          "asset": "SM_RotatingKiln_01"
         },
         {
           "export_name": "Prop_02_GEN_VARIABLE",
@@ -7126,68 +7650,68 @@
         },
         {
           "export_name": "Prop_03_GEN_VARIABLE",
-          "package": "/Game/AssetsvilleTown2/Meshes/Buildings/SM_FactoryChimney",
-          "asset": "SM_FactoryChimney"
+          "package": "/Game/AssetsvilleTown2/Meshes/Props/SM_SiloBig_01",
+          "asset": "SM_SiloBig_01"
         },
         {
           "export_name": "Prop_04_GEN_VARIABLE",
-          "package": "/Game/Env/Meshes/Cement/SM_Silo_01",
-          "asset": "SM_Silo_01"
+          "package": "/Game/AssetsvilleTown2/Meshes/Props/SM_SiloSmall_01",
+          "asset": "SM_SiloSmall_01"
         },
         {
           "export_name": "Prop_05_GEN_VARIABLE",
-          "package": "/Game/Env/Meshes/Cement/SM_Silo_03",
-          "asset": "SM_Silo_03"
+          "package": "/Game/Env/Meshes/Warehouse/SM_UnloadingBay_01",
+          "asset": "SM_UnloadingBay_01"
         },
         {
           "export_name": "Prop_06_GEN_VARIABLE",
-          "package": "/Game/Models/PolygonStreetRacer/Meshes/Environment/SM_Env_Silo_Grain_01",
-          "asset": "SM_Env_Silo_Grain_01"
+          "package": "/Game/AssetsvilleTown2/Meshes/StreetProps/SM_CargoContainerShort",
+          "asset": "SM_CargoContainerShort"
         },
         {
           "export_name": "Prop_07_GEN_VARIABLE",
-          "package": "/Game/Env/Meshes/Refinery/SM_Refinery_PipeBridge_01",
-          "asset": "SM_Refinery_PipeBridge_01"
+          "package": "/Game/AssetsvilleTown2/Meshes/StreetProps/SM_CargoContainerShort",
+          "asset": "SM_CargoContainerShort"
         },
         {
           "export_name": "Prop_08_GEN_VARIABLE",
-          "package": "/Game/AssetsvilleTown2/Meshes/Buildings/SM_Shed_01",
-          "asset": "SM_Shed_01"
+          "package": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_Brick_Stack_01",
+          "asset": "SM_Prop_Brick_Stack_01"
         },
         {
           "export_name": "Prop_09_GEN_VARIABLE",
-          "package": "/Game/Env/Meshes/Cement/SM_Silo_Arm_01",
-          "asset": "SM_Silo_Arm_01"
+          "package": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_Brick_Stack_03",
+          "asset": "SM_Prop_Brick_Stack_03"
         },
         {
           "export_name": "Prop_10_GEN_VARIABLE",
-          "package": "/Game/Env/Meshes/Refinery/SM_Refinery_PipeGround_01",
-          "asset": "SM_Refinery_PipeGround_01"
+          "package": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_Brick_Stack_02",
+          "asset": "SM_Prop_Brick_Stack_02"
         },
         {
           "export_name": "Prop_11_GEN_VARIABLE",
-          "package": "/Game/Env/Meshes/Refinery/SM_Refinery_OilBarrel_Stack_02",
-          "asset": "SM_Refinery_OilBarrel_Stack_02"
+          "package": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_Brick_Stack_01",
+          "asset": "SM_Prop_Brick_Stack_01"
         },
         {
           "export_name": "Prop_12_GEN_VARIABLE",
-          "package": "/Game/Env/Meshes/Refinery/SM_Refinery_OilBarrel_Stack_02",
-          "asset": "SM_Refinery_OilBarrel_Stack_02"
+          "package": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_Brick_Stack_03",
+          "asset": "SM_Prop_Brick_Stack_03"
         },
         {
           "export_name": "Prop_13_GEN_VARIABLE",
-          "package": "/Game/Env/Meshes/Refinery/SM_Refinery_OilBarrel_Stack_02",
-          "asset": "SM_Refinery_OilBarrel_Stack_02"
+          "package": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_Brick_Stack_02",
+          "asset": "SM_Prop_Brick_Stack_02"
         },
         {
           "export_name": "Prop_14_GEN_VARIABLE",
-          "package": "/Game/Models/PolygonWestern/Meshes/Props/SM_Prop_Sack_01",
-          "asset": "SM_Prop_Sack_01"
+          "package": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_Brick_Stack_01",
+          "asset": "SM_Prop_Brick_Stack_01"
         },
         {
           "export_name": "Prop_15_GEN_VARIABLE",
-          "package": "/Game/Models/PolygonWestern/Meshes/Props/SM_Prop_Sack_01",
-          "asset": "SM_Prop_Sack_01"
+          "package": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_Brick_Stack_03",
+          "asset": "SM_Prop_Brick_Stack_03"
         },
         {
           "export_name": "Prop_16_GEN_VARIABLE",
@@ -7196,186 +7720,86 @@
         },
         {
           "export_name": "Prop_17_GEN_VARIABLE",
-          "package": "/Game/Models/PolygonApocalypse/Meshes/Props/SM_Prop_Wall_Brick_Pillar_01",
-          "asset": "SM_Prop_Wall_Brick_Pillar_01"
+          "package": "/Game/Env/Meshes/Cement/SM_PileSand_01",
+          "asset": "SM_PileSand_01"
         },
         {
           "export_name": "Prop_18_GEN_VARIABLE",
-          "package": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_Brick_Stack_01",
-          "asset": "SM_Prop_Brick_Stack_01"
+          "package": "/Game/Env/Meshes/Cement/SM_PileSand_02",
+          "asset": "SM_PileSand_02"
         },
         {
           "export_name": "Prop_19_GEN_VARIABLE",
-          "package": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_Brick_Stack_02",
-          "asset": "SM_Prop_Brick_Stack_02"
+          "package": "/Game/Env/Meshes/Refinery/SM_Refinery_OilBarrel_Stack_03",
+          "asset": "SM_Refinery_OilBarrel_Stack_03"
         },
         {
           "export_name": "Prop_20_GEN_VARIABLE",
-          "package": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_Brick_Stack_03",
-          "asset": "SM_Prop_Brick_Stack_03"
+          "package": "/Game/Env/Meshes/Refinery/SM_Refinery_OilBarrel_Pallet_01",
+          "asset": "SM_Refinery_OilBarrel_Pallet_01"
         },
         {
           "export_name": "Prop_21_GEN_VARIABLE",
-          "package": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_Brick_Stack_04",
-          "asset": "SM_Prop_Brick_Stack_04"
+          "package": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_PalletStack_01",
+          "asset": "SM_Prop_PalletStack_01"
         },
         {
           "export_name": "Prop_22_GEN_VARIABLE",
-          "package": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_Brick_Stack_01",
-          "asset": "SM_Prop_Brick_Stack_01"
+          "package": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_Crate_01",
+          "asset": "SM_Prop_Crate_01"
         },
         {
           "export_name": "Prop_23_GEN_VARIABLE",
-          "package": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_Brick_Stack_02",
-          "asset": "SM_Prop_Brick_Stack_02"
+          "package": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_Crate_01",
+          "asset": "SM_Prop_Crate_01"
         },
         {
           "export_name": "Prop_24_GEN_VARIABLE",
-          "package": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_PalletStack_01",
-          "asset": "SM_Prop_PalletStack_01"
+          "package": "/Game/Models/PolygonGangWarfare/Meshes/Vehicles/SM_Veh_Forklift_01",
+          "asset": "SM_Veh_Forklift_01"
         },
         {
           "export_name": "Prop_25_GEN_VARIABLE",
-          "package": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_PalletStack_02",
-          "asset": "SM_Prop_PalletStack_02"
+          "package": "/Game/Env/Meshes/Refinery/SM_Refinery_Lamp_01",
+          "asset": "SM_Refinery_Lamp_01"
         },
         {
           "export_name": "Prop_26_GEN_VARIABLE",
-          "package": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_PalletStack_01",
-          "asset": "SM_Prop_PalletStack_01"
+          "package": "/Game/Env/Meshes/Refinery/SM_Refinery_Lamp_01",
+          "asset": "SM_Refinery_Lamp_01"
         },
         {
           "export_name": "Prop_27_GEN_VARIABLE",
-          "package": "/Game/Env/Meshes/Prop/Decoration/SM_WoodPallet_01",
-          "asset": "SM_WoodPallet_01"
-        },
-        {
-          "export_name": "Prop_28_GEN_VARIABLE",
-          "package": "/Game/Env/Meshes/Prop/Decoration/SM_WoodPallet_01",
-          "asset": "SM_WoodPallet_01"
-        },
-        {
-          "export_name": "Prop_29_GEN_VARIABLE",
-          "package": "/Game/Env/Meshes/Prop/Decoration/SM_WoodPallet_01",
-          "asset": "SM_WoodPallet_01"
-        },
-        {
-          "export_name": "Prop_30_GEN_VARIABLE",
-          "package": "/Game/Models/PolygonApocalypse/Meshes/Props/SM_Prop_Wall_Brick_Pile_01",
-          "asset": "SM_Prop_Wall_Brick_Pile_01"
-        },
-        {
-          "export_name": "Prop_31_GEN_VARIABLE",
-          "package": "/Game/Models/PolygonApocalypse/Meshes/Props/SM_Prop_Wall_Brick_Pile_01",
-          "asset": "SM_Prop_Wall_Brick_Pile_01"
-        },
-        {
-          "export_name": "Prop_32_GEN_VARIABLE",
-          "package": "/Game/Models/PolygonApocalypse/Meshes/Props/SM_Prop_Wall_Brick_Pillar_01",
-          "asset": "SM_Prop_Wall_Brick_Pillar_01"
-        },
-        {
-          "export_name": "Prop_33_GEN_VARIABLE",
-          "package": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_Brick_Stack_01",
-          "asset": "SM_Prop_Brick_Stack_01"
-        },
-        {
-          "export_name": "Prop_34_GEN_VARIABLE",
-          "package": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_Brick_Stack_02",
-          "asset": "SM_Prop_Brick_Stack_02"
-        },
-        {
-          "export_name": "Prop_35_GEN_VARIABLE",
-          "package": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_Brick_Stack_03",
-          "asset": "SM_Prop_Brick_Stack_03"
-        },
-        {
-          "export_name": "Prop_36_GEN_VARIABLE",
-          "package": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_Brick_Stack_04",
-          "asset": "SM_Prop_Brick_Stack_04"
-        },
-        {
-          "export_name": "Prop_37_GEN_VARIABLE",
-          "package": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_Brick_Stack_01",
-          "asset": "SM_Prop_Brick_Stack_01"
-        },
-        {
-          "export_name": "Prop_38_GEN_VARIABLE",
-          "package": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_Brick_Stack_02",
-          "asset": "SM_Prop_Brick_Stack_02"
-        },
-        {
-          "export_name": "Prop_39_GEN_VARIABLE",
-          "package": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_PalletStack_01",
-          "asset": "SM_Prop_PalletStack_01"
-        },
-        {
-          "export_name": "Prop_40_GEN_VARIABLE",
-          "package": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_PalletStack_02",
-          "asset": "SM_Prop_PalletStack_02"
-        },
-        {
-          "export_name": "Prop_41_GEN_VARIABLE",
-          "package": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_PalletStack_01",
-          "asset": "SM_Prop_PalletStack_01"
-        },
-        {
-          "export_name": "Prop_42_GEN_VARIABLE",
-          "package": "/Game/Env/Meshes/Prop/Decoration/SM_WoodPallet_01",
-          "asset": "SM_WoodPallet_01"
-        },
-        {
-          "export_name": "Prop_43_GEN_VARIABLE",
-          "package": "/Game/Env/Meshes/Prop/Decoration/SM_WoodPallet_01",
-          "asset": "SM_WoodPallet_01"
-        },
-        {
-          "export_name": "Prop_44_GEN_VARIABLE",
-          "package": "/Game/AssetsvilleTown2/Meshes/StreetProps/SM_CargoContainerShort",
-          "asset": "SM_CargoContainerShort"
-        },
-        {
-          "export_name": "Prop_45_GEN_VARIABLE",
-          "package": "/Game/AssetsvilleTown2/Meshes/StreetProps/SM_CargoContainerShort",
-          "asset": "SM_CargoContainerShort"
-        },
-        {
-          "export_name": "Prop_46_GEN_VARIABLE",
-          "package": "/Game/Env/Meshes/Warehouse/SM_UnloadingBay_01",
-          "asset": "SM_UnloadingBay_01"
-        },
-        {
-          "export_name": "Prop_47_GEN_VARIABLE",
-          "package": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_Brick_Stack_01",
-          "asset": "SM_Prop_Brick_Stack_01"
-        },
-        {
-          "export_name": "Prop_48_GEN_VARIABLE",
-          "package": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_Brick_Stack_02",
-          "asset": "SM_Prop_Brick_Stack_02"
-        },
-        {
-          "export_name": "Prop_49_GEN_VARIABLE",
-          "package": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_Brick_Stack_03",
-          "asset": "SM_Prop_Brick_Stack_03"
-        },
-        {
-          "export_name": "Prop_50_GEN_VARIABLE",
-          "package": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_PalletStack_01",
-          "asset": "SM_Prop_PalletStack_01"
-        },
-        {
-          "export_name": "Prop_51_GEN_VARIABLE",
-          "package": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_PalletStack_02",
-          "asset": "SM_Prop_PalletStack_02"
-        },
-        {
-          "export_name": "Prop_52_GEN_VARIABLE",
-          "package": "/Game/Models/PolygonApocalypse/Meshes/Props/SM_Prop_Wall_Brick_Pile_01",
-          "asset": "SM_Prop_Wall_Brick_Pile_01"
+          "package": "/Game/Env/Meshes/Town/SM_StreetLamp_01",
+          "asset": "SM_StreetLamp_01"
         }
       ],
       "clear_static_meshes": [
+        "Prop_28_GEN_VARIABLE",
+        "Prop_29_GEN_VARIABLE",
+        "Prop_30_GEN_VARIABLE",
+        "Prop_31_GEN_VARIABLE",
+        "Prop_32_GEN_VARIABLE",
+        "Prop_33_GEN_VARIABLE",
+        "Prop_34_GEN_VARIABLE",
+        "Prop_35_GEN_VARIABLE",
+        "Prop_36_GEN_VARIABLE",
+        "Prop_37_GEN_VARIABLE",
+        "Prop_38_GEN_VARIABLE",
+        "Prop_39_GEN_VARIABLE",
+        "Prop_40_GEN_VARIABLE",
+        "Prop_41_GEN_VARIABLE",
+        "Prop_42_GEN_VARIABLE",
+        "Prop_43_GEN_VARIABLE",
+        "Prop_44_GEN_VARIABLE",
+        "Prop_45_GEN_VARIABLE",
+        "Prop_46_GEN_VARIABLE",
+        "Prop_47_GEN_VARIABLE",
+        "Prop_48_GEN_VARIABLE",
+        "Prop_49_GEN_VARIABLE",
+        "Prop_50_GEN_VARIABLE",
+        "Prop_51_GEN_VARIABLE",
+        "Prop_52_GEN_VARIABLE",
         "Prop_53_GEN_VARIABLE",
         "Prop_54_GEN_VARIABLE",
         "Prop_55_GEN_VARIABLE",
@@ -8469,6 +8893,492 @@
               "roll": 0.0
             }
           ]
+        },
+        {
+          "export": "Prop_00_GEN_VARIABLE",
+          "set_vector": {
+            "RelativeLocation": {
+              "x": -2000.0,
+              "y": 1850.0,
+              "z": 0.0
+            }
+          },
+          "set_rotator": {
+            "RelativeRotation": {
+              "pitch": 0.0,
+              "yaw": 0.0,
+              "roll": 0.0
+            }
+          }
+        },
+        {
+          "export": "Prop_01_GEN_VARIABLE",
+          "set_vector": {
+            "RelativeLocation": {
+              "x": 860.0,
+              "y": 1120.0,
+              "z": 150.0
+            }
+          },
+          "set_rotator": {
+            "RelativeRotation": {
+              "pitch": 0.0,
+              "yaw": 0.0,
+              "roll": 0.0
+            }
+          }
+        },
+        {
+          "export": "Prop_02_GEN_VARIABLE",
+          "set_vector": {
+            "RelativeLocation": {
+              "x": 1720.0,
+              "y": 1680.0,
+              "z": 0.0
+            }
+          },
+          "set_rotator": {
+            "RelativeRotation": {
+              "pitch": 0.0,
+              "yaw": 0.0,
+              "roll": 0.0
+            }
+          }
+        },
+        {
+          "export": "Prop_03_GEN_VARIABLE",
+          "set_vector": {
+            "RelativeLocation": {
+              "x": 1720.0,
+              "y": 920.0,
+              "z": 0.0
+            }
+          },
+          "set_rotator": {
+            "RelativeRotation": {
+              "pitch": 0.0,
+              "yaw": 0.0,
+              "roll": 0.0
+            }
+          }
+        },
+        {
+          "export": "Prop_04_GEN_VARIABLE",
+          "set_vector": {
+            "RelativeLocation": {
+              "x": 1720.0,
+              "y": 160.0,
+              "z": 0.0
+            }
+          },
+          "set_rotator": {
+            "RelativeRotation": {
+              "pitch": 0.0,
+              "yaw": 0.0,
+              "roll": 0.0
+            }
+          }
+        },
+        {
+          "export": "Prop_05_GEN_VARIABLE",
+          "set_vector": {
+            "RelativeLocation": {
+              "x": -1060.0,
+              "y": -380.0,
+              "z": 0.0
+            }
+          },
+          "set_rotator": {
+            "RelativeRotation": {
+              "pitch": 0.0,
+              "yaw": 0.0,
+              "roll": 0.0
+            }
+          }
+        },
+        {
+          "export": "Prop_06_GEN_VARIABLE",
+          "set_vector": {
+            "RelativeLocation": {
+              "x": 1780.0,
+              "y": -340.0,
+              "z": 0.0
+            }
+          },
+          "set_rotator": {
+            "RelativeRotation": {
+              "pitch": 0.0,
+              "yaw": 90.0,
+              "roll": 0.0
+            }
+          }
+        },
+        {
+          "export": "Prop_07_GEN_VARIABLE",
+          "set_vector": {
+            "RelativeLocation": {
+              "x": 1780.0,
+              "y": -340.0,
+              "z": 251.0
+            }
+          },
+          "set_rotator": {
+            "RelativeRotation": {
+              "pitch": 0.0,
+              "yaw": 86.0,
+              "roll": 0.0
+            }
+          }
+        },
+        {
+          "export": "Prop_08_GEN_VARIABLE",
+          "set_vector": {
+            "RelativeLocation": {
+              "x": -280.0,
+              "y": 140.0,
+              "z": 0.0
+            }
+          },
+          "set_rotator": {
+            "RelativeRotation": {
+              "pitch": 0.0,
+              "yaw": 6.0,
+              "roll": 0.0
+            }
+          }
+        },
+        {
+          "export": "Prop_09_GEN_VARIABLE",
+          "set_vector": {
+            "RelativeLocation": {
+              "x": -280.0,
+              "y": 140.0,
+              "z": 104.82
+            }
+          },
+          "set_rotator": {
+            "RelativeRotation": {
+              "pitch": 0.0,
+              "yaw": -7.0,
+              "roll": 0.0
+            }
+          }
+        },
+        {
+          "export": "Prop_10_GEN_VARIABLE",
+          "set_vector": {
+            "RelativeLocation": {
+              "x": -60.0,
+              "y": 110.0,
+              "z": 0.0
+            }
+          },
+          "set_rotator": {
+            "RelativeRotation": {
+              "pitch": 0.0,
+              "yaw": -9.0,
+              "roll": 0.0
+            }
+          }
+        },
+        {
+          "export": "Prop_11_GEN_VARIABLE",
+          "set_vector": {
+            "RelativeLocation": {
+              "x": -60.0,
+              "y": 110.0,
+              "z": 122.12
+            }
+          },
+          "set_rotator": {
+            "RelativeRotation": {
+              "pitch": 0.0,
+              "yaw": 10.0,
+              "roll": 0.0
+            }
+          }
+        },
+        {
+          "export": "Prop_12_GEN_VARIABLE",
+          "set_vector": {
+            "RelativeLocation": {
+              "x": 160.0,
+              "y": 140.0,
+              "z": 0.0
+            }
+          },
+          "set_rotator": {
+            "RelativeRotation": {
+              "pitch": 0.0,
+              "yaw": 8.0,
+              "roll": 0.0
+            }
+          }
+        },
+        {
+          "export": "Prop_13_GEN_VARIABLE",
+          "set_vector": {
+            "RelativeLocation": {
+              "x": 160.0,
+              "y": -120.0,
+              "z": 0.0
+            }
+          },
+          "set_rotator": {
+            "RelativeRotation": {
+              "pitch": 0.0,
+              "yaw": -5.0,
+              "roll": 0.0
+            }
+          }
+        },
+        {
+          "export": "Prop_14_GEN_VARIABLE",
+          "set_vector": {
+            "RelativeLocation": {
+              "x": 360.0,
+              "y": -150.0,
+              "z": 0.0
+            }
+          },
+          "set_rotator": {
+            "RelativeRotation": {
+              "pitch": 0.0,
+              "yaw": 12.0,
+              "roll": 0.0
+            }
+          }
+        },
+        {
+          "export": "Prop_15_GEN_VARIABLE",
+          "set_vector": {
+            "RelativeLocation": {
+              "x": 360.0,
+              "y": -150.0,
+              "z": 104.82
+            }
+          },
+          "set_rotator": {
+            "RelativeRotation": {
+              "pitch": 0.0,
+              "yaw": -6.0,
+              "roll": 0.0
+            }
+          }
+        },
+        {
+          "export": "Prop_16_GEN_VARIABLE",
+          "set_vector": {
+            "RelativeLocation": {
+              "x": 660.0,
+              "y": -190.0,
+              "z": 0.0
+            }
+          },
+          "set_rotator": {
+            "RelativeRotation": {
+              "pitch": 0.0,
+              "yaw": -16.0,
+              "roll": 0.0
+            }
+          }
+        },
+        {
+          "export": "Prop_17_GEN_VARIABLE",
+          "set_vector": {
+            "RelativeLocation": {
+              "x": 1120.0,
+              "y": -340.0,
+              "z": 0.0
+            },
+            "RelativeScale3D": {
+              "x": 1.4,
+              "y": 1.4,
+              "z": 1.4
+            }
+          },
+          "set_rotator": {
+            "RelativeRotation": {
+              "pitch": 0.0,
+              "yaw": 18.0,
+              "roll": 0.0
+            }
+          }
+        },
+        {
+          "export": "Prop_18_GEN_VARIABLE",
+          "set_vector": {
+            "RelativeLocation": {
+              "x": 820.0,
+              "y": -520.0,
+              "z": 0.0
+            },
+            "RelativeScale3D": {
+              "x": 1.3,
+              "y": 1.3,
+              "z": 1.3
+            }
+          },
+          "set_rotator": {
+            "RelativeRotation": {
+              "pitch": 0.0,
+              "yaw": -10.0,
+              "roll": 0.0
+            }
+          }
+        },
+        {
+          "export": "Prop_19_GEN_VARIABLE",
+          "set_vector": {
+            "RelativeLocation": {
+              "x": 1320.0,
+              "y": 1750.0,
+              "z": 0.0
+            }
+          },
+          "set_rotator": {
+            "RelativeRotation": {
+              "pitch": 0.0,
+              "yaw": 8.0,
+              "roll": 0.0
+            }
+          }
+        },
+        {
+          "export": "Prop_20_GEN_VARIABLE",
+          "set_vector": {
+            "RelativeLocation": {
+              "x": 1320.0,
+              "y": 1480.0,
+              "z": 0.0
+            }
+          },
+          "set_rotator": {
+            "RelativeRotation": {
+              "pitch": 0.0,
+              "yaw": -6.0,
+              "roll": 0.0
+            }
+          }
+        },
+        {
+          "export": "Prop_21_GEN_VARIABLE",
+          "set_vector": {
+            "RelativeLocation": {
+              "x": 80.0,
+              "y": -380.0,
+              "z": 0.0
+            }
+          },
+          "set_rotator": {
+            "RelativeRotation": {
+              "pitch": 0.0,
+              "yaw": 9.0,
+              "roll": 0.0
+            }
+          }
+        },
+        {
+          "export": "Prop_22_GEN_VARIABLE",
+          "set_vector": {
+            "RelativeLocation": {
+              "x": 20.0,
+              "y": -140.0,
+              "z": 0.0
+            }
+          },
+          "set_rotator": {
+            "RelativeRotation": {
+              "pitch": 0.0,
+              "yaw": -12.0,
+              "roll": 0.0
+            }
+          }
+        },
+        {
+          "export": "Prop_23_GEN_VARIABLE",
+          "set_vector": {
+            "RelativeLocation": {
+              "x": 20.0,
+              "y": -140.0,
+              "z": 81.83
+            }
+          },
+          "set_rotator": {
+            "RelativeRotation": {
+              "pitch": 0.0,
+              "yaw": 7.0,
+              "roll": 0.0
+            }
+          }
+        },
+        {
+          "export": "Prop_24_GEN_VARIABLE",
+          "set_vector": {
+            "RelativeLocation": {
+              "x": 340.0,
+              "y": -520.0,
+              "z": 0.0
+            }
+          },
+          "set_rotator": {
+            "RelativeRotation": {
+              "pitch": 0.0,
+              "yaw": 20.0,
+              "roll": 0.0
+            }
+          }
+        },
+        {
+          "export": "Prop_25_GEN_VARIABLE",
+          "set_vector": {
+            "RelativeLocation": {
+              "x": -2060.0,
+              "y": -660.0,
+              "z": 0.0
+            }
+          },
+          "set_rotator": {
+            "RelativeRotation": {
+              "pitch": 0.0,
+              "yaw": 0.0,
+              "roll": 0.0
+            }
+          }
+        },
+        {
+          "export": "Prop_26_GEN_VARIABLE",
+          "set_vector": {
+            "RelativeLocation": {
+              "x": 1980.0,
+              "y": -560.0,
+              "z": 0.0
+            }
+          },
+          "set_rotator": {
+            "RelativeRotation": {
+              "pitch": 0.0,
+              "yaw": 0.0,
+              "roll": 0.0
+            }
+          }
+        },
+        {
+          "export": "Prop_27_GEN_VARIABLE",
+          "set_vector": {
+            "RelativeLocation": {
+              "x": 280.0,
+              "y": 1850.0,
+              "z": 0.0
+            }
+          },
+          "set_rotator": {
+            "RelativeRotation": {
+              "pitch": 0.0,
+              "yaw": 0.0,
+              "roll": 0.0
+            }
+          }
         }
       ]
     },
@@ -8553,68 +9463,68 @@
         },
         {
           "export_name": "Prop_01_GEN_VARIABLE",
-          "package": "/Game/AssetsvilleTown2/Meshes/Buildings/SM_Shed_01",
-          "asset": "SM_Shed_01"
-        },
-        {
-          "export_name": "Prop_02_GEN_VARIABLE",
           "package": "/Game/AssetsvilleTown2/Meshes/Buildings/SM_FactoryChimney",
           "asset": "SM_FactoryChimney"
         },
         {
-          "export_name": "Prop_03_GEN_VARIABLE",
-          "package": "/Game/AssetsvilleTown2/Meshes/Buildings/SM_FactoryWaterTower",
-          "asset": "SM_FactoryWaterTower"
-        },
-        {
-          "export_name": "Prop_04_GEN_VARIABLE",
-          "package": "/Game/Env/Meshes/Cement/SM_Silo_01",
-          "asset": "SM_Silo_01"
-        },
-        {
-          "export_name": "Prop_05_GEN_VARIABLE",
+          "export_name": "Prop_02_GEN_VARIABLE",
           "package": "/Game/Env/Meshes/Cement/SM_Silo_03",
           "asset": "SM_Silo_03"
         },
         {
-          "export_name": "Prop_06_GEN_VARIABLE",
-          "package": "/Game/Models/PolygonStreetRacer/Meshes/Environment/SM_Env_Silo_Grain_01",
-          "asset": "SM_Env_Silo_Grain_01"
+          "export_name": "Prop_03_GEN_VARIABLE",
+          "package": "/Game/AssetsvilleTown2/Meshes/Props/SM_SiloSmall_01",
+          "asset": "SM_SiloSmall_01"
         },
         {
-          "export_name": "Prop_07_GEN_VARIABLE",
-          "package": "/Game/Env/Meshes/Cement/SM_Silo_Arm_01",
-          "asset": "SM_Silo_Arm_01"
+          "export_name": "Prop_04_GEN_VARIABLE",
+          "package": "/Game/AssetsvilleTown2/Meshes/Buildings/SM_Shed_01",
+          "asset": "SM_Shed_01"
         },
         {
-          "export_name": "Prop_08_GEN_VARIABLE",
-          "package": "/Game/Env/Meshes/Refinery/SM_Refinery_PipeBridge_01",
-          "asset": "SM_Refinery_PipeBridge_01"
-        },
-        {
-          "export_name": "Prop_09_GEN_VARIABLE",
-          "package": "/Game/Env/Meshes/Refinery/SM_Refinery_PipeGround_01",
-          "asset": "SM_Refinery_PipeGround_01"
-        },
-        {
-          "export_name": "Prop_10_GEN_VARIABLE",
-          "package": "/Game/AssetsvilleTown2/Meshes/StreetProps/SM_Water_Tank_01",
-          "asset": "SM_Water_Tank_01"
-        },
-        {
-          "export_name": "Prop_11_GEN_VARIABLE",
+          "export_name": "Prop_05_GEN_VARIABLE",
           "package": "/Game/Env/Meshes/Warehouse/SM_UnloadingBay_01",
           "asset": "SM_UnloadingBay_01"
         },
         {
-          "export_name": "Prop_12_GEN_VARIABLE",
+          "export_name": "Prop_06_GEN_VARIABLE",
           "package": "/Game/AssetsvilleTown2/Meshes/StreetProps/SM_CargoContainerShort",
           "asset": "SM_CargoContainerShort"
         },
         {
-          "export_name": "Prop_13_GEN_VARIABLE",
+          "export_name": "Prop_07_GEN_VARIABLE",
           "package": "/Game/AssetsvilleTown2/Meshes/StreetProps/SM_CargoContainerShort",
           "asset": "SM_CargoContainerShort"
+        },
+        {
+          "export_name": "Prop_08_GEN_VARIABLE",
+          "package": "/Game/Env/Meshes/Cement/SM_PileSand_01",
+          "asset": "SM_PileSand_01"
+        },
+        {
+          "export_name": "Prop_09_GEN_VARIABLE",
+          "package": "/Game/Env/Meshes/Cement/SM_PileSand_02",
+          "asset": "SM_PileSand_02"
+        },
+        {
+          "export_name": "Prop_10_GEN_VARIABLE",
+          "package": "/Game/Env/Meshes/Refinery/SM_Refinery_OilBarrel_Stack_03",
+          "asset": "SM_Refinery_OilBarrel_Stack_03"
+        },
+        {
+          "export_name": "Prop_11_GEN_VARIABLE",
+          "package": "/Game/Env/Meshes/Refinery/SM_Refinery_OilBarrel_Pallet_01",
+          "asset": "SM_Refinery_OilBarrel_Pallet_01"
+        },
+        {
+          "export_name": "Prop_12_GEN_VARIABLE",
+          "package": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_PalletStack_01",
+          "asset": "SM_Prop_PalletStack_01"
+        },
+        {
+          "export_name": "Prop_13_GEN_VARIABLE",
+          "package": "/Game/PolygonFarm/Meshes/Props/SM_Prop_PalletCrate_01",
+          "asset": "SM_Prop_PalletCrate_01"
         },
         {
           "export_name": "Prop_14_GEN_VARIABLE",
@@ -8623,171 +9533,75 @@
         },
         {
           "export_name": "Prop_15_GEN_VARIABLE",
-          "package": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_PalletStack_01",
-          "asset": "SM_Prop_PalletStack_01"
+          "package": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_Crate_01",
+          "asset": "SM_Prop_Crate_01"
         },
         {
           "export_name": "Prop_16_GEN_VARIABLE",
-          "package": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_PalletStack_01",
-          "asset": "SM_Prop_PalletStack_01"
+          "package": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_Crate_01",
+          "asset": "SM_Prop_Crate_01"
         },
         {
           "export_name": "Prop_17_GEN_VARIABLE",
-          "package": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_PalletStack_01",
-          "asset": "SM_Prop_PalletStack_01"
+          "package": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_Crate_01",
+          "asset": "SM_Prop_Crate_01"
         },
         {
           "export_name": "Prop_18_GEN_VARIABLE",
-          "package": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_PalletStack_01",
-          "asset": "SM_Prop_PalletStack_01"
+          "package": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_Crate_Stack_01",
+          "asset": "SM_Prop_Crate_Stack_01"
         },
         {
           "export_name": "Prop_19_GEN_VARIABLE",
-          "package": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_PalletStack_01",
-          "asset": "SM_Prop_PalletStack_01"
+          "package": "/Game/Env/Meshes/Prop/Decoration/SM_WoodRack_01",
+          "asset": "SM_WoodRack_01"
         },
         {
           "export_name": "Prop_20_GEN_VARIABLE",
-          "package": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_PalletStack_01",
-          "asset": "SM_Prop_PalletStack_01"
+          "package": "/Game/Models/PolygonGangWarfare/Meshes/Vehicles/SM_Veh_Forklift_01",
+          "asset": "SM_Veh_Forklift_01"
         },
         {
           "export_name": "Prop_21_GEN_VARIABLE",
-          "package": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_PalletStack_02",
-          "asset": "SM_Prop_PalletStack_02"
+          "package": "/Game/Env/Meshes/Refinery/SM_Refinery_Lamp_01",
+          "asset": "SM_Refinery_Lamp_01"
         },
         {
           "export_name": "Prop_22_GEN_VARIABLE",
-          "package": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_PalletStack_02",
-          "asset": "SM_Prop_PalletStack_02"
+          "package": "/Game/Env/Meshes/Refinery/SM_Refinery_Lamp_01",
+          "asset": "SM_Refinery_Lamp_01"
         },
         {
           "export_name": "Prop_23_GEN_VARIABLE",
-          "package": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_PalletStack_02",
-          "asset": "SM_Prop_PalletStack_02"
-        },
-        {
-          "export_name": "Prop_24_GEN_VARIABLE",
-          "package": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_PalletStack_02",
-          "asset": "SM_Prop_PalletStack_02"
-        },
-        {
-          "export_name": "Prop_25_GEN_VARIABLE",
-          "package": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_PalletStack_02",
-          "asset": "SM_Prop_PalletStack_02"
-        },
-        {
-          "export_name": "Prop_26_GEN_VARIABLE",
-          "package": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_PalletStack_02",
-          "asset": "SM_Prop_PalletStack_02"
-        },
-        {
-          "export_name": "Prop_27_GEN_VARIABLE",
-          "package": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_PalletStack_02",
-          "asset": "SM_Prop_PalletStack_02"
-        },
-        {
-          "export_name": "Prop_28_GEN_VARIABLE",
-          "package": "/Game/Models/PolygonWestern/Meshes/Props/SM_Prop_Sack_01",
-          "asset": "SM_Prop_Sack_01"
-        },
-        {
-          "export_name": "Prop_29_GEN_VARIABLE",
-          "package": "/Game/Models/PolygonWestern/Meshes/Props/SM_Prop_Sack_01",
-          "asset": "SM_Prop_Sack_01"
-        },
-        {
-          "export_name": "Prop_30_GEN_VARIABLE",
-          "package": "/Game/Models/PolygonWestern/Meshes/Props/SM_Prop_Sack_01",
-          "asset": "SM_Prop_Sack_01"
-        },
-        {
-          "export_name": "Prop_31_GEN_VARIABLE",
-          "package": "/Game/Models/PolygonWestern/Meshes/Props/SM_Prop_Sack_01",
-          "asset": "SM_Prop_Sack_01"
-        },
-        {
-          "export_name": "Prop_32_GEN_VARIABLE",
-          "package": "/Game/Models/PolygonWestern/Meshes/Props/SM_Prop_Sack_01",
-          "asset": "SM_Prop_Sack_01"
-        },
-        {
-          "export_name": "Prop_33_GEN_VARIABLE",
-          "package": "/Game/Models/PolygonWestern/Meshes/Props/SM_Prop_Sack_01",
-          "asset": "SM_Prop_Sack_01"
-        },
-        {
-          "export_name": "Prop_34_GEN_VARIABLE",
-          "package": "/Game/Env/Meshes/Refinery/SM_Refinery_OilBarrel_Stack_02",
-          "asset": "SM_Refinery_OilBarrel_Stack_02"
-        },
-        {
-          "export_name": "Prop_35_GEN_VARIABLE",
-          "package": "/Game/Env/Meshes/Refinery/SM_Refinery_OilBarrel_Stack_02",
-          "asset": "SM_Refinery_OilBarrel_Stack_02"
-        },
-        {
-          "export_name": "Prop_36_GEN_VARIABLE",
-          "package": "/Game/Env/Meshes/Refinery/SM_Refinery_OilBarrel_Stack_02",
-          "asset": "SM_Refinery_OilBarrel_Stack_02"
-        },
-        {
-          "export_name": "Prop_37_GEN_VARIABLE",
-          "package": "/Game/Env/Meshes/Refinery/SM_Refinery_OilBarrel_Stack_02",
-          "asset": "SM_Refinery_OilBarrel_Stack_02"
-        },
-        {
-          "export_name": "Prop_38_GEN_VARIABLE",
-          "package": "/Game/Env/Meshes/Refinery/SM_Refinery_OilBarrel_Stack_02",
-          "asset": "SM_Refinery_OilBarrel_Stack_02"
-        },
-        {
-          "export_name": "Prop_39_GEN_VARIABLE",
-          "package": "/Game/AssetsvilleTown2/Meshes/StreetProps/SM_barrel_2",
-          "asset": "SM_barrel_2"
-        },
-        {
-          "export_name": "Prop_40_GEN_VARIABLE",
-          "package": "/Game/AssetsvilleTown2/Meshes/StreetProps/SM_barrel_2",
-          "asset": "SM_barrel_2"
-        },
-        {
-          "export_name": "Prop_41_GEN_VARIABLE",
-          "package": "/Game/AssetsvilleTown2/Meshes/StreetProps/SM_barrel_3",
-          "asset": "SM_barrel_3"
-        },
-        {
-          "export_name": "Prop_42_GEN_VARIABLE",
-          "package": "/Game/AssetsvilleTown2/Meshes/StreetProps/SM_keg",
-          "asset": "SM_keg"
-        },
-        {
-          "export_name": "Prop_43_GEN_VARIABLE",
-          "package": "/Game/AssetsvilleTown2/Meshes/StreetProps/SM_keg",
-          "asset": "SM_keg"
-        },
-        {
-          "export_name": "Prop_44_GEN_VARIABLE",
-          "package": "/Game/Env/Meshes/Prop/Decoration/SM_WoodPallet_01",
-          "asset": "SM_WoodPallet_01"
-        },
-        {
-          "export_name": "Prop_45_GEN_VARIABLE",
-          "package": "/Game/Env/Meshes/Prop/Decoration/SM_WoodPallet_01",
-          "asset": "SM_WoodPallet_01"
-        },
-        {
-          "export_name": "Prop_46_GEN_VARIABLE",
-          "package": "/Game/Env/Meshes/Prop/Decoration/SM_WoodPallet_01",
-          "asset": "SM_WoodPallet_01"
-        },
-        {
-          "export_name": "Prop_47_GEN_VARIABLE",
-          "package": "/Game/Env/Meshes/Prop/Decoration/SM_WoodPallet_01",
-          "asset": "SM_WoodPallet_01"
+          "package": "/Game/Env/Meshes/Town/SM_StreetLamp_01",
+          "asset": "SM_StreetLamp_01"
         }
       ],
       "clear_static_meshes": [
+        "Prop_24_GEN_VARIABLE",
+        "Prop_25_GEN_VARIABLE",
+        "Prop_26_GEN_VARIABLE",
+        "Prop_27_GEN_VARIABLE",
+        "Prop_28_GEN_VARIABLE",
+        "Prop_29_GEN_VARIABLE",
+        "Prop_30_GEN_VARIABLE",
+        "Prop_31_GEN_VARIABLE",
+        "Prop_32_GEN_VARIABLE",
+        "Prop_33_GEN_VARIABLE",
+        "Prop_34_GEN_VARIABLE",
+        "Prop_35_GEN_VARIABLE",
+        "Prop_36_GEN_VARIABLE",
+        "Prop_37_GEN_VARIABLE",
+        "Prop_38_GEN_VARIABLE",
+        "Prop_39_GEN_VARIABLE",
+        "Prop_40_GEN_VARIABLE",
+        "Prop_41_GEN_VARIABLE",
+        "Prop_42_GEN_VARIABLE",
+        "Prop_43_GEN_VARIABLE",
+        "Prop_44_GEN_VARIABLE",
+        "Prop_45_GEN_VARIABLE",
+        "Prop_46_GEN_VARIABLE",
+        "Prop_47_GEN_VARIABLE",
         "Prop_48_GEN_VARIABLE",
         "Prop_49_GEN_VARIABLE",
         "Prop_50_GEN_VARIABLE",
@@ -9462,6 +10276,424 @@
               "z": 0.0
             }
           ]
+        },
+        {
+          "export": "Prop_00_GEN_VARIABLE",
+          "set_vector": {
+            "RelativeLocation": {
+              "x": -120.0,
+              "y": 1480.0,
+              "z": 0.0
+            }
+          },
+          "set_rotator": {
+            "RelativeRotation": {
+              "pitch": 0.0,
+              "yaw": 180.0,
+              "roll": 0.0
+            }
+          }
+        },
+        {
+          "export": "Prop_01_GEN_VARIABLE",
+          "set_vector": {
+            "RelativeLocation": {
+              "x": 1520.0,
+              "y": 1650.0,
+              "z": 0.0
+            }
+          },
+          "set_rotator": {
+            "RelativeRotation": {
+              "pitch": 0.0,
+              "yaw": 0.0,
+              "roll": 0.0
+            }
+          }
+        },
+        {
+          "export": "Prop_02_GEN_VARIABLE",
+          "set_vector": {
+            "RelativeLocation": {
+              "x": 1520.0,
+              "y": 960.0,
+              "z": 50.0
+            }
+          },
+          "set_rotator": {
+            "RelativeRotation": {
+              "pitch": 0.0,
+              "yaw": 0.0,
+              "roll": 0.0
+            }
+          }
+        },
+        {
+          "export": "Prop_03_GEN_VARIABLE",
+          "set_vector": {
+            "RelativeLocation": {
+              "x": 1520.0,
+              "y": 260.0,
+              "z": 0.0
+            }
+          },
+          "set_rotator": {
+            "RelativeRotation": {
+              "pitch": 0.0,
+              "yaw": 0.0,
+              "roll": 0.0
+            }
+          }
+        },
+        {
+          "export": "Prop_04_GEN_VARIABLE",
+          "set_vector": {
+            "RelativeLocation": {
+              "x": -1660.0,
+              "y": 1320.0,
+              "z": 0.0
+            }
+          },
+          "set_rotator": {
+            "RelativeRotation": {
+              "pitch": 0.0,
+              "yaw": 90.0,
+              "roll": 0.0
+            }
+          }
+        },
+        {
+          "export": "Prop_05_GEN_VARIABLE",
+          "set_vector": {
+            "RelativeLocation": {
+              "x": -1060.0,
+              "y": -380.0,
+              "z": 0.0
+            }
+          },
+          "set_rotator": {
+            "RelativeRotation": {
+              "pitch": 0.0,
+              "yaw": 0.0,
+              "roll": 0.0
+            }
+          }
+        },
+        {
+          "export": "Prop_06_GEN_VARIABLE",
+          "set_vector": {
+            "RelativeLocation": {
+              "x": 1720.0,
+              "y": -340.0,
+              "z": 0.0
+            }
+          },
+          "set_rotator": {
+            "RelativeRotation": {
+              "pitch": 0.0,
+              "yaw": 90.0,
+              "roll": 0.0
+            }
+          }
+        },
+        {
+          "export": "Prop_07_GEN_VARIABLE",
+          "set_vector": {
+            "RelativeLocation": {
+              "x": 1720.0,
+              "y": -340.0,
+              "z": 251.0
+            }
+          },
+          "set_rotator": {
+            "RelativeRotation": {
+              "pitch": 0.0,
+              "yaw": 87.0,
+              "roll": 0.0
+            }
+          }
+        },
+        {
+          "export": "Prop_08_GEN_VARIABLE",
+          "set_vector": {
+            "RelativeLocation": {
+              "x": 1040.0,
+              "y": -320.0,
+              "z": 0.0
+            },
+            "RelativeScale3D": {
+              "x": 1.5,
+              "y": 1.5,
+              "z": 1.5
+            }
+          },
+          "set_rotator": {
+            "RelativeRotation": {
+              "pitch": 0.0,
+              "yaw": 16.0,
+              "roll": 0.0
+            }
+          }
+        },
+        {
+          "export": "Prop_09_GEN_VARIABLE",
+          "set_vector": {
+            "RelativeLocation": {
+              "x": 700.0,
+              "y": -420.0,
+              "z": 0.0
+            },
+            "RelativeScale3D": {
+              "x": 1.4,
+              "y": 1.4,
+              "z": 1.4
+            }
+          },
+          "set_rotator": {
+            "RelativeRotation": {
+              "pitch": 0.0,
+              "yaw": -12.0,
+              "roll": 0.0
+            }
+          }
+        },
+        {
+          "export": "Prop_10_GEN_VARIABLE",
+          "set_vector": {
+            "RelativeLocation": {
+              "x": 1080.0,
+              "y": 1780.0,
+              "z": 0.0
+            }
+          },
+          "set_rotator": {
+            "RelativeRotation": {
+              "pitch": 0.0,
+              "yaw": 6.0,
+              "roll": 0.0
+            }
+          }
+        },
+        {
+          "export": "Prop_11_GEN_VARIABLE",
+          "set_vector": {
+            "RelativeLocation": {
+              "x": 1080.0,
+              "y": 1520.0,
+              "z": 0.0
+            }
+          },
+          "set_rotator": {
+            "RelativeRotation": {
+              "pitch": 0.0,
+              "yaw": -8.0,
+              "roll": 0.0
+            }
+          }
+        },
+        {
+          "export": "Prop_12_GEN_VARIABLE",
+          "set_vector": {
+            "RelativeLocation": {
+              "x": -280.0,
+              "y": 40.0,
+              "z": 0.0
+            }
+          },
+          "set_rotator": {
+            "RelativeRotation": {
+              "pitch": 0.0,
+              "yaw": 5.0,
+              "roll": 0.0
+            }
+          }
+        },
+        {
+          "export": "Prop_13_GEN_VARIABLE",
+          "set_vector": {
+            "RelativeLocation": {
+              "x": -280.0,
+              "y": 40.0,
+              "z": 142.46
+            }
+          },
+          "set_rotator": {
+            "RelativeRotation": {
+              "pitch": 0.0,
+              "yaw": -8.0,
+              "roll": 0.0
+            }
+          }
+        },
+        {
+          "export": "Prop_14_GEN_VARIABLE",
+          "set_vector": {
+            "RelativeLocation": {
+              "x": -20.0,
+              "y": 20.0,
+              "z": 0.0
+            }
+          },
+          "set_rotator": {
+            "RelativeRotation": {
+              "pitch": 0.0,
+              "yaw": -7.0,
+              "roll": 0.0
+            }
+          }
+        },
+        {
+          "export": "Prop_15_GEN_VARIABLE",
+          "set_vector": {
+            "RelativeLocation": {
+              "x": 240.0,
+              "y": 40.0,
+              "z": 0.0
+            }
+          },
+          "set_rotator": {
+            "RelativeRotation": {
+              "pitch": 0.0,
+              "yaw": 8.0,
+              "roll": 0.0
+            }
+          }
+        },
+        {
+          "export": "Prop_16_GEN_VARIABLE",
+          "set_vector": {
+            "RelativeLocation": {
+              "x": 240.0,
+              "y": 40.0,
+              "z": 81.83
+            }
+          },
+          "set_rotator": {
+            "RelativeRotation": {
+              "pitch": 0.0,
+              "yaw": -5.0,
+              "roll": 0.0
+            }
+          }
+        },
+        {
+          "export": "Prop_17_GEN_VARIABLE",
+          "set_vector": {
+            "RelativeLocation": {
+              "x": 390.0,
+              "y": 20.0,
+              "z": 0.0
+            }
+          },
+          "set_rotator": {
+            "RelativeRotation": {
+              "pitch": 0.0,
+              "yaw": 12.0,
+              "roll": 0.0
+            }
+          }
+        },
+        {
+          "export": "Prop_18_GEN_VARIABLE",
+          "set_vector": {
+            "RelativeLocation": {
+              "x": -1660.0,
+              "y": 340.0,
+              "z": 0.0
+            }
+          },
+          "set_rotator": {
+            "RelativeRotation": {
+              "pitch": 0.0,
+              "yaw": -6.0,
+              "roll": 0.0
+            }
+          }
+        },
+        {
+          "export": "Prop_19_GEN_VARIABLE",
+          "set_vector": {
+            "RelativeLocation": {
+              "x": -1660.0,
+              "y": 820.0,
+              "z": 21.0
+            }
+          },
+          "set_rotator": {
+            "RelativeRotation": {
+              "pitch": 0.0,
+              "yaw": 0.0,
+              "roll": 0.0
+            }
+          }
+        },
+        {
+          "export": "Prop_20_GEN_VARIABLE",
+          "set_vector": {
+            "RelativeLocation": {
+              "x": 260.0,
+              "y": -480.0,
+              "z": 0.0
+            }
+          },
+          "set_rotator": {
+            "RelativeRotation": {
+              "pitch": 0.0,
+              "yaw": -24.0,
+              "roll": 0.0
+            }
+          }
+        },
+        {
+          "export": "Prop_21_GEN_VARIABLE",
+          "set_vector": {
+            "RelativeLocation": {
+              "x": -2060.0,
+              "y": -660.0,
+              "z": 0.0
+            }
+          },
+          "set_rotator": {
+            "RelativeRotation": {
+              "pitch": 0.0,
+              "yaw": 0.0,
+              "roll": 0.0
+            }
+          }
+        },
+        {
+          "export": "Prop_22_GEN_VARIABLE",
+          "set_vector": {
+            "RelativeLocation": {
+              "x": 1960.0,
+              "y": -560.0,
+              "z": 0.0
+            }
+          },
+          "set_rotator": {
+            "RelativeRotation": {
+              "pitch": 0.0,
+              "yaw": 0.0,
+              "roll": 0.0
+            }
+          }
+        },
+        {
+          "export": "Prop_23_GEN_VARIABLE",
+          "set_vector": {
+            "RelativeLocation": {
+              "x": 1060.0,
+              "y": 1900.0,
+              "z": 0.0
+            }
+          },
+          "set_rotator": {
+            "RelativeRotation": {
+              "pitch": 0.0,
+              "yaw": 0.0,
+              "roll": 0.0
+            }
+          }
         }
       ]
     },
@@ -9502,13 +10734,13 @@
         },
         {
           "export_name": "Prop_01_GEN_VARIABLE",
-          "package": "/Game/PolygonFarm/Meshes/Props/SM_Prop_Well_01",
-          "asset": "SM_Prop_Well_01"
+          "package": "/Game/AssetsvilleTown2/Meshes/Buildings/SM_Shed_01",
+          "asset": "SM_Shed_01"
         },
         {
           "export_name": "Prop_02_GEN_VARIABLE",
-          "package": "/Game/PolygonFarm/Meshes/Props/SM_Prop_Trough_01",
-          "asset": "SM_Prop_Trough_01"
+          "package": "/Game/AssetsvilleTown2/Meshes/StreetProps/SM_Water_Tank_01",
+          "asset": "SM_Water_Tank_01"
         },
         {
           "export_name": "Prop_03_GEN_VARIABLE",
@@ -9517,66 +10749,58 @@
         },
         {
           "export_name": "Prop_04_GEN_VARIABLE",
-          "package": "/Game/PolygonFarm/Meshes/Props/SM_Prop_Sign_Oranges_01",
-          "asset": "SM_Prop_Sign_Oranges_01"
+          "package": "/Game/PolygonFarm/Meshes/Props/SM_Prop_Trough_01",
+          "asset": "SM_Prop_Trough_01"
         },
         {
           "export_name": "Prop_05_GEN_VARIABLE",
-          "package": "/Game/PolygonFarm/Meshes/Plants/SM_Prop_Box_Apple_01",
-          "asset": "SM_Prop_Box_Apple_01"
-        },
-        {
-          "export_name": "Prop_06_GEN_VARIABLE",
-          "package": "/Game/PolygonFarm/Meshes/Plants/SM_Prop_Box_Apple_01",
-          "asset": "SM_Prop_Box_Apple_01"
-        },
-        {
-          "export_name": "Prop_07_GEN_VARIABLE",
-          "package": "/Game/PolygonFarm/Meshes/Props/SM_Prop_PalletCrate_01",
-          "asset": "SM_Prop_PalletCrate_01"
-        },
-        {
-          "export_name": "Prop_08_GEN_VARIABLE",
-          "package": "/Game/PolygonFarm/Meshes/Props/SM_Prop_PalletCrate_01",
-          "asset": "SM_Prop_PalletCrate_01"
-        },
-        {
-          "export_name": "Prop_09_GEN_VARIABLE",
-          "package": "/Game/PolygonFarm/Meshes/Props/SM_Prop_Sprinkler_01",
-          "asset": "SM_Prop_Sprinkler_01"
-        },
-        {
-          "export_name": "Prop_10_GEN_VARIABLE",
-          "package": "/Game/PolygonFarm/Meshes/Props/SM_Prop_Sprinkler_01",
-          "asset": "SM_Prop_Sprinkler_01"
-        },
-        {
-          "export_name": "Prop_11_GEN_VARIABLE",
           "package": "/Game/PolygonFarm/Meshes/Props/SM_Prop_PlantBox_Large_01",
           "asset": "SM_Prop_PlantBox_Large_01"
         },
         {
-          "export_name": "Prop_12_GEN_VARIABLE",
-          "package": "/Game/PolygonFarm/Meshes/Plants/SM_Prop_Box_Onion_01",
-          "asset": "SM_Prop_Box_Onion_01"
+          "export_name": "Prop_06_GEN_VARIABLE",
+          "package": "/Game/Env/Meshes/Civic/PostOffice/SM_PlanterBox_01",
+          "asset": "SM_PlanterBox_01"
         },
         {
-          "export_name": "Prop_13_GEN_VARIABLE",
-          "package": "/Game/PolygonFarm/Meshes/Plants/SM_Prop_Box_Carrot_01",
-          "asset": "SM_Prop_Box_Carrot_01"
-        },
-        {
-          "export_name": "Prop_14_GEN_VARIABLE",
-          "package": "/Game/AssetsvilleTown2/Meshes/Props/SM_PicnicTable",
+          "export_name": "Prop_07_GEN_VARIABLE",
+          "package": "/Game/Models/AssetsvilleTown2/Meshes/Props/SM_PicnicTable",
           "asset": "SM_PicnicTable"
         },
         {
-          "export_name": "Prop_15_GEN_VARIABLE",
-          "package": "/Game/PolygonFarm/Meshes/Plants/SM_Prop_Orange_01_Group",
-          "asset": "SM_Prop_Orange_01_Group"
+          "export_name": "Prop_08_GEN_VARIABLE",
+          "package": "/Game/Models/PolygonCasino/Models/Props/SM_Prop_Pot_Plants_03",
+          "asset": "SM_Prop_Pot_Plants_03"
+        },
+        {
+          "export_name": "Prop_09_GEN_VARIABLE",
+          "package": "/Game/Env/Meshes/Prop/Decoration/SM_WoodPallet_01",
+          "asset": "SM_WoodPallet_01"
+        },
+        {
+          "export_name": "Prop_10_GEN_VARIABLE",
+          "package": "/Game/AssetsvilleTown2/Meshes/StreetProps/SM_crate_3_set",
+          "asset": "SM_crate_3_set"
+        },
+        {
+          "export_name": "Prop_11_GEN_VARIABLE",
+          "package": "/Game/AssetsvilleTown2/Meshes/Props/SM_haystack",
+          "asset": "SM_haystack"
+        },
+        {
+          "export_name": "Prop_12_GEN_VARIABLE",
+          "package": "/Game/AssetsvilleTown2/Meshes/StreetProps/SM_barrel_2",
+          "asset": "SM_barrel_2"
+        },
+        {
+          "export_name": "Prop_13_GEN_VARIABLE",
+          "package": "/Game/PolygonFarm/Meshes/Plants/SM_Prop_Plant_Bush_02_Tomato",
+          "asset": "SM_Prop_Plant_Bush_02_Tomato"
         }
       ],
       "clear_static_meshes": [
+        "Prop_14_GEN_VARIABLE",
+        "Prop_15_GEN_VARIABLE",
         "Prop_16_GEN_VARIABLE",
         "Prop_17_GEN_VARIABLE",
         "Prop_18_GEN_VARIABLE",
@@ -10032,8 +11256,8 @@
       "set_static_meshes": [
         {
           "export_name": "Prop_00_GEN_VARIABLE",
-          "package": "/Game/PolygonFarm/Meshes/Buildings/SM_Bld_Greenhouse_Large_01",
-          "asset": "SM_Bld_Greenhouse_Large_01"
+          "package": "/Game/PolygonFarm/Meshes/Buildings/SM_Bld_Greenhouse_01",
+          "asset": "SM_Bld_Greenhouse_01"
         },
         {
           "export_name": "Prop_01_GEN_VARIABLE",
@@ -10042,33 +11266,33 @@
         },
         {
           "export_name": "Prop_02_GEN_VARIABLE",
+          "package": "/Game/AssetsvilleTown2/Meshes/Props/SM_Water_Tower_01",
+          "asset": "SM_Water_Tower_01"
+        },
+        {
+          "export_name": "Prop_03_GEN_VARIABLE",
           "package": "/Game/AssetsvilleTown2/Meshes/Buildings/SM_Shed_01",
           "asset": "SM_Shed_01"
         },
         {
-          "export_name": "Prop_03_GEN_VARIABLE",
-          "package": "/Game/Env/Meshes/Warehouse/SM_UnloadingBay_01",
-          "asset": "SM_UnloadingBay_01"
+          "export_name": "Prop_04_GEN_VARIABLE",
+          "package": "/Game/AssetsvilleTown2/Meshes/Props/SM_FruitStand_01",
+          "asset": "SM_FruitStand_01"
         },
         {
-          "export_name": "Prop_04_GEN_VARIABLE",
+          "export_name": "Prop_05_GEN_VARIABLE",
+          "package": "/Game/Models/PolygonConstruction/Meshes/Building/SM_Bld_WaterTank_02",
+          "asset": "SM_Bld_WaterTank_02"
+        },
+        {
+          "export_name": "Prop_06_GEN_VARIABLE",
           "package": "/Game/AssetsvilleTown2/Meshes/StreetProps/SM_Water_Tank_01",
           "asset": "SM_Water_Tank_01"
         },
         {
-          "export_name": "Prop_05_GEN_VARIABLE",
-          "package": "/Game/PolygonFarm/Meshes/Buildings/SM_Bld_Silo_Small_01",
-          "asset": "SM_Bld_Silo_Small_01"
-        },
-        {
-          "export_name": "Prop_06_GEN_VARIABLE",
-          "package": "/Game/PolygonFarm/Meshes/Props/SM_Prop_PlantBox_Large_01",
-          "asset": "SM_Prop_PlantBox_Large_01"
-        },
-        {
           "export_name": "Prop_07_GEN_VARIABLE",
-          "package": "/Game/PolygonFarm/Meshes/Props/SM_Prop_PlantBox_Large_01",
-          "asset": "SM_Prop_PlantBox_Large_01"
+          "package": "/Game/PolygonFarm/Meshes/Props/SM_Prop_Trough_01",
+          "asset": "SM_Prop_Trough_01"
         },
         {
           "export_name": "Prop_08_GEN_VARIABLE",
@@ -10077,116 +11301,88 @@
         },
         {
           "export_name": "Prop_09_GEN_VARIABLE",
-          "package": "/Game/PolygonFarm/Meshes/Props/SM_Prop_PlantBox_Large_01",
-          "asset": "SM_Prop_PlantBox_Large_01"
+          "package": "/Game/Models/AssetsvilleTown2/Meshes/Props/SM_PicnicTable",
+          "asset": "SM_PicnicTable"
         },
         {
           "export_name": "Prop_10_GEN_VARIABLE",
-          "package": "/Game/PolygonFarm/Meshes/Props/SM_Prop_PlantBox_Large_01",
-          "asset": "SM_Prop_PlantBox_Large_01"
+          "package": "/Game/Models/PolygonCasino/Models/Props/SM_Prop_Pot_Plants_03",
+          "asset": "SM_Prop_Pot_Plants_03"
         },
         {
           "export_name": "Prop_11_GEN_VARIABLE",
-          "package": "/Game/PolygonFarm/Meshes/Props/SM_Prop_Sprinkler_01",
-          "asset": "SM_Prop_Sprinkler_01"
+          "package": "/Game/Env/Meshes/Prop/Decoration/SM_WoodPallet_01",
+          "asset": "SM_WoodPallet_01"
         },
         {
           "export_name": "Prop_12_GEN_VARIABLE",
-          "package": "/Game/PolygonFarm/Meshes/Props/SM_Prop_Sprinkler_01",
-          "asset": "SM_Prop_Sprinkler_01"
+          "package": "/Game/AssetsvilleTown2/Meshes/StreetProps/SM_crate_1_set",
+          "asset": "SM_crate_1_set"
         },
         {
           "export_name": "Prop_13_GEN_VARIABLE",
-          "package": "/Game/PolygonFarm/Meshes/Props/SM_Prop_Sprinkler_01",
-          "asset": "SM_Prop_Sprinkler_01"
+          "package": "/Game/AssetsvilleTown2/Meshes/StreetProps/SM_crate_1_set",
+          "asset": "SM_crate_1_set"
         },
         {
           "export_name": "Prop_14_GEN_VARIABLE",
-          "package": "/Game/PolygonFarm/Meshes/Props/SM_Prop_Sprinkler_01",
-          "asset": "SM_Prop_Sprinkler_01"
+          "package": "/Game/Env/Meshes/Prop/Decoration/SM_WoodPallet_01",
+          "asset": "SM_WoodPallet_01"
         },
         {
           "export_name": "Prop_15_GEN_VARIABLE",
-          "package": "/Game/PolygonFarm/Meshes/Props/SM_Prop_Trough_01",
-          "asset": "SM_Prop_Trough_01"
+          "package": "/Game/AssetsvilleTown2/Meshes/StreetProps/SM_crate_3_set",
+          "asset": "SM_crate_3_set"
         },
         {
           "export_name": "Prop_16_GEN_VARIABLE",
-          "package": "/Game/PolygonFarm/Meshes/Props/SM_Prop_Trough_01",
-          "asset": "SM_Prop_Trough_01"
+          "package": "/Game/PolygonFarm/Meshes/Plants/SM_Prop_Box_Apple_01",
+          "asset": "SM_Prop_Box_Apple_01"
         },
         {
           "export_name": "Prop_17_GEN_VARIABLE",
-          "package": "/Game/PolygonFarm/Meshes/Props/SM_Prop_Well_01",
-          "asset": "SM_Prop_Well_01"
+          "package": "/Game/AssetsvilleTown2/Meshes/StreetProps/SM_barrel_2",
+          "asset": "SM_barrel_2"
         },
         {
           "export_name": "Prop_18_GEN_VARIABLE",
-          "package": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_PalletStack_01",
-          "asset": "SM_Prop_PalletStack_01"
+          "package": "/Game/AssetsvilleTown2/Meshes/StreetProps/SM_barrel_2",
+          "asset": "SM_barrel_2"
         },
         {
           "export_name": "Prop_19_GEN_VARIABLE",
-          "package": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_PalletStack_01",
-          "asset": "SM_Prop_PalletStack_01"
+          "package": "/Game/Env/Meshes/Refinery/SM_Refinery_OilBarrel_Stack_02",
+          "asset": "SM_Refinery_OilBarrel_Stack_02"
         },
         {
           "export_name": "Prop_20_GEN_VARIABLE",
-          "package": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_PalletStack_02",
-          "asset": "SM_Prop_PalletStack_02"
-        },
-        {
-          "export_name": "Prop_21_GEN_VARIABLE",
-          "package": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_PalletStack_02",
-          "asset": "SM_Prop_PalletStack_02"
-        },
-        {
-          "export_name": "Prop_22_GEN_VARIABLE",
-          "package": "/Game/AssetsvilleTown2/Meshes/StreetProps/SM_CargoContainerShort",
-          "asset": "SM_CargoContainerShort"
-        },
-        {
-          "export_name": "Prop_23_GEN_VARIABLE",
-          "package": "/Game/PolygonFarm/Meshes/Plants/SM_Prop_Box_Apple_01",
-          "asset": "SM_Prop_Box_Apple_01"
-        },
-        {
-          "export_name": "Prop_24_GEN_VARIABLE",
-          "package": "/Game/PolygonFarm/Meshes/Plants/SM_Prop_Box_Apple_01",
-          "asset": "SM_Prop_Box_Apple_01"
-        },
-        {
-          "export_name": "Prop_25_GEN_VARIABLE",
-          "package": "/Game/PolygonFarm/Meshes/Plants/SM_Prop_Plant_Corn_01_M",
-          "asset": "SM_Prop_Plant_Corn_01_M"
-        },
-        {
-          "export_name": "Prop_26_GEN_VARIABLE",
           "package": "/Game/PolygonFarm/Meshes/Plants/SM_Prop_Plant_Bush_02_Tomato",
           "asset": "SM_Prop_Plant_Bush_02_Tomato"
         },
         {
-          "export_name": "Prop_27_GEN_VARIABLE",
+          "export_name": "Prop_21_GEN_VARIABLE",
+          "package": "/Game/PolygonFarm/Meshes/Plants/SM_Prop_Plant_Bush_02_Tomato",
+          "asset": "SM_Prop_Plant_Bush_02_Tomato"
+        },
+        {
+          "export_name": "Prop_22_GEN_VARIABLE",
+          "package": "/Game/AssetsvilleTown2/Meshes/Props/SM_haystack_8",
+          "asset": "SM_haystack_8"
+        },
+        {
+          "export_name": "Prop_23_GEN_VARIABLE",
           "package": "/Game/PolygonFarm/Meshes/Plants/SM_Prop_Pumpkin_01_M",
           "asset": "SM_Prop_Pumpkin_01_M"
-        },
-        {
-          "export_name": "Prop_28_GEN_VARIABLE",
-          "package": "/Game/PolygonFarm/Meshes/Plants/SM_Prop_Cabbage_01_M",
-          "asset": "SM_Prop_Cabbage_01_M"
-        },
-        {
-          "export_name": "Prop_29_GEN_VARIABLE",
-          "package": "/Game/PolygonFarm/Meshes/Props/SM_Prop_PalletCrate_01",
-          "asset": "SM_Prop_PalletCrate_01"
-        },
-        {
-          "export_name": "Prop_30_GEN_VARIABLE",
-          "package": "/Game/PolygonFarm/Meshes/Props/SM_Prop_PalletCrate_01",
-          "asset": "SM_Prop_PalletCrate_01"
         }
       ],
       "clear_static_meshes": [
+        "Prop_24_GEN_VARIABLE",
+        "Prop_25_GEN_VARIABLE",
+        "Prop_26_GEN_VARIABLE",
+        "Prop_27_GEN_VARIABLE",
+        "Prop_28_GEN_VARIABLE",
+        "Prop_29_GEN_VARIABLE",
+        "Prop_30_GEN_VARIABLE",
         "Prop_31_GEN_VARIABLE",
         "Prop_32_GEN_VARIABLE",
         "Prop_33_GEN_VARIABLE",
@@ -10912,13 +12108,13 @@
       "set_static_meshes": [
         {
           "export_name": "Prop_00_GEN_VARIABLE",
-          "package": "/Game/PolygonFarm/Meshes/Buildings/SM_Bld_Greenhouse_Large_01",
-          "asset": "SM_Bld_Greenhouse_Large_01"
+          "package": "/Game/PolygonFarm/Meshes/Buildings/SM_Bld_Greenhouse_01",
+          "asset": "SM_Bld_Greenhouse_01"
         },
         {
           "export_name": "Prop_01_GEN_VARIABLE",
-          "package": "/Game/PolygonFarm/Meshes/Buildings/SM_Bld_Greenhouse_Large_01",
-          "asset": "SM_Bld_Greenhouse_Large_01"
+          "package": "/Game/PolygonFarm/Meshes/Buildings/SM_Bld_Greenhouse_01",
+          "asset": "SM_Bld_Greenhouse_01"
         },
         {
           "export_name": "Prop_02_GEN_VARIABLE",
@@ -10927,231 +12123,199 @@
         },
         {
           "export_name": "Prop_03_GEN_VARIABLE",
-          "package": "/Game/PolygonFarm/Meshes/Buildings/SM_Bld_Greenhouse_01",
-          "asset": "SM_Bld_Greenhouse_01"
+          "package": "/Game/AssetsvilleTown2/Meshes/Props/SM_Water_Tower_01",
+          "asset": "SM_Water_Tower_01"
         },
         {
           "export_name": "Prop_04_GEN_VARIABLE",
+          "package": "/Game/Models/PolygonConstruction/Meshes/Building/SM_Bld_WaterTank_02",
+          "asset": "SM_Bld_WaterTank_02"
+        },
+        {
+          "export_name": "Prop_05_GEN_VARIABLE",
           "package": "/Game/AssetsvilleTown2/Meshes/Buildings/SM_Shed_01",
           "asset": "SM_Shed_01"
         },
         {
-          "export_name": "Prop_05_GEN_VARIABLE",
-          "package": "/Game/Env/Meshes/Warehouse/SM_UnloadingBay_01",
-          "asset": "SM_UnloadingBay_01"
-        },
-        {
           "export_name": "Prop_06_GEN_VARIABLE",
-          "package": "/Game/PolygonFarm/Meshes/Buildings/SM_Bld_Silo_Small_01",
-          "asset": "SM_Bld_Silo_Small_01"
+          "package": "/Game/AssetsvilleTown2/Meshes/Props/SM_FruitStand_01",
+          "asset": "SM_FruitStand_01"
         },
         {
           "export_name": "Prop_07_GEN_VARIABLE",
-          "package": "/Game/Models/PolygonStreetRacer/Meshes/Environment/SM_Env_Silo_Grain_01",
-          "asset": "SM_Env_Silo_Grain_01"
+          "package": "/Game/Models/AssetsvilleTown2/Meshes/Props/SM_PicnicTable",
+          "asset": "SM_PicnicTable"
         },
         {
           "export_name": "Prop_08_GEN_VARIABLE",
-          "package": "/Game/AssetsvilleTown2/Meshes/StreetProps/SM_Water_Tank_01",
-          "asset": "SM_Water_Tank_01"
+          "package": "/Game/Models/PolygonCasino/Models/Props/SM_Prop_Pot_Plants_03",
+          "asset": "SM_Prop_Pot_Plants_03"
         },
         {
           "export_name": "Prop_09_GEN_VARIABLE",
-          "package": "/Game/AssetsvilleTown2/Meshes/StreetProps/SM_Water_Tank_01",
-          "asset": "SM_Water_Tank_01"
+          "package": "/Game/PolygonFarm/Meshes/Props/SM_Prop_PlantBox_Large_01",
+          "asset": "SM_Prop_PlantBox_Large_01"
         },
         {
           "export_name": "Prop_10_GEN_VARIABLE",
-          "package": "/Game/PolygonFarm/Meshes/Props/SM_Prop_Well_01",
-          "asset": "SM_Prop_Well_01"
+          "package": "/Game/PolygonFarm/Meshes/Props/SM_Prop_PlantBox_Large_01",
+          "asset": "SM_Prop_PlantBox_Large_01"
         },
         {
           "export_name": "Prop_11_GEN_VARIABLE",
-          "package": "/Game/PolygonFarm/Meshes/Props/SM_Prop_Well_01",
-          "asset": "SM_Prop_Well_01"
+          "package": "/Game/Env/Meshes/Prop/Decoration/SM_Planter_01",
+          "asset": "SM_Planter_01"
         },
         {
           "export_name": "Prop_12_GEN_VARIABLE",
-          "package": "/Game/AssetsvilleTown2/Meshes/StreetProps/SM_CargoContainerShort",
-          "asset": "SM_CargoContainerShort"
+          "package": "/Game/Env/Meshes/Prop/Decoration/SM_Planter_01",
+          "asset": "SM_Planter_01"
         },
         {
           "export_name": "Prop_13_GEN_VARIABLE",
-          "package": "/Game/PolygonFarm/Meshes/Props/SM_Prop_PlantBox_Large_01",
-          "asset": "SM_Prop_PlantBox_Large_01"
+          "package": "/Game/Env/Meshes/Civic/PostOffice/SM_PlanterBox_01",
+          "asset": "SM_PlanterBox_01"
         },
         {
           "export_name": "Prop_14_GEN_VARIABLE",
-          "package": "/Game/PolygonFarm/Meshes/Props/SM_Prop_PlantBox_Large_01",
-          "asset": "SM_Prop_PlantBox_Large_01"
+          "package": "/Game/AssetsvilleTown2/Meshes/Props/SM_haystack_8",
+          "asset": "SM_haystack_8"
         },
         {
           "export_name": "Prop_15_GEN_VARIABLE",
-          "package": "/Game/PolygonFarm/Meshes/Props/SM_Prop_PlantBox_Large_01",
-          "asset": "SM_Prop_PlantBox_Large_01"
+          "package": "/Game/AssetsvilleTown2/Meshes/Props/SM_haystack",
+          "asset": "SM_haystack"
         },
         {
           "export_name": "Prop_16_GEN_VARIABLE",
-          "package": "/Game/PolygonFarm/Meshes/Props/SM_Prop_PlantBox_Large_01",
-          "asset": "SM_Prop_PlantBox_Large_01"
+          "package": "/Game/AssetsvilleTown2/Meshes/Props/SM_haystack",
+          "asset": "SM_haystack"
         },
         {
           "export_name": "Prop_17_GEN_VARIABLE",
-          "package": "/Game/PolygonFarm/Meshes/Props/SM_Prop_Sprinkler_01",
-          "asset": "SM_Prop_Sprinkler_01"
+          "package": "/Game/Env/Meshes/Prop/Decoration/SM_WoodPallet_01",
+          "asset": "SM_WoodPallet_01"
         },
         {
           "export_name": "Prop_18_GEN_VARIABLE",
-          "package": "/Game/PolygonFarm/Meshes/Props/SM_Prop_Sprinkler_01",
-          "asset": "SM_Prop_Sprinkler_01"
+          "package": "/Game/AssetsvilleTown2/Meshes/StreetProps/SM_crate_4_set",
+          "asset": "SM_crate_4_set"
         },
         {
           "export_name": "Prop_19_GEN_VARIABLE",
-          "package": "/Game/PolygonFarm/Meshes/Props/SM_Prop_Sprinkler_01",
-          "asset": "SM_Prop_Sprinkler_01"
+          "package": "/Game/AssetsvilleTown2/Meshes/StreetProps/SM_crate_3_set",
+          "asset": "SM_crate_3_set"
         },
         {
           "export_name": "Prop_20_GEN_VARIABLE",
-          "package": "/Game/PolygonFarm/Meshes/Props/SM_Prop_Sprinkler_01",
-          "asset": "SM_Prop_Sprinkler_01"
-        },
-        {
-          "export_name": "Prop_21_GEN_VARIABLE",
-          "package": "/Game/PolygonFarm/Meshes/Props/SM_Prop_Sprinkler_Hose_01",
-          "asset": "SM_Prop_Sprinkler_Hose_01"
-        },
-        {
-          "export_name": "Prop_22_GEN_VARIABLE",
-          "package": "/Game/PolygonFarm/Meshes/Props/SM_Prop_Sprinkler_Hose_01",
-          "asset": "SM_Prop_Sprinkler_Hose_01"
-        },
-        {
-          "export_name": "Prop_23_GEN_VARIABLE",
-          "package": "/Game/PolygonFarm/Meshes/Props/SM_Prop_Trough_01",
-          "asset": "SM_Prop_Trough_01"
-        },
-        {
-          "export_name": "Prop_24_GEN_VARIABLE",
-          "package": "/Game/PolygonFarm/Meshes/Props/SM_Prop_Trough_01",
-          "asset": "SM_Prop_Trough_01"
-        },
-        {
-          "export_name": "Prop_25_GEN_VARIABLE",
-          "package": "/Game/PolygonFarm/Meshes/Props/SM_Prop_Trough_01",
-          "asset": "SM_Prop_Trough_01"
-        },
-        {
-          "export_name": "Prop_26_GEN_VARIABLE",
-          "package": "/Game/PolygonFarm/Meshes/Props/SM_Prop_Trough_01",
-          "asset": "SM_Prop_Trough_01"
-        },
-        {
-          "export_name": "Prop_27_GEN_VARIABLE",
-          "package": "/Game/PolygonFarm/Meshes/Props/SM_Prop_Beehive_01",
-          "asset": "SM_Prop_Beehive_01"
-        },
-        {
-          "export_name": "Prop_28_GEN_VARIABLE",
-          "package": "/Game/PolygonFarm/Meshes/Props/SM_Prop_Beehive_01",
-          "asset": "SM_Prop_Beehive_01"
-        },
-        {
-          "export_name": "Prop_29_GEN_VARIABLE",
-          "package": "/Game/PolygonFarm/Meshes/Props/SM_Prop_Beehive_01",
-          "asset": "SM_Prop_Beehive_01"
-        },
-        {
-          "export_name": "Prop_30_GEN_VARIABLE",
-          "package": "/Game/PolygonFarm/Meshes/Props/SM_Prop_Beehive_01",
-          "asset": "SM_Prop_Beehive_01"
-        },
-        {
-          "export_name": "Prop_31_GEN_VARIABLE",
-          "package": "/Game/PolygonFarm/Meshes/Plants/SM_Prop_Orange_01_Group",
-          "asset": "SM_Prop_Orange_01_Group"
-        },
-        {
-          "export_name": "Prop_32_GEN_VARIABLE",
-          "package": "/Game/PolygonFarm/Meshes/Plants/SM_Prop_Orange_01_Group",
-          "asset": "SM_Prop_Orange_01_Group"
-        },
-        {
-          "export_name": "Prop_33_GEN_VARIABLE",
-          "package": "/Game/PolygonFarm/Meshes/Plants/SM_Prop_Plant_Bush_02_Tomato",
-          "asset": "SM_Prop_Plant_Bush_02_Tomato"
-        },
-        {
-          "export_name": "Prop_34_GEN_VARIABLE",
-          "package": "/Game/PolygonFarm/Meshes/Plants/SM_Prop_Plant_Bush_02_Tomato",
-          "asset": "SM_Prop_Plant_Bush_02_Tomato"
-        },
-        {
-          "export_name": "Prop_35_GEN_VARIABLE",
-          "package": "/Game/PolygonFarm/Meshes/Plants/SM_Prop_Plant_Corn_01_M",
-          "asset": "SM_Prop_Plant_Corn_01_M"
-        },
-        {
-          "export_name": "Prop_36_GEN_VARIABLE",
-          "package": "/Game/PolygonFarm/Meshes/Plants/SM_Prop_Plant_Corn_01_M",
-          "asset": "SM_Prop_Plant_Corn_01_M"
-        },
-        {
-          "export_name": "Prop_37_GEN_VARIABLE",
-          "package": "/Game/PolygonFarm/Meshes/Plants/SM_Prop_Pumpkin_01_M",
-          "asset": "SM_Prop_Pumpkin_01_M"
-        },
-        {
-          "export_name": "Prop_38_GEN_VARIABLE",
-          "package": "/Game/PolygonFarm/Meshes/Plants/SM_Prop_Cabbage_01_M",
-          "asset": "SM_Prop_Cabbage_01_M"
-        },
-        {
-          "export_name": "Prop_39_GEN_VARIABLE",
-          "package": "/Game/PolygonFarm/Meshes/Plants/SM_Prop_Lettuce_01_M",
-          "asset": "SM_Prop_Lettuce_01_M"
-        },
-        {
-          "export_name": "Prop_40_GEN_VARIABLE",
-          "package": "/Game/PolygonFarm/Meshes/Plants/SM_Prop_Box_Apple_01",
-          "asset": "SM_Prop_Box_Apple_01"
-        },
-        {
-          "export_name": "Prop_41_GEN_VARIABLE",
           "package": "/Game/PolygonFarm/Meshes/Plants/SM_Prop_Box_Carrot_01",
           "asset": "SM_Prop_Box_Carrot_01"
         },
         {
-          "export_name": "Prop_42_GEN_VARIABLE",
+          "export_name": "Prop_21_GEN_VARIABLE",
+          "package": "/Game/Env/Meshes/Prop/Decoration/SM_WoodPallet_01",
+          "asset": "SM_WoodPallet_01"
+        },
+        {
+          "export_name": "Prop_22_GEN_VARIABLE",
+          "package": "/Game/AssetsvilleTown2/Meshes/StreetProps/SM_crate_1_set",
+          "asset": "SM_crate_1_set"
+        },
+        {
+          "export_name": "Prop_23_GEN_VARIABLE",
           "package": "/Game/PolygonFarm/Meshes/Plants/SM_Prop_Box_Onion_01",
           "asset": "SM_Prop_Box_Onion_01"
         },
         {
-          "export_name": "Prop_43_GEN_VARIABLE",
-          "package": "/Game/PolygonFarm/Meshes/Props/SM_Prop_PalletCrate_01",
-          "asset": "SM_Prop_PalletCrate_01"
+          "export_name": "Prop_24_GEN_VARIABLE",
+          "package": "/Game/AssetsvilleTown2/Meshes/StreetProps/SM_barrel_2",
+          "asset": "SM_barrel_2"
         },
         {
-          "export_name": "Prop_44_GEN_VARIABLE",
-          "package": "/Game/PolygonFarm/Meshes/Plants/SM_Prop_Sack_Rice_01",
-          "asset": "SM_Prop_Sack_Rice_01"
+          "export_name": "Prop_25_GEN_VARIABLE",
+          "package": "/Game/AssetsvilleTown2/Meshes/StreetProps/SM_barrel_2",
+          "asset": "SM_barrel_2"
         },
         {
-          "export_name": "Prop_45_GEN_VARIABLE",
-          "package": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_PalletStack_01",
-          "asset": "SM_Prop_PalletStack_01"
+          "export_name": "Prop_26_GEN_VARIABLE",
+          "package": "/Game/Env/Meshes/Refinery/SM_Refinery_OilBarrel_Stack_02",
+          "asset": "SM_Refinery_OilBarrel_Stack_02"
         },
         {
-          "export_name": "Prop_46_GEN_VARIABLE",
-          "package": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_PalletStack_02",
-          "asset": "SM_Prop_PalletStack_02"
+          "export_name": "Prop_27_GEN_VARIABLE",
+          "package": "/Game/PolygonFarm/Meshes/Plants/SM_Prop_Plant_Bush_02_Tomato",
+          "asset": "SM_Prop_Plant_Bush_02_Tomato"
         },
         {
-          "export_name": "Prop_47_GEN_VARIABLE",
-          "package": "/Game/Env/Meshes/Prop/Decoration/SM_WoodPallet_01",
-          "asset": "SM_WoodPallet_01"
+          "export_name": "Prop_28_GEN_VARIABLE",
+          "package": "/Game/PolygonFarm/Meshes/Plants/SM_Prop_Plant_Bush_02_Tomato",
+          "asset": "SM_Prop_Plant_Bush_02_Tomato"
+        },
+        {
+          "export_name": "Prop_29_GEN_VARIABLE",
+          "package": "/Game/PolygonFarm/Meshes/Plants/SM_Prop_Plant_Bush_02_Tomato",
+          "asset": "SM_Prop_Plant_Bush_02_Tomato"
+        },
+        {
+          "export_name": "Prop_30_GEN_VARIABLE",
+          "package": "/Game/PolygonFarm/Meshes/Plants/SM_Prop_Plant_Corn_01_M",
+          "asset": "SM_Prop_Plant_Corn_01_M"
+        },
+        {
+          "export_name": "Prop_31_GEN_VARIABLE",
+          "package": "/Game/PolygonFarm/Meshes/Plants/SM_Prop_Plant_Corn_01_M",
+          "asset": "SM_Prop_Plant_Corn_01_M"
+        },
+        {
+          "export_name": "Prop_32_GEN_VARIABLE",
+          "package": "/Game/PolygonFarm/Meshes/Plants/SM_Prop_Pumpkin_01_M",
+          "asset": "SM_Prop_Pumpkin_01_M"
+        },
+        {
+          "export_name": "Prop_33_GEN_VARIABLE",
+          "package": "/Game/PolygonFarm/Meshes/Plants/SM_Prop_Cabbage_01_M",
+          "asset": "SM_Prop_Cabbage_01_M"
+        },
+        {
+          "export_name": "Prop_34_GEN_VARIABLE",
+          "package": "/Game/PolygonFarm/Meshes/Plants/SM_Prop_Lettuce_01_M",
+          "asset": "SM_Prop_Lettuce_01_M"
+        },
+        {
+          "export_name": "Prop_35_GEN_VARIABLE",
+          "package": "/Game/PolygonFarm/Meshes/Plants/SM_Prop_Orange_01_Group",
+          "asset": "SM_Prop_Orange_01_Group"
+        },
+        {
+          "export_name": "Prop_36_GEN_VARIABLE",
+          "package": "/Game/PolygonFarm/Meshes/Props/SM_Prop_Beehive_01",
+          "asset": "SM_Prop_Beehive_01"
+        },
+        {
+          "export_name": "Prop_37_GEN_VARIABLE",
+          "package": "/Game/AssetsvilleTown2/Meshes/StreetProps/SM_wheelbarrow",
+          "asset": "SM_wheelbarrow"
+        },
+        {
+          "export_name": "Prop_38_GEN_VARIABLE",
+          "package": "/Game/AssetsvilleTown2/Meshes/Props/SM_GardenUmbrella_01",
+          "asset": "SM_GardenUmbrella_01"
+        },
+        {
+          "export_name": "Prop_39_GEN_VARIABLE",
+          "package": "/Game/AssetsvilleTown2/Meshes/StreetProps/SM_crate_3_set",
+          "asset": "SM_crate_3_set"
         }
       ],
       "clear_static_meshes": [
+        "Prop_40_GEN_VARIABLE",
+        "Prop_41_GEN_VARIABLE",
+        "Prop_42_GEN_VARIABLE",
+        "Prop_43_GEN_VARIABLE",
+        "Prop_44_GEN_VARIABLE",
+        "Prop_45_GEN_VARIABLE",
+        "Prop_46_GEN_VARIABLE",
+        "Prop_47_GEN_VARIABLE",
         "Prop_48_GEN_VARIABLE",
         "Prop_49_GEN_VARIABLE",
         "Prop_50_GEN_VARIABLE",
@@ -12232,82 +13396,86 @@
         },
         {
           "export_name": "Prop_01_GEN_VARIABLE",
-          "package": "/Game/PolygonFarm/Meshes/Buildings/SM_Bld_Shelter_01",
-          "asset": "SM_Bld_Shelter_01"
+          "package": "/Game/AssetsvilleTown2/Meshes/StreetProps/SM_shopCanopy_01",
+          "asset": "SM_shopCanopy_01"
         },
         {
           "export_name": "Prop_02_GEN_VARIABLE",
-          "package": "/Game/Env/Meshes/Warehouse/SM_UnloadingBay_01",
-          "asset": "SM_UnloadingBay_01"
-        },
-        {
-          "export_name": "Prop_03_GEN_VARIABLE",
-          "package": "/Game/PolygonFarm/Meshes/Props/SM_Prop_Gastank_01",
-          "asset": "SM_Prop_Gastank_01"
-        },
-        {
-          "export_name": "Prop_04_GEN_VARIABLE",
-          "package": "/Game/PolygonFarm/Meshes/Props/SM_Prop_Gastank_01",
-          "asset": "SM_Prop_Gastank_01"
-        },
-        {
-          "export_name": "Prop_05_GEN_VARIABLE",
-          "package": "/Game/AssetsvilleTown2/Meshes/StreetProps/SM_barrel_2",
-          "asset": "SM_barrel_2"
-        },
-        {
-          "export_name": "Prop_06_GEN_VARIABLE",
-          "package": "/Game/AssetsvilleTown2/Meshes/StreetProps/SM_barrel_3",
-          "asset": "SM_barrel_3"
-        },
-        {
-          "export_name": "Prop_07_GEN_VARIABLE",
-          "package": "/Game/AssetsvilleTown2/Meshes/StreetProps/SM_keg",
-          "asset": "SM_keg"
-        },
-        {
-          "export_name": "Prop_08_GEN_VARIABLE",
-          "package": "/Game/PolygonFarm/Meshes/Props/SM_Prop_Table_02",
-          "asset": "SM_Prop_Table_02"
-        },
-        {
-          "export_name": "Prop_09_GEN_VARIABLE",
-          "package": "/Game/PolygonFarm/Meshes/Props/SM_Prop_Table_02",
-          "asset": "SM_Prop_Table_02"
-        },
-        {
-          "export_name": "Prop_10_GEN_VARIABLE",
-          "package": "/Game/PolygonFarm/Meshes/Props/SM_Prop_Table_02",
-          "asset": "SM_Prop_Table_02"
-        },
-        {
-          "export_name": "Prop_11_GEN_VARIABLE",
           "package": "/Game/AssetsvilleTown2/Meshes/Props/SM_PicnicTable",
           "asset": "SM_PicnicTable"
         },
         {
+          "export_name": "Prop_03_GEN_VARIABLE",
+          "package": "/Game/AssetsvilleTown2/Meshes/Props/SM_PicnicTable",
+          "asset": "SM_PicnicTable"
+        },
+        {
+          "export_name": "Prop_04_GEN_VARIABLE",
+          "package": "/Game/AssetsvilleTown2/Meshes/Props/SM_GardenUmbrella_01",
+          "asset": "SM_GardenUmbrella_01"
+        },
+        {
+          "export_name": "Prop_05_GEN_VARIABLE",
+          "package": "/Game/PolygonFarm/Meshes/Plants/SM_Prop_Box_Apple_01",
+          "asset": "SM_Prop_Box_Apple_01"
+        },
+        {
+          "export_name": "Prop_06_GEN_VARIABLE",
+          "package": "/Game/AssetsvilleTown2/Meshes/StreetProps/SM_keg",
+          "asset": "SM_keg"
+        },
+        {
+          "export_name": "Prop_07_GEN_VARIABLE",
+          "package": "/Game/AssetsvilleTown2/Meshes/Props/SM_signStanding_01",
+          "asset": "SM_signStanding_01"
+        },
+        {
+          "export_name": "Prop_08_GEN_VARIABLE",
+          "package": "/Game/Env/Meshes/Town/SM_StreetLamp_01",
+          "asset": "SM_StreetLamp_01"
+        },
+        {
+          "export_name": "Prop_09_GEN_VARIABLE",
+          "package": "/Game/Env/Meshes/Civic/PostOffice/SM_PlanterBox_01",
+          "asset": "SM_PlanterBox_01"
+        },
+        {
+          "export_name": "Prop_10_GEN_VARIABLE",
+          "package": "/Game/Models/PolygonCasino/Models/Props/SM_Prop_Pot_Plants_03",
+          "asset": "SM_Prop_Pot_Plants_03"
+        },
+        {
+          "export_name": "Prop_11_GEN_VARIABLE",
+          "package": "/Game/AssetsvilleTown2/Meshes/Props/SM_Hedge_01",
+          "asset": "SM_Hedge_01"
+        },
+        {
           "export_name": "Prop_12_GEN_VARIABLE",
-          "package": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_Crate_01",
-          "asset": "SM_Prop_Crate_01"
+          "package": "/Game/AssetsvilleTown2/Meshes/StreetProps/SM_trash_bin_big",
+          "asset": "SM_trash_bin_big"
         },
         {
           "export_name": "Prop_13_GEN_VARIABLE",
-          "package": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_Crate_01",
-          "asset": "SM_Prop_Crate_01"
+          "package": "/Game/AssetsvilleTown2/Meshes/StreetProps/SM_barrel_2",
+          "asset": "SM_barrel_2"
         },
         {
           "export_name": "Prop_14_GEN_VARIABLE",
-          "package": "/Game/Models/PolygonWestern/Meshes/Props/SM_Prop_Sack_01",
-          "asset": "SM_Prop_Sack_01"
+          "package": "/Game/AssetsvilleTown2/Meshes/StreetProps/SM_keg",
+          "asset": "SM_keg"
         },
         {
           "export_name": "Prop_15_GEN_VARIABLE",
-          "package": "/Game/PolygonFarm/Meshes/Props/SM_Prop_Sign_Oranges_01",
-          "asset": "SM_Prop_Sign_Oranges_01"
+          "package": "/Game/AssetsvilleTown2/Meshes/StreetProps/SM_crate_1_set",
+          "asset": "SM_crate_1_set"
+        },
+        {
+          "export_name": "Prop_16_GEN_VARIABLE",
+          "package": "/Game/Models/PolygonCasino/Models/Props/SM_Prop_Pot_Plants_03",
+          "asset": "SM_Prop_Pot_Plants_03"
         }
       ],
       "clear_static_meshes": [
-        "Prop_16_GEN_VARIABLE",
         "Prop_17_GEN_VARIABLE",
         "Prop_18_GEN_VARIABLE",
         "Prop_19_GEN_VARIABLE",
@@ -12744,6 +13912,295 @@
               "roll": 0.0
             }
           ]
+        },
+        {
+          "export": "Prop_00_GEN_VARIABLE",
+          "set_vector": {
+            "RelativeLocation": {
+              "x": -250.0,
+              "y": 260.0,
+              "z": 0.0
+            }
+          },
+          "set_rotator": {
+            "RelativeRotation": {
+              "pitch": 0.0,
+              "yaw": 0.0,
+              "roll": 0.0
+            }
+          }
+        },
+        {
+          "export": "Prop_01_GEN_VARIABLE",
+          "set_vector": {
+            "RelativeLocation": {
+              "x": -250.0,
+              "y": -65.0,
+              "z": 0.0
+            }
+          },
+          "set_rotator": {
+            "RelativeRotation": {
+              "pitch": 0.0,
+              "yaw": -90.0,
+              "roll": 0.0
+            }
+          }
+        },
+        {
+          "export": "Prop_02_GEN_VARIABLE",
+          "set_vector": {
+            "RelativeLocation": {
+              "x": 540.0,
+              "y": -240.0,
+              "z": 0.35
+            }
+          },
+          "set_rotator": {
+            "RelativeRotation": {
+              "pitch": 0.0,
+              "yaw": 8.0,
+              "roll": 0.0
+            }
+          }
+        },
+        {
+          "export": "Prop_03_GEN_VARIABLE",
+          "set_vector": {
+            "RelativeLocation": {
+              "x": 860.0,
+              "y": 70.0,
+              "z": 0.35
+            }
+          },
+          "set_rotator": {
+            "RelativeRotation": {
+              "pitch": 0.0,
+              "yaw": -14.0,
+              "roll": 0.0
+            }
+          }
+        },
+        {
+          "export": "Prop_04_GEN_VARIABLE",
+          "set_vector": {
+            "RelativeLocation": {
+              "x": 540.0,
+              "y": -240.0,
+              "z": 89.9
+            }
+          },
+          "set_rotator": {
+            "RelativeRotation": {
+              "pitch": 0.0,
+              "yaw": 0.0,
+              "roll": 0.0
+            }
+          }
+        },
+        {
+          "export": "Prop_05_GEN_VARIABLE",
+          "set_vector": {
+            "RelativeLocation": {
+              "x": 840.0,
+              "y": 70.0,
+              "z": 89.9
+            }
+          },
+          "set_rotator": {
+            "RelativeRotation": {
+              "pitch": 0.0,
+              "yaw": 12.0,
+              "roll": 0.0
+            }
+          }
+        },
+        {
+          "export": "Prop_06_GEN_VARIABLE",
+          "set_vector": {
+            "RelativeLocation": {
+              "x": 930.0,
+              "y": 70.0,
+              "z": 89.9
+            }
+          },
+          "set_rotator": {
+            "RelativeRotation": {
+              "pitch": 0.0,
+              "yaw": -8.0,
+              "roll": 0.0
+            }
+          }
+        },
+        {
+          "export": "Prop_07_GEN_VARIABLE",
+          "set_vector": {
+            "RelativeLocation": {
+              "x": -940.0,
+              "y": -470.0,
+              "z": 0.0
+            }
+          },
+          "set_rotator": {
+            "RelativeRotation": {
+              "pitch": 0.0,
+              "yaw": 12.0,
+              "roll": 0.0
+            }
+          }
+        },
+        {
+          "export": "Prop_08_GEN_VARIABLE",
+          "set_vector": {
+            "RelativeLocation": {
+              "x": 230.0,
+              "y": -470.0,
+              "z": 0.0
+            }
+          },
+          "set_rotator": {
+            "RelativeRotation": {
+              "pitch": 0.0,
+              "yaw": 0.0,
+              "roll": 0.0
+            }
+          }
+        },
+        {
+          "export": "Prop_09_GEN_VARIABLE",
+          "set_vector": {
+            "RelativeLocation": {
+              "x": -640.0,
+              "y": -390.0,
+              "z": 0.0
+            }
+          },
+          "set_rotator": {
+            "RelativeRotation": {
+              "pitch": 0.0,
+              "yaw": 4.0,
+              "roll": 0.0
+            }
+          }
+        },
+        {
+          "export": "Prop_10_GEN_VARIABLE",
+          "set_vector": {
+            "RelativeLocation": {
+              "x": 300.0,
+              "y": 470.0,
+              "z": 0.0
+            }
+          },
+          "set_rotator": {
+            "RelativeRotation": {
+              "pitch": 0.0,
+              "yaw": 15.0,
+              "roll": 0.0
+            }
+          }
+        },
+        {
+          "export": "Prop_11_GEN_VARIABLE",
+          "set_vector": {
+            "RelativeLocation": {
+              "x": 460.0,
+              "y": 640.0,
+              "z": 0.0
+            }
+          },
+          "set_rotator": {
+            "RelativeRotation": {
+              "pitch": 0.0,
+              "yaw": 0.0,
+              "roll": 0.0
+            }
+          }
+        },
+        {
+          "export": "Prop_12_GEN_VARIABLE",
+          "set_vector": {
+            "RelativeLocation": {
+              "x": -900.0,
+              "y": 860.0,
+              "z": 0.0
+            }
+          },
+          "set_rotator": {
+            "RelativeRotation": {
+              "pitch": 0.0,
+              "yaw": 6.0,
+              "roll": 0.0
+            }
+          }
+        },
+        {
+          "export": "Prop_13_GEN_VARIABLE",
+          "set_vector": {
+            "RelativeLocation": {
+              "x": -640.0,
+              "y": 910.0,
+              "z": 0.0
+            }
+          },
+          "set_rotator": {
+            "RelativeRotation": {
+              "pitch": 0.0,
+              "yaw": 0.0,
+              "roll": 0.0
+            }
+          }
+        },
+        {
+          "export": "Prop_14_GEN_VARIABLE",
+          "set_vector": {
+            "RelativeLocation": {
+              "x": -540.0,
+              "y": 910.0,
+              "z": 0.0
+            }
+          },
+          "set_rotator": {
+            "RelativeRotation": {
+              "pitch": 0.0,
+              "yaw": 22.0,
+              "roll": 0.0
+            }
+          }
+        },
+        {
+          "export": "Prop_15_GEN_VARIABLE",
+          "set_vector": {
+            "RelativeLocation": {
+              "x": -1040.0,
+              "y": 1040.0,
+              "z": 0.0
+            }
+          },
+          "set_rotator": {
+            "RelativeRotation": {
+              "pitch": 0.0,
+              "yaw": -9.0,
+              "roll": 0.0
+            }
+          }
+        },
+        {
+          "export": "Prop_16_GEN_VARIABLE",
+          "set_vector": {
+            "RelativeLocation": {
+              "x": -1070.0,
+              "y": 520.0,
+              "z": 0.0
+            }
+          },
+          "set_rotator": {
+            "RelativeRotation": {
+              "pitch": 0.0,
+              "yaw": 0.0,
+              "roll": 0.0
+            }
+          }
         }
       ]
     },
@@ -12828,18 +14285,18 @@
         },
         {
           "export_name": "Prop_01_GEN_VARIABLE",
-          "package": "/Game/PolygonFarm/Meshes/Props/SM_Prop_PlantBox_Large_01",
-          "asset": "SM_Prop_PlantBox_Large_01"
+          "package": "/Game/AssetsvilleTown2/Meshes/Props/SM_PicnicTable",
+          "asset": "SM_PicnicTable"
         },
         {
           "export_name": "Prop_02_GEN_VARIABLE",
-          "package": "/Game/Env/Meshes/Warehouse/SM_UnloadingBay_01",
-          "asset": "SM_UnloadingBay_01"
+          "package": "/Game/AssetsvilleTown2/Meshes/Props/SM_PicnicTable",
+          "asset": "SM_PicnicTable"
         },
         {
           "export_name": "Prop_03_GEN_VARIABLE",
-          "package": "/Game/PolygonFarm/Meshes/Props/SM_Prop_Trough_01",
-          "asset": "SM_Prop_Trough_01"
+          "package": "/Game/AssetsvilleTown2/Meshes/Props/SM_PicnicTable",
+          "asset": "SM_PicnicTable"
         },
         {
           "export_name": "Prop_04_GEN_VARIABLE",
@@ -12848,73 +14305,73 @@
         },
         {
           "export_name": "Prop_05_GEN_VARIABLE",
-          "package": "/Game/AssetsvilleTown2/Meshes/Props/SM_PicnicTable",
-          "asset": "SM_PicnicTable"
+          "package": "/Game/AssetsvilleTown2/Meshes/Props/SM_GardenUmbrella_01",
+          "asset": "SM_GardenUmbrella_01"
         },
         {
           "export_name": "Prop_06_GEN_VARIABLE",
-          "package": "/Game/AssetsvilleTown2/Meshes/Props/SM_PicnicTable",
-          "asset": "SM_PicnicTable"
+          "package": "/Game/AssetsvilleTown2/Meshes/Props/SM_GardenUmbrella_01",
+          "asset": "SM_GardenUmbrella_01"
         },
         {
           "export_name": "Prop_07_GEN_VARIABLE",
-          "package": "/Game/AssetsvilleTown2/Meshes/StreetProps/SM_bench_02",
-          "asset": "SM_bench_02"
+          "package": "/Game/PolygonFarm/Meshes/Plants/SM_Prop_Box_Corn_01",
+          "asset": "SM_Prop_Box_Corn_01"
         },
         {
           "export_name": "Prop_08_GEN_VARIABLE",
-          "package": "/Game/AssetsvilleTown2/Meshes/StreetProps/SM_bench_02",
-          "asset": "SM_bench_02"
-        },
-        {
-          "export_name": "Prop_09_GEN_VARIABLE",
-          "package": "/Game/PolygonFarm/Meshes/Props/SM_Prop_Sign_Oranges_01",
-          "asset": "SM_Prop_Sign_Oranges_01"
-        },
-        {
-          "export_name": "Prop_10_GEN_VARIABLE",
-          "package": "/Game/AssetsvilleTown2/Meshes/StreetProps/SM_lantern",
-          "asset": "SM_lantern"
-        },
-        {
-          "export_name": "Prop_11_GEN_VARIABLE",
-          "package": "/Game/AssetsvilleTown2/Meshes/StreetProps/SM_lantern",
-          "asset": "SM_lantern"
-        },
-        {
-          "export_name": "Prop_12_GEN_VARIABLE",
-          "package": "/Game/Models/PolygonShops/Meshes/Props/SM_Prop_Kitchen_Prep_Table_01",
-          "asset": "SM_Prop_Kitchen_Prep_Table_01"
-        },
-        {
-          "export_name": "Prop_13_GEN_VARIABLE",
-          "package": "/Game/AssetsvilleTown2/Meshes/StreetProps/SM_barrel_2",
-          "asset": "SM_barrel_2"
-        },
-        {
-          "export_name": "Prop_14_GEN_VARIABLE",
-          "package": "/Game/AssetsvilleTown2/Meshes/StreetProps/SM_barrel_3",
-          "asset": "SM_barrel_3"
-        },
-        {
-          "export_name": "Prop_15_GEN_VARIABLE",
           "package": "/Game/AssetsvilleTown2/Meshes/StreetProps/SM_keg",
           "asset": "SM_keg"
         },
         {
+          "export_name": "Prop_09_GEN_VARIABLE",
+          "package": "/Game/PolygonFarm/Meshes/Plants/SM_Prop_Box_Apple_01",
+          "asset": "SM_Prop_Box_Apple_01"
+        },
+        {
+          "export_name": "Prop_10_GEN_VARIABLE",
+          "package": "/Game/AssetsvilleTown2/Meshes/Props/SM_Hedge_01",
+          "asset": "SM_Hedge_01"
+        },
+        {
+          "export_name": "Prop_11_GEN_VARIABLE",
+          "package": "/Game/AssetsvilleTown2/Meshes/Props/SM_Hedge_01",
+          "asset": "SM_Hedge_01"
+        },
+        {
+          "export_name": "Prop_12_GEN_VARIABLE",
+          "package": "/Game/AssetsvilleTown2/Meshes/StreetProps/SM_lantern",
+          "asset": "SM_lantern"
+        },
+        {
+          "export_name": "Prop_13_GEN_VARIABLE",
+          "package": "/Game/AssetsvilleTown2/Meshes/StreetProps/SM_lantern",
+          "asset": "SM_lantern"
+        },
+        {
+          "export_name": "Prop_14_GEN_VARIABLE",
+          "package": "/Game/AssetsvilleTown2/Meshes/Props/SM_signStanding_01",
+          "asset": "SM_signStanding_01"
+        },
+        {
+          "export_name": "Prop_15_GEN_VARIABLE",
+          "package": "/Game/AssetsvilleTown2/Meshes/StreetProps/SM_bench_02",
+          "asset": "SM_bench_02"
+        },
+        {
           "export_name": "Prop_16_GEN_VARIABLE",
-          "package": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_Crate_01",
-          "asset": "SM_Prop_Crate_01"
+          "package": "/Game/Env/Meshes/Civic/PostOffice/SM_PlanterBox_01",
+          "asset": "SM_PlanterBox_01"
         },
         {
           "export_name": "Prop_17_GEN_VARIABLE",
-          "package": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_Crate_01",
-          "asset": "SM_Prop_Crate_01"
+          "package": "/Game/Models/PolygonShops/Meshes/Props/SM_Prop_Kitchen_Prep_Table_01",
+          "asset": "SM_Prop_Kitchen_Prep_Table_01"
         },
         {
           "export_name": "Prop_18_GEN_VARIABLE",
-          "package": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_Crate_01",
-          "asset": "SM_Prop_Crate_01"
+          "package": "/Game/AssetsvilleTown2/Meshes/StreetProps/SM_trash_bin_big",
+          "asset": "SM_trash_bin_big"
         },
         {
           "export_name": "Prop_19_GEN_VARIABLE",
@@ -12923,46 +14380,34 @@
         },
         {
           "export_name": "Prop_20_GEN_VARIABLE",
-          "package": "/Game/Models/PolygonWestern/Meshes/Props/SM_Prop_Sack_01",
-          "asset": "SM_Prop_Sack_01"
+          "package": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_Crate_01",
+          "asset": "SM_Prop_Crate_01"
         },
         {
           "export_name": "Prop_21_GEN_VARIABLE",
-          "package": "/Game/PolygonFarm/Meshes/Plants/SM_Prop_Sack_Rice_01",
-          "asset": "SM_Prop_Sack_Rice_01"
-        },
-        {
-          "export_name": "Prop_22_GEN_VARIABLE",
-          "package": "/Game/PolygonFarm/Meshes/Plants/SM_Prop_Box_Apple_01",
-          "asset": "SM_Prop_Box_Apple_01"
-        },
-        {
-          "export_name": "Prop_23_GEN_VARIABLE",
-          "package": "/Game/PolygonFarm/Meshes/Plants/SM_Prop_Box_Corn_01",
-          "asset": "SM_Prop_Box_Corn_01"
-        },
-        {
-          "export_name": "Prop_24_GEN_VARIABLE",
-          "package": "/Game/PolygonFarm/Meshes/Plants/SM_Prop_Box_Pumpkin_01",
-          "asset": "SM_Prop_Box_Pumpkin_01"
-        },
-        {
-          "export_name": "Prop_25_GEN_VARIABLE",
           "package": "/Game/AssetsvilleTown2/Meshes/StreetProps/SM_barrel_2",
           "asset": "SM_barrel_2"
         },
         {
-          "export_name": "Prop_26_GEN_VARIABLE",
-          "package": "/Game/PolygonFarm/Meshes/Plants/SM_Prop_Sack_Rice_01",
-          "asset": "SM_Prop_Sack_Rice_01"
+          "export_name": "Prop_22_GEN_VARIABLE",
+          "package": "/Game/AssetsvilleTown2/Meshes/StreetProps/SM_keg",
+          "asset": "SM_keg"
         },
         {
-          "export_name": "Prop_27_GEN_VARIABLE",
-          "package": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_Chair_Plastic_01",
-          "asset": "SM_Prop_Chair_Plastic_01"
+          "export_name": "Prop_23_GEN_VARIABLE",
+          "package": "/Game/Models/PolygonWestern/Meshes/Props/SM_Prop_Sack_01",
+          "asset": "SM_Prop_Sack_01"
+        },
+        {
+          "export_name": "Prop_24_GEN_VARIABLE",
+          "package": "/Game/Models/PolygonCasino/Models/Props/SM_Prop_Pot_Plants_03",
+          "asset": "SM_Prop_Pot_Plants_03"
         }
       ],
       "clear_static_meshes": [
+        "Prop_25_GEN_VARIABLE",
+        "Prop_26_GEN_VARIABLE",
+        "Prop_27_GEN_VARIABLE",
         "Prop_28_GEN_VARIABLE",
         "Prop_29_GEN_VARIABLE",
         "Prop_30_GEN_VARIABLE",
@@ -13616,6 +15061,431 @@
               "roll": 0.0
             }
           ]
+        },
+        {
+          "export": "Prop_00_GEN_VARIABLE",
+          "set_vector": {
+            "RelativeLocation": {
+              "x": -280.0,
+              "y": 530.0,
+              "z": 0.0
+            }
+          },
+          "set_rotator": {
+            "RelativeRotation": {
+              "pitch": 0.0,
+              "yaw": 180.0,
+              "roll": 0.0
+            }
+          }
+        },
+        {
+          "export": "Prop_01_GEN_VARIABLE",
+          "set_vector": {
+            "RelativeLocation": {
+              "x": 130.0,
+              "y": -320.0,
+              "z": 0.35
+            }
+          },
+          "set_rotator": {
+            "RelativeRotation": {
+              "pitch": 0.0,
+              "yaw": 7.0,
+              "roll": 0.0
+            }
+          }
+        },
+        {
+          "export": "Prop_02_GEN_VARIABLE",
+          "set_vector": {
+            "RelativeLocation": {
+              "x": 540.0,
+              "y": -320.0,
+              "z": 0.35
+            }
+          },
+          "set_rotator": {
+            "RelativeRotation": {
+              "pitch": 0.0,
+              "yaw": -11.0,
+              "roll": 0.0
+            }
+          }
+        },
+        {
+          "export": "Prop_03_GEN_VARIABLE",
+          "set_vector": {
+            "RelativeLocation": {
+              "x": 930.0,
+              "y": -320.0,
+              "z": 0.35
+            }
+          },
+          "set_rotator": {
+            "RelativeRotation": {
+              "pitch": 0.0,
+              "yaw": 9.0,
+              "roll": 0.0
+            }
+          }
+        },
+        {
+          "export": "Prop_04_GEN_VARIABLE",
+          "set_vector": {
+            "RelativeLocation": {
+              "x": 890.0,
+              "y": 40.0,
+              "z": 0.35
+            }
+          },
+          "set_rotator": {
+            "RelativeRotation": {
+              "pitch": 0.0,
+              "yaw": -6.0,
+              "roll": 0.0
+            }
+          }
+        },
+        {
+          "export": "Prop_05_GEN_VARIABLE",
+          "set_vector": {
+            "RelativeLocation": {
+              "x": 130.0,
+              "y": -320.0,
+              "z": 89.9
+            }
+          },
+          "set_rotator": {
+            "RelativeRotation": {
+              "pitch": 0.0,
+              "yaw": 0.0,
+              "roll": 0.0
+            }
+          }
+        },
+        {
+          "export": "Prop_06_GEN_VARIABLE",
+          "set_vector": {
+            "RelativeLocation": {
+              "x": 930.0,
+              "y": -320.0,
+              "z": 89.9
+            }
+          },
+          "set_rotator": {
+            "RelativeRotation": {
+              "pitch": 0.0,
+              "yaw": 15.0,
+              "roll": 0.0
+            }
+          }
+        },
+        {
+          "export": "Prop_07_GEN_VARIABLE",
+          "set_vector": {
+            "RelativeLocation": {
+              "x": 510.0,
+              "y": -320.0,
+              "z": 89.9
+            }
+          },
+          "set_rotator": {
+            "RelativeRotation": {
+              "pitch": 0.0,
+              "yaw": 14.0,
+              "roll": 0.0
+            }
+          }
+        },
+        {
+          "export": "Prop_08_GEN_VARIABLE",
+          "set_vector": {
+            "RelativeLocation": {
+              "x": 600.0,
+              "y": -320.0,
+              "z": 89.9
+            }
+          },
+          "set_rotator": {
+            "RelativeRotation": {
+              "pitch": 0.0,
+              "yaw": -10.0,
+              "roll": 0.0
+            }
+          }
+        },
+        {
+          "export": "Prop_09_GEN_VARIABLE",
+          "set_vector": {
+            "RelativeLocation": {
+              "x": 890.0,
+              "y": 40.0,
+              "z": 89.9
+            }
+          },
+          "set_rotator": {
+            "RelativeRotation": {
+              "pitch": 0.0,
+              "yaw": -8.0,
+              "roll": 0.0
+            }
+          }
+        },
+        {
+          "export": "Prop_10_GEN_VARIABLE",
+          "set_vector": {
+            "RelativeLocation": {
+              "x": -640.0,
+              "y": -450.0,
+              "z": 0.0
+            }
+          },
+          "set_rotator": {
+            "RelativeRotation": {
+              "pitch": 0.0,
+              "yaw": 0.0,
+              "roll": 0.0
+            }
+          }
+        },
+        {
+          "export": "Prop_11_GEN_VARIABLE",
+          "set_vector": {
+            "RelativeLocation": {
+              "x": 1110.0,
+              "y": 220.0,
+              "z": 0.0
+            }
+          },
+          "set_rotator": {
+            "RelativeRotation": {
+              "pitch": 0.0,
+              "yaw": 90.0,
+              "roll": 0.0
+            }
+          }
+        },
+        {
+          "export": "Prop_12_GEN_VARIABLE",
+          "set_vector": {
+            "RelativeLocation": {
+              "x": 380.0,
+              "y": -490.0,
+              "z": 0.0
+            }
+          },
+          "set_rotator": {
+            "RelativeRotation": {
+              "pitch": 0.0,
+              "yaw": 0.0,
+              "roll": 0.0
+            }
+          }
+        },
+        {
+          "export": "Prop_13_GEN_VARIABLE",
+          "set_vector": {
+            "RelativeLocation": {
+              "x": -160.0,
+              "y": -520.0,
+              "z": 0.0
+            }
+          },
+          "set_rotator": {
+            "RelativeRotation": {
+              "pitch": 0.0,
+              "yaw": 0.0,
+              "roll": 0.0
+            }
+          }
+        },
+        {
+          "export": "Prop_14_GEN_VARIABLE",
+          "set_vector": {
+            "RelativeLocation": {
+              "x": -1030.0,
+              "y": -470.0,
+              "z": 0.0
+            }
+          },
+          "set_rotator": {
+            "RelativeRotation": {
+              "pitch": 0.0,
+              "yaw": 10.0,
+              "roll": 0.0
+            }
+          }
+        },
+        {
+          "export": "Prop_15_GEN_VARIABLE",
+          "set_vector": {
+            "RelativeLocation": {
+              "x": 940.0,
+              "y": 440.0,
+              "z": 0.0
+            }
+          },
+          "set_rotator": {
+            "RelativeRotation": {
+              "pitch": 0.0,
+              "yaw": 90.0,
+              "roll": 0.0
+            }
+          }
+        },
+        {
+          "export": "Prop_16_GEN_VARIABLE",
+          "set_vector": {
+            "RelativeLocation": {
+              "x": -950.0,
+              "y": -280.0,
+              "z": 0.0
+            }
+          },
+          "set_rotator": {
+            "RelativeRotation": {
+              "pitch": 0.0,
+              "yaw": 5.0,
+              "roll": 0.0
+            }
+          }
+        },
+        {
+          "export": "Prop_17_GEN_VARIABLE",
+          "set_vector": {
+            "RelativeLocation": {
+              "x": 860.0,
+              "y": 760.0,
+              "z": 0.37
+            }
+          },
+          "set_rotator": {
+            "RelativeRotation": {
+              "pitch": 0.0,
+              "yaw": 0.0,
+              "roll": 0.0
+            }
+          }
+        },
+        {
+          "export": "Prop_18_GEN_VARIABLE",
+          "set_vector": {
+            "RelativeLocation": {
+              "x": 860.0,
+              "y": 1040.0,
+              "z": 0.0
+            }
+          },
+          "set_rotator": {
+            "RelativeRotation": {
+              "pitch": 0.0,
+              "yaw": 4.0,
+              "roll": 0.0
+            }
+          }
+        },
+        {
+          "export": "Prop_19_GEN_VARIABLE",
+          "set_vector": {
+            "RelativeLocation": {
+              "x": 650.0,
+              "y": 1040.0,
+              "z": 0.0
+            }
+          },
+          "set_rotator": {
+            "RelativeRotation": {
+              "pitch": 0.0,
+              "yaw": 6.0,
+              "roll": 0.0
+            }
+          }
+        },
+        {
+          "export": "Prop_20_GEN_VARIABLE",
+          "set_vector": {
+            "RelativeLocation": {
+              "x": 650.0,
+              "y": 1040.0,
+              "z": 81.83
+            }
+          },
+          "set_rotator": {
+            "RelativeRotation": {
+              "pitch": 0.0,
+              "yaw": -7.0,
+              "roll": 0.0
+            }
+          }
+        },
+        {
+          "export": "Prop_21_GEN_VARIABLE",
+          "set_vector": {
+            "RelativeLocation": {
+              "x": 1080.0,
+              "y": 1040.0,
+              "z": 0.0
+            }
+          },
+          "set_rotator": {
+            "RelativeRotation": {
+              "pitch": 0.0,
+              "yaw": 0.0,
+              "roll": 0.0
+            }
+          }
+        },
+        {
+          "export": "Prop_22_GEN_VARIABLE",
+          "set_vector": {
+            "RelativeLocation": {
+              "x": 1080.0,
+              "y": 920.0,
+              "z": 0.0
+            }
+          },
+          "set_rotator": {
+            "RelativeRotation": {
+              "pitch": 0.0,
+              "yaw": 18.0,
+              "roll": 0.0
+            }
+          }
+        },
+        {
+          "export": "Prop_23_GEN_VARIABLE",
+          "set_vector": {
+            "RelativeLocation": {
+              "x": 1040.0,
+              "y": 760.0,
+              "z": 0.0
+            }
+          },
+          "set_rotator": {
+            "RelativeRotation": {
+              "pitch": 0.0,
+              "yaw": -12.0,
+              "roll": 0.0
+            }
+          }
+        },
+        {
+          "export": "Prop_24_GEN_VARIABLE",
+          "set_vector": {
+            "RelativeLocation": {
+              "x": -450.0,
+              "y": -280.0,
+              "z": 0.0
+            }
+          },
+          "set_rotator": {
+            "RelativeRotation": {
+              "pitch": 0.0,
+              "yaw": 0.0,
+              "roll": 0.0
+            }
+          }
         }
       ]
     },
@@ -13705,93 +15575,93 @@
         },
         {
           "export_name": "Prop_02_GEN_VARIABLE",
-          "package": "/Game/Env/Meshes/Warehouse/SM_UnloadingBay_01",
-          "asset": "SM_UnloadingBay_01"
-        },
-        {
-          "export_name": "Prop_03_GEN_VARIABLE",
-          "package": "/Game/AssetsvilleTown2/Meshes/Props/SM_Hedge_01",
-          "asset": "SM_Hedge_01"
-        },
-        {
-          "export_name": "Prop_04_GEN_VARIABLE",
-          "package": "/Game/AssetsvilleTown2/Meshes/Props/SM_Hedge_01",
-          "asset": "SM_Hedge_01"
-        },
-        {
-          "export_name": "Prop_05_GEN_VARIABLE",
-          "package": "/Game/AssetsvilleTown2/Meshes/StreetProps/SM_CargoContainerShort",
-          "asset": "SM_CargoContainerShort"
-        },
-        {
-          "export_name": "Prop_06_GEN_VARIABLE",
-          "package": "/Game/PolygonNature/Meshes/Trees/SM_Tree_01",
-          "asset": "SM_Tree_01"
-        },
-        {
-          "export_name": "Prop_07_GEN_VARIABLE",
-          "package": "/Game/PolygonNature/Meshes/Trees/SM_Tree_Birch_Small_01",
-          "asset": "SM_Tree_Birch_Small_01"
-        },
-        {
-          "export_name": "Prop_08_GEN_VARIABLE",
-          "package": "/Game/AssetsvilleTown2/Meshes/StreetProps/SM_lantern",
-          "asset": "SM_lantern"
-        },
-        {
-          "export_name": "Prop_09_GEN_VARIABLE",
-          "package": "/Game/AssetsvilleTown2/Meshes/StreetProps/SM_lantern",
-          "asset": "SM_lantern"
-        },
-        {
-          "export_name": "Prop_10_GEN_VARIABLE",
-          "package": "/Game/PolygonFarm/Meshes/Plants/SM_Prop_Box_Apple_01",
-          "asset": "SM_Prop_Box_Apple_01"
-        },
-        {
-          "export_name": "Prop_11_GEN_VARIABLE",
-          "package": "/Game/PolygonFarm/Meshes/Plants/SM_Prop_Box_Pumpkin_01",
-          "asset": "SM_Prop_Box_Pumpkin_01"
-        },
-        {
-          "export_name": "Prop_12_GEN_VARIABLE",
           "package": "/Game/AssetsvilleTown2/Meshes/Props/SM_PicnicTable",
           "asset": "SM_PicnicTable"
         },
         {
-          "export_name": "Prop_13_GEN_VARIABLE",
-          "package": "/Game/AssetsvilleTown2/Meshes/StreetProps/SM_bench_02",
-          "asset": "SM_bench_02"
+          "export_name": "Prop_03_GEN_VARIABLE",
+          "package": "/Game/AssetsvilleTown2/Meshes/Props/SM_PicnicTable",
+          "asset": "SM_PicnicTable"
         },
         {
-          "export_name": "Prop_14_GEN_VARIABLE",
-          "package": "/Game/PolygonFarm/Meshes/Props/SM_Prop_Trough_01",
-          "asset": "SM_Prop_Trough_01"
+          "export_name": "Prop_04_GEN_VARIABLE",
+          "package": "/Game/AssetsvilleTown2/Meshes/Props/SM_PicnicTable",
+          "asset": "SM_PicnicTable"
         },
         {
-          "export_name": "Prop_15_GEN_VARIABLE",
-          "package": "/Game/AssetsvilleTown2/Meshes/StreetProps/SM_barrel_2",
-          "asset": "SM_barrel_2"
+          "export_name": "Prop_05_GEN_VARIABLE",
+          "package": "/Game/AssetsvilleTown2/Meshes/Props/SM_PicnicTable",
+          "asset": "SM_PicnicTable"
         },
         {
-          "export_name": "Prop_16_GEN_VARIABLE",
-          "package": "/Game/AssetsvilleTown2/Meshes/StreetProps/SM_barrel_3",
-          "asset": "SM_barrel_3"
+          "export_name": "Prop_06_GEN_VARIABLE",
+          "package": "/Game/AssetsvilleTown2/Meshes/Props/SM_GardenUmbrella_01",
+          "asset": "SM_GardenUmbrella_01"
         },
         {
-          "export_name": "Prop_17_GEN_VARIABLE",
+          "export_name": "Prop_07_GEN_VARIABLE",
+          "package": "/Game/AssetsvilleTown2/Meshes/Props/SM_GardenUmbrella_01",
+          "asset": "SM_GardenUmbrella_01"
+        },
+        {
+          "export_name": "Prop_08_GEN_VARIABLE",
+          "package": "/Game/PolygonFarm/Meshes/Plants/SM_Prop_Box_Pumpkin_01",
+          "asset": "SM_Prop_Box_Pumpkin_01"
+        },
+        {
+          "export_name": "Prop_09_GEN_VARIABLE",
+          "package": "/Game/PolygonFarm/Meshes/Plants/SM_Prop_Box_Apple_01",
+          "asset": "SM_Prop_Box_Apple_01"
+        },
+        {
+          "export_name": "Prop_10_GEN_VARIABLE",
           "package": "/Game/AssetsvilleTown2/Meshes/StreetProps/SM_keg",
           "asset": "SM_keg"
         },
         {
+          "export_name": "Prop_11_GEN_VARIABLE",
+          "package": "/Game/AssetsvilleTown2/Meshes/Props/SM_signStanding_01",
+          "asset": "SM_signStanding_01"
+        },
+        {
+          "export_name": "Prop_12_GEN_VARIABLE",
+          "package": "/Game/AssetsvilleTown2/Meshes/StreetProps/SM_lantern",
+          "asset": "SM_lantern"
+        },
+        {
+          "export_name": "Prop_13_GEN_VARIABLE",
+          "package": "/Game/AssetsvilleTown2/Meshes/StreetProps/SM_lantern",
+          "asset": "SM_lantern"
+        },
+        {
+          "export_name": "Prop_14_GEN_VARIABLE",
+          "package": "/Game/Env/Meshes/Civic/PostOffice/SM_PlanterBox_01",
+          "asset": "SM_PlanterBox_01"
+        },
+        {
+          "export_name": "Prop_15_GEN_VARIABLE",
+          "package": "/Game/Models/PolygonCasino/Models/Props/SM_Prop_Pot_Plants_03",
+          "asset": "SM_Prop_Pot_Plants_03"
+        },
+        {
+          "export_name": "Prop_16_GEN_VARIABLE",
+          "package": "/Game/Models/PolygonCasino/Models/Props/SM_Prop_Pot_Plants_03",
+          "asset": "SM_Prop_Pot_Plants_03"
+        },
+        {
+          "export_name": "Prop_17_GEN_VARIABLE",
+          "package": "/Game/PolygonNature/Meshes/Trees/SM_Tree_Birch_Small_01",
+          "asset": "SM_Tree_Birch_Small_01"
+        },
+        {
           "export_name": "Prop_18_GEN_VARIABLE",
-          "package": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_Crate_01",
-          "asset": "SM_Prop_Crate_01"
+          "package": "/Game/Models/PolygonShops/Meshes/Props/SM_Prop_Kitchen_Prep_Table_01",
+          "asset": "SM_Prop_Kitchen_Prep_Table_01"
         },
         {
           "export_name": "Prop_19_GEN_VARIABLE",
-          "package": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_Crate_01",
-          "asset": "SM_Prop_Crate_01"
+          "package": "/Game/AssetsvilleTown2/Meshes/StreetProps/SM_trash_bin_big",
+          "asset": "SM_trash_bin_big"
         },
         {
           "export_name": "Prop_20_GEN_VARIABLE",
@@ -13805,91 +15675,35 @@
         },
         {
           "export_name": "Prop_22_GEN_VARIABLE",
-          "package": "/Game/Models/PolygonWestern/Meshes/Props/SM_Prop_Sack_01",
-          "asset": "SM_Prop_Sack_01"
+          "package": "/Game/AssetsvilleTown2/Meshes/StreetProps/SM_barrel_2",
+          "asset": "SM_barrel_2"
         },
         {
           "export_name": "Prop_23_GEN_VARIABLE",
-          "package": "/Game/PolygonFarm/Meshes/Plants/SM_Prop_Sack_Rice_01",
-          "asset": "SM_Prop_Sack_Rice_01"
-        },
-        {
-          "export_name": "Prop_24_GEN_VARIABLE",
-          "package": "/Game/PolygonFarm/Meshes/Props/SM_Prop_PalletCrate_01",
-          "asset": "SM_Prop_PalletCrate_01"
-        },
-        {
-          "export_name": "Prop_25_GEN_VARIABLE",
-          "package": "/Game/PolygonFarm/Meshes/Plants/SM_Prop_Box_Corn_01",
-          "asset": "SM_Prop_Box_Corn_01"
-        },
-        {
-          "export_name": "Prop_26_GEN_VARIABLE",
-          "package": "/Game/Models/PolygonWestern/Meshes/Props/SM_Prop_Sack_01",
-          "asset": "SM_Prop_Sack_01"
-        },
-        {
-          "export_name": "Prop_27_GEN_VARIABLE",
-          "package": "/Game/PolygonFarm/Meshes/Plants/SM_Prop_Box_Apple_01",
-          "asset": "SM_Prop_Box_Apple_01"
-        },
-        {
-          "export_name": "Prop_28_GEN_VARIABLE",
-          "package": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_Skip_01",
-          "asset": "SM_Prop_Skip_01"
-        },
-        {
-          "export_name": "Prop_29_GEN_VARIABLE",
-          "package": "/Game/AssetsvilleTown2/Meshes/StreetProps/SM_trash_bin_big",
-          "asset": "SM_trash_bin_big"
-        },
-        {
-          "export_name": "Prop_30_GEN_VARIABLE",
-          "package": "/Game/Env/Meshes/FishingVil/SM_FishPrepTable_01",
-          "asset": "SM_FishPrepTable_01"
-        },
-        {
-          "export_name": "Prop_31_GEN_VARIABLE",
-          "package": "/Game/Models/PolygonShops/Meshes/Props/SM_Prop_Kitchen_Prep_Table_01",
-          "asset": "SM_Prop_Kitchen_Prep_Table_01"
-        },
-        {
-          "export_name": "Prop_32_GEN_VARIABLE",
-          "package": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_Chair_Plastic_01",
-          "asset": "SM_Prop_Chair_Plastic_01"
-        },
-        {
-          "export_name": "Prop_33_GEN_VARIABLE",
-          "package": "/Game/PolygonFarm/Meshes/Plants/SM_Prop_Plant_Bush_02_Tomato",
-          "asset": "SM_Prop_Plant_Bush_02_Tomato"
-        },
-        {
-          "export_name": "Prop_34_GEN_VARIABLE",
-          "package": "/Game/Env/Meshes/Prop/Decoration/SM_WoodPallet_01",
-          "asset": "SM_WoodPallet_01"
-        },
-        {
-          "export_name": "Prop_35_GEN_VARIABLE",
-          "package": "/Game/PolygonFarm/Meshes/Props/SM_Prop_GrainBag_01",
-          "asset": "SM_Prop_GrainBag_01"
-        },
-        {
-          "export_name": "Prop_36_GEN_VARIABLE",
-          "package": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_Chair_Plastic_01",
-          "asset": "SM_Prop_Chair_Plastic_01"
-        },
-        {
-          "export_name": "Prop_37_GEN_VARIABLE",
           "package": "/Game/AssetsvilleTown2/Meshes/StreetProps/SM_keg",
           "asset": "SM_keg"
         },
         {
-          "export_name": "Prop_38_GEN_VARIABLE",
-          "package": "/Game/AssetsvilleTown2/Meshes/StreetProps/SM_barrel_2",
-          "asset": "SM_barrel_2"
+          "export_name": "Prop_24_GEN_VARIABLE",
+          "package": "/Game/Models/PolygonWestern/Meshes/Props/SM_Prop_Sack_01",
+          "asset": "SM_Prop_Sack_01"
         }
       ],
       "clear_static_meshes": [
+        "Prop_25_GEN_VARIABLE",
+        "Prop_26_GEN_VARIABLE",
+        "Prop_27_GEN_VARIABLE",
+        "Prop_28_GEN_VARIABLE",
+        "Prop_29_GEN_VARIABLE",
+        "Prop_30_GEN_VARIABLE",
+        "Prop_31_GEN_VARIABLE",
+        "Prop_32_GEN_VARIABLE",
+        "Prop_33_GEN_VARIABLE",
+        "Prop_34_GEN_VARIABLE",
+        "Prop_35_GEN_VARIABLE",
+        "Prop_36_GEN_VARIABLE",
+        "Prop_37_GEN_VARIABLE",
+        "Prop_38_GEN_VARIABLE",
         "Prop_39_GEN_VARIABLE",
         "Prop_40_GEN_VARIABLE",
         "Prop_41_GEN_VARIABLE",
@@ -14741,6 +16555,431 @@
               "roll": 0.0
             }
           ]
+        },
+        {
+          "export": "Prop_00_GEN_VARIABLE",
+          "set_vector": {
+            "RelativeLocation": {
+              "x": -310.0,
+              "y": 530.0,
+              "z": 0.0
+            }
+          },
+          "set_rotator": {
+            "RelativeRotation": {
+              "pitch": 0.0,
+              "yaw": 180.0,
+              "roll": 0.0
+            }
+          }
+        },
+        {
+          "export": "Prop_01_GEN_VARIABLE",
+          "set_vector": {
+            "RelativeLocation": {
+              "x": 860.0,
+              "y": 340.0,
+              "z": 0.0
+            }
+          },
+          "set_rotator": {
+            "RelativeRotation": {
+              "pitch": 0.0,
+              "yaw": 0.0,
+              "roll": 0.0
+            }
+          }
+        },
+        {
+          "export": "Prop_02_GEN_VARIABLE",
+          "set_vector": {
+            "RelativeLocation": {
+              "x": -720.0,
+              "y": -310.0,
+              "z": 0.35
+            }
+          },
+          "set_rotator": {
+            "RelativeRotation": {
+              "pitch": 0.0,
+              "yaw": 7.0,
+              "roll": 0.0
+            }
+          }
+        },
+        {
+          "export": "Prop_03_GEN_VARIABLE",
+          "set_vector": {
+            "RelativeLocation": {
+              "x": -250.0,
+              "y": -310.0,
+              "z": 0.35
+            }
+          },
+          "set_rotator": {
+            "RelativeRotation": {
+              "pitch": 0.0,
+              "yaw": -10.0,
+              "roll": 0.0
+            }
+          }
+        },
+        {
+          "export": "Prop_04_GEN_VARIABLE",
+          "set_vector": {
+            "RelativeLocation": {
+              "x": 280.0,
+              "y": -310.0,
+              "z": 0.35
+            }
+          },
+          "set_rotator": {
+            "RelativeRotation": {
+              "pitch": 0.0,
+              "yaw": 8.0,
+              "roll": 0.0
+            }
+          }
+        },
+        {
+          "export": "Prop_05_GEN_VARIABLE",
+          "set_vector": {
+            "RelativeLocation": {
+              "x": 840.0,
+              "y": -310.0,
+              "z": 0.35
+            }
+          },
+          "set_rotator": {
+            "RelativeRotation": {
+              "pitch": 0.0,
+              "yaw": -9.0,
+              "roll": 0.0
+            }
+          }
+        },
+        {
+          "export": "Prop_06_GEN_VARIABLE",
+          "set_vector": {
+            "RelativeLocation": {
+              "x": -720.0,
+              "y": -310.0,
+              "z": 89.9
+            }
+          },
+          "set_rotator": {
+            "RelativeRotation": {
+              "pitch": 0.0,
+              "yaw": 0.0,
+              "roll": 0.0
+            }
+          }
+        },
+        {
+          "export": "Prop_07_GEN_VARIABLE",
+          "set_vector": {
+            "RelativeLocation": {
+              "x": 840.0,
+              "y": -310.0,
+              "z": 89.9
+            }
+          },
+          "set_rotator": {
+            "RelativeRotation": {
+              "pitch": 0.0,
+              "yaw": 20.0,
+              "roll": 0.0
+            }
+          }
+        },
+        {
+          "export": "Prop_08_GEN_VARIABLE",
+          "set_vector": {
+            "RelativeLocation": {
+              "x": -270.0,
+              "y": -310.0,
+              "z": 89.9
+            }
+          },
+          "set_rotator": {
+            "RelativeRotation": {
+              "pitch": 0.0,
+              "yaw": 12.0,
+              "roll": 0.0
+            }
+          }
+        },
+        {
+          "export": "Prop_09_GEN_VARIABLE",
+          "set_vector": {
+            "RelativeLocation": {
+              "x": 260.0,
+              "y": -310.0,
+              "z": 89.9
+            }
+          },
+          "set_rotator": {
+            "RelativeRotation": {
+              "pitch": 0.0,
+              "yaw": -8.0,
+              "roll": 0.0
+            }
+          }
+        },
+        {
+          "export": "Prop_10_GEN_VARIABLE",
+          "set_vector": {
+            "RelativeLocation": {
+              "x": 350.0,
+              "y": -310.0,
+              "z": 89.9
+            }
+          },
+          "set_rotator": {
+            "RelativeRotation": {
+              "pitch": 0.0,
+              "yaw": 15.0,
+              "roll": 0.0
+            }
+          }
+        },
+        {
+          "export": "Prop_11_GEN_VARIABLE",
+          "set_vector": {
+            "RelativeLocation": {
+              "x": 10.0,
+              "y": -490.0,
+              "z": 0.0
+            }
+          },
+          "set_rotator": {
+            "RelativeRotation": {
+              "pitch": 0.0,
+              "yaw": 5.0,
+              "roll": 0.0
+            }
+          }
+        },
+        {
+          "export": "Prop_12_GEN_VARIABLE",
+          "set_vector": {
+            "RelativeLocation": {
+              "x": 350.0,
+              "y": -500.0,
+              "z": 0.0
+            }
+          },
+          "set_rotator": {
+            "RelativeRotation": {
+              "pitch": 0.0,
+              "yaw": 0.0,
+              "roll": 0.0
+            }
+          }
+        },
+        {
+          "export": "Prop_13_GEN_VARIABLE",
+          "set_vector": {
+            "RelativeLocation": {
+              "x": -490.0,
+              "y": -490.0,
+              "z": 0.0
+            }
+          },
+          "set_rotator": {
+            "RelativeRotation": {
+              "pitch": 0.0,
+              "yaw": 0.0,
+              "roll": 0.0
+            }
+          }
+        },
+        {
+          "export": "Prop_14_GEN_VARIABLE",
+          "set_vector": {
+            "RelativeLocation": {
+              "x": -1020.0,
+              "y": -280.0,
+              "z": 0.0
+            }
+          },
+          "set_rotator": {
+            "RelativeRotation": {
+              "pitch": 0.0,
+              "yaw": 6.0,
+              "roll": 0.0
+            }
+          }
+        },
+        {
+          "export": "Prop_15_GEN_VARIABLE",
+          "set_vector": {
+            "RelativeLocation": {
+              "x": -1060.0,
+              "y": -460.0,
+              "z": 0.0
+            }
+          },
+          "set_rotator": {
+            "RelativeRotation": {
+              "pitch": 0.0,
+              "yaw": 0.0,
+              "roll": 0.0
+            }
+          }
+        },
+        {
+          "export": "Prop_16_GEN_VARIABLE",
+          "set_vector": {
+            "RelativeLocation": {
+              "x": 10.0,
+              "y": -240.0,
+              "z": 0.0
+            }
+          },
+          "set_rotator": {
+            "RelativeRotation": {
+              "pitch": 0.0,
+              "yaw": 20.0,
+              "roll": 0.0
+            }
+          }
+        },
+        {
+          "export": "Prop_17_GEN_VARIABLE",
+          "set_vector": {
+            "RelativeLocation": {
+              "x": 1060.0,
+              "y": 960.0,
+              "z": 0.0
+            }
+          },
+          "set_rotator": {
+            "RelativeRotation": {
+              "pitch": 0.0,
+              "yaw": 0.0,
+              "roll": 0.0
+            }
+          }
+        },
+        {
+          "export": "Prop_18_GEN_VARIABLE",
+          "set_vector": {
+            "RelativeLocation": {
+              "x": 640.0,
+              "y": 780.0,
+              "z": 0.37
+            }
+          },
+          "set_rotator": {
+            "RelativeRotation": {
+              "pitch": 0.0,
+              "yaw": 0.0,
+              "roll": 0.0
+            }
+          }
+        },
+        {
+          "export": "Prop_19_GEN_VARIABLE",
+          "set_vector": {
+            "RelativeLocation": {
+              "x": 640.0,
+              "y": 1020.0,
+              "z": 0.0
+            }
+          },
+          "set_rotator": {
+            "RelativeRotation": {
+              "pitch": 0.0,
+              "yaw": 5.0,
+              "roll": 0.0
+            }
+          }
+        },
+        {
+          "export": "Prop_20_GEN_VARIABLE",
+          "set_vector": {
+            "RelativeLocation": {
+              "x": 860.0,
+              "y": 860.0,
+              "z": 0.0
+            }
+          },
+          "set_rotator": {
+            "RelativeRotation": {
+              "pitch": 0.0,
+              "yaw": 8.0,
+              "roll": 0.0
+            }
+          }
+        },
+        {
+          "export": "Prop_21_GEN_VARIABLE",
+          "set_vector": {
+            "RelativeLocation": {
+              "x": 860.0,
+              "y": 860.0,
+              "z": 81.83
+            }
+          },
+          "set_rotator": {
+            "RelativeRotation": {
+              "pitch": 0.0,
+              "yaw": -6.0,
+              "roll": 0.0
+            }
+          }
+        },
+        {
+          "export": "Prop_22_GEN_VARIABLE",
+          "set_vector": {
+            "RelativeLocation": {
+              "x": 860.0,
+              "y": 1080.0,
+              "z": 0.0
+            }
+          },
+          "set_rotator": {
+            "RelativeRotation": {
+              "pitch": 0.0,
+              "yaw": 0.0,
+              "roll": 0.0
+            }
+          }
+        },
+        {
+          "export": "Prop_23_GEN_VARIABLE",
+          "set_vector": {
+            "RelativeLocation": {
+              "x": 640.0,
+              "y": 780.0,
+              "z": 105.45
+            }
+          },
+          "set_rotator": {
+            "RelativeRotation": {
+              "pitch": 0.0,
+              "yaw": 14.0,
+              "roll": 0.0
+            }
+          }
+        },
+        {
+          "export": "Prop_24_GEN_VARIABLE",
+          "set_vector": {
+            "RelativeLocation": {
+              "x": 800.0,
+              "y": 960.0,
+              "z": 0.0
+            }
+          },
+          "set_rotator": {
+            "RelativeRotation": {
+              "pitch": 0.0,
+              "yaw": -11.0,
+              "roll": 0.0
+            }
+          }
         }
       ]
     },
@@ -15203,91 +17442,75 @@
       "set_static_meshes": [
         {
           "export_name": "Prop_00_GEN_VARIABLE",
-          "package": "/Game/AssetsvilleTown2/Meshes/Buildings/SM_Shed_01",
-          "asset": "SM_Shed_01"
+          "package": "/Game/Env/Meshes/Garage/SM_Garage_01",
+          "asset": "SM_Garage_01"
         },
         {
           "export_name": "Prop_01_GEN_VARIABLE",
-          "package": "/Game/PolygonFarm/Meshes/Props/SM_Prop_GasCan_01",
-          "asset": "SM_Prop_GasCan_01"
-        },
-        {
-          "export_name": "Prop_02_GEN_VARIABLE",
-          "package": "/Game/PolygonFarm/Meshes/Props/SM_Prop_GasCan_01",
-          "asset": "SM_Prop_GasCan_01"
-        },
-        {
-          "export_name": "Prop_03_GEN_VARIABLE",
-          "package": "/Game/PolygonFarm/Meshes/Props/SM_Prop_GasCan_01",
-          "asset": "SM_Prop_GasCan_01"
-        },
-        {
-          "export_name": "Prop_04_GEN_VARIABLE",
-          "package": "/Game/PolygonFarm/Meshes/Props/SM_Prop_GasCan_01",
-          "asset": "SM_Prop_GasCan_01"
-        },
-        {
-          "export_name": "Prop_05_GEN_VARIABLE",
           "package": "/Game/Models/PolygonStreetRacer/Meshes/Props/SM_Prop_WorkBench_01",
           "asset": "SM_Prop_WorkBench_01"
         },
         {
-          "export_name": "Prop_06_GEN_VARIABLE",
-          "package": "/Game/Models/PolygonStreetRacer/Meshes/Props/SM_Prop_ToolCabinet_01_Preset",
-          "asset": "SM_Prop_ToolCabinet_01_Preset"
+          "export_name": "Prop_02_GEN_VARIABLE",
+          "package": "/Game/AssetsvilleTown2/Meshes/StreetProps/SM_toolbox",
+          "asset": "SM_toolbox"
         },
         {
-          "export_name": "Prop_07_GEN_VARIABLE",
+          "export_name": "Prop_03_GEN_VARIABLE",
           "package": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_Pipe_Stack_01",
           "asset": "SM_Prop_Pipe_Stack_01"
         },
         {
-          "export_name": "Prop_08_GEN_VARIABLE",
-          "package": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_PalletStack_01",
-          "asset": "SM_Prop_PalletStack_01"
-        },
-        {
-          "export_name": "Prop_09_GEN_VARIABLE",
-          "package": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_PalletStack_02",
-          "asset": "SM_Prop_PalletStack_02"
-        },
-        {
-          "export_name": "Prop_10_GEN_VARIABLE",
+          "export_name": "Prop_04_GEN_VARIABLE",
           "package": "/Game/Env/Meshes/Prop/Decoration/SM_WoodPallet_01",
           "asset": "SM_WoodPallet_01"
         },
         {
-          "export_name": "Prop_11_GEN_VARIABLE",
-          "package": "/Game/Env/Meshes/Prop/Decoration/SM_WoodPallet_01",
-          "asset": "SM_WoodPallet_01"
+          "export_name": "Prop_05_GEN_VARIABLE",
+          "package": "/Game/AssetsvilleTown2/Meshes/StreetProps/SM_carton_box_pallete",
+          "asset": "SM_carton_box_pallete"
         },
         {
-          "export_name": "Prop_12_GEN_VARIABLE",
-          "package": "/Game/Env/Meshes/Prop/Decoration/SM_WoodPallet_01",
-          "asset": "SM_WoodPallet_01"
-        },
-        {
-          "export_name": "Prop_13_GEN_VARIABLE",
+          "export_name": "Prop_06_GEN_VARIABLE",
           "package": "/Game/Models/PolygonGangWarfare/Meshes/Vehicles/SM_Veh_Forklift_01",
           "asset": "SM_Veh_Forklift_01"
         },
         {
-          "export_name": "Prop_14_GEN_VARIABLE",
+          "export_name": "Prop_07_GEN_VARIABLE",
           "package": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_Generator_01",
           "asset": "SM_Prop_Generator_01"
         },
         {
-          "export_name": "Prop_15_GEN_VARIABLE",
-          "package": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_Compressor_01",
-          "asset": "SM_Prop_Compressor_01"
+          "export_name": "Prop_08_GEN_VARIABLE",
+          "package": "/Game/AssetsvilleTown2/Meshes/StreetProps/SM_barrel_2",
+          "asset": "SM_barrel_2"
         },
         {
-          "export_name": "Prop_16_GEN_VARIABLE",
-          "package": "/Game/PolygonFarm/Meshes/Props/SM_Prop_GasCan_01",
-          "asset": "SM_Prop_GasCan_01"
+          "export_name": "Prop_09_GEN_VARIABLE",
+          "package": "/Game/Env/Meshes/Refinery/SM_SteelCoil_01",
+          "asset": "SM_SteelCoil_01"
+        },
+        {
+          "export_name": "Prop_10_GEN_VARIABLE",
+          "package": "/Game/Env/Meshes/Refinery/SM_Refinery_Generator_01",
+          "asset": "SM_Refinery_Generator_01"
+        },
+        {
+          "export_name": "Prop_11_GEN_VARIABLE",
+          "package": "/Game/AssetsvilleTown2/Meshes/StreetProps/SM_toolbox",
+          "asset": "SM_toolbox"
+        },
+        {
+          "export_name": "Prop_12_GEN_VARIABLE",
+          "package": "/Game/Env/Meshes/Cement/SM_Pipe_04",
+          "asset": "SM_Pipe_04"
         }
       ],
       "clear_static_meshes": [
+        "Prop_13_GEN_VARIABLE",
+        "Prop_14_GEN_VARIABLE",
+        "Prop_15_GEN_VARIABLE",
+        "Prop_16_GEN_VARIABLE",
         "Prop_17_GEN_VARIABLE",
         "Prop_18_GEN_VARIABLE",
         "Prop_19_GEN_VARIABLE",
@@ -16091,156 +18314,120 @@
         },
         {
           "export_name": "Prop_02_GEN_VARIABLE",
-          "package": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_Floodlights_01",
-          "asset": "SM_Prop_Floodlights_01"
+          "package": "/Game/Env/Meshes/Refinery/SM_Steelbeams_01A",
+          "asset": "SM_Steelbeams_01A"
         },
         {
           "export_name": "Prop_03_GEN_VARIABLE",
-          "package": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_Floodlights_01",
-          "asset": "SM_Prop_Floodlights_01"
+          "package": "/Game/Env/Meshes/Refinery/SM_Steelbeams_01A",
+          "asset": "SM_Steelbeams_01A"
         },
         {
           "export_name": "Prop_04_GEN_VARIABLE",
-          "package": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_Beam_Stack_01",
-          "asset": "SM_Prop_Beam_Stack_01"
+          "package": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_Pipe_Stack_01",
+          "asset": "SM_Prop_Pipe_Stack_01"
         },
         {
           "export_name": "Prop_05_GEN_VARIABLE",
-          "package": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_Beam_Stack_01",
-          "asset": "SM_Prop_Beam_Stack_01"
+          "package": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_Pipe_Stack_01",
+          "asset": "SM_Prop_Pipe_Stack_01"
         },
         {
           "export_name": "Prop_06_GEN_VARIABLE",
-          "package": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_Beam_Stack_01",
-          "asset": "SM_Prop_Beam_Stack_01"
+          "package": "/Game/Env/Meshes/Refinery/SM_SteelCoil_01",
+          "asset": "SM_SteelCoil_01"
         },
         {
           "export_name": "Prop_07_GEN_VARIABLE",
-          "package": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_Beam_Stack_01",
-          "asset": "SM_Prop_Beam_Stack_01"
+          "package": "/Game/Env/Meshes/Refinery/SM_SteelCoil_01",
+          "asset": "SM_SteelCoil_01"
         },
         {
           "export_name": "Prop_08_GEN_VARIABLE",
-          "package": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_Pipe_Stack_01",
-          "asset": "SM_Prop_Pipe_Stack_01"
+          "package": "/Game/Env/Meshes/Refinery/SM_Refinery_Generator_01",
+          "asset": "SM_Refinery_Generator_01"
         },
         {
           "export_name": "Prop_09_GEN_VARIABLE",
-          "package": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_Pipe_Stack_01",
-          "asset": "SM_Prop_Pipe_Stack_01"
-        },
-        {
-          "export_name": "Prop_10_GEN_VARIABLE",
-          "package": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_Pipe_Stack_01",
-          "asset": "SM_Prop_Pipe_Stack_01"
-        },
-        {
-          "export_name": "Prop_11_GEN_VARIABLE",
-          "package": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_Pipe_Stack_01",
-          "asset": "SM_Prop_Pipe_Stack_01"
-        },
-        {
-          "export_name": "Prop_12_GEN_VARIABLE",
-          "package": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_Wirespool_01",
-          "asset": "SM_Prop_Wirespool_01"
-        },
-        {
-          "export_name": "Prop_13_GEN_VARIABLE",
-          "package": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_Wirespool_01",
-          "asset": "SM_Prop_Wirespool_01"
-        },
-        {
-          "export_name": "Prop_14_GEN_VARIABLE",
-          "package": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_Wirespool_01",
-          "asset": "SM_Prop_Wirespool_01"
-        },
-        {
-          "export_name": "Prop_15_GEN_VARIABLE",
-          "package": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_Generator_Large_01",
-          "asset": "SM_Prop_Generator_Large_01"
-        },
-        {
-          "export_name": "Prop_16_GEN_VARIABLE",
-          "package": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_Generator_Large_01",
-          "asset": "SM_Prop_Generator_Large_01"
-        },
-        {
-          "export_name": "Prop_17_GEN_VARIABLE",
-          "package": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_Generator_01",
-          "asset": "SM_Prop_Generator_01"
-        },
-        {
-          "export_name": "Prop_18_GEN_VARIABLE",
           "package": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_Compressor_01",
           "asset": "SM_Prop_Compressor_01"
         },
         {
-          "export_name": "Prop_19_GEN_VARIABLE",
+          "export_name": "Prop_10_GEN_VARIABLE",
+          "package": "/Game/Env/Meshes/Prop/Decoration/SM_WoodPallet_01",
+          "asset": "SM_WoodPallet_01"
+        },
+        {
+          "export_name": "Prop_11_GEN_VARIABLE",
+          "package": "/Game/AssetsvilleTown2/Meshes/StreetProps/SM_carton_box_pallete",
+          "asset": "SM_carton_box_pallete"
+        },
+        {
+          "export_name": "Prop_12_GEN_VARIABLE",
           "package": "/Game/Models/PolygonStreetRacer/Meshes/Props/SM_Prop_WorkBench_01",
           "asset": "SM_Prop_WorkBench_01"
         },
         {
-          "export_name": "Prop_20_GEN_VARIABLE",
-          "package": "/Game/Models/PolygonStreetRacer/Meshes/Props/SM_Prop_ToolCabinet_01_Preset",
-          "asset": "SM_Prop_ToolCabinet_01_Preset"
+          "export_name": "Prop_13_GEN_VARIABLE",
+          "package": "/Game/AssetsvilleTown2/Meshes/StreetProps/SM_toolbox",
+          "asset": "SM_toolbox"
         },
         {
-          "export_name": "Prop_21_GEN_VARIABLE",
+          "export_name": "Prop_14_GEN_VARIABLE",
           "package": "/Game/Models/PolygonGangWarfare/Meshes/Vehicles/SM_Veh_Forklift_01",
           "asset": "SM_Veh_Forklift_01"
         },
         {
-          "export_name": "Prop_22_GEN_VARIABLE",
-          "package": "/Game/PolygonFarm/Meshes/Props/SM_Prop_GasCan_01",
-          "asset": "SM_Prop_GasCan_01"
-        },
-        {
-          "export_name": "Prop_23_GEN_VARIABLE",
-          "package": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_Crate_Stack_01",
-          "asset": "SM_Prop_Crate_Stack_01"
-        },
-        {
-          "export_name": "Prop_24_GEN_VARIABLE",
-          "package": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_Crate_Stack_01",
-          "asset": "SM_Prop_Crate_Stack_01"
-        },
-        {
-          "export_name": "Prop_25_GEN_VARIABLE",
-          "package": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_Crate_Stack_01",
-          "asset": "SM_Prop_Crate_Stack_01"
-        },
-        {
-          "export_name": "Prop_26_GEN_VARIABLE",
-          "package": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_PalletStack_01",
-          "asset": "SM_Prop_PalletStack_01"
-        },
-        {
-          "export_name": "Prop_27_GEN_VARIABLE",
-          "package": "/Game/Env/Meshes/Prop/Decoration/SM_WoodPallet_01",
-          "asset": "SM_WoodPallet_01"
-        },
-        {
-          "export_name": "Prop_28_GEN_VARIABLE",
-          "package": "/Game/Env/Meshes/Prop/Decoration/SM_WoodPallet_01",
-          "asset": "SM_WoodPallet_01"
-        },
-        {
-          "export_name": "Prop_29_GEN_VARIABLE",
+          "export_name": "Prop_15_GEN_VARIABLE",
           "package": "/Game/AssetsvilleTown2/Meshes/StreetProps/SM_CargoContainerShort",
           "asset": "SM_CargoContainerShort"
         },
         {
-          "export_name": "Prop_30_GEN_VARIABLE",
-          "package": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_PalletStack_02",
-          "asset": "SM_Prop_PalletStack_02"
+          "export_name": "Prop_16_GEN_VARIABLE",
+          "package": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_Crate_Stack_01",
+          "asset": "SM_Prop_Crate_Stack_01"
         },
         {
-          "export_name": "Prop_31_GEN_VARIABLE",
-          "package": "/Game/Env/Meshes/Warehouse/SM_UnloadingBay_01",
-          "asset": "SM_UnloadingBay_01"
+          "export_name": "Prop_17_GEN_VARIABLE",
+          "package": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_PalletStack_01",
+          "asset": "SM_Prop_PalletStack_01"
+        },
+        {
+          "export_name": "Prop_18_GEN_VARIABLE",
+          "package": "/Game/Env/Meshes/Refinery/SM_Refinery_OilBarrel_Stack_02",
+          "asset": "SM_Refinery_OilBarrel_Stack_02"
+        },
+        {
+          "export_name": "Prop_19_GEN_VARIABLE",
+          "package": "/Game/AssetsvilleTown2/Meshes/StreetProps/SM_barrel_2",
+          "asset": "SM_barrel_2"
+        },
+        {
+          "export_name": "Prop_20_GEN_VARIABLE",
+          "package": "/Game/Env/Meshes/Refinery/SM_Steelbeams_01A",
+          "asset": "SM_Steelbeams_01A"
+        },
+        {
+          "export_name": "Prop_21_GEN_VARIABLE",
+          "package": "/Game/AssetsvilleTown2/Meshes/StreetProps/SM_toolbox",
+          "asset": "SM_toolbox"
+        },
+        {
+          "export_name": "Prop_22_GEN_VARIABLE",
+          "package": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_Wirespool_01",
+          "asset": "SM_Prop_Wirespool_01"
         }
       ],
       "clear_static_meshes": [
+        "Prop_23_GEN_VARIABLE",
+        "Prop_24_GEN_VARIABLE",
+        "Prop_25_GEN_VARIABLE",
+        "Prop_26_GEN_VARIABLE",
+        "Prop_27_GEN_VARIABLE",
+        "Prop_28_GEN_VARIABLE",
+        "Prop_29_GEN_VARIABLE",
+        "Prop_30_GEN_VARIABLE",
+        "Prop_31_GEN_VARIABLE",
         "Prop_32_GEN_VARIABLE",
         "Prop_33_GEN_VARIABLE",
         "Prop_34_GEN_VARIABLE",
@@ -17404,158 +19591,158 @@
         },
         {
           "export_name": "Prop_01_GEN_VARIABLE",
+          "package": "/Game/AssetsvilleTown2/Meshes/Props/SM_CraneMobile_01",
+          "asset": "SM_CraneMobile_01"
+        },
+        {
+          "export_name": "Prop_02_GEN_VARIABLE",
           "package": "/Game/AssetsvilleTown2/Meshes/Buildings/SM_Shed_01",
           "asset": "SM_Shed_01"
         },
         {
-          "export_name": "Prop_02_GEN_VARIABLE",
-          "package": "/Game/Models/PolygonConstruction/Meshes/Building/SM_Bld_Crane_01",
-          "asset": "SM_Bld_Crane_01"
-        },
-        {
           "export_name": "Prop_03_GEN_VARIABLE",
-          "package": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_Floodlights_01",
-          "asset": "SM_Prop_Floodlights_01"
+          "package": "/Game/Env/Meshes/Refinery/SM_Steelbeams_01A",
+          "asset": "SM_Steelbeams_01A"
         },
         {
           "export_name": "Prop_04_GEN_VARIABLE",
-          "package": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_Floodlights_01",
-          "asset": "SM_Prop_Floodlights_01"
+          "package": "/Game/Env/Meshes/Refinery/SM_Steelbeams_01A",
+          "asset": "SM_Steelbeams_01A"
         },
         {
           "export_name": "Prop_05_GEN_VARIABLE",
-          "package": "/Game/AssetsvilleTown2/Meshes/StreetProps/SM_CargoContainerShort",
-          "asset": "SM_CargoContainerShort"
+          "package": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_Pipe_Stack_01",
+          "asset": "SM_Prop_Pipe_Stack_01"
         },
         {
           "export_name": "Prop_06_GEN_VARIABLE",
+          "package": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_Pipe_Stack_01",
+          "asset": "SM_Prop_Pipe_Stack_01"
+        },
+        {
+          "export_name": "Prop_07_GEN_VARIABLE",
+          "package": "/Game/Env/Meshes/Refinery/SM_SteelCoil_01",
+          "asset": "SM_SteelCoil_01"
+        },
+        {
+          "export_name": "Prop_08_GEN_VARIABLE",
+          "package": "/Game/Env/Meshes/Refinery/SM_SteelCoil_01",
+          "asset": "SM_SteelCoil_01"
+        },
+        {
+          "export_name": "Prop_09_GEN_VARIABLE",
+          "package": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_Wirespool_01",
+          "asset": "SM_Prop_Wirespool_01"
+        },
+        {
+          "export_name": "Prop_10_GEN_VARIABLE",
+          "package": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_Wirespool_01",
+          "asset": "SM_Prop_Wirespool_01"
+        },
+        {
+          "export_name": "Prop_11_GEN_VARIABLE",
+          "package": "/Game/Models/PolygonStreetRacer/Meshes/Props/SM_Prop_WorkBench_01",
+          "asset": "SM_Prop_WorkBench_01"
+        },
+        {
+          "export_name": "Prop_12_GEN_VARIABLE",
+          "package": "/Game/AssetsvilleTown2/Meshes/StreetProps/SM_toolbox",
+          "asset": "SM_toolbox"
+        },
+        {
+          "export_name": "Prop_13_GEN_VARIABLE",
+          "package": "/Game/Models/PolygonStreetRacer/Meshes/Props/SM_Prop_ToolCabinet_01_Preset",
+          "asset": "SM_Prop_ToolCabinet_01_Preset"
+        },
+        {
+          "export_name": "Prop_14_GEN_VARIABLE",
+          "package": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_Compressor_01",
+          "asset": "SM_Prop_Compressor_01"
+        },
+        {
+          "export_name": "Prop_15_GEN_VARIABLE",
+          "package": "/Game/Env/Meshes/Refinery/SM_Refinery_Generator_01",
+          "asset": "SM_Refinery_Generator_01"
+        },
+        {
+          "export_name": "Prop_16_GEN_VARIABLE",
+          "package": "/Game/Env/Meshes/Prop/Decoration/SM_WoodPallet_01",
+          "asset": "SM_WoodPallet_01"
+        },
+        {
+          "export_name": "Prop_17_GEN_VARIABLE",
+          "package": "/Game/AssetsvilleTown2/Meshes/StreetProps/SM_carton_box_pallete",
+          "asset": "SM_carton_box_pallete"
+        },
+        {
+          "export_name": "Prop_18_GEN_VARIABLE",
+          "package": "/Game/Env/Meshes/Prop/Decoration/SM_WoodPallet_01",
+          "asset": "SM_WoodPallet_01"
+        },
+        {
+          "export_name": "Prop_19_GEN_VARIABLE",
+          "package": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_Crate_Stack_01",
+          "asset": "SM_Prop_Crate_Stack_01"
+        },
+        {
+          "export_name": "Prop_20_GEN_VARIABLE",
+          "package": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_Crate_Stack_01",
+          "asset": "SM_Prop_Crate_Stack_01"
+        },
+        {
+          "export_name": "Prop_21_GEN_VARIABLE",
           "package": "/Game/AssetsvilleTown2/Meshes/StreetProps/SM_CargoContainerShort",
           "asset": "SM_CargoContainerShort"
         },
         {
-          "export_name": "Prop_07_GEN_VARIABLE",
-          "package": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_Shipping_Container_01",
-          "asset": "SM_Prop_Shipping_Container_01"
-        },
-        {
-          "export_name": "Prop_08_GEN_VARIABLE",
-          "package": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_Beam_Stack_01",
-          "asset": "SM_Prop_Beam_Stack_01"
-        },
-        {
-          "export_name": "Prop_09_GEN_VARIABLE",
-          "package": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_Beam_Stack_01",
-          "asset": "SM_Prop_Beam_Stack_01"
-        },
-        {
-          "export_name": "Prop_10_GEN_VARIABLE",
-          "package": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_Beam_Stack_01",
-          "asset": "SM_Prop_Beam_Stack_01"
-        },
-        {
-          "export_name": "Prop_11_GEN_VARIABLE",
-          "package": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_Beam_Stack_01",
-          "asset": "SM_Prop_Beam_Stack_01"
-        },
-        {
-          "export_name": "Prop_12_GEN_VARIABLE",
-          "package": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_Beam_Stack_01",
-          "asset": "SM_Prop_Beam_Stack_01"
-        },
-        {
-          "export_name": "Prop_13_GEN_VARIABLE",
-          "package": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_Beam_Stack_01",
-          "asset": "SM_Prop_Beam_Stack_01"
-        },
-        {
-          "export_name": "Prop_14_GEN_VARIABLE",
-          "package": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_Beam_Stack_01",
-          "asset": "SM_Prop_Beam_Stack_01"
-        },
-        {
-          "export_name": "Prop_15_GEN_VARIABLE",
-          "package": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_Pipe_Stack_01",
-          "asset": "SM_Prop_Pipe_Stack_01"
-        },
-        {
-          "export_name": "Prop_16_GEN_VARIABLE",
-          "package": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_Pipe_Stack_01",
-          "asset": "SM_Prop_Pipe_Stack_01"
-        },
-        {
-          "export_name": "Prop_17_GEN_VARIABLE",
-          "package": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_Pipe_Stack_01",
-          "asset": "SM_Prop_Pipe_Stack_01"
-        },
-        {
-          "export_name": "Prop_18_GEN_VARIABLE",
-          "package": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_Pipe_Stack_01",
-          "asset": "SM_Prop_Pipe_Stack_01"
-        },
-        {
-          "export_name": "Prop_19_GEN_VARIABLE",
-          "package": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_Pipe_Stack_01",
-          "asset": "SM_Prop_Pipe_Stack_01"
-        },
-        {
-          "export_name": "Prop_20_GEN_VARIABLE",
-          "package": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_Pipe_Stack_01",
-          "asset": "SM_Prop_Pipe_Stack_01"
-        },
-        {
-          "export_name": "Prop_21_GEN_VARIABLE",
-          "package": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_Wirespool_01",
-          "asset": "SM_Prop_Wirespool_01"
-        },
-        {
           "export_name": "Prop_22_GEN_VARIABLE",
-          "package": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_Wirespool_01",
-          "asset": "SM_Prop_Wirespool_01"
+          "package": "/Game/AssetsvilleTown2/Meshes/StreetProps/SM_CargoContainerShort",
+          "asset": "SM_CargoContainerShort"
         },
         {
           "export_name": "Prop_23_GEN_VARIABLE",
-          "package": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_Wirespool_01",
-          "asset": "SM_Prop_Wirespool_01"
+          "package": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_PalletStack_01",
+          "asset": "SM_Prop_PalletStack_01"
         },
         {
           "export_name": "Prop_24_GEN_VARIABLE",
-          "package": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_Wirespool_01",
-          "asset": "SM_Prop_Wirespool_01"
+          "package": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_PalletStack_02",
+          "asset": "SM_Prop_PalletStack_02"
         },
         {
           "export_name": "Prop_25_GEN_VARIABLE",
-          "package": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_Wirespool_01",
-          "asset": "SM_Prop_Wirespool_01"
+          "package": "/Game/Env/Meshes/Refinery/SM_Refinery_OilBarrel_Stack_02",
+          "asset": "SM_Refinery_OilBarrel_Stack_02"
         },
         {
           "export_name": "Prop_26_GEN_VARIABLE",
-          "package": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_Wirespool_01",
-          "asset": "SM_Prop_Wirespool_01"
+          "package": "/Game/AssetsvilleTown2/Meshes/StreetProps/SM_barrel_2",
+          "asset": "SM_barrel_2"
         },
         {
           "export_name": "Prop_27_GEN_VARIABLE",
-          "package": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_Wirespool_01",
-          "asset": "SM_Prop_Wirespool_01"
+          "package": "/Game/Models/PolygonGangWarfare/Meshes/Vehicles/SM_Veh_Forklift_01",
+          "asset": "SM_Veh_Forklift_01"
         },
         {
           "export_name": "Prop_28_GEN_VARIABLE",
-          "package": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_Generator_Large_01",
-          "asset": "SM_Prop_Generator_Large_01"
+          "package": "/Game/AssetsvilleTown2/Meshes/StreetProps/SM_toolbox",
+          "asset": "SM_toolbox"
         },
         {
           "export_name": "Prop_29_GEN_VARIABLE",
-          "package": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_Generator_Large_01",
-          "asset": "SM_Prop_Generator_Large_01"
+          "package": "/Game/AssetsvilleTown2/Meshes/StreetProps/SM_carton_box_pallete",
+          "asset": "SM_carton_box_pallete"
         },
         {
           "export_name": "Prop_30_GEN_VARIABLE",
-          "package": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_Generator_01",
-          "asset": "SM_Prop_Generator_01"
+          "package": "/Game/Env/Meshes/Refinery/SM_SteelCoil_01",
+          "asset": "SM_SteelCoil_01"
         },
         {
           "export_name": "Prop_31_GEN_VARIABLE",
-          "package": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_Generator_01",
-          "asset": "SM_Prop_Generator_01"
+          "package": "/Game/Env/Meshes/Refinery/SM_Refinery_Generator_01",
+          "asset": "SM_Refinery_Generator_01"
         },
         {
           "export_name": "Prop_32_GEN_VARIABLE",
@@ -17564,101 +19751,33 @@
         },
         {
           "export_name": "Prop_33_GEN_VARIABLE",
-          "package": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_Compressor_01",
-          "asset": "SM_Prop_Compressor_01"
+          "package": "/Game/AssetsvilleTown2/Meshes/StreetProps/SM_carton_box_pallete",
+          "asset": "SM_carton_box_pallete"
         },
         {
           "export_name": "Prop_34_GEN_VARIABLE",
-          "package": "/Game/Models/PolygonStreetRacer/Meshes/Props/SM_Prop_WorkBench_01",
-          "asset": "SM_Prop_WorkBench_01"
-        },
-        {
-          "export_name": "Prop_35_GEN_VARIABLE",
-          "package": "/Game/Models/PolygonStreetRacer/Meshes/Props/SM_Prop_WorkBench_01",
-          "asset": "SM_Prop_WorkBench_01"
-        },
-        {
-          "export_name": "Prop_36_GEN_VARIABLE",
-          "package": "/Game/Models/PolygonStreetRacer/Meshes/Props/SM_Prop_ToolCabinet_01_Preset",
-          "asset": "SM_Prop_ToolCabinet_01_Preset"
-        },
-        {
-          "export_name": "Prop_37_GEN_VARIABLE",
-          "package": "/Game/Models/PolygonGangWarfare/Meshes/Vehicles/SM_Veh_Forklift_01",
-          "asset": "SM_Veh_Forklift_01"
-        },
-        {
-          "export_name": "Prop_38_GEN_VARIABLE",
-          "package": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_Crate_Stack_01",
-          "asset": "SM_Prop_Crate_Stack_01"
-        },
-        {
-          "export_name": "Prop_39_GEN_VARIABLE",
-          "package": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_Crate_Stack_01",
-          "asset": "SM_Prop_Crate_Stack_01"
-        },
-        {
-          "export_name": "Prop_40_GEN_VARIABLE",
-          "package": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_Crate_Stack_01",
-          "asset": "SM_Prop_Crate_Stack_01"
-        },
-        {
-          "export_name": "Prop_41_GEN_VARIABLE",
-          "package": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_Crate_Stack_01",
-          "asset": "SM_Prop_Crate_Stack_01"
-        },
-        {
-          "export_name": "Prop_42_GEN_VARIABLE",
-          "package": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_Crate_Stack_01",
-          "asset": "SM_Prop_Crate_Stack_01"
-        },
-        {
-          "export_name": "Prop_43_GEN_VARIABLE",
-          "package": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_Scaffold_Preset_01",
-          "asset": "SM_Prop_Scaffold_Preset_01"
-        },
-        {
-          "export_name": "Prop_44_GEN_VARIABLE",
-          "package": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_Scaffold_Preset_01",
-          "asset": "SM_Prop_Scaffold_Preset_01"
-        },
-        {
-          "export_name": "Prop_45_GEN_VARIABLE",
-          "package": "/Game/Env/Meshes/Warehouse/SM_UnloadingBay_01",
-          "asset": "SM_UnloadingBay_01"
-        },
-        {
-          "export_name": "Prop_46_GEN_VARIABLE",
-          "package": "/Game/Env/Meshes/Prop/Decoration/SM_WoodPallet_01",
-          "asset": "SM_WoodPallet_01"
-        },
-        {
-          "export_name": "Prop_47_GEN_VARIABLE",
-          "package": "/Game/Env/Meshes/Prop/Decoration/SM_WoodPallet_01",
-          "asset": "SM_WoodPallet_01"
-        },
-        {
-          "export_name": "Prop_48_GEN_VARIABLE",
-          "package": "/Game/Env/Meshes/Prop/Decoration/SM_WoodPallet_01",
-          "asset": "SM_WoodPallet_01"
-        },
-        {
-          "export_name": "Prop_49_GEN_VARIABLE",
-          "package": "/Game/Env/Meshes/Prop/Decoration/SM_WoodPallet_01",
-          "asset": "SM_WoodPallet_01"
-        },
-        {
-          "export_name": "Prop_50_GEN_VARIABLE",
-          "package": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_PalletStack_01",
-          "asset": "SM_Prop_PalletStack_01"
-        },
-        {
-          "export_name": "Prop_51_GEN_VARIABLE",
-          "package": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_PalletStack_02",
-          "asset": "SM_Prop_PalletStack_02"
+          "package": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_Beam_Stack_01",
+          "asset": "SM_Prop_Beam_Stack_01"
         }
       ],
       "clear_static_meshes": [
+        "Prop_35_GEN_VARIABLE",
+        "Prop_36_GEN_VARIABLE",
+        "Prop_37_GEN_VARIABLE",
+        "Prop_38_GEN_VARIABLE",
+        "Prop_39_GEN_VARIABLE",
+        "Prop_40_GEN_VARIABLE",
+        "Prop_41_GEN_VARIABLE",
+        "Prop_42_GEN_VARIABLE",
+        "Prop_43_GEN_VARIABLE",
+        "Prop_44_GEN_VARIABLE",
+        "Prop_45_GEN_VARIABLE",
+        "Prop_46_GEN_VARIABLE",
+        "Prop_47_GEN_VARIABLE",
+        "Prop_48_GEN_VARIABLE",
+        "Prop_49_GEN_VARIABLE",
+        "Prop_50_GEN_VARIABLE",
+        "Prop_51_GEN_VARIABLE",
         "Prop_52_GEN_VARIABLE",
         "Prop_53_GEN_VARIABLE",
         "Prop_54_GEN_VARIABLE",

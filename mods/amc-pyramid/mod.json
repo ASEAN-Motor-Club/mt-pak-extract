@@ -1,7 +1,7 @@
 {
   "name": "amc-pyramid",
   "display_name": "AMC_Pyramid",
-  "version": "0.9.1",
+  "version": "0.9.2",
   "type": "building",
   "prefix": "zzz_",
   "script": "scripts/create_buildingpack.py",
