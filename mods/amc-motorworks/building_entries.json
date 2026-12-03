@@ -1,0 +1,253 @@
+{
+ "mod_name": "AMC_Motorworks",
+ "version": "0.2.11",
+ "game_version": "0.7.20",
+ "prefix": "zzz_",
+ "delivery_points": [
+  {
+   "template_asset": "MotorTown/Content/Objects/Mission/Delivery/DeliveryPoint/Factory_Toy",
+   "old_name": "Factory_Toy",
+   "new_name": "AMC_CarFactory_DP",
+   "new_path": "/Game/Objects/Mission/Delivery/DeliveryPoint/AMC_CarFactory_DP",
+   "pak_dir": "MotorTown/Content/Objects/Mission/Delivery/DeliveryPoint",
+   "cdo_patches": [
+    {
+     "path": "MissionPointType",
+     "op": "set_enum",
+     "value": "EDeliveryMissionPointType::Factory"
+    },
+    {
+     "path": "MissionPointName",
+     "op": "set_localization_guid",
+     "value": "Car Factory"
+    },
+    {
+     "path": "PaymentMultiplier",
+     "op": "set",
+     "value": 1.25
+    }
+   ],
+   "sinks": [
+    {
+     "cargo": "Fuel",
+     "consume_count": 1,
+     "production_time": 60,
+     "max_storage": 10,
+     "output_cargo": "Vulcan",
+     "output_count": 1
+    }
+   ],
+   "storage": [
+    {
+     "cargo": "Fuel",
+     "max_storage": 10
+    },
+    {
+     "cargo": "Vulcan",
+     "max_storage": 5
+    }
+   ],
+   "exports": []
+  }
+ ],
+ "buildings": [
+  {
+   "row_name": "AMC_CarFactory_01",
+   "template_row": "LargeGarage_01",
+   "target_table": "MotorTown/Content/DataAsset/Buildings/Buildings_Houses",
+   "patches": [
+    {
+     "path": "Steps[1].ActorClass",
+     "op": "set_soft_object",
+     "package": "/Game/Objects/Housing/Building/AMC_CarFactory_01",
+     "asset": "AMC_CarFactory_01_C"
+    }
+   ]
+  },
+  {
+   "row_name": "AMC_CarFactory_01_Dev",
+   "template_row": "SmallHouse_01",
+   "target_table": "MotorTown/Content/DataAsset/Buildings/Buildings_Houses",
+   "patches": [
+    {
+     "path": "Steps[0].ActorClass",
+     "op": "set_soft_object",
+     "package": "/Game/Objects/Housing/Building/AMC_CarFactory_01",
+     "asset": "AMC_CarFactory_01_C"
+    }
+   ]
+  }
+ ],
+ "items": [
+  {
+   "row_name": "Blueprint_AMC_CarFactory_01",
+   "template_row": "Blueprint_Garage_01",
+   "target_table": "MotorTown/Content/DataAsset/Items/Items_Buildings",
+   "patches": [
+    {
+     "path": "BuildingKey",
+     "op": "set_name",
+     "value": "AMC_CarFactory_01"
+    },
+    {
+     "path": "ItemName",
+     "op": "set_localization_guid",
+     "value": "Car Factory"
+    },
+    {
+     "path": "ItemNameAndNumber.Name",
+     "op": "set_localization_guid",
+     "value": "Car Factory"
+    },
+    {
+     "path": "Cost",
+     "op": "set",
+     "value": 1000
+    },
+    {
+     "path": "bNotForSale",
+     "op": "set",
+     "value": false
+    }
+   ]
+  },
+  {
+   "row_name": "Blueprint_AMC_CarFactory_01_Dev",
+   "template_row": "Blueprint_Garage_01",
+   "target_table": "MotorTown/Content/DataAsset/Items/Items_Buildings",
+   "patches": [
+    {
+     "path": "BuildingKey",
+     "op": "set_name",
+     "value": "AMC_CarFactory_01_Dev"
+    },
+    {
+     "path": "ItemName",
+     "op": "set_localization_guid",
+     "value": "Car Factory (Dev)"
+    },
+    {
+     "path": "ItemNameAndNumber.Name",
+     "op": "set_localization_guid",
+     "value": "Car Factory (Dev)"
+    },
+    {
+     "path": "Cost",
+     "op": "set",
+     "value": 0
+    },
+    {
+     "path": "bNotForSale",
+     "op": "set",
+     "value": false
+    }
+   ]
+  }
+ ],
+ "cloned_actors": [
+  {
+   "template_asset": "MotorTown/Content/Objects/Housing/Building/Garage_01",
+   "old_name": "Garage_01",
+   "new_name": "AMC_CarFactory_01",
+   "new_path": "/Game/Objects/Housing/Building/AMC_CarFactory_01",
+   "pak_dir": "MotorTown/Content/Objects/Housing/Building",
+   "set_child_actor_class": [
+    {
+     "export_name": "CeilLight_053_GEN_VARIABLE",
+     "package": "/Game/Objects/Mission/Delivery/DeliveryPoint/AMC_CarFactory_DP",
+     "asset": "AMC_CarFactory_DP_C"
+    },
+    {
+     "export_name": "CeilLight_054_GEN_VARIABLE",
+     "package": "/Game/Objects/Interaction/AMC_CarFactory_Dealer",
+     "asset": "AMC_CarFactory_Dealer_C"
+    }
+   ],
+   "exports": [
+    {
+     "export_name": "CeilLight_053_GEN_VARIABLE",
+     "patches": [
+      {
+       "path": "RelativeLocation",
+       "op": "set_vector",
+       "x": 1400.0,
+       "y": 1246.0,
+       "z": 50.0
+      },
+      {
+       "path": "RelativeRotation",
+       "op": "set_rotator",
+       "pitch": 0.0,
+       "yaw": 0.0,
+       "roll": 0.0
+      },
+      {
+       "path": "RelativeScale3D",
+       "op": "set_vector",
+       "x": 1.0,
+       "y": 1.0,
+       "z": 1.0
+      }
+     ]
+    },
+    {
+     "export_name": "CeilLight_054_GEN_VARIABLE",
+     "patches": [
+      {
+       "path": "RelativeLocation",
+       "op": "set_vector",
+       "x": 2200.0,
+       "y": 1246.0,
+       "z": 100.0
+      },
+      {
+       "path": "RelativeRotation",
+       "op": "set_rotator",
+       "pitch": 0.0,
+       "yaw": 0.0,
+       "roll": 0.0
+      },
+      {
+       "path": "RelativeScale3D",
+       "op": "set_vector",
+       "x": 1.0,
+       "y": 1.0,
+       "z": 1.0
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "skip_parent_composite": false,
+ "standalone_tables": {
+  "MotorTown/Content/DataAsset/Buildings/Buildings_Houses": {
+   "new_name": "Buildings_AMCMotorworks",
+   "new_path": "/Game/DataAsset/Buildings/Buildings_AMCMotorworks",
+   "pak_dir": "MotorTown/Content/DataAsset/Buildings"
+  },
+  "MotorTown/Content/DataAsset/Items/Items_Buildings": {
+   "new_name": "Items_AMCMotorworks",
+   "new_path": "/Game/DataAsset/Items/Items_AMCMotorworks",
+   "pak_dir": "MotorTown/Content/DataAsset/Items"
+  }
+ },
+ "parent_composites": {
+  "MotorTown/Content/DataAsset/Buildings/Buildings": {
+   "children": [
+    {
+     "new_name": "Buildings_AMCMotorworks",
+     "new_path": "/Game/DataAsset/Buildings/Buildings_AMCMotorworks"
+    }
+   ]
+  },
+  "MotorTown/Content/DataAsset/Items/Items": {
+   "children": [
+    {
+     "new_name": "Items_AMCMotorworks",
+     "new_path": "/Game/DataAsset/Items/Items_AMCMotorworks"
+    }
+   ]
+  }
+ }
+}

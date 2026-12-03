@@ -682,6 +682,16 @@ class Program
             }
             Console.WriteLine($"Added {added} constructed rows.");
         }
+
+        if (root.TryGetProperty("keep_only_rows", out var keepRows))
+        {
+            var keep = new HashSet<string>();
+            foreach (var nameEl in keepRows.EnumerateArray())
+                keep.Add(nameEl.GetString()!);
+            int beforePrune = dtExport.Table.Data.Count;
+            dtExport.Table.Data.RemoveAll(r => !keep.Contains(r.Name.Value.Value));
+            Console.WriteLine($"Kept only {dtExport.Table.Data.Count} rows (removed {beforePrune - dtExport.Table.Data.Count})");
+        }
         
         // Optional: keep only the listed row names. Lets a clone of a vanilla
         // child DataTable serve as a new standalone table with the SAME
@@ -1796,6 +1806,7 @@ class Program
                     }
                     if (prop != null)
                     {
+                        asset.AddNameReference(FString.FromString(prop.PropertyType.Value));
                         properties.Add(prop);
                         Console.WriteLine($"    Added missing property '{path}' ({prop.PropertyType})");
                     }
@@ -3551,7 +3562,7 @@ class Program
     ///     otherwise FAsyncLoadingThread deserializes the component ahead of the class
     ///     package and the client crashes at boot (`SecondsSinceStart=0`).
     /// </summary>
-    static void SetChildActorClass(string targetPath, string pkgPath, string clsName, string compName)
+    static void SetChildActorClass(string targetPath, string pkgPath, string clsName, string compName = "ChildActor_GEN_VARIABLE")
     {
         if (!Path.IsPathRooted(targetPath)) targetPath = Path.Combine(RootDir, targetPath);
         var asset = new UAsset(targetPath, EngineVersion.VER_UE5_5, Mappings);

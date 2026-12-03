@@ -407,21 +407,24 @@ def build_flavor(
                     print(f"    {line}")
 
         if actor.get("set_child_actor_class"):
-            sac = actor["set_child_actor_class"]
+            sacs = actor["set_child_actor_class"]
+            if isinstance(sacs, dict):
+                sacs = [sacs]
             final_uasset = dst_dir / f"{actor['new_name']}.uasset"
-            out = run_uassettool(
-                uassettool_dll,
-                [
-                    "--set-child-actor-class",
-                    str(final_uasset),
-                    sac["package"],
-                    sac["asset"],
-                    sac.get("export_name", "ChildActor_GEN_VARIABLE"),
-                ],
-            )
-            for line in out.splitlines():
-                if line.strip():
-                    print(f"    {line}")
+            for sac in sacs:
+                out = run_uassettool(
+                    uassettool_dll,
+                    [
+                        "--set-child-actor-class",
+                        str(final_uasset),
+                        sac["package"],
+                        sac["asset"],
+                        sac.get("export_name", "ChildActor_GEN_VARIABLE"),
+                    ],
+                )
+                for line in out.splitlines():
+                    if line.strip():
+                        print(f"    {line}")
 
         # DEPRECATED / BROKEN PATH — kept only so old configs fail loudly instead of silently.
         #
