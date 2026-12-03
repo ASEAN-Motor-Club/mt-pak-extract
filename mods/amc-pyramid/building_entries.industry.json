@@ -18138,7 +18138,8 @@
           "package": "/Game/Objects/Mission/Delivery/DeliveryPoint/AMC_Brickworks_T1_DP",
           "asset": "AMC_Brickworks_T1_DP_C"
         }
-      ]
+      ],
+      "target_table": "MotorTown/Content/DataAsset/Buildings/Buildings_Houses"
     },
     {
       "row_name": "AMC_Brickworks_T2_Dev",
@@ -18156,7 +18157,8 @@
           "package": "/Game/Objects/Mission/Delivery/DeliveryPoint/AMC_Brickworks_T2_DP",
           "asset": "AMC_Brickworks_T2_DP_C"
         }
-      ]
+      ],
+      "target_table": "MotorTown/Content/DataAsset/Buildings/Buildings_Houses"
     },
     {
       "row_name": "AMC_Brickworks_T3_Dev",
@@ -18174,7 +18176,8 @@
           "package": "/Game/Objects/Mission/Delivery/DeliveryPoint/AMC_Brickworks_T3_DP",
           "asset": "AMC_Brickworks_T3_DP_C"
         }
-      ]
+      ],
+      "target_table": "MotorTown/Content/DataAsset/Buildings/Buildings_Houses"
     },
     {
       "row_name": "AMC_Glassworks_T3_Dev",
@@ -18192,7 +18195,8 @@
           "package": "/Game/Objects/Mission/Delivery/DeliveryPoint/AMC_Glassworks_T3_DP",
           "asset": "AMC_Glassworks_T3_DP_C"
         }
-      ]
+      ],
+      "target_table": "MotorTown/Content/DataAsset/Buildings/Buildings_Houses"
     },
     {
       "row_name": "AMC_Glasshouse_T1_Dev",
@@ -18210,7 +18214,8 @@
           "package": "/Game/Objects/Mission/Delivery/DeliveryPoint/AMC_Glasshouse_T1_DP",
           "asset": "AMC_Glasshouse_T1_DP_C"
         }
-      ]
+      ],
+      "target_table": "MotorTown/Content/DataAsset/Buildings/Buildings_Houses"
     },
     {
       "row_name": "AMC_Glasshouse_T2_Dev",
@@ -18228,7 +18233,8 @@
           "package": "/Game/Objects/Mission/Delivery/DeliveryPoint/AMC_Glasshouse_T2_DP",
           "asset": "AMC_Glasshouse_T2_DP_C"
         }
-      ]
+      ],
+      "target_table": "MotorTown/Content/DataAsset/Buildings/Buildings_Houses"
     },
     {
       "row_name": "AMC_Glasshouse_T3_Dev",
@@ -18246,7 +18252,8 @@
           "package": "/Game/Objects/Mission/Delivery/DeliveryPoint/AMC_Glasshouse_T3_DP",
           "asset": "AMC_Glasshouse_T3_DP_C"
         }
-      ]
+      ],
+      "target_table": "MotorTown/Content/DataAsset/Buildings/Buildings_Houses"
     },
     {
       "row_name": "AMC_Restaurant_T1_Dev",
@@ -18264,7 +18271,8 @@
           "package": "/Game/Objects/Mission/Delivery/DeliveryPoint/AMC_Restaurant_T1_DP",
           "asset": "AMC_Restaurant_T1_DP_C"
         }
-      ]
+      ],
+      "target_table": "MotorTown/Content/DataAsset/Buildings/Buildings_Houses"
     },
     {
       "row_name": "AMC_Restaurant_T2_Dev",
@@ -18282,7 +18290,8 @@
           "package": "/Game/Objects/Mission/Delivery/DeliveryPoint/AMC_Restaurant_T2_DP",
           "asset": "AMC_Restaurant_T2_DP_C"
         }
-      ]
+      ],
+      "target_table": "MotorTown/Content/DataAsset/Buildings/Buildings_Houses"
     },
     {
       "row_name": "AMC_Restaurant_T3_Dev",
@@ -18300,7 +18309,8 @@
           "package": "/Game/Objects/Mission/Delivery/DeliveryPoint/AMC_Restaurant_T3_DP",
           "asset": "AMC_Restaurant_T3_DP_C"
         }
-      ]
+      ],
+      "target_table": "MotorTown/Content/DataAsset/Buildings/Buildings_Houses"
     },
     {
       "row_name": "AMC_EquipmentWorkshop_T1_Dev",
@@ -18318,7 +18328,8 @@
           "package": "/Game/Objects/Mission/Delivery/DeliveryPoint/AMC_EquipmentWorkshop_T1_DP",
           "asset": "AMC_EquipmentWorkshop_T1_DP_C"
         }
-      ]
+      ],
+      "target_table": "MotorTown/Content/DataAsset/Buildings/Buildings_Houses"
     },
     {
       "row_name": "AMC_EquipmentWorkshop_T2_Dev",
@@ -18336,7 +18347,8 @@
           "package": "/Game/Objects/Mission/Delivery/DeliveryPoint/AMC_EquipmentWorkshop_T2_DP",
           "asset": "AMC_EquipmentWorkshop_T2_DP_C"
         }
-      ]
+      ],
+      "target_table": "MotorTown/Content/DataAsset/Buildings/Buildings_Houses"
     },
     {
       "row_name": "AMC_EquipmentWorkshop_T3_Dev",
@@ -18354,7 +18366,8 @@
           "package": "/Game/Objects/Mission/Delivery/DeliveryPoint/AMC_EquipmentWorkshop_T3_DP",
           "asset": "AMC_EquipmentWorkshop_T3_DP_C"
         }
-      ]
+      ],
+      "target_table": "MotorTown/Content/DataAsset/Buildings/Buildings_Houses"
     }
   ],
   "items": [
@@ -18579,7 +18592,8 @@
           "op": "set",
           "value": false
         }
-      ]
+      ],
+      "target_table": "MotorTown/Content/DataAsset/Items/Items_Buildings"
     },
     {
       "row_name": "Blueprint_AMC_Brickworks_T2_Dev",
@@ -18610,7 +18624,8 @@
           "op": "set",
           "value": false
         }
-      ]
+      ],
+      "target_table": "MotorTown/Content/DataAsset/Items/Items_Buildings"
     },
     {
       "row_name": "Blueprint_AMC_Brickworks_T3_Dev",
@@ -18641,7 +18656,8 @@
           "op": "set",
           "value": false
         }
-      ]
+      ],
+      "target_table": "MotorTown/Content/DataAsset/Items/Items_Buildings"
     },
     {
       "row_name": "Blueprint_AMC_Glassworks_T3_Dev",
@@ -18672,7 +18688,8 @@
           "op": "set",
           "value": false
         }
-      ]
+      ],
+      "target_table": "MotorTown/Content/DataAsset/Items/Items_Buildings"
     },
     {
       "row_name": "Blueprint_AMC_Glasshouse_T1_Dev",
@@ -18703,7 +18720,8 @@
           "op": "set",
           "value": false
         }
-      ]
+      ],
+      "target_table": "MotorTown/Content/DataAsset/Items/Items_Buildings"
     },
     {
       "row_name": "Blueprint_AMC_Glasshouse_T2_Dev",
@@ -18734,7 +18752,8 @@
           "op": "set",
           "value": false
         }
-      ]
+      ],
+      "target_table": "MotorTown/Content/DataAsset/Items/Items_Buildings"
     },
     {
       "row_name": "Blueprint_AMC_Glasshouse_T3_Dev",
@@ -18765,7 +18784,8 @@
           "op": "set",
           "value": false
         }
-      ]
+      ],
+      "target_table": "MotorTown/Content/DataAsset/Items/Items_Buildings"
     },
     {
       "row_name": "Blueprint_AMC_Restaurant_T1_Dev",
@@ -18796,7 +18816,8 @@
           "op": "set",
           "value": false
         }
-      ]
+      ],
+      "target_table": "MotorTown/Content/DataAsset/Items/Items_Buildings"
     },
     {
       "row_name": "Blueprint_AMC_Restaurant_T2_Dev",
@@ -18827,7 +18848,8 @@
           "op": "set",
           "value": false
         }
-      ]
+      ],
+      "target_table": "MotorTown/Content/DataAsset/Items/Items_Buildings"
     },
     {
       "row_name": "Blueprint_AMC_Restaurant_T3_Dev",
@@ -18858,7 +18880,8 @@
           "op": "set",
           "value": false
         }
-      ]
+      ],
+      "target_table": "MotorTown/Content/DataAsset/Items/Items_Buildings"
     },
     {
       "row_name": "Blueprint_AMC_EquipmentWorkshop_T1_Dev",
@@ -18889,7 +18912,8 @@
           "op": "set",
           "value": false
         }
-      ]
+      ],
+      "target_table": "MotorTown/Content/DataAsset/Items/Items_Buildings"
     },
     {
       "row_name": "Blueprint_AMC_EquipmentWorkshop_T2_Dev",
@@ -18920,7 +18944,8 @@
           "op": "set",
           "value": false
         }
-      ]
+      ],
+      "target_table": "MotorTown/Content/DataAsset/Items/Items_Buildings"
     },
     {
       "row_name": "Blueprint_AMC_EquipmentWorkshop_T3_Dev",
@@ -18951,7 +18976,8 @@
           "op": "set",
           "value": false
         }
-      ]
+      ],
+      "target_table": "MotorTown/Content/DataAsset/Items/Items_Buildings"
     }
   ],
   "meshes": [
