@@ -160,7 +160,7 @@
       "blueprint_template": "out/SmallBox.uasset",
       "clone_old_name": "SmallBox",
       "allow_stacking": true,
-      "mesh_path": "/Game/AssetsvilleTown2/Meshes/Props/SM_foodPizza",
+      "mesh_path": "/Game/Models/PolygonPoliceStation/Meshes/Props/SM_Prop_Pizza_Box_01",
       "remove_merged_meshes": true
     },
     {
@@ -279,7 +279,8 @@
       "clone_old_name": "BoxPalletA",
       "allow_stacking": false,
       "mesh_path": "/Game/Models/PolygonConstruction/Meshes/Vehicles/SM_Veh_Bulldozer_01",
-      "remove_merged_meshes": true
+      "remove_merged_meshes": true,
+      "mesh_scale": 0.5
     },
     {
       "row_name": "MiningEquip",
@@ -307,7 +308,8 @@
       "clone_old_name": "BoxPalletA",
       "allow_stacking": false,
       "mesh_path": "/Game/Models/PolygonConstruction/Meshes/Vehicles/SM_Veh_Excavator_01",
-      "remove_merged_meshes": true
+      "remove_merged_meshes": true,
+      "mesh_scale": 0.45
     }
   ]
 }

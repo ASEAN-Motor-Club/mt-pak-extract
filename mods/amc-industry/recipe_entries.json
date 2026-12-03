@@ -1702,6 +1702,432 @@
           "max_storage": 6
         }
       ]
+    },
+    {
+      "delivery_point": "Farm_Corn",
+      "template_path": "Farm_Corn.uasset",
+      "template_asset": "Farm_Corn.uasset",
+      "replace": false,
+      "entries": [
+        {
+          "cargo_key": "IndPump",
+          "cargo_type": "None",
+          "payment_multiplier": 1.15,
+          "max_storage": 4
+        }
+      ]
+    },
+    {
+      "delivery_point": "Farm_Rice",
+      "template_path": "Farm_Rice.uasset",
+      "template_asset": "Farm_Rice.uasset",
+      "replace": false,
+      "entries": [
+        {
+          "cargo_key": "IndPump",
+          "cargo_type": "None",
+          "payment_multiplier": 1.15,
+          "max_storage": 4
+        }
+      ]
+    },
+    {
+      "delivery_point": "Farm_Cabbage",
+      "template_path": "Farm_Cabbage.uasset",
+      "template_asset": "Farm_Cabbage.uasset",
+      "replace": false,
+      "entries": [
+        {
+          "cargo_key": "IndPump",
+          "cargo_type": "None",
+          "payment_multiplier": 1.15,
+          "max_storage": 4
+        }
+      ]
+    },
+    {
+      "delivery_point": "Farm_Base_",
+      "template_path": "Farm_Base_.uasset",
+      "template_asset": "Farm_Base_.uasset",
+      "replace": false,
+      "entries": [
+        {
+          "cargo_key": "IndPump",
+          "cargo_type": "None",
+          "payment_multiplier": 1.15,
+          "max_storage": 4
+        }
+      ]
+    },
+    {
+      "delivery_point": "Farm_Ranch",
+      "template_path": "Farm_Ranch.uasset",
+      "template_asset": "Farm_Ranch.uasset",
+      "replace": false,
+      "entries": [
+        {
+          "cargo_key": "IndPump",
+          "cargo_type": "None",
+          "payment_multiplier": 1.15,
+          "max_storage": 4
+        }
+      ]
+    },
+    {
+      "delivery_point": "Refinery_Oil",
+      "template_path": "Refinery_Oil.uasset",
+      "template_asset": "Refinery_Oil.uasset",
+      "replace": false,
+      "entries": [
+        {
+          "cargo_key": "IndPump",
+          "cargo_type": "None",
+          "payment_multiplier": 1.15,
+          "max_storage": 4
+        }
+      ]
+    },
+    {
+      "delivery_point": "Oil_Drop",
+      "template_path": "Oil_Drop.uasset",
+      "template_asset": "Oil_Drop.uasset",
+      "replace": false,
+      "entries": [
+        {
+          "cargo_key": "IndPump",
+          "cargo_type": "None",
+          "payment_multiplier": 1.15,
+          "max_storage": 4
+        }
+      ]
+    },
+    {
+      "delivery_point": "CrudeOil_Supplier",
+      "template_path": "CrudeOil_Supplier.uasset",
+      "template_asset": "CrudeOil_Supplier.uasset",
+      "replace": false,
+      "entries": [
+        {
+          "cargo_key": "IndPump",
+          "cargo_type": "None",
+          "payment_multiplier": 1.15,
+          "max_storage": 4
+        }
+      ]
+    },
+    {
+      "delivery_point": "Storage_Fuel",
+      "template_path": "Storage_Fuel.uasset",
+      "template_asset": "Storage_Fuel.uasset",
+      "replace": false,
+      "entries": [
+        {
+          "cargo_key": "IndPump",
+          "cargo_type": "None",
+          "payment_multiplier": 1.15,
+          "max_storage": 4
+        }
+      ]
+    },
+    {
+      "delivery_point": "GasStation",
+      "template_path": "GasStation.uasset",
+      "template_asset": "GasStation.uasset",
+      "replace": false,
+      "entries": [
+        {
+          "cargo_key": "IndPump",
+          "cargo_type": "None",
+          "payment_multiplier": 1.15,
+          "max_storage": 4
+        }
+      ]
+    },
+    {
+      "delivery_point": "Supermarket",
+      "template_path": "Supermarket.uasset",
+      "template_asset": "Supermarket.uasset",
+      "replace": false,
+      "entries": [
+        {
+          "cargo_key": "IndRefrigerator",
+          "cargo_type": "None",
+          "payment_multiplier": 1.15,
+          "max_storage": 4
+        }
+      ]
+    },
+    {
+      "delivery_point": "Factory_Meat",
+      "template_path": "Factory_Meat.uasset",
+      "template_asset": "Factory_Meat.uasset",
+      "replace": false,
+      "entries": [
+        {
+          "cargo_key": "IndRefrigerator",
+          "cargo_type": "None",
+          "payment_multiplier": 1.15,
+          "max_storage": 4
+        }
+      ]
+    },
+    {
+      "delivery_point": "Factory_Cheese",
+      "template_path": "Factory_Cheese.uasset",
+      "template_asset": "Factory_Cheese.uasset",
+      "replace": false,
+      "entries": [
+        {
+          "cargo_key": "IndRefrigerator",
+          "cargo_type": "None",
+          "payment_multiplier": 1.15,
+          "max_storage": 4
+        }
+      ]
+    },
+    {
+      "delivery_point": "Store_LiveFishRestaurant",
+      "template_path": "Store_LiveFishRestaurant.uasset",
+      "template_asset": "Store_LiveFishRestaurant.uasset",
+      "replace": false,
+      "entries": [
+        {
+          "cargo_key": "IndRefrigerator",
+          "cargo_type": "None",
+          "payment_multiplier": 1.15,
+          "max_storage": 4
+        }
+      ]
+    },
+    {
+      "delivery_point": "FastFood_Storage",
+      "template_path": "FastFood_Storage.uasset",
+      "template_asset": "FastFood_Storage.uasset",
+      "replace": false,
+      "entries": [
+        {
+          "cargo_key": "IndRefrigerator",
+          "cargo_type": "None",
+          "payment_multiplier": 1.15,
+          "max_storage": 4
+        }
+      ]
+    },
+    {
+      "delivery_point": "ConstructionSite",
+      "template_path": "ConstructionSite.uasset",
+      "template_asset": "ConstructionSite.uasset",
+      "replace": false,
+      "entries": [
+        {
+          "cargo_key": "IndGenerator",
+          "cargo_type": "None",
+          "payment_multiplier": 1.15,
+          "max_storage": 4
+        },
+        {
+          "cargo_key": "ConstructionEquip",
+          "cargo_type": "None",
+          "payment_multiplier": 1.25,
+          "max_storage": 2
+        }
+      ]
+    },
+    {
+      "delivery_point": "Factory_LimestoneProcessing",
+      "template_path": "Factory_LimestoneProcessing.uasset",
+      "template_asset": "Factory_LimestoneProcessing.uasset",
+      "replace": false,
+      "entries": [
+        {
+          "cargo_key": "IndGenerator",
+          "cargo_type": "None",
+          "payment_multiplier": 1.15,
+          "max_storage": 4
+        }
+      ]
+    },
+    {
+      "delivery_point": "Factory_Lumbermil",
+      "template_path": "Factory_Lumbermil.uasset",
+      "template_asset": "Factory_Lumbermil.uasset",
+      "replace": false,
+      "entries": [
+        {
+          "cargo_key": "IndGenerator",
+          "cargo_type": "None",
+          "payment_multiplier": 1.15,
+          "max_storage": 4
+        }
+      ]
+    },
+    {
+      "delivery_point": "LogWarehouse",
+      "template_path": "LogWarehouse.uasset",
+      "template_asset": "LogWarehouse.uasset",
+      "replace": false,
+      "entries": [
+        {
+          "cargo_key": "IndGenerator",
+          "cargo_type": "None",
+          "payment_multiplier": 1.15,
+          "max_storage": 4
+        }
+      ]
+    },
+    {
+      "delivery_point": "Storage_Plank",
+      "template_path": "Storage_Plank.uasset",
+      "template_asset": "Storage_Plank.uasset",
+      "replace": false,
+      "entries": [
+        {
+          "cargo_key": "IndGenerator",
+          "cargo_type": "None",
+          "payment_multiplier": 1.15,
+          "max_storage": 4
+        }
+      ]
+    },
+    {
+      "delivery_point": "Factory_Furniture",
+      "template_path": "Factory_Furniture.uasset",
+      "template_asset": "Factory_Furniture.uasset",
+      "replace": false,
+      "entries": [
+        {
+          "cargo_key": "IndGenerator",
+          "cargo_type": "None",
+          "payment_multiplier": 1.15,
+          "max_storage": 4
+        }
+      ]
+    },
+    {
+      "delivery_point": "Factory_Concrete",
+      "template_path": "Factory_Concrete.uasset",
+      "template_asset": "Factory_Concrete.uasset",
+      "replace": false,
+      "entries": [
+        {
+          "cargo_key": "ConstructionEquip",
+          "cargo_type": "None",
+          "payment_multiplier": 1.25,
+          "max_storage": 2
+        }
+      ]
+    },
+    {
+      "delivery_point": "Factory_Cement",
+      "template_path": "Factory_Cement.uasset",
+      "template_asset": "Factory_Cement.uasset",
+      "replace": false,
+      "entries": [
+        {
+          "cargo_key": "ConstructionEquip",
+          "cargo_type": "None",
+          "payment_multiplier": 1.25,
+          "max_storage": 2
+        }
+      ]
+    },
+    {
+      "delivery_point": "Export_Harbor",
+      "template_path": "Export_Harbor.uasset",
+      "template_asset": "Export_Harbor.uasset",
+      "replace": false,
+      "entries": [
+        {
+          "cargo_key": "ConstructionEquip",
+          "cargo_type": "None",
+          "payment_multiplier": 1.25,
+          "max_storage": 2
+        }
+      ]
+    },
+    {
+      "delivery_point": "Mine_Coal",
+      "template_path": "Mine_Coal.uasset",
+      "template_asset": "Mine_Coal.uasset",
+      "replace": false,
+      "entries": [
+        {
+          "cargo_key": "MiningEquip",
+          "cargo_type": "None",
+          "payment_multiplier": 1.25,
+          "max_storage": 2
+        }
+      ]
+    },
+    {
+      "delivery_point": "Mine_IronOre",
+      "template_path": "Mine_IronOre.uasset",
+      "template_asset": "Mine_IronOre.uasset",
+      "replace": false,
+      "entries": [
+        {
+          "cargo_key": "MiningEquip",
+          "cargo_type": "None",
+          "payment_multiplier": 1.25,
+          "max_storage": 2
+        }
+      ]
+    },
+    {
+      "delivery_point": "Mine_CopperOre",
+      "template_path": "Mine_CopperOre.uasset",
+      "template_asset": "Mine_CopperOre.uasset",
+      "replace": false,
+      "entries": [
+        {
+          "cargo_key": "MiningEquip",
+          "cargo_type": "None",
+          "payment_multiplier": 1.25,
+          "max_storage": 2
+        }
+      ]
+    },
+    {
+      "delivery_point": "SteelMill_LimestoneDrop",
+      "template_path": "SteelMill_LimestoneDrop.uasset",
+      "template_asset": "SteelMill_LimestoneDrop.uasset",
+      "replace": false,
+      "entries": [
+        {
+          "cargo_key": "MiningEquip",
+          "cargo_type": "None",
+          "payment_multiplier": 1.25,
+          "max_storage": 2
+        }
+      ]
+    },
+    {
+      "delivery_point": "CoalWarehouse",
+      "template_path": "CoalWarehouse.uasset",
+      "template_asset": "CoalWarehouse.uasset",
+      "replace": false,
+      "entries": [
+        {
+          "cargo_key": "MiningEquip",
+          "cargo_type": "None",
+          "payment_multiplier": 1.25,
+          "max_storage": 2
+        }
+      ]
+    },
+    {
+      "delivery_point": "IronOreWarehouse",
+      "template_path": "IronOreWarehouse.uasset",
+      "template_asset": "IronOreWarehouse.uasset",
+      "replace": false,
+      "entries": [
+        {
+          "cargo_key": "MiningEquip",
+          "cargo_type": "None",
+          "payment_multiplier": 1.25,
+          "max_storage": 2
+        }
+      ]
     }
   ]
 }
