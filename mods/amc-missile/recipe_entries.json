@@ -9,10 +9,11 @@
       "transforms": [
         {
           "inputs": {
-            "SteelCoil_10t": 4,
-            "lHBeam_6m": 6,
-            "CircuitBoardPallet": 2,
-            "Fuel": 2
+            "SteelCoil_10t": 3,
+            "lHBeam_6m": 4,
+            "CopperRodCoil_2t": 3,
+            "CircuitBoardPallet": 3,
+            "Fuel": 3
           },
           "output_cargo": "Missile",
           "output_count": 1,
@@ -28,11 +29,12 @@
       "transforms": [
         {
           "inputs": {
-            "SteelCoil_10t": 6,
-            "lHBeam_6m": 8,
+            "SteelCoil_10t": 4,
+            "lHBeam_6m": 6,
+            "CopperRodCoil_2t": 4,
             "CircuitBoardPallet": 4,
-            "CopperRodCoil_2t": 3,
-            "Fuel": 3
+            "GlassPanePallet": 4,
+            "Fuel": 4
           },
           "output_cargo": "Missile",
           "output_count": 1,

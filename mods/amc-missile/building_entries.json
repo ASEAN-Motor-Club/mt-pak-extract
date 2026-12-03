@@ -86,8 +86,8 @@
         {
           "cargo": "Missile",
           "consume_count": 1,
-          "production_time": 1800,
-          "max_storage": 6
+          "production_time": 3600,
+          "max_storage": 4
         }
       ],
       "exports": []
@@ -1195,10 +1195,10 @@
           "path": "Steps[0].Materials",
           "op": "set_fname_int_map",
           "value": {
-            "Concrete": 160,
-            "lHBeam_6m": 60,
-            "SteelCoil_10t": 24,
-            "BrickPallet": 48
+            "Concrete": 24,
+            "Sand": 12,
+            "lHBeam_6m": 10,
+            "SteelCoil_10t": 6
           }
         },
         {
@@ -1217,7 +1217,11 @@
           "path": "Steps[1].Materials",
           "op": "set_fname_int_map",
           "value": {
-            "Missile": 5
+            "SteelCoil_10t": 14,
+            "lHBeam_6m": 24,
+            "Concrete": 24,
+            "CopperRodCoil_2t": 8,
+            "CircuitBoardPallet": 4
           }
         },
         {
@@ -1235,7 +1239,9 @@
         {
           "path": "Steps[2].Materials",
           "op": "set_fname_int_map",
-          "value": {}
+          "value": {
+            "Missile": 5
+          }
         }
       ]
     },
@@ -1254,9 +1260,9 @@
           "path": "Steps[0].Materials",
           "op": "set_fname_int_map",
           "value": {
-            "Concrete": 120,
-            "lHBeam_6m": 40,
-            "SteelCoil_10t": 16
+            "Concrete": 18,
+            "lHBeam_6m": 8,
+            "SteelCoil_10t": 4
           }
         },
         {
@@ -1275,9 +1281,11 @@
           "path": "Steps[1].Materials",
           "op": "set_fname_int_map",
           "value": {
-            "SteelCoil_10t": 6,
-            "CircuitBoardPallet": 3,
-            "Concrete": 20
+            "SteelCoil_10t": 10,
+            "lHBeam_6m": 16,
+            "Concrete": 18,
+            "CircuitBoardPallet": 4,
+            "GlassPanePallet": 8
           }
         },
         {
