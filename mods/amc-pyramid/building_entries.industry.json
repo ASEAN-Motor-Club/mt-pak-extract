@@ -8231,8 +8231,8 @@
       "set_static_meshes": [
         {
           "export_name": "Prop_00_GEN_VARIABLE",
-          "package": "/Game/PolygonFarm/Meshes/Buildings/SM_Bld_Greenhouse_01",
-          "asset": "SM_Bld_Greenhouse_01"
+          "package": "/Game/PolygonFarm/Meshes/Buildings/SM_Bld_Greenhouse_Large_01",
+          "asset": "SM_Bld_Greenhouse_Large_01"
         },
         {
           "export_name": "Prop_01_GEN_VARIABLE",
@@ -8241,70 +8241,86 @@
         },
         {
           "export_name": "Prop_02_GEN_VARIABLE",
-          "package": "/Game/AssetsvilleTown2/Meshes/StreetProps/SM_Water_Tank_01",
-          "asset": "SM_Water_Tank_01"
+          "package": "/Game/Models/PolygonConstruction/Meshes/Building/SM_Bld_WaterTank_01",
+          "asset": "SM_Bld_WaterTank_01"
         },
         {
           "export_name": "Prop_03_GEN_VARIABLE",
+          "package": "/Game/AssetsvilleTown2/Meshes/Props/SM_PicnicTable",
+          "asset": "SM_PicnicTable"
+        },
+        {
+          "export_name": "Prop_04_GEN_VARIABLE",
+          "package": "/Game/PolygonFarm/Meshes/Plants/SM_Prop_Box_Apple_01",
+          "asset": "SM_Prop_Box_Apple_01"
+        },
+        {
+          "export_name": "Prop_05_GEN_VARIABLE",
+          "package": "/Game/PolygonFarm/Meshes/Plants/SM_Prop_Box_Pumpkin_01",
+          "asset": "SM_Prop_Box_Pumpkin_01"
+        },
+        {
+          "export_name": "Prop_06_GEN_VARIABLE",
+          "package": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_Crate_01",
+          "asset": "SM_Prop_Crate_01"
+        },
+        {
+          "export_name": "Prop_07_GEN_VARIABLE",
+          "package": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_Crate_01",
+          "asset": "SM_Prop_Crate_01"
+        },
+        {
+          "export_name": "Prop_08_GEN_VARIABLE",
           "package": "/Game/PolygonFarm/Meshes/Props/SM_Prop_Wheelbarrow_Wood_01",
           "asset": "SM_Prop_Wheelbarrow_Wood_01"
         },
         {
-          "export_name": "Prop_04_GEN_VARIABLE",
-          "package": "/Game/PolygonFarm/Meshes/Props/SM_Prop_Trough_01",
-          "asset": "SM_Prop_Trough_01"
+          "export_name": "Prop_09_GEN_VARIABLE",
+          "package": "/Game/Models/PolygonWestern/Meshes/Props/SM_Prop_Sack_01",
+          "asset": "SM_Prop_Sack_01"
         },
         {
-          "export_name": "Prop_05_GEN_VARIABLE",
-          "package": "/Game/PolygonFarm/Meshes/Props/SM_Prop_PlantBox_Large_01",
-          "asset": "SM_Prop_PlantBox_Large_01"
-        },
-        {
-          "export_name": "Prop_06_GEN_VARIABLE",
+          "export_name": "Prop_10_GEN_VARIABLE",
           "package": "/Game/Env/Meshes/Civic/PostOffice/SM_PlanterBox_01",
           "asset": "SM_PlanterBox_01"
         },
         {
-          "export_name": "Prop_07_GEN_VARIABLE",
-          "package": "/Game/Models/AssetsvilleTown2/Meshes/Props/SM_PicnicTable",
-          "asset": "SM_PicnicTable"
-        },
-        {
-          "export_name": "Prop_08_GEN_VARIABLE",
-          "package": "/Game/Models/PolygonCasino/Models/Props/SM_Prop_Pot_Plants_03",
-          "asset": "SM_Prop_Pot_Plants_03"
-        },
-        {
-          "export_name": "Prop_09_GEN_VARIABLE",
-          "package": "/Game/Env/Meshes/Prop/Decoration/SM_WoodPallet_01",
-          "asset": "SM_WoodPallet_01"
-        },
-        {
-          "export_name": "Prop_10_GEN_VARIABLE",
-          "package": "/Game/AssetsvilleTown2/Meshes/StreetProps/SM_crate_3_set",
-          "asset": "SM_crate_3_set"
-        },
-        {
           "export_name": "Prop_11_GEN_VARIABLE",
-          "package": "/Game/AssetsvilleTown2/Meshes/Props/SM_haystack",
-          "asset": "SM_haystack"
+          "package": "/Game/Env/Meshes/Civic/PostOffice/SM_PlanterBox_01",
+          "asset": "SM_PlanterBox_01"
         },
         {
           "export_name": "Prop_12_GEN_VARIABLE",
-          "package": "/Game/AssetsvilleTown2/Meshes/StreetProps/SM_barrel_2",
-          "asset": "SM_barrel_2"
+          "package": "/Game/PolygonFarm/Meshes/Plants/SM_Prop_Plant_Bush_02_Tomato",
+          "asset": "SM_Prop_Plant_Bush_02_Tomato"
         },
         {
           "export_name": "Prop_13_GEN_VARIABLE",
           "package": "/Game/PolygonFarm/Meshes/Plants/SM_Prop_Plant_Bush_02_Tomato",
           "asset": "SM_Prop_Plant_Bush_02_Tomato"
+        },
+        {
+          "export_name": "Prop_14_GEN_VARIABLE",
+          "package": "/Game/AssetsvilleTown2/Meshes/Props/SM_haystack",
+          "asset": "SM_haystack"
+        },
+        {
+          "export_name": "Prop_15_GEN_VARIABLE",
+          "package": "/Game/PolygonNature/Meshes/Trees/SM_Tree_Birch_Small_01",
+          "asset": "SM_Tree_Birch_Small_01"
+        },
+        {
+          "export_name": "Prop_16_GEN_VARIABLE",
+          "package": "/Game/Env/Meshes/Town/SM_StreetLamp_01",
+          "asset": "SM_StreetLamp_01"
+        },
+        {
+          "export_name": "Prop_17_GEN_VARIABLE",
+          "package": "/Game/Env/Meshes/Town/SM_StreetLamp_01",
+          "asset": "SM_StreetLamp_01"
         }
       ],
       "clear_static_meshes": [
-        "Prop_14_GEN_VARIABLE",
-        "Prop_15_GEN_VARIABLE",
-        "Prop_16_GEN_VARIABLE",
-        "Prop_17_GEN_VARIABLE",
         "Prop_18_GEN_VARIABLE",
         "Prop_19_GEN_VARIABLE",
         "Prop_20_GEN_VARIABLE",
@@ -8426,8 +8442,27 @@
             {
               "path": "RelativeLocation",
               "op": "set_vector",
-              "x": -350.0,
-              "y": 900.0,
+              "x": -440.0,
+              "y": 1420.0,
+              "z": 43.0
+            },
+            {
+              "path": "RelativeRotation",
+              "op": "set_rotator",
+              "pitch": 0.0,
+              "yaw": 90.0,
+              "roll": 0.0
+            }
+          ]
+        },
+        {
+          "export_name": "Prop_01_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": -1460.0,
+              "y": 220.0,
               "z": 0.0
             },
             {
@@ -8440,33 +8475,14 @@
           ]
         },
         {
-          "export_name": "Prop_01_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeLocation",
-              "op": "set_vector",
-              "x": 900.0,
-              "y": 1150.0,
-              "z": 0.0
-            },
-            {
-              "path": "RelativeRotation",
-              "op": "set_rotator",
-              "pitch": 0.0,
-              "yaw": -7.0,
-              "roll": 0.0
-            }
-          ]
-        },
-        {
           "export_name": "Prop_02_GEN_VARIABLE",
           "patches": [
             {
               "path": "RelativeLocation",
               "op": "set_vector",
-              "x": -1450.0,
-              "y": 1250.0,
-              "z": 11.8
+              "x": 1640.0,
+              "y": 1520.0,
+              "z": 0.0
             },
             {
               "path": "RelativeRotation",
@@ -8483,15 +8499,15 @@
             {
               "path": "RelativeLocation",
               "op": "set_vector",
-              "x": -1100.0,
-              "y": 350.0,
-              "z": 24.07
+              "x": -720.0,
+              "y": 240.0,
+              "z": 0.35
             },
             {
               "path": "RelativeRotation",
               "op": "set_rotator",
               "pitch": 0.0,
-              "yaw": 22.0,
+              "yaw": 6.0,
               "roll": 0.0
             }
           ]
@@ -8502,15 +8518,15 @@
             {
               "path": "RelativeLocation",
               "op": "set_vector",
-              "x": -650.0,
-              "y": 260.0,
-              "z": 7.36
+              "x": -780.0,
+              "y": 240.0,
+              "z": 89.9
             },
             {
               "path": "RelativeRotation",
               "op": "set_rotator",
               "pitch": 0.0,
-              "yaw": -11.0,
+              "yaw": 12.0,
               "roll": 0.0
             }
           ]
@@ -8521,28 +8537,9 @@
             {
               "path": "RelativeLocation",
               "op": "set_vector",
-              "x": 1150.0,
-              "y": 330.0,
-              "z": 6.38
-            },
-            {
-              "path": "RelativeRotation",
-              "op": "set_rotator",
-              "pitch": 0.0,
-              "yaw": 9.0,
-              "roll": 0.0
-            }
-          ]
-        },
-        {
-          "export_name": "Prop_06_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeLocation",
-              "op": "set_vector",
-              "x": -1500.0,
-              "y": 560.0,
-              "z": 0.0
+              "x": -640.0,
+              "y": 240.0,
+              "z": 89.9
             },
             {
               "path": "RelativeRotation",
@@ -8554,71 +8551,33 @@
           ]
         },
         {
-          "export_name": "Prop_07_GEN_VARIABLE",
+          "export_name": "Prop_06_GEN_VARIABLE",
           "patches": [
             {
               "path": "RelativeLocation",
               "op": "set_vector",
-              "x": 420.0,
-              "y": 210.0,
-              "z": 0.35
-            },
-            {
-              "path": "RelativeRotation",
-              "op": "set_rotator",
-              "pitch": 0.0,
-              "yaw": 5.0,
-              "roll": 0.0
-            }
-          ]
-        },
-        {
-          "export_name": "Prop_08_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeLocation",
-              "op": "set_vector",
-              "x": 420.0,
-              "y": 210.0,
-              "z": 90.4
-            },
-            {
-              "path": "RelativeRotation",
-              "op": "set_rotator",
-              "pitch": 0.0,
-              "yaw": 10.0,
-              "roll": 0.0
-            }
-          ]
-        },
-        {
-          "export_name": "Prop_09_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeLocation",
-              "op": "set_vector",
-              "x": 1620.0,
-              "y": -250.0,
+              "x": -960.0,
+              "y": -180.0,
               "z": 0.0
             },
             {
               "path": "RelativeRotation",
               "op": "set_rotator",
               "pitch": 0.0,
-              "yaw": 7.0,
+              "yaw": 9.0,
               "roll": 0.0
             }
           ]
         },
         {
-          "export_name": "Prop_10_GEN_VARIABLE",
+          "export_name": "Prop_07_GEN_VARIABLE",
           "patches": [
             {
               "path": "RelativeLocation",
               "op": "set_vector",
-              "x": 1620.0,
-              "y": -250.0,
-              "z": 17.43
+              "x": -960.0,
+              "y": -180.0,
+              "z": 81.83
             },
             {
               "path": "RelativeRotation",
@@ -8630,14 +8589,33 @@
           ]
         },
         {
-          "export_name": "Prop_11_GEN_VARIABLE",
+          "export_name": "Prop_08_GEN_VARIABLE",
           "patches": [
             {
               "path": "RelativeLocation",
               "op": "set_vector",
-              "x": -1650.0,
-              "y": -250.0,
-              "z": 11.72
+              "x": -680.0,
+              "y": -180.0,
+              "z": 24.0
+            },
+            {
+              "path": "RelativeRotation",
+              "op": "set_rotator",
+              "pitch": 0.0,
+              "yaw": 28.0,
+              "roll": 0.0
+            }
+          ]
+        },
+        {
+          "export_name": "Prop_09_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": -1120.0,
+              "y": -180.0,
+              "z": 0.0
             },
             {
               "path": "RelativeRotation",
@@ -8649,13 +8627,108 @@
           ]
         },
         {
+          "export_name": "Prop_10_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 180.0,
+              "y": 420.0,
+              "z": 0.0
+            },
+            {
+              "path": "RelativeRotation",
+              "op": "set_rotator",
+              "pitch": 0.0,
+              "yaw": 5.0,
+              "roll": 0.0
+            }
+          ]
+        },
+        {
+          "export_name": "Prop_11_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 480.0,
+              "y": 380.0,
+              "z": 0.0
+            },
+            {
+              "path": "RelativeRotation",
+              "op": "set_rotator",
+              "pitch": 0.0,
+              "yaw": -9.0,
+              "roll": 0.0
+            }
+          ]
+        },
+        {
           "export_name": "Prop_12_GEN_VARIABLE",
           "patches": [
             {
               "path": "RelativeLocation",
               "op": "set_vector",
-              "x": -900.0,
-              "y": -380.0,
+              "x": 780.0,
+              "y": 440.0,
+              "z": 2.0
+            },
+            {
+              "path": "RelativeRotation",
+              "op": "set_rotator",
+              "pitch": 0.0,
+              "yaw": 15.0,
+              "roll": 0.0
+            }
+          ]
+        },
+        {
+          "export_name": "Prop_13_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 920.0,
+              "y": 380.0,
+              "z": 2.0
+            },
+            {
+              "path": "RelativeRotation",
+              "op": "set_rotator",
+              "pitch": 0.0,
+              "yaw": -12.0,
+              "roll": 0.0
+            }
+          ]
+        },
+        {
+          "export_name": "Prop_14_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 1580.0,
+              "y": 620.0,
+              "z": 12.0
+            },
+            {
+              "path": "RelativeRotation",
+              "op": "set_rotator",
+              "pitch": 0.0,
+              "yaw": 14.0,
+              "roll": 0.0
+            }
+          ]
+        },
+        {
+          "export_name": "Prop_15_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 1680.0,
+              "y": -240.0,
               "z": 0.0
             },
             {
@@ -8668,20 +8741,39 @@
           ]
         },
         {
-          "export_name": "Prop_13_GEN_VARIABLE",
+          "export_name": "Prop_16_GEN_VARIABLE",
           "patches": [
             {
               "path": "RelativeLocation",
               "op": "set_vector",
-              "x": 250.0,
-              "y": -470.0,
-              "z": 2.46
+              "x": -1850.0,
+              "y": -520.0,
+              "z": 0.0
             },
             {
               "path": "RelativeRotation",
               "op": "set_rotator",
               "pitch": 0.0,
-              "yaw": 12.0,
+              "yaw": 0.0,
+              "roll": 0.0
+            }
+          ]
+        },
+        {
+          "export_name": "Prop_17_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 1850.0,
+              "y": -520.0,
+              "z": 0.0
+            },
+            {
+              "path": "RelativeRotation",
+              "op": "set_rotator",
+              "pitch": 0.0,
+              "yaw": 0.0,
               "roll": 0.0
             }
           ]
@@ -8702,13 +8794,13 @@
       "set_static_meshes": [
         {
           "export_name": "Prop_00_GEN_VARIABLE",
-          "package": "/Game/PolygonFarm/Meshes/Buildings/SM_Bld_Greenhouse_01",
-          "asset": "SM_Bld_Greenhouse_01"
+          "package": "/Game/PolygonFarm/Meshes/Buildings/SM_Bld_Greenhouse_Large_01",
+          "asset": "SM_Bld_Greenhouse_Large_01"
         },
         {
           "export_name": "Prop_01_GEN_VARIABLE",
-          "package": "/Game/PolygonFarm/Meshes/Buildings/SM_Bld_Greenhouse_01",
-          "asset": "SM_Bld_Greenhouse_01"
+          "package": "/Game/PolygonFarm/Meshes/Buildings/SM_Bld_Greenhouse_Large_01",
+          "asset": "SM_Bld_Greenhouse_Large_01"
         },
         {
           "export_name": "Prop_02_GEN_VARIABLE",
@@ -8722,103 +8814,103 @@
         },
         {
           "export_name": "Prop_04_GEN_VARIABLE",
-          "package": "/Game/AssetsvilleTown2/Meshes/Props/SM_FruitStand_01",
-          "asset": "SM_FruitStand_01"
-        },
-        {
-          "export_name": "Prop_05_GEN_VARIABLE",
-          "package": "/Game/Models/PolygonConstruction/Meshes/Building/SM_Bld_WaterTank_02",
-          "asset": "SM_Bld_WaterTank_02"
-        },
-        {
-          "export_name": "Prop_06_GEN_VARIABLE",
-          "package": "/Game/AssetsvilleTown2/Meshes/StreetProps/SM_Water_Tank_01",
-          "asset": "SM_Water_Tank_01"
-        },
-        {
-          "export_name": "Prop_07_GEN_VARIABLE",
-          "package": "/Game/PolygonFarm/Meshes/Props/SM_Prop_Trough_01",
-          "asset": "SM_Prop_Trough_01"
-        },
-        {
-          "export_name": "Prop_08_GEN_VARIABLE",
-          "package": "/Game/PolygonFarm/Meshes/Props/SM_Prop_PlantBox_Large_01",
-          "asset": "SM_Prop_PlantBox_Large_01"
-        },
-        {
-          "export_name": "Prop_09_GEN_VARIABLE",
-          "package": "/Game/Models/AssetsvilleTown2/Meshes/Props/SM_PicnicTable",
+          "package": "/Game/AssetsvilleTown2/Meshes/Props/SM_PicnicTable",
           "asset": "SM_PicnicTable"
         },
         {
-          "export_name": "Prop_10_GEN_VARIABLE",
-          "package": "/Game/Models/PolygonCasino/Models/Props/SM_Prop_Pot_Plants_03",
-          "asset": "SM_Prop_Pot_Plants_03"
-        },
-        {
-          "export_name": "Prop_11_GEN_VARIABLE",
-          "package": "/Game/Env/Meshes/Prop/Decoration/SM_WoodPallet_01",
-          "asset": "SM_WoodPallet_01"
-        },
-        {
-          "export_name": "Prop_12_GEN_VARIABLE",
-          "package": "/Game/AssetsvilleTown2/Meshes/StreetProps/SM_crate_1_set",
-          "asset": "SM_crate_1_set"
-        },
-        {
-          "export_name": "Prop_13_GEN_VARIABLE",
-          "package": "/Game/AssetsvilleTown2/Meshes/StreetProps/SM_crate_1_set",
-          "asset": "SM_crate_1_set"
-        },
-        {
-          "export_name": "Prop_14_GEN_VARIABLE",
-          "package": "/Game/Env/Meshes/Prop/Decoration/SM_WoodPallet_01",
-          "asset": "SM_WoodPallet_01"
-        },
-        {
-          "export_name": "Prop_15_GEN_VARIABLE",
-          "package": "/Game/AssetsvilleTown2/Meshes/StreetProps/SM_crate_3_set",
-          "asset": "SM_crate_3_set"
-        },
-        {
-          "export_name": "Prop_16_GEN_VARIABLE",
+          "export_name": "Prop_05_GEN_VARIABLE",
           "package": "/Game/PolygonFarm/Meshes/Plants/SM_Prop_Box_Apple_01",
           "asset": "SM_Prop_Box_Apple_01"
         },
         {
+          "export_name": "Prop_06_GEN_VARIABLE",
+          "package": "/Game/PolygonFarm/Meshes/Plants/SM_Prop_Box_Pumpkin_01",
+          "asset": "SM_Prop_Box_Pumpkin_01"
+        },
+        {
+          "export_name": "Prop_07_GEN_VARIABLE",
+          "package": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_PalletStack_01",
+          "asset": "SM_Prop_PalletStack_01"
+        },
+        {
+          "export_name": "Prop_08_GEN_VARIABLE",
+          "package": "/Game/PolygonFarm/Meshes/Plants/SM_Prop_Box_Apple_01",
+          "asset": "SM_Prop_Box_Apple_01"
+        },
+        {
+          "export_name": "Prop_09_GEN_VARIABLE",
+          "package": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_Crate_01",
+          "asset": "SM_Prop_Crate_01"
+        },
+        {
+          "export_name": "Prop_10_GEN_VARIABLE",
+          "package": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_Crate_01",
+          "asset": "SM_Prop_Crate_01"
+        },
+        {
+          "export_name": "Prop_11_GEN_VARIABLE",
+          "package": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_Crate_01",
+          "asset": "SM_Prop_Crate_01"
+        },
+        {
+          "export_name": "Prop_12_GEN_VARIABLE",
+          "package": "/Game/PolygonFarm/Meshes/Props/SM_Prop_Wheelbarrow_Wood_01",
+          "asset": "SM_Prop_Wheelbarrow_Wood_01"
+        },
+        {
+          "export_name": "Prop_13_GEN_VARIABLE",
+          "package": "/Game/Models/PolygonWestern/Meshes/Props/SM_Prop_Sack_01",
+          "asset": "SM_Prop_Sack_01"
+        },
+        {
+          "export_name": "Prop_14_GEN_VARIABLE",
+          "package": "/Game/Models/PolygonWestern/Meshes/Props/SM_Prop_Sack_01",
+          "asset": "SM_Prop_Sack_01"
+        },
+        {
+          "export_name": "Prop_15_GEN_VARIABLE",
+          "package": "/Game/AssetsvilleTown2/Meshes/Props/SM_haystack",
+          "asset": "SM_haystack"
+        },
+        {
+          "export_name": "Prop_16_GEN_VARIABLE",
+          "package": "/Game/Env/Meshes/Civic/PostOffice/SM_PlanterBox_01",
+          "asset": "SM_PlanterBox_01"
+        },
+        {
           "export_name": "Prop_17_GEN_VARIABLE",
-          "package": "/Game/AssetsvilleTown2/Meshes/StreetProps/SM_barrel_2",
-          "asset": "SM_barrel_2"
+          "package": "/Game/Env/Meshes/Civic/PostOffice/SM_PlanterBox_01",
+          "asset": "SM_PlanterBox_01"
         },
         {
           "export_name": "Prop_18_GEN_VARIABLE",
-          "package": "/Game/AssetsvilleTown2/Meshes/StreetProps/SM_barrel_2",
-          "asset": "SM_barrel_2"
+          "package": "/Game/PolygonFarm/Meshes/Plants/SM_Prop_Plant_Bush_02_Tomato",
+          "asset": "SM_Prop_Plant_Bush_02_Tomato"
         },
         {
           "export_name": "Prop_19_GEN_VARIABLE",
-          "package": "/Game/Env/Meshes/Refinery/SM_Refinery_OilBarrel_Stack_02",
-          "asset": "SM_Refinery_OilBarrel_Stack_02"
+          "package": "/Game/PolygonFarm/Meshes/Plants/SM_Prop_Plant_Bush_02_Tomato",
+          "asset": "SM_Prop_Plant_Bush_02_Tomato"
         },
         {
           "export_name": "Prop_20_GEN_VARIABLE",
-          "package": "/Game/PolygonFarm/Meshes/Plants/SM_Prop_Plant_Bush_02_Tomato",
-          "asset": "SM_Prop_Plant_Bush_02_Tomato"
+          "package": "/Game/Models/PolygonCasino/Models/Props/SM_Prop_Pot_Plants_03",
+          "asset": "SM_Prop_Pot_Plants_03"
         },
         {
           "export_name": "Prop_21_GEN_VARIABLE",
-          "package": "/Game/PolygonFarm/Meshes/Plants/SM_Prop_Plant_Bush_02_Tomato",
-          "asset": "SM_Prop_Plant_Bush_02_Tomato"
+          "package": "/Game/PolygonNature/Meshes/Trees/SM_Tree_Birch_Small_01",
+          "asset": "SM_Tree_Birch_Small_01"
         },
         {
           "export_name": "Prop_22_GEN_VARIABLE",
-          "package": "/Game/AssetsvilleTown2/Meshes/Props/SM_haystack_8",
-          "asset": "SM_haystack_8"
+          "package": "/Game/Env/Meshes/Refinery/SM_Refinery_Lamp_01",
+          "asset": "SM_Refinery_Lamp_01"
         },
         {
           "export_name": "Prop_23_GEN_VARIABLE",
-          "package": "/Game/PolygonFarm/Meshes/Plants/SM_Prop_Pumpkin_01_M",
-          "asset": "SM_Prop_Pumpkin_01_M"
+          "package": "/Game/Env/Meshes/Refinery/SM_Refinery_Lamp_01",
+          "asset": "SM_Refinery_Lamp_01"
         }
       ],
       "clear_static_meshes": [
@@ -8937,15 +9029,15 @@
             {
               "path": "RelativeLocation",
               "op": "set_vector",
-              "x": -750.0,
-              "y": 1150.0,
-              "z": 0.0
+              "x": -480.0,
+              "y": 1480.0,
+              "z": 43.0
             },
             {
               "path": "RelativeRotation",
               "op": "set_rotator",
               "pitch": 0.0,
-              "yaw": 0.0,
+              "yaw": 90.0,
               "roll": 0.0
             }
           ]
@@ -8956,15 +9048,15 @@
             {
               "path": "RelativeLocation",
               "op": "set_vector",
-              "x": 750.0,
-              "y": 1150.0,
-              "z": 0.0
+              "x": -480.0,
+              "y": 80.0,
+              "z": 43.0
             },
             {
               "path": "RelativeRotation",
               "op": "set_rotator",
               "pitch": 0.0,
-              "yaw": 0.0,
+              "yaw": 90.0,
               "roll": 0.0
             }
           ]
@@ -8975,7 +9067,7 @@
             {
               "path": "RelativeLocation",
               "op": "set_vector",
-              "x": -1600.0,
+              "x": 1640.0,
               "y": 1580.0,
               "z": 0.0
             },
@@ -8994,15 +9086,15 @@
             {
               "path": "RelativeLocation",
               "op": "set_vector",
-              "x": -1350.0,
-              "y": 350.0,
+              "x": 1640.0,
+              "y": 520.0,
               "z": 0.0
             },
             {
               "path": "RelativeRotation",
               "op": "set_rotator",
               "pitch": 0.0,
-              "yaw": -6.0,
+              "yaw": 90.0,
               "roll": 0.0
             }
           ]
@@ -9013,15 +9105,15 @@
             {
               "path": "RelativeLocation",
               "op": "set_vector",
-              "x": 980.0,
-              "y": 350.0,
-              "z": 12.82
+              "x": 1620.0,
+              "y": -160.0,
+              "z": 0.35
             },
             {
               "path": "RelativeRotation",
               "op": "set_rotator",
               "pitch": 0.0,
-              "yaw": 4.0,
+              "yaw": 84.0,
               "roll": 0.0
             }
           ]
@@ -9032,15 +9124,15 @@
             {
               "path": "RelativeLocation",
               "op": "set_vector",
-              "x": 1600.0,
-              "y": 1550.0,
-              "z": 0.0
+              "x": 1620.0,
+              "y": -220.0,
+              "z": 89.9
             },
             {
               "path": "RelativeRotation",
               "op": "set_rotator",
               "pitch": 0.0,
-              "yaw": 0.0,
+              "yaw": 96.0,
               "roll": 0.0
             }
           ]
@@ -9051,15 +9143,15 @@
             {
               "path": "RelativeLocation",
               "op": "set_vector",
-              "x": 1555.0,
-              "y": 720.0,
-              "z": 11.8
+              "x": 1620.0,
+              "y": -90.0,
+              "z": 89.9
             },
             {
               "path": "RelativeRotation",
               "op": "set_rotator",
               "pitch": 0.0,
-              "yaw": 0.0,
+              "yaw": 78.0,
               "roll": 0.0
             }
           ]
@@ -9070,47 +9162,9 @@
             {
               "path": "RelativeLocation",
               "op": "set_vector",
-              "x": -400.0,
-              "y": 560.0,
-              "z": 7.36
-            },
-            {
-              "path": "RelativeRotation",
-              "op": "set_rotator",
-              "pitch": 0.0,
-              "yaw": 8.0,
-              "roll": 0.0
-            }
-          ]
-        },
-        {
-          "export_name": "Prop_08_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeLocation",
-              "op": "set_vector",
-              "x": 60.0,
-              "y": 480.0,
-              "z": 6.38
-            },
-            {
-              "path": "RelativeRotation",
-              "op": "set_rotator",
-              "pitch": 0.0,
-              "yaw": -9.0,
-              "roll": 0.0
-            }
-          ]
-        },
-        {
-          "export_name": "Prop_09_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeLocation",
-              "op": "set_vector",
-              "x": 0.0,
-              "y": -120.0,
-              "z": 0.35
+              "x": 1360.0,
+              "y": -420.0,
+              "z": 0.0
             },
             {
               "path": "RelativeRotation",
@@ -9122,14 +9176,52 @@
           ]
         },
         {
+          "export_name": "Prop_08_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 1360.0,
+              "y": -420.0,
+              "z": 142.46
+            },
+            {
+              "path": "RelativeRotation",
+              "op": "set_rotator",
+              "pitch": 0.0,
+              "yaw": -8.0,
+              "roll": 0.0
+            }
+          ]
+        },
+        {
+          "export_name": "Prop_09_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 1640.0,
+              "y": -480.0,
+              "z": 0.0
+            },
+            {
+              "path": "RelativeRotation",
+              "op": "set_rotator",
+              "pitch": 0.0,
+              "yaw": 11.0,
+              "roll": 0.0
+            }
+          ]
+        },
+        {
           "export_name": "Prop_10_GEN_VARIABLE",
           "patches": [
             {
               "path": "RelativeLocation",
               "op": "set_vector",
-              "x": 0.0,
-              "y": -120.0,
-              "z": 90.4
+              "x": 1640.0,
+              "y": -480.0,
+              "z": 81.83
             },
             {
               "path": "RelativeRotation",
@@ -9146,28 +9238,9 @@
             {
               "path": "RelativeLocation",
               "op": "set_vector",
-              "x": -650.0,
-              "y": -350.0,
+              "x": 1780.0,
+              "y": -470.0,
               "z": 0.0
-            },
-            {
-              "path": "RelativeRotation",
-              "op": "set_rotator",
-              "pitch": 0.0,
-              "yaw": 12.0,
-              "roll": 0.0
-            }
-          ]
-        },
-        {
-          "export_name": "Prop_12_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeLocation",
-              "op": "set_vector",
-              "x": -650.0,
-              "y": -350.0,
-              "z": 17.43
             },
             {
               "path": "RelativeRotation",
@@ -9179,20 +9252,39 @@
           ]
         },
         {
-          "export_name": "Prop_13_GEN_VARIABLE",
+          "export_name": "Prop_12_GEN_VARIABLE",
           "patches": [
             {
               "path": "RelativeLocation",
               "op": "set_vector",
-              "x": -650.0,
-              "y": -350.0,
-              "z": 211.92
+              "x": 1360.0,
+              "y": -140.0,
+              "z": 24.0
             },
             {
               "path": "RelativeRotation",
               "op": "set_rotator",
               "pitch": 0.0,
-              "yaw": 8.0,
+              "yaw": -32.0,
+              "roll": 0.0
+            }
+          ]
+        },
+        {
+          "export_name": "Prop_13_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 1320.0,
+              "y": 180.0,
+              "z": 0.0
+            },
+            {
+              "path": "RelativeRotation",
+              "op": "set_rotator",
+              "pitch": 0.0,
+              "yaw": 16.0,
               "roll": 0.0
             }
           ]
@@ -9203,15 +9295,15 @@
             {
               "path": "RelativeLocation",
               "op": "set_vector",
-              "x": 1850.0,
-              "y": -350.0,
+              "x": 1320.0,
+              "y": 260.0,
               "z": 0.0
             },
             {
               "path": "RelativeRotation",
               "op": "set_rotator",
               "pitch": 0.0,
-              "yaw": -10.0,
+              "yaw": -8.0,
               "roll": 0.0
             }
           ]
@@ -9222,15 +9314,15 @@
             {
               "path": "RelativeLocation",
               "op": "set_vector",
-              "x": 1850.0,
-              "y": -350.0,
-              "z": 17.43
+              "x": 1960.0,
+              "y": -240.0,
+              "z": 12.0
             },
             {
               "path": "RelativeRotation",
               "op": "set_rotator",
               "pitch": 0.0,
-              "yaw": 6.0,
+              "yaw": 82.0,
               "roll": 0.0
             }
           ]
@@ -9241,15 +9333,15 @@
             {
               "path": "RelativeLocation",
               "op": "set_vector",
-              "x": 1850.0,
-              "y": -350.0,
-              "z": 171.83
+              "x": -1650.0,
+              "y": -640.0,
+              "z": 0.0
             },
             {
               "path": "RelativeRotation",
               "op": "set_rotator",
               "pitch": 0.0,
-              "yaw": -9.0,
+              "yaw": 4.0,
               "roll": 0.0
             }
           ]
@@ -9260,8 +9352,65 @@
             {
               "path": "RelativeLocation",
               "op": "set_vector",
-              "x": 1500.0,
-              "y": -400.0,
+              "x": -1320.0,
+              "y": -640.0,
+              "z": 0.0
+            },
+            {
+              "path": "RelativeRotation",
+              "op": "set_rotator",
+              "pitch": 0.0,
+              "yaw": -6.0,
+              "roll": 0.0
+            }
+          ]
+        },
+        {
+          "export_name": "Prop_18_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": -980.0,
+              "y": -640.0,
+              "z": 2.0
+            },
+            {
+              "path": "RelativeRotation",
+              "op": "set_rotator",
+              "pitch": 0.0,
+              "yaw": 12.0,
+              "roll": 0.0
+            }
+          ]
+        },
+        {
+          "export_name": "Prop_19_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": -860.0,
+              "y": -640.0,
+              "z": 2.0
+            },
+            {
+              "path": "RelativeRotation",
+              "op": "set_rotator",
+              "pitch": 0.0,
+              "yaw": -18.0,
+              "roll": 0.0
+            }
+          ]
+        },
+        {
+          "export_name": "Prop_20_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 1260.0,
+              "y": 760.0,
               "z": 0.0
             },
             {
@@ -9274,77 +9423,20 @@
           ]
         },
         {
-          "export_name": "Prop_18_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeLocation",
-              "op": "set_vector",
-              "x": 1612.5,
-              "y": -302.4,
-              "z": 0.0
-            },
-            {
-              "path": "RelativeRotation",
-              "op": "set_rotator",
-              "pitch": 0.0,
-              "yaw": 15.0,
-              "roll": 0.0
-            }
-          ]
-        },
-        {
-          "export_name": "Prop_19_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeLocation",
-              "op": "set_vector",
-              "x": -1707.3,
-              "y": 779.4,
-              "z": 0.0
-            },
-            {
-              "path": "RelativeRotation",
-              "op": "set_rotator",
-              "pitch": 0.0,
-              "yaw": -7.0,
-              "roll": 0.0
-            }
-          ]
-        },
-        {
-          "export_name": "Prop_20_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeLocation",
-              "op": "set_vector",
-              "x": -1450.0,
-              "y": 880.0,
-              "z": 2.46
-            },
-            {
-              "path": "RelativeRotation",
-              "op": "set_rotator",
-              "pitch": 0.0,
-              "yaw": 11.0,
-              "roll": 0.0
-            }
-          ]
-        },
-        {
           "export_name": "Prop_21_GEN_VARIABLE",
           "patches": [
             {
               "path": "RelativeLocation",
               "op": "set_vector",
-              "x": 1350.0,
-              "y": 920.0,
-              "z": 2.46
+              "x": 2020.0,
+              "y": 980.0,
+              "z": 0.0
             },
             {
               "path": "RelativeRotation",
               "op": "set_rotator",
               "pitch": 0.0,
-              "yaw": -13.0,
+              "yaw": 0.0,
               "roll": 0.0
             }
           ]
@@ -9355,15 +9447,15 @@
             {
               "path": "RelativeLocation",
               "op": "set_vector",
-              "x": 1700.0,
-              "y": 250.0,
-              "z": 11.72
+              "x": -2040.0,
+              "y": -640.0,
+              "z": 0.0
             },
             {
               "path": "RelativeRotation",
               "op": "set_rotator",
               "pitch": 0.0,
-              "yaw": 6.0,
+              "yaw": 0.0,
               "roll": 0.0
             }
           ]
@@ -9374,15 +9466,15 @@
             {
               "path": "RelativeLocation",
               "op": "set_vector",
-              "x": -410.0,
-              "y": -470.0,
-              "z": 1.66
+              "x": 2040.0,
+              "y": -640.0,
+              "z": 0.0
             },
             {
               "path": "RelativeRotation",
               "op": "set_rotator",
               "pitch": 0.0,
-              "yaw": -5.0,
+              "yaw": 0.0,
               "roll": 0.0
             }
           ]
@@ -9403,68 +9495,68 @@
       "set_static_meshes": [
         {
           "export_name": "Prop_00_GEN_VARIABLE",
-          "package": "/Game/PolygonFarm/Meshes/Buildings/SM_Bld_Greenhouse_01",
-          "asset": "SM_Bld_Greenhouse_01"
+          "package": "/Game/PolygonFarm/Meshes/Buildings/SM_Bld_Greenhouse_Large_01",
+          "asset": "SM_Bld_Greenhouse_Large_01"
         },
         {
           "export_name": "Prop_01_GEN_VARIABLE",
-          "package": "/Game/PolygonFarm/Meshes/Buildings/SM_Bld_Greenhouse_01",
-          "asset": "SM_Bld_Greenhouse_01"
+          "package": "/Game/PolygonFarm/Meshes/Buildings/SM_Bld_Greenhouse_Large_01",
+          "asset": "SM_Bld_Greenhouse_Large_01"
         },
         {
           "export_name": "Prop_02_GEN_VARIABLE",
-          "package": "/Game/PolygonFarm/Meshes/Buildings/SM_Bld_Greenhouse_01",
-          "asset": "SM_Bld_Greenhouse_01"
-        },
-        {
-          "export_name": "Prop_03_GEN_VARIABLE",
           "package": "/Game/AssetsvilleTown2/Meshes/Props/SM_Water_Tower_01",
           "asset": "SM_Water_Tower_01"
         },
         {
-          "export_name": "Prop_04_GEN_VARIABLE",
-          "package": "/Game/Models/PolygonConstruction/Meshes/Building/SM_Bld_WaterTank_02",
-          "asset": "SM_Bld_WaterTank_02"
+          "export_name": "Prop_03_GEN_VARIABLE",
+          "package": "/Game/PolygonFarm/Meshes/Buildings/SM_Bld_Greenhouse_01",
+          "asset": "SM_Bld_Greenhouse_01"
         },
         {
-          "export_name": "Prop_05_GEN_VARIABLE",
+          "export_name": "Prop_04_GEN_VARIABLE",
           "package": "/Game/AssetsvilleTown2/Meshes/Buildings/SM_Shed_01",
           "asset": "SM_Shed_01"
         },
         {
+          "export_name": "Prop_05_GEN_VARIABLE",
+          "package": "/Game/PolygonFarm/Meshes/Plants/SM_Prop_Plant_Bush_02_Tomato",
+          "asset": "SM_Prop_Plant_Bush_02_Tomato"
+        },
+        {
           "export_name": "Prop_06_GEN_VARIABLE",
-          "package": "/Game/AssetsvilleTown2/Meshes/Props/SM_FruitStand_01",
-          "asset": "SM_FruitStand_01"
+          "package": "/Game/PolygonFarm/Meshes/Plants/SM_Prop_Plant_Bush_02_Tomato",
+          "asset": "SM_Prop_Plant_Bush_02_Tomato"
         },
         {
           "export_name": "Prop_07_GEN_VARIABLE",
-          "package": "/Game/Models/AssetsvilleTown2/Meshes/Props/SM_PicnicTable",
-          "asset": "SM_PicnicTable"
+          "package": "/Game/PolygonFarm/Meshes/Plants/SM_Prop_Plant_Bush_02_Tomato",
+          "asset": "SM_Prop_Plant_Bush_02_Tomato"
         },
         {
           "export_name": "Prop_08_GEN_VARIABLE",
-          "package": "/Game/Models/PolygonCasino/Models/Props/SM_Prop_Pot_Plants_03",
-          "asset": "SM_Prop_Pot_Plants_03"
+          "package": "/Game/PolygonFarm/Meshes/Plants/SM_Prop_Plant_Bush_02_Tomato",
+          "asset": "SM_Prop_Plant_Bush_02_Tomato"
         },
         {
           "export_name": "Prop_09_GEN_VARIABLE",
-          "package": "/Game/PolygonFarm/Meshes/Props/SM_Prop_PlantBox_Large_01",
-          "asset": "SM_Prop_PlantBox_Large_01"
+          "package": "/Game/PolygonFarm/Meshes/Plants/SM_Prop_Plant_Bush_02_Tomato",
+          "asset": "SM_Prop_Plant_Bush_02_Tomato"
         },
         {
           "export_name": "Prop_10_GEN_VARIABLE",
-          "package": "/Game/PolygonFarm/Meshes/Props/SM_Prop_PlantBox_Large_01",
-          "asset": "SM_Prop_PlantBox_Large_01"
+          "package": "/Game/PolygonFarm/Meshes/Plants/SM_Prop_Plant_Bush_02_Tomato",
+          "asset": "SM_Prop_Plant_Bush_02_Tomato"
         },
         {
           "export_name": "Prop_11_GEN_VARIABLE",
-          "package": "/Game/Env/Meshes/Prop/Decoration/SM_Planter_01",
-          "asset": "SM_Planter_01"
+          "package": "/Game/Env/Meshes/Civic/PostOffice/SM_PlanterBox_01",
+          "asset": "SM_PlanterBox_01"
         },
         {
           "export_name": "Prop_12_GEN_VARIABLE",
-          "package": "/Game/Env/Meshes/Prop/Decoration/SM_Planter_01",
-          "asset": "SM_Planter_01"
+          "package": "/Game/Env/Meshes/Civic/PostOffice/SM_PlanterBox_01",
+          "asset": "SM_PlanterBox_01"
         },
         {
           "export_name": "Prop_13_GEN_VARIABLE",
@@ -9473,136 +9565,108 @@
         },
         {
           "export_name": "Prop_14_GEN_VARIABLE",
-          "package": "/Game/AssetsvilleTown2/Meshes/Props/SM_haystack_8",
-          "asset": "SM_haystack_8"
+          "package": "/Game/Env/Meshes/Civic/PostOffice/SM_PlanterBox_01",
+          "asset": "SM_PlanterBox_01"
         },
         {
           "export_name": "Prop_15_GEN_VARIABLE",
-          "package": "/Game/AssetsvilleTown2/Meshes/Props/SM_haystack",
-          "asset": "SM_haystack"
+          "package": "/Game/Env/Meshes/Civic/PostOffice/SM_PlanterBox_01",
+          "asset": "SM_PlanterBox_01"
         },
         {
           "export_name": "Prop_16_GEN_VARIABLE",
+          "package": "/Game/Env/Meshes/Civic/PostOffice/SM_PlanterBox_01",
+          "asset": "SM_PlanterBox_01"
+        },
+        {
+          "export_name": "Prop_17_GEN_VARIABLE",
+          "package": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_Crate_01",
+          "asset": "SM_Prop_Crate_01"
+        },
+        {
+          "export_name": "Prop_18_GEN_VARIABLE",
+          "package": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_Crate_01",
+          "asset": "SM_Prop_Crate_01"
+        },
+        {
+          "export_name": "Prop_19_GEN_VARIABLE",
+          "package": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_Crate_01",
+          "asset": "SM_Prop_Crate_01"
+        },
+        {
+          "export_name": "Prop_20_GEN_VARIABLE",
+          "package": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_Crate_01",
+          "asset": "SM_Prop_Crate_01"
+        },
+        {
+          "export_name": "Prop_21_GEN_VARIABLE",
+          "package": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_PalletStack_01",
+          "asset": "SM_Prop_PalletStack_01"
+        },
+        {
+          "export_name": "Prop_22_GEN_VARIABLE",
+          "package": "/Game/PolygonFarm/Meshes/Plants/SM_Prop_Box_Apple_01",
+          "asset": "SM_Prop_Box_Apple_01"
+        },
+        {
+          "export_name": "Prop_23_GEN_VARIABLE",
+          "package": "/Game/PolygonFarm/Meshes/Props/SM_Prop_Wheelbarrow_Wood_01",
+          "asset": "SM_Prop_Wheelbarrow_Wood_01"
+        },
+        {
+          "export_name": "Prop_24_GEN_VARIABLE",
+          "package": "/Game/Models/PolygonWestern/Meshes/Props/SM_Prop_Sack_01",
+          "asset": "SM_Prop_Sack_01"
+        },
+        {
+          "export_name": "Prop_25_GEN_VARIABLE",
+          "package": "/Game/Models/PolygonWestern/Meshes/Props/SM_Prop_Sack_01",
+          "asset": "SM_Prop_Sack_01"
+        },
+        {
+          "export_name": "Prop_26_GEN_VARIABLE",
           "package": "/Game/AssetsvilleTown2/Meshes/Props/SM_haystack",
           "asset": "SM_haystack"
         },
         {
-          "export_name": "Prop_17_GEN_VARIABLE",
-          "package": "/Game/Env/Meshes/Prop/Decoration/SM_WoodPallet_01",
-          "asset": "SM_WoodPallet_01"
-        },
-        {
-          "export_name": "Prop_18_GEN_VARIABLE",
-          "package": "/Game/AssetsvilleTown2/Meshes/StreetProps/SM_crate_4_set",
-          "asset": "SM_crate_4_set"
-        },
-        {
-          "export_name": "Prop_19_GEN_VARIABLE",
-          "package": "/Game/AssetsvilleTown2/Meshes/StreetProps/SM_crate_3_set",
-          "asset": "SM_crate_3_set"
-        },
-        {
-          "export_name": "Prop_20_GEN_VARIABLE",
-          "package": "/Game/PolygonFarm/Meshes/Plants/SM_Prop_Box_Carrot_01",
-          "asset": "SM_Prop_Box_Carrot_01"
-        },
-        {
-          "export_name": "Prop_21_GEN_VARIABLE",
-          "package": "/Game/Env/Meshes/Prop/Decoration/SM_WoodPallet_01",
-          "asset": "SM_WoodPallet_01"
-        },
-        {
-          "export_name": "Prop_22_GEN_VARIABLE",
-          "package": "/Game/AssetsvilleTown2/Meshes/StreetProps/SM_crate_1_set",
-          "asset": "SM_crate_1_set"
-        },
-        {
-          "export_name": "Prop_23_GEN_VARIABLE",
-          "package": "/Game/PolygonFarm/Meshes/Plants/SM_Prop_Box_Onion_01",
-          "asset": "SM_Prop_Box_Onion_01"
-        },
-        {
-          "export_name": "Prop_24_GEN_VARIABLE",
-          "package": "/Game/AssetsvilleTown2/Meshes/StreetProps/SM_barrel_2",
-          "asset": "SM_barrel_2"
-        },
-        {
-          "export_name": "Prop_25_GEN_VARIABLE",
-          "package": "/Game/AssetsvilleTown2/Meshes/StreetProps/SM_barrel_2",
-          "asset": "SM_barrel_2"
-        },
-        {
-          "export_name": "Prop_26_GEN_VARIABLE",
-          "package": "/Game/Env/Meshes/Refinery/SM_Refinery_OilBarrel_Stack_02",
-          "asset": "SM_Refinery_OilBarrel_Stack_02"
-        },
-        {
           "export_name": "Prop_27_GEN_VARIABLE",
-          "package": "/Game/PolygonFarm/Meshes/Plants/SM_Prop_Plant_Bush_02_Tomato",
-          "asset": "SM_Prop_Plant_Bush_02_Tomato"
+          "package": "/Game/Models/PolygonCasino/Models/Props/SM_Prop_Pot_Plants_03",
+          "asset": "SM_Prop_Pot_Plants_03"
         },
         {
           "export_name": "Prop_28_GEN_VARIABLE",
-          "package": "/Game/PolygonFarm/Meshes/Plants/SM_Prop_Plant_Bush_02_Tomato",
-          "asset": "SM_Prop_Plant_Bush_02_Tomato"
+          "package": "/Game/Models/PolygonCasino/Models/Props/SM_Prop_Pot_Plants_03",
+          "asset": "SM_Prop_Pot_Plants_03"
         },
         {
           "export_name": "Prop_29_GEN_VARIABLE",
-          "package": "/Game/PolygonFarm/Meshes/Plants/SM_Prop_Plant_Bush_02_Tomato",
-          "asset": "SM_Prop_Plant_Bush_02_Tomato"
+          "package": "/Game/PolygonNature/Meshes/Trees/SM_Tree_Birch_Small_01",
+          "asset": "SM_Tree_Birch_Small_01"
         },
         {
           "export_name": "Prop_30_GEN_VARIABLE",
-          "package": "/Game/PolygonFarm/Meshes/Plants/SM_Prop_Plant_Corn_01_M",
-          "asset": "SM_Prop_Plant_Corn_01_M"
+          "package": "/Game/PolygonNature/Meshes/Trees/SM_Tree_Birch_Small_01",
+          "asset": "SM_Tree_Birch_Small_01"
         },
         {
           "export_name": "Prop_31_GEN_VARIABLE",
-          "package": "/Game/PolygonFarm/Meshes/Plants/SM_Prop_Plant_Corn_01_M",
-          "asset": "SM_Prop_Plant_Corn_01_M"
+          "package": "/Game/Env/Meshes/Refinery/SM_Refinery_Lamp_01",
+          "asset": "SM_Refinery_Lamp_01"
         },
         {
           "export_name": "Prop_32_GEN_VARIABLE",
-          "package": "/Game/PolygonFarm/Meshes/Plants/SM_Prop_Pumpkin_01_M",
-          "asset": "SM_Prop_Pumpkin_01_M"
-        },
-        {
-          "export_name": "Prop_33_GEN_VARIABLE",
-          "package": "/Game/PolygonFarm/Meshes/Plants/SM_Prop_Cabbage_01_M",
-          "asset": "SM_Prop_Cabbage_01_M"
-        },
-        {
-          "export_name": "Prop_34_GEN_VARIABLE",
-          "package": "/Game/PolygonFarm/Meshes/Plants/SM_Prop_Lettuce_01_M",
-          "asset": "SM_Prop_Lettuce_01_M"
-        },
-        {
-          "export_name": "Prop_35_GEN_VARIABLE",
-          "package": "/Game/PolygonFarm/Meshes/Plants/SM_Prop_Orange_01_Group",
-          "asset": "SM_Prop_Orange_01_Group"
-        },
-        {
-          "export_name": "Prop_36_GEN_VARIABLE",
-          "package": "/Game/PolygonFarm/Meshes/Props/SM_Prop_Beehive_01",
-          "asset": "SM_Prop_Beehive_01"
-        },
-        {
-          "export_name": "Prop_37_GEN_VARIABLE",
-          "package": "/Game/AssetsvilleTown2/Meshes/StreetProps/SM_wheelbarrow",
-          "asset": "SM_wheelbarrow"
-        },
-        {
-          "export_name": "Prop_38_GEN_VARIABLE",
-          "package": "/Game/AssetsvilleTown2/Meshes/Props/SM_GardenUmbrella_01",
-          "asset": "SM_GardenUmbrella_01"
-        },
-        {
-          "export_name": "Prop_39_GEN_VARIABLE",
-          "package": "/Game/AssetsvilleTown2/Meshes/StreetProps/SM_crate_3_set",
-          "asset": "SM_crate_3_set"
+          "package": "/Game/Env/Meshes/Refinery/SM_Refinery_Lamp_01",
+          "asset": "SM_Refinery_Lamp_01"
         }
       ],
       "clear_static_meshes": [
+        "Prop_33_GEN_VARIABLE",
+        "Prop_34_GEN_VARIABLE",
+        "Prop_35_GEN_VARIABLE",
+        "Prop_36_GEN_VARIABLE",
+        "Prop_37_GEN_VARIABLE",
+        "Prop_38_GEN_VARIABLE",
+        "Prop_39_GEN_VARIABLE",
         "Prop_40_GEN_VARIABLE",
         "Prop_41_GEN_VARIABLE",
         "Prop_42_GEN_VARIABLE",
@@ -9702,15 +9766,15 @@
             {
               "path": "RelativeLocation",
               "op": "set_vector",
-              "x": -1200.0,
-              "y": 1100.0,
-              "z": 0.0
+              "x": -480.0,
+              "y": 1480.0,
+              "z": 43.0
             },
             {
               "path": "RelativeRotation",
               "op": "set_rotator",
               "pitch": 0.0,
-              "yaw": 0.0,
+              "yaw": 90.0,
               "roll": 0.0
             }
           ]
@@ -9721,15 +9785,15 @@
             {
               "path": "RelativeLocation",
               "op": "set_vector",
-              "x": 1200.0,
-              "y": 700.0,
-              "z": 0.0
+              "x": -480.0,
+              "y": 110.0,
+              "z": 43.0
             },
             {
               "path": "RelativeRotation",
               "op": "set_rotator",
               "pitch": 0.0,
-              "yaw": 0.0,
+              "yaw": 90.0,
               "roll": 0.0
             }
           ]
@@ -9740,8 +9804,8 @@
             {
               "path": "RelativeLocation",
               "op": "set_vector",
-              "x": 0.0,
-              "y": 1700.0,
+              "x": 1640.0,
+              "y": 1620.0,
               "z": 0.0
             },
             {
@@ -9759,8 +9823,8 @@
             {
               "path": "RelativeLocation",
               "op": "set_vector",
-              "x": 1600.0,
-              "y": 1600.0,
+              "x": 1660.0,
+              "y": 620.0,
               "z": 0.0
             },
             {
@@ -9778,15 +9842,15 @@
             {
               "path": "RelativeLocation",
               "op": "set_vector",
-              "x": 1720.0,
-              "y": -150.0,
+              "x": 1660.0,
+              "y": -240.0,
               "z": 0.0
             },
             {
               "path": "RelativeRotation",
               "op": "set_rotator",
               "pitch": 0.0,
-              "yaw": 0.0,
+              "yaw": 90.0,
               "roll": 0.0
             }
           ]
@@ -9797,8 +9861,141 @@
             {
               "path": "RelativeLocation",
               "op": "set_vector",
-              "x": -1660.0,
-              "y": 350.0,
+              "x": -1600.0,
+              "y": 795.0,
+              "z": 2.0
+            },
+            {
+              "path": "RelativeRotation",
+              "op": "set_rotator",
+              "pitch": 0.0,
+              "yaw": 10.0,
+              "roll": 0.0
+            }
+          ]
+        },
+        {
+          "export_name": "Prop_06_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": -1100.0,
+              "y": 795.0,
+              "z": 2.0
+            },
+            {
+              "path": "RelativeRotation",
+              "op": "set_rotator",
+              "pitch": 0.0,
+              "yaw": -14.0,
+              "roll": 0.0
+            }
+          ]
+        },
+        {
+          "export_name": "Prop_07_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": -600.0,
+              "y": 795.0,
+              "z": 2.0
+            },
+            {
+              "path": "RelativeRotation",
+              "op": "set_rotator",
+              "pitch": 0.0,
+              "yaw": 8.0,
+              "roll": 0.0
+            }
+          ]
+        },
+        {
+          "export_name": "Prop_08_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": -100.0,
+              "y": 795.0,
+              "z": 2.0
+            },
+            {
+              "path": "RelativeRotation",
+              "op": "set_rotator",
+              "pitch": 0.0,
+              "yaw": -11.0,
+              "roll": 0.0
+            }
+          ]
+        },
+        {
+          "export_name": "Prop_09_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 400.0,
+              "y": 795.0,
+              "z": 2.0
+            },
+            {
+              "path": "RelativeRotation",
+              "op": "set_rotator",
+              "pitch": 0.0,
+              "yaw": 15.0,
+              "roll": 0.0
+            }
+          ]
+        },
+        {
+          "export_name": "Prop_10_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 900.0,
+              "y": 795.0,
+              "z": 2.0
+            },
+            {
+              "path": "RelativeRotation",
+              "op": "set_rotator",
+              "pitch": 0.0,
+              "yaw": -9.0,
+              "roll": 0.0
+            }
+          ]
+        },
+        {
+          "export_name": "Prop_11_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": -1680.0,
+              "y": -630.0,
+              "z": 0.0
+            },
+            {
+              "path": "RelativeRotation",
+              "op": "set_rotator",
+              "pitch": 0.0,
+              "yaw": 4.0,
+              "roll": 0.0
+            }
+          ]
+        },
+        {
+          "export_name": "Prop_12_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": -1340.0,
+              "y": -630.0,
               "z": 0.0
             },
             {
@@ -9811,14 +10008,14 @@
           ]
         },
         {
-          "export_name": "Prop_06_GEN_VARIABLE",
+          "export_name": "Prop_13_GEN_VARIABLE",
           "patches": [
             {
               "path": "RelativeLocation",
               "op": "set_vector",
-              "x": -520.0,
-              "y": 350.0,
-              "z": 12.82
+              "x": -960.0,
+              "y": -630.0,
+              "z": 0.0
             },
             {
               "path": "RelativeRotation",
@@ -9830,14 +10027,14 @@
           ]
         },
         {
-          "export_name": "Prop_07_GEN_VARIABLE",
+          "export_name": "Prop_14_GEN_VARIABLE",
           "patches": [
             {
               "path": "RelativeLocation",
               "op": "set_vector",
-              "x": 0.0,
-              "y": 900.0,
-              "z": 0.35
+              "x": -560.0,
+              "y": -630.0,
+              "z": 0.0
             },
             {
               "path": "RelativeRotation",
@@ -9849,223 +10046,14 @@
           ]
         },
         {
-          "export_name": "Prop_08_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeLocation",
-              "op": "set_vector",
-              "x": 0.0,
-              "y": 900.0,
-              "z": 90.4
-            },
-            {
-              "path": "RelativeRotation",
-              "op": "set_rotator",
-              "pitch": 0.0,
-              "yaw": 9.0,
-              "roll": 0.0
-            }
-          ]
-        },
-        {
-          "export_name": "Prop_09_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeLocation",
-              "op": "set_vector",
-              "x": -551.9,
-              "y": 1098.1,
-              "z": 6.38
-            },
-            {
-              "path": "RelativeRotation",
-              "op": "set_rotator",
-              "pitch": 0.0,
-              "yaw": 7.0,
-              "roll": 0.0
-            }
-          ]
-        },
-        {
-          "export_name": "Prop_10_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeLocation",
-              "op": "set_vector",
-              "x": 652.5,
-              "y": 997.6,
-              "z": 6.38
-            },
-            {
-              "path": "RelativeRotation",
-              "op": "set_rotator",
-              "pitch": 0.0,
-              "yaw": -8.0,
-              "roll": 0.0
-            }
-          ]
-        },
-        {
-          "export_name": "Prop_11_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeLocation",
-              "op": "set_vector",
-              "x": -1750.5,
-              "y": 1010.0,
-              "z": 0.0
-            },
-            {
-              "path": "RelativeRotation",
-              "op": "set_rotator",
-              "pitch": 0.0,
-              "yaw": 11.0,
-              "roll": 0.0
-            }
-          ]
-        },
-        {
-          "export_name": "Prop_12_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeLocation",
-              "op": "set_vector",
-              "x": -335.4,
-              "y": -58.8,
-              "z": 0.0
-            },
-            {
-              "path": "RelativeRotation",
-              "op": "set_rotator",
-              "pitch": 0.0,
-              "yaw": -6.0,
-              "roll": 0.0
-            }
-          ]
-        },
-        {
-          "export_name": "Prop_13_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeLocation",
-              "op": "set_vector",
-              "x": 300.0,
-              "y": 420.0,
-              "z": 0.0
-            },
-            {
-              "path": "RelativeRotation",
-              "op": "set_rotator",
-              "pitch": 0.0,
-              "yaw": 8.0,
-              "roll": 0.0
-            }
-          ]
-        },
-        {
-          "export_name": "Prop_14_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeLocation",
-              "op": "set_vector",
-              "x": -1700.0,
-              "y": 1350.0,
-              "z": 11.72
-            },
-            {
-              "path": "RelativeRotation",
-              "op": "set_rotator",
-              "pitch": 0.0,
-              "yaw": -9.0,
-              "roll": 0.0
-            }
-          ]
-        },
-        {
           "export_name": "Prop_15_GEN_VARIABLE",
           "patches": [
             {
               "path": "RelativeLocation",
               "op": "set_vector",
-              "x": -900.0,
-              "y": -300.0,
-              "z": 11.72
-            },
-            {
-              "path": "RelativeRotation",
-              "op": "set_rotator",
-              "pitch": 0.0,
-              "yaw": 13.0,
-              "roll": 0.0
-            }
-          ]
-        },
-        {
-          "export_name": "Prop_16_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeLocation",
-              "op": "set_vector",
-              "x": 450.0,
-              "y": -480.0,
-              "z": 79.1
-            },
-            {
-              "path": "RelativeRotation",
-              "op": "set_rotator",
-              "pitch": 0.0,
-              "yaw": -7.0,
-              "roll": 0.0
-            }
-          ]
-        },
-        {
-          "export_name": "Prop_17_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeLocation",
-              "op": "set_vector",
-              "x": 1100.0,
-              "y": -300.0,
+              "x": -160.0,
+              "y": -630.0,
               "z": 0.0
-            },
-            {
-              "path": "RelativeRotation",
-              "op": "set_rotator",
-              "pitch": 0.0,
-              "yaw": 9.0,
-              "roll": 0.0
-            }
-          ]
-        },
-        {
-          "export_name": "Prop_18_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeLocation",
-              "op": "set_vector",
-              "x": 1100.0,
-              "y": -300.0,
-              "z": 17.95
-            },
-            {
-              "path": "RelativeRotation",
-              "op": "set_rotator",
-              "pitch": 0.0,
-              "yaw": -12.0,
-              "roll": 0.0
-            }
-          ]
-        },
-        {
-          "export_name": "Prop_19_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeLocation",
-              "op": "set_vector",
-              "x": 1100.0,
-              "y": -300.0,
-              "z": 143.54
             },
             {
               "path": "RelativeRotation",
@@ -10077,52 +10065,14 @@
           ]
         },
         {
-          "export_name": "Prop_20_GEN_VARIABLE",
+          "export_name": "Prop_16_GEN_VARIABLE",
           "patches": [
             {
               "path": "RelativeLocation",
               "op": "set_vector",
-              "x": 1100.0,
-              "y": -300.0,
-              "z": 297.94
-            },
-            {
-              "path": "RelativeRotation",
-              "op": "set_rotator",
-              "pitch": 0.0,
-              "yaw": -8.0,
-              "roll": 0.0
-            }
-          ]
-        },
-        {
-          "export_name": "Prop_21_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeLocation",
-              "op": "set_vector",
-              "x": -1450.0,
-              "y": -350.0,
+              "x": 240.0,
+              "y": -630.0,
               "z": 0.0
-            },
-            {
-              "path": "RelativeRotation",
-              "op": "set_rotator",
-              "pitch": 0.0,
-              "yaw": 6.0,
-              "roll": 0.0
-            }
-          ]
-        },
-        {
-          "export_name": "Prop_22_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeLocation",
-              "op": "set_vector",
-              "x": -1450.0,
-              "y": -350.0,
-              "z": 17.43
             },
             {
               "path": "RelativeRotation",
@@ -10134,14 +10084,52 @@
           ]
         },
         {
-          "export_name": "Prop_23_GEN_VARIABLE",
+          "export_name": "Prop_17_GEN_VARIABLE",
           "patches": [
             {
               "path": "RelativeLocation",
               "op": "set_vector",
-              "x": -1450.0,
-              "y": -350.0,
-              "z": 211.92
+              "x": 880.0,
+              "y": -620.0,
+              "z": 0.0
+            },
+            {
+              "path": "RelativeRotation",
+              "op": "set_rotator",
+              "pitch": 0.0,
+              "yaw": -6.0,
+              "roll": 0.0
+            }
+          ]
+        },
+        {
+          "export_name": "Prop_18_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 880.0,
+              "y": -620.0,
+              "z": 81.83
+            },
+            {
+              "path": "RelativeRotation",
+              "op": "set_rotator",
+              "pitch": 0.0,
+              "yaw": 9.0,
+              "roll": 0.0
+            }
+          ]
+        },
+        {
+          "export_name": "Prop_19_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 1020.0,
+              "y": -620.0,
+              "z": 0.0
             },
             {
               "path": "RelativeRotation",
@@ -10153,32 +10141,89 @@
           ]
         },
         {
-          "export_name": "Prop_24_GEN_VARIABLE",
+          "export_name": "Prop_20_GEN_VARIABLE",
           "patches": [
             {
               "path": "RelativeLocation",
               "op": "set_vector",
-              "x": 1172.2,
-              "y": 272.2,
+              "x": 1020.0,
+              "y": -620.0,
+              "z": 81.83
+            },
+            {
+              "path": "RelativeRotation",
+              "op": "set_rotator",
+              "pitch": 0.0,
+              "yaw": -7.0,
+              "roll": 0.0
+            }
+          ]
+        },
+        {
+          "export_name": "Prop_21_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 1250.0,
+              "y": -560.0,
               "z": 0.0
             },
             {
               "path": "RelativeRotation",
               "op": "set_rotator",
               "pitch": 0.0,
-              "yaw": 0.0,
+              "yaw": 5.0,
               "roll": 0.0
             }
           ]
         },
         {
-          "export_name": "Prop_25_GEN_VARIABLE",
+          "export_name": "Prop_22_GEN_VARIABLE",
           "patches": [
             {
               "path": "RelativeLocation",
               "op": "set_vector",
-              "x": 1539.4,
-              "y": 342.7,
+              "x": 1250.0,
+              "y": -560.0,
+              "z": 142.46
+            },
+            {
+              "path": "RelativeRotation",
+              "op": "set_rotator",
+              "pitch": 0.0,
+              "yaw": -9.0,
+              "roll": 0.0
+            }
+          ]
+        },
+        {
+          "export_name": "Prop_23_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 1260.0,
+              "y": -280.0,
+              "z": 24.0
+            },
+            {
+              "path": "RelativeRotation",
+              "op": "set_rotator",
+              "pitch": 0.0,
+              "yaw": -28.0,
+              "roll": 0.0
+            }
+          ]
+        },
+        {
+          "export_name": "Prop_24_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 1260.0,
+              "y": -20.0,
               "z": 0.0
             },
             {
@@ -10191,90 +10236,14 @@
           ]
         },
         {
-          "export_name": "Prop_26_GEN_VARIABLE",
+          "export_name": "Prop_25_GEN_VARIABLE",
           "patches": [
             {
               "path": "RelativeLocation",
               "op": "set_vector",
-              "x": 1928.5,
-              "y": 356.3,
+              "x": 1260.0,
+              "y": 60.0,
               "z": 0.0
-            },
-            {
-              "path": "RelativeRotation",
-              "op": "set_rotator",
-              "pitch": 0.0,
-              "yaw": -8.0,
-              "roll": 0.0
-            }
-          ]
-        },
-        {
-          "export_name": "Prop_27_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeLocation",
-              "op": "set_vector",
-              "x": -1050.0,
-              "y": 190.0,
-              "z": 2.46
-            },
-            {
-              "path": "RelativeRotation",
-              "op": "set_rotator",
-              "pitch": 0.0,
-              "yaw": 9.0,
-              "roll": 0.0
-            }
-          ]
-        },
-        {
-          "export_name": "Prop_28_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeLocation",
-              "op": "set_vector",
-              "x": -150.0,
-              "y": -520.0,
-              "z": 2.46
-            },
-            {
-              "path": "RelativeRotation",
-              "op": "set_rotator",
-              "pitch": 0.0,
-              "yaw": -13.0,
-              "roll": 0.0
-            }
-          ]
-        },
-        {
-          "export_name": "Prop_29_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeLocation",
-              "op": "set_vector",
-              "x": 1521.5,
-              "y": 1043.7,
-              "z": 2.46
-            },
-            {
-              "path": "RelativeRotation",
-              "op": "set_rotator",
-              "pitch": 0.0,
-              "yaw": 7.0,
-              "roll": 0.0
-            }
-          ]
-        },
-        {
-          "export_name": "Prop_30_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeLocation",
-              "op": "set_vector",
-              "x": -1800.4,
-              "y": 751.9,
-              "z": 9.73
             },
             {
               "path": "RelativeRotation",
@@ -10286,20 +10255,115 @@
           ]
         },
         {
-          "export_name": "Prop_31_GEN_VARIABLE",
+          "export_name": "Prop_26_GEN_VARIABLE",
           "patches": [
             {
               "path": "RelativeLocation",
               "op": "set_vector",
-              "x": 1850.0,
-              "y": 1050.0,
-              "z": 9.73
+              "x": 1260.0,
+              "y": 340.0,
+              "z": 12.0
             },
             {
               "path": "RelativeRotation",
               "op": "set_rotator",
               "pitch": 0.0,
-              "yaw": 6.0,
+              "yaw": 86.0,
+              "roll": 0.0
+            }
+          ]
+        },
+        {
+          "export_name": "Prop_27_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 1260.0,
+              "y": 660.0,
+              "z": 0.0
+            },
+            {
+              "path": "RelativeRotation",
+              "op": "set_rotator",
+              "pitch": 0.0,
+              "yaw": 0.0,
+              "roll": 0.0
+            }
+          ]
+        },
+        {
+          "export_name": "Prop_28_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 1260.0,
+              "y": 960.0,
+              "z": 0.0
+            },
+            {
+              "path": "RelativeRotation",
+              "op": "set_rotator",
+              "pitch": 0.0,
+              "yaw": 22.0,
+              "roll": 0.0
+            }
+          ]
+        },
+        {
+          "export_name": "Prop_29_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 2060.0,
+              "y": 720.0,
+              "z": 0.0
+            },
+            {
+              "path": "RelativeRotation",
+              "op": "set_rotator",
+              "pitch": 0.0,
+              "yaw": 0.0,
+              "roll": 0.0
+            }
+          ]
+        },
+        {
+          "export_name": "Prop_30_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 2060.0,
+              "y": 240.0,
+              "z": 0.0
+            },
+            {
+              "path": "RelativeRotation",
+              "op": "set_rotator",
+              "pitch": 0.0,
+              "yaw": 35.0,
+              "roll": 0.0
+            }
+          ]
+        },
+        {
+          "export_name": "Prop_31_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": -2040.0,
+              "y": -640.0,
+              "z": 0.0
+            },
+            {
+              "path": "RelativeRotation",
+              "op": "set_rotator",
+              "pitch": 0.0,
+              "yaw": 0.0,
               "roll": 0.0
             }
           ]
@@ -10310,148 +10374,15 @@
             {
               "path": "RelativeLocation",
               "op": "set_vector",
-              "x": 1650.0,
-              "y": 520.0,
-              "z": 1.66
-            },
-            {
-              "path": "RelativeRotation",
-              "op": "set_rotator",
-              "pitch": 0.0,
-              "yaw": -9.0,
-              "roll": 0.0
-            }
-          ]
-        },
-        {
-          "export_name": "Prop_33_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeLocation",
-              "op": "set_vector",
-              "x": -700.0,
-              "y": -520.0,
+              "x": 2040.0,
+              "y": -640.0,
               "z": 0.0
             },
             {
               "path": "RelativeRotation",
               "op": "set_rotator",
               "pitch": 0.0,
-              "yaw": 12.0,
-              "roll": 0.0
-            }
-          ]
-        },
-        {
-          "export_name": "Prop_34_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeLocation",
-              "op": "set_vector",
-              "x": -820.0,
-              "y": -480.0,
-              "z": 0.32
-            },
-            {
-              "path": "RelativeRotation",
-              "op": "set_rotator",
-              "pitch": 0.0,
-              "yaw": -6.0,
-              "roll": 0.0
-            }
-          ]
-        },
-        {
-          "export_name": "Prop_35_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeLocation",
-              "op": "set_vector",
-              "x": -1150.0,
-              "y": 560.0,
-              "z": 0.0
-            },
-            {
-              "path": "RelativeRotation",
-              "op": "set_rotator",
-              "pitch": 0.0,
-              "yaw": 8.0,
-              "roll": 0.0
-            }
-          ]
-        },
-        {
-          "export_name": "Prop_36_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeLocation",
-              "op": "set_vector",
-              "x": -1862.5,
-              "y": 1192.9,
-              "z": 0.0
-            },
-            {
-              "path": "RelativeRotation",
-              "op": "set_rotator",
-              "pitch": 0.0,
-              "yaw": -5.0,
-              "roll": 0.0
-            }
-          ]
-        },
-        {
-          "export_name": "Prop_37_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeLocation",
-              "op": "set_vector",
-              "x": 760.0,
-              "y": -450.0,
-              "z": 0.48
-            },
-            {
-              "path": "RelativeRotation",
-              "op": "set_rotator",
-              "pitch": 0.0,
-              "yaw": 18.0,
-              "roll": 0.0
-            }
-          ]
-        },
-        {
-          "export_name": "Prop_38_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeLocation",
-              "op": "set_vector",
-              "x": 630.0,
-              "y": 300.0,
-              "z": 0.0
-            },
-            {
-              "path": "RelativeRotation",
-              "op": "set_rotator",
-              "pitch": 0.0,
-              "yaw": -7.0,
-              "roll": 0.0
-            }
-          ]
-        },
-        {
-          "export_name": "Prop_39_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeLocation",
-              "op": "set_vector",
-              "x": 1637.5,
-              "y": 1011.8,
-              "z": 0.0
-            },
-            {
-              "path": "RelativeRotation",
-              "op": "set_rotator",
-              "pitch": 0.0,
-              "yaw": 10.0,
+              "yaw": 0.0,
               "roll": 0.0
             }
           ]
@@ -12584,15 +12515,15 @@
             {
               "path": "RelativeLocation",
               "op": "set_vector",
-              "x": -450.0,
-              "y": 1000.0,
+              "x": -1150.0,
+              "y": 980.0,
               "z": 70.0
             },
             {
               "path": "RelativeRotation",
               "op": "set_rotator",
               "pitch": 0.0,
-              "yaw": 90.0,
+              "yaw": 0.0,
               "roll": 0.0
             }
           ]
@@ -12603,46 +12534,8 @@
             {
               "path": "RelativeLocation",
               "op": "set_vector",
-              "x": -100.0,
-              "y": -100.0,
-              "z": 0.0
-            },
-            {
-              "path": "RelativeRotation",
-              "op": "set_rotator",
-              "pitch": 0.0,
-              "yaw": 90.0,
-              "roll": 0.0
-            }
-          ]
-        },
-        {
-          "export_name": "Prop_02_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeLocation",
-              "op": "set_vector",
-              "x": -100.0,
-              "y": -100.0,
-              "z": 100.5
-            },
-            {
-              "path": "RelativeRotation",
-              "op": "set_rotator",
-              "pitch": 0.0,
-              "yaw": -6.0,
-              "roll": 0.0
-            }
-          ]
-        },
-        {
-          "export_name": "Prop_03_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeLocation",
-              "op": "set_vector",
-              "x": 500.0,
-              "y": 150.0,
+              "x": -240.0,
+              "y": 1180.0,
               "z": 0.0
             },
             {
@@ -12655,14 +12548,14 @@
           ]
         },
         {
-          "export_name": "Prop_04_GEN_VARIABLE",
+          "export_name": "Prop_02_GEN_VARIABLE",
           "patches": [
             {
               "path": "RelativeLocation",
               "op": "set_vector",
-              "x": 850.0,
-              "y": -250.0,
-              "z": 0.0
+              "x": -240.0,
+              "y": 1140.0,
+              "z": 122.86
             },
             {
               "path": "RelativeRotation",
@@ -12674,20 +12567,58 @@
           ]
         },
         {
-          "export_name": "Prop_05_GEN_VARIABLE",
+          "export_name": "Prop_03_GEN_VARIABLE",
           "patches": [
             {
               "path": "RelativeLocation",
               "op": "set_vector",
-              "x": 850.0,
-              "y": -250.0,
-              "z": 17.58
+              "x": -240.0,
+              "y": 920.0,
+              "z": 0.0
+            },
+            {
+              "path": "RelativeRotation",
+              "op": "set_rotator",
+              "pitch": 0.0,
+              "yaw": 90.0,
+              "roll": 0.0
+            }
+          ]
+        },
+        {
+          "export_name": "Prop_04_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": -240.0,
+              "y": 1460.0,
+              "z": 0.0
             },
             {
               "path": "RelativeRotation",
               "op": "set_rotator",
               "pitch": 0.0,
               "yaw": -8.0,
+              "roll": 0.0
+            }
+          ]
+        },
+        {
+          "export_name": "Prop_05_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 480.0,
+              "y": 1180.0,
+              "z": 0.0
+            },
+            {
+              "path": "RelativeRotation",
+              "op": "set_rotator",
+              "pitch": 0.0,
+              "yaw": 5.0,
               "roll": 0.0
             }
           ]
@@ -12698,15 +12629,15 @@
             {
               "path": "RelativeLocation",
               "op": "set_vector",
-              "x": 1050.0,
-              "y": 400.0,
+              "x": 820.0,
+              "y": 1160.0,
               "z": 0.0
             },
             {
               "path": "RelativeRotation",
               "op": "set_rotator",
               "pitch": 0.0,
-              "yaw": 22.0,
+              "yaw": -14.0,
               "roll": 0.0
             }
           ]
@@ -12717,15 +12648,15 @@
             {
               "path": "RelativeLocation",
               "op": "set_vector",
-              "x": 1400.0,
-              "y": 1100.0,
-              "z": 0.0
+              "x": 460.0,
+              "y": 760.0,
+              "z": 3.0
             },
             {
               "path": "RelativeRotation",
               "op": "set_rotator",
               "pitch": 0.0,
-              "yaw": -8.0,
+              "yaw": 18.0,
               "roll": 0.0
             }
           ]
@@ -12736,65 +12667,8 @@
             {
               "path": "RelativeLocation",
               "op": "set_vector",
-              "x": 1500.0,
-              "y": 750.0,
-              "z": 0.0
-            },
-            {
-              "path": "RelativeRotation",
-              "op": "set_rotator",
-              "pitch": 0.0,
-              "yaw": 0.0,
-              "roll": 0.0
-            }
-          ]
-        },
-        {
-          "export_name": "Prop_09_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeLocation",
-              "op": "set_vector",
-              "x": 1600.0,
-              "y": 1500.0,
-              "z": 0.21
-            },
-            {
-              "path": "RelativeRotation",
-              "op": "set_rotator",
-              "pitch": 0.0,
-              "yaw": 11.0,
-              "roll": 0.0
-            }
-          ]
-        },
-        {
-          "export_name": "Prop_10_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeLocation",
-              "op": "set_vector",
-              "x": -1700.0,
-              "y": -200.0,
-              "z": 10.0
-            },
-            {
-              "path": "RelativeRotation",
-              "op": "set_rotator",
-              "pitch": 0.0,
-              "yaw": 0.0,
-              "roll": 0.0
-            }
-          ]
-        },
-        {
-          "export_name": "Prop_11_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeLocation",
-              "op": "set_vector",
-              "x": 1650.0,
-              "y": -450.0,
+              "x": -140.0,
+              "y": 540.0,
               "z": 0.0
             },
             {
@@ -12807,20 +12681,96 @@
           ]
         },
         {
-          "export_name": "Prop_12_GEN_VARIABLE",
+          "export_name": "Prop_09_GEN_VARIABLE",
           "patches": [
             {
               "path": "RelativeLocation",
               "op": "set_vector",
-              "x": -1762.5,
-              "y": 556.9,
-              "z": 24.83
+              "x": -140.0,
+              "y": 540.0,
+              "z": 81.83
             },
             {
               "path": "RelativeRotation",
               "op": "set_rotator",
               "pitch": 0.0,
-              "yaw": 90.0,
+              "yaw": -6.0,
+              "roll": 0.0
+            }
+          ]
+        },
+        {
+          "export_name": "Prop_10_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 180.0,
+              "y": 560.0,
+              "z": 0.0
+            },
+            {
+              "path": "RelativeRotation",
+              "op": "set_rotator",
+              "pitch": 0.0,
+              "yaw": -10.0,
+              "roll": 0.0
+            }
+          ]
+        },
+        {
+          "export_name": "Prop_11_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 360.0,
+              "y": 120.0,
+              "z": 0.0
+            },
+            {
+              "path": "RelativeRotation",
+              "op": "set_rotator",
+              "pitch": 0.0,
+              "yaw": 22.0,
+              "roll": 0.0
+            }
+          ]
+        },
+        {
+          "export_name": "Prop_12_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": -1900.0,
+              "y": -560.0,
+              "z": 0.0
+            },
+            {
+              "path": "RelativeRotation",
+              "op": "set_rotator",
+              "pitch": 0.0,
+              "yaw": 0.0,
+              "roll": 0.0
+            }
+          ]
+        },
+        {
+          "export_name": "Prop_13_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 1900.0,
+              "y": -560.0,
+              "z": 0.0
+            },
+            {
+              "path": "RelativeRotation",
+              "op": "set_rotator",
+              "pitch": 0.0,
+              "yaw": 0.0,
               "roll": 0.0
             }
           ]
@@ -12839,8 +12789,8 @@
         },
         {
           "export_name": "Prop_01_GEN_VARIABLE",
-          "package": "/Game/Models/PolygonStreetRacer/Meshes/Props/SM_Prop_WorkBench_01",
-          "asset": "SM_Prop_WorkBench_01"
+          "package": "/Game/AssetsvilleTown2/Meshes/StreetProps/SM_workbench",
+          "asset": "SM_workbench"
         },
         {
           "export_name": "Prop_02_GEN_VARIABLE",
@@ -12849,57 +12799,61 @@
         },
         {
           "export_name": "Prop_03_GEN_VARIABLE",
-          "package": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_Pipe_Stack_01",
-          "asset": "SM_Prop_Pipe_Stack_01"
+          "package": "/Game/Models/PolygonStreetRacer/Meshes/Props/SM_Prop_ToolCabinet_01_Preset",
+          "asset": "SM_Prop_ToolCabinet_01_Preset"
         },
         {
           "export_name": "Prop_04_GEN_VARIABLE",
-          "package": "/Game/Env/Meshes/Prop/Decoration/SM_WoodPallet_01",
-          "asset": "SM_WoodPallet_01"
-        },
-        {
-          "export_name": "Prop_05_GEN_VARIABLE",
-          "package": "/Game/AssetsvilleTown2/Meshes/StreetProps/SM_carton_box_pallete",
-          "asset": "SM_carton_box_pallete"
-        },
-        {
-          "export_name": "Prop_06_GEN_VARIABLE",
-          "package": "/Game/Models/PolygonGangWarfare/Meshes/Vehicles/SM_Veh_Forklift_01",
-          "asset": "SM_Veh_Forklift_01"
-        },
-        {
-          "export_name": "Prop_07_GEN_VARIABLE",
           "package": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_Generator_01",
           "asset": "SM_Prop_Generator_01"
         },
         {
-          "export_name": "Prop_08_GEN_VARIABLE",
-          "package": "/Game/AssetsvilleTown2/Meshes/StreetProps/SM_barrel_2",
-          "asset": "SM_barrel_2"
+          "export_name": "Prop_05_GEN_VARIABLE",
+          "package": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_Beam_Stack_01",
+          "asset": "SM_Prop_Beam_Stack_01"
         },
         {
-          "export_name": "Prop_09_GEN_VARIABLE",
+          "export_name": "Prop_06_GEN_VARIABLE",
           "package": "/Game/Env/Meshes/Refinery/SM_SteelCoil_01",
           "asset": "SM_SteelCoil_01"
         },
         {
+          "export_name": "Prop_07_GEN_VARIABLE",
+          "package": "/Game/AssetsvilleTown2/Meshes/StreetProps/SM_TireSet_02",
+          "asset": "SM_TireSet_02"
+        },
+        {
+          "export_name": "Prop_08_GEN_VARIABLE",
+          "package": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_Crate_01",
+          "asset": "SM_Prop_Crate_01"
+        },
+        {
+          "export_name": "Prop_09_GEN_VARIABLE",
+          "package": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_Crate_01",
+          "asset": "SM_Prop_Crate_01"
+        },
+        {
           "export_name": "Prop_10_GEN_VARIABLE",
-          "package": "/Game/Env/Meshes/Refinery/SM_Refinery_Generator_01",
-          "asset": "SM_Refinery_Generator_01"
+          "package": "/Game/Env/Meshes/Refinery/SM_Refinery_OilBarrel_Pallet_01",
+          "asset": "SM_Refinery_OilBarrel_Pallet_01"
         },
         {
           "export_name": "Prop_11_GEN_VARIABLE",
-          "package": "/Game/AssetsvilleTown2/Meshes/StreetProps/SM_toolbox",
-          "asset": "SM_toolbox"
+          "package": "/Game/Models/PolygonGangWarfare/Meshes/Vehicles/SM_Veh_Forklift_01",
+          "asset": "SM_Veh_Forklift_01"
         },
         {
           "export_name": "Prop_12_GEN_VARIABLE",
-          "package": "/Game/Env/Meshes/Cement/SM_Pipe_04",
-          "asset": "SM_Pipe_04"
+          "package": "/Game/Env/Meshes/Refinery/SM_Refinery_Lamp_01",
+          "asset": "SM_Refinery_Lamp_01"
+        },
+        {
+          "export_name": "Prop_13_GEN_VARIABLE",
+          "package": "/Game/Env/Meshes/Refinery/SM_Refinery_Lamp_01",
+          "asset": "SM_Refinery_Lamp_01"
         }
       ],
       "clear_static_meshes": [
-        "Prop_13_GEN_VARIABLE",
         "Prop_14_GEN_VARIABLE",
         "Prop_15_GEN_VARIABLE",
         "Prop_16_GEN_VARIABLE",
@@ -13039,15 +12993,15 @@
             {
               "path": "RelativeLocation",
               "op": "set_vector",
-              "x": 0.0,
-              "y": 900.0,
-              "z": 3.54
+              "x": -560.0,
+              "y": 1480.0,
+              "z": 0.0
             },
             {
               "path": "RelativeRotation",
               "op": "set_rotator",
               "pitch": 0.0,
-              "yaw": 0.0,
+              "yaw": 180.0,
               "roll": 0.0
             }
           ]
@@ -13058,15 +13012,15 @@
             {
               "path": "RelativeLocation",
               "op": "set_vector",
-              "x": -1700.0,
-              "y": 1500.0,
-              "z": 7.04
+              "x": 1560.0,
+              "y": 1420.0,
+              "z": 0.0
             },
             {
               "path": "RelativeRotation",
               "op": "set_rotator",
               "pitch": 0.0,
-              "yaw": 0.0,
+              "yaw": 90.0,
               "roll": 0.0
             }
           ]
@@ -13077,65 +13031,8 @@
             {
               "path": "RelativeLocation",
               "op": "set_vector",
-              "x": -1500.0,
-              "y": 200.0,
-              "z": 0.0
-            },
-            {
-              "path": "RelativeRotation",
-              "op": "set_rotator",
-              "pitch": 0.0,
-              "yaw": -6.0,
-              "roll": 0.0
-            }
-          ]
-        },
-        {
-          "export_name": "Prop_03_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeLocation",
-              "op": "set_vector",
-              "x": -1500.0,
-              "y": 560.0,
-              "z": 0.0
-            },
-            {
-              "path": "RelativeRotation",
-              "op": "set_rotator",
-              "pitch": 0.0,
-              "yaw": 8.0,
-              "roll": 0.0
-            }
-          ]
-        },
-        {
-          "export_name": "Prop_04_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeLocation",
-              "op": "set_vector",
-              "x": -1500.0,
-              "y": 920.0,
-              "z": 0.0
-            },
-            {
-              "path": "RelativeRotation",
-              "op": "set_rotator",
-              "pitch": 0.0,
-              "yaw": 0.0,
-              "roll": 0.0
-            }
-          ]
-        },
-        {
-          "export_name": "Prop_05_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeLocation",
-              "op": "set_vector",
-              "x": -1500.0,
-              "y": -100.0,
+              "x": 860.0,
+              "y": 1680.0,
               "z": 0.0
             },
             {
@@ -13148,109 +13045,14 @@
           ]
         },
         {
-          "export_name": "Prop_06_GEN_VARIABLE",
+          "export_name": "Prop_03_GEN_VARIABLE",
           "patches": [
             {
               "path": "RelativeLocation",
               "op": "set_vector",
-              "x": -1000.0,
-              "y": -420.0,
-              "z": 0.21
-            },
-            {
-              "path": "RelativeRotation",
-              "op": "set_rotator",
-              "pitch": 0.0,
-              "yaw": 12.0,
-              "roll": 0.0
-            }
-          ]
-        },
-        {
-          "export_name": "Prop_07_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeLocation",
-              "op": "set_vector",
-              "x": -700.0,
-              "y": -480.0,
-              "z": 0.21
-            },
-            {
-              "path": "RelativeRotation",
-              "op": "set_rotator",
-              "pitch": 0.0,
-              "yaw": -9.0,
-              "roll": 0.0
-            }
-          ]
-        },
-        {
-          "export_name": "Prop_08_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeLocation",
-              "op": "set_vector",
-              "x": 1450.0,
-              "y": 1300.0,
-              "z": 10.0
-            },
-            {
-              "path": "RelativeRotation",
-              "op": "set_rotator",
-              "pitch": 0.0,
-              "yaw": 0.0,
-              "roll": 0.0
-            }
-          ]
-        },
-        {
-          "export_name": "Prop_09_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeLocation",
-              "op": "set_vector",
-              "x": 1450.0,
-              "y": 1030.0,
+              "x": 860.0,
+              "y": 1380.0,
               "z": 0.0
-            },
-            {
-              "path": "RelativeRotation",
-              "op": "set_rotator",
-              "pitch": 0.0,
-              "yaw": -14.0,
-              "roll": 0.0
-            }
-          ]
-        },
-        {
-          "export_name": "Prop_10_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeLocation",
-              "op": "set_vector",
-              "x": 1450.0,
-              "y": 680.0,
-              "z": 0.0
-            },
-            {
-              "path": "RelativeRotation",
-              "op": "set_rotator",
-              "pitch": 0.0,
-              "yaw": 7.0,
-              "roll": 0.0
-            }
-          ]
-        },
-        {
-          "export_name": "Prop_11_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeLocation",
-              "op": "set_vector",
-              "x": 1450.0,
-              "y": 680.0,
-              "z": 17.58
             },
             {
               "path": "RelativeRotation",
@@ -13262,13 +13064,70 @@
           ]
         },
         {
-          "export_name": "Prop_12_GEN_VARIABLE",
+          "export_name": "Prop_04_GEN_VARIABLE",
           "patches": [
             {
               "path": "RelativeLocation",
               "op": "set_vector",
-              "x": 1690.0,
-              "y": 460.0,
+              "x": 860.0,
+              "y": 1140.0,
+              "z": 0.0
+            },
+            {
+              "path": "RelativeRotation",
+              "op": "set_rotator",
+              "pitch": 0.0,
+              "yaw": 11.0,
+              "roll": 0.0
+            }
+          ]
+        },
+        {
+          "export_name": "Prop_05_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 880.0,
+              "y": 760.0,
+              "z": 0.0
+            },
+            {
+              "path": "RelativeRotation",
+              "op": "set_rotator",
+              "pitch": 0.0,
+              "yaw": 0.0,
+              "roll": 0.0
+            }
+          ]
+        },
+        {
+          "export_name": "Prop_06_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 880.0,
+              "y": 720.0,
+              "z": 122.86
+            },
+            {
+              "path": "RelativeRotation",
+              "op": "set_rotator",
+              "pitch": 0.0,
+              "yaw": -14.0,
+              "roll": 0.0
+            }
+          ]
+        },
+        {
+          "export_name": "Prop_07_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 880.0,
+              "y": 500.0,
               "z": 0.0
             },
             {
@@ -13281,51 +13140,70 @@
           ]
         },
         {
-          "export_name": "Prop_13_GEN_VARIABLE",
+          "export_name": "Prop_08_GEN_VARIABLE",
           "patches": [
             {
               "path": "RelativeLocation",
               "op": "set_vector",
-              "x": 1690.0,
-              "y": 460.0,
-              "z": 100.5
+              "x": 1480.0,
+              "y": 640.0,
+              "z": 3.0
             },
             {
               "path": "RelativeRotation",
               "op": "set_rotator",
               "pitch": 0.0,
-              "yaw": 7.0,
+              "yaw": 16.0,
               "roll": 0.0
             }
           ]
         },
         {
-          "export_name": "Prop_14_GEN_VARIABLE",
+          "export_name": "Prop_09_GEN_VARIABLE",
           "patches": [
             {
               "path": "RelativeLocation",
               "op": "set_vector",
-              "x": 1750.0,
-              "y": 20.0,
+              "x": -1920.0,
+              "y": 620.0,
               "z": 0.0
             },
             {
               "path": "RelativeRotation",
               "op": "set_rotator",
               "pitch": 0.0,
-              "yaw": -18.0,
+              "yaw": 2.0,
               "roll": 0.0
             }
           ]
         },
         {
-          "export_name": "Prop_15_GEN_VARIABLE",
+          "export_name": "Prop_10_GEN_VARIABLE",
           "patches": [
             {
               "path": "RelativeLocation",
               "op": "set_vector",
-              "x": -1903.9,
-              "y": -290.0,
+              "x": -1920.0,
+              "y": 620.0,
+              "z": 251.0
+            },
+            {
+              "path": "RelativeRotation",
+              "op": "set_rotator",
+              "pitch": 0.0,
+              "yaw": -3.0,
+              "roll": 0.0
+            }
+          ]
+        },
+        {
+          "export_name": "Prop_11_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": -1240.0,
+              "y": -40.0,
               "z": 0.0
             },
             {
@@ -13338,20 +13216,96 @@
           ]
         },
         {
-          "export_name": "Prop_16_GEN_VARIABLE",
+          "export_name": "Prop_12_GEN_VARIABLE",
           "patches": [
             {
               "path": "RelativeLocation",
               "op": "set_vector",
-              "x": 1850.0,
-              "y": 1500.0,
+              "x": -1560.0,
+              "y": -340.0,
               "z": 0.0
             },
             {
               "path": "RelativeRotation",
               "op": "set_rotator",
               "pitch": 0.0,
-              "yaw": -7.0,
+              "yaw": 14.0,
+              "roll": 0.0
+            }
+          ]
+        },
+        {
+          "export_name": "Prop_13_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": -1280.0,
+              "y": -360.0,
+              "z": 0.0
+            },
+            {
+              "path": "RelativeRotation",
+              "op": "set_rotator",
+              "pitch": 0.0,
+              "yaw": -11.0,
+              "roll": 0.0
+            }
+          ]
+        },
+        {
+          "export_name": "Prop_14_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": -840.0,
+              "y": -280.0,
+              "z": 0.0
+            },
+            {
+              "path": "RelativeRotation",
+              "op": "set_rotator",
+              "pitch": 0.0,
+              "yaw": 86.0,
+              "roll": 0.0
+            }
+          ]
+        },
+        {
+          "export_name": "Prop_15_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": -380.0,
+              "y": -140.0,
+              "z": 0.0
+            },
+            {
+              "path": "RelativeRotation",
+              "op": "set_rotator",
+              "pitch": 0.0,
+              "yaw": 6.0,
+              "roll": 0.0
+            }
+          ]
+        },
+        {
+          "export_name": "Prop_16_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": -120.0,
+              "y": -160.0,
+              "z": 0.0
+            },
+            {
+              "path": "RelativeRotation",
+              "op": "set_rotator",
+              "pitch": 0.0,
+              "yaw": -9.0,
               "roll": 0.0
             }
           ]
@@ -13362,15 +13316,15 @@
             {
               "path": "RelativeLocation",
               "op": "set_vector",
-              "x": 1850.0,
-              "y": 1200.0,
-              "z": 0.0
+              "x": -120.0,
+              "y": -160.0,
+              "z": 81.83
             },
             {
               "path": "RelativeRotation",
               "op": "set_rotator",
               "pitch": 0.0,
-              "yaw": 13.0,
+              "yaw": 8.0,
               "roll": 0.0
             }
           ]
@@ -13381,15 +13335,15 @@
             {
               "path": "RelativeLocation",
               "op": "set_vector",
-              "x": 1900.0,
-              "y": 800.0,
+              "x": 1540.0,
+              "y": 180.0,
               "z": 0.0
             },
             {
               "path": "RelativeRotation",
               "op": "set_rotator",
               "pitch": 0.0,
-              "yaw": 0.0,
+              "yaw": 7.0,
               "roll": 0.0
             }
           ]
@@ -13400,8 +13354,46 @@
             {
               "path": "RelativeLocation",
               "op": "set_vector",
-              "x": 1950.0,
-              "y": 520.0,
+              "x": 1540.0,
+              "y": 180.0,
+              "z": 142.46
+            },
+            {
+              "path": "RelativeRotation",
+              "op": "set_rotator",
+              "pitch": 0.0,
+              "yaw": -12.0,
+              "roll": 0.0
+            }
+          ]
+        },
+        {
+          "export_name": "Prop_20_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 460.0,
+              "y": -240.0,
+              "z": 0.0
+            },
+            {
+              "path": "RelativeRotation",
+              "op": "set_rotator",
+              "pitch": 0.0,
+              "yaw": -24.0,
+              "roll": 0.0
+            }
+          ]
+        },
+        {
+          "export_name": "Prop_21_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": -1960.0,
+              "y": -580.0,
               "z": 0.0
             },
             {
@@ -13414,58 +13406,20 @@
           ]
         },
         {
-          "export_name": "Prop_20_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeLocation",
-              "op": "set_vector",
-              "x": 1315.0,
-              "y": -300.0,
-              "z": 0.0
-            },
-            {
-              "path": "RelativeRotation",
-              "op": "set_rotator",
-              "pitch": 0.0,
-              "yaw": 90.0,
-              "roll": 0.0
-            }
-          ]
-        },
-        {
-          "export_name": "Prop_21_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeLocation",
-              "op": "set_vector",
-              "x": 1650.0,
-              "y": -520.0,
-              "z": 0.0
-            },
-            {
-              "path": "RelativeRotation",
-              "op": "set_rotator",
-              "pitch": 0.0,
-              "yaw": 10.0,
-              "roll": 0.0
-            }
-          ]
-        },
-        {
           "export_name": "Prop_22_GEN_VARIABLE",
           "patches": [
             {
               "path": "RelativeLocation",
               "op": "set_vector",
-              "x": 1250.0,
-              "y": 1750.0,
+              "x": 1960.0,
+              "y": -580.0,
               "z": 0.0
             },
             {
               "path": "RelativeRotation",
               "op": "set_rotator",
               "pitch": 0.0,
-              "yaw": -6.0,
+              "yaw": 0.0,
               "roll": 0.0
             }
           ]
@@ -13484,113 +13438,113 @@
         },
         {
           "export_name": "Prop_01_GEN_VARIABLE",
-          "package": "/Game/Models/PolygonConstruction/Meshes/Building/SM_Bld_Crane_01",
-          "asset": "SM_Bld_Crane_01"
+          "package": "/Game/AssetsvilleTown2/Meshes/Buildings/SM_Shed_01",
+          "asset": "SM_Shed_01"
         },
         {
           "export_name": "Prop_02_GEN_VARIABLE",
-          "package": "/Game/Env/Meshes/Refinery/SM_Steelbeams_01A",
-          "asset": "SM_Steelbeams_01A"
+          "package": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_Generator_Large_01",
+          "asset": "SM_Prop_Generator_Large_01"
         },
         {
           "export_name": "Prop_03_GEN_VARIABLE",
-          "package": "/Game/Env/Meshes/Refinery/SM_Steelbeams_01A",
-          "asset": "SM_Steelbeams_01A"
+          "package": "/Game/Env/Meshes/Refinery/SM_Refinery_OilBarrel_Stack_03",
+          "asset": "SM_Refinery_OilBarrel_Stack_03"
         },
         {
           "export_name": "Prop_04_GEN_VARIABLE",
-          "package": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_Pipe_Stack_01",
-          "asset": "SM_Prop_Pipe_Stack_01"
+          "package": "/Game/Env/Meshes/Refinery/SM_Refinery_OilBarrel_Pallet_01",
+          "asset": "SM_Refinery_OilBarrel_Pallet_01"
         },
         {
           "export_name": "Prop_05_GEN_VARIABLE",
-          "package": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_Pipe_Stack_01",
-          "asset": "SM_Prop_Pipe_Stack_01"
+          "package": "/Game/AssetsvilleTown2/Meshes/StreetProps/SM_workbench",
+          "asset": "SM_workbench"
         },
         {
           "export_name": "Prop_06_GEN_VARIABLE",
-          "package": "/Game/Env/Meshes/Refinery/SM_SteelCoil_01",
-          "asset": "SM_SteelCoil_01"
-        },
-        {
-          "export_name": "Prop_07_GEN_VARIABLE",
-          "package": "/Game/Env/Meshes/Refinery/SM_SteelCoil_01",
-          "asset": "SM_SteelCoil_01"
-        },
-        {
-          "export_name": "Prop_08_GEN_VARIABLE",
-          "package": "/Game/Env/Meshes/Refinery/SM_Refinery_Generator_01",
-          "asset": "SM_Refinery_Generator_01"
-        },
-        {
-          "export_name": "Prop_09_GEN_VARIABLE",
-          "package": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_Compressor_01",
-          "asset": "SM_Prop_Compressor_01"
-        },
-        {
-          "export_name": "Prop_10_GEN_VARIABLE",
-          "package": "/Game/Env/Meshes/Prop/Decoration/SM_WoodPallet_01",
-          "asset": "SM_WoodPallet_01"
-        },
-        {
-          "export_name": "Prop_11_GEN_VARIABLE",
-          "package": "/Game/AssetsvilleTown2/Meshes/StreetProps/SM_carton_box_pallete",
-          "asset": "SM_carton_box_pallete"
-        },
-        {
-          "export_name": "Prop_12_GEN_VARIABLE",
-          "package": "/Game/Models/PolygonStreetRacer/Meshes/Props/SM_Prop_WorkBench_01",
-          "asset": "SM_Prop_WorkBench_01"
-        },
-        {
-          "export_name": "Prop_13_GEN_VARIABLE",
           "package": "/Game/AssetsvilleTown2/Meshes/StreetProps/SM_toolbox",
           "asset": "SM_toolbox"
         },
         {
-          "export_name": "Prop_14_GEN_VARIABLE",
-          "package": "/Game/Models/PolygonGangWarfare/Meshes/Vehicles/SM_Veh_Forklift_01",
-          "asset": "SM_Veh_Forklift_01"
+          "export_name": "Prop_07_GEN_VARIABLE",
+          "package": "/Game/Models/PolygonStreetRacer/Meshes/Props/SM_Prop_ToolCabinet_01_Preset",
+          "asset": "SM_Prop_ToolCabinet_01_Preset"
         },
         {
-          "export_name": "Prop_15_GEN_VARIABLE",
+          "export_name": "Prop_08_GEN_VARIABLE",
+          "package": "/Game/AssetsvilleTown2/Meshes/StreetProps/SM_TireSet_02",
+          "asset": "SM_TireSet_02"
+        },
+        {
+          "export_name": "Prop_09_GEN_VARIABLE",
           "package": "/Game/AssetsvilleTown2/Meshes/StreetProps/SM_CargoContainerShort",
           "asset": "SM_CargoContainerShort"
         },
         {
-          "export_name": "Prop_16_GEN_VARIABLE",
-          "package": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_Crate_Stack_01",
-          "asset": "SM_Prop_Crate_Stack_01"
+          "export_name": "Prop_10_GEN_VARIABLE",
+          "package": "/Game/AssetsvilleTown2/Meshes/StreetProps/SM_CargoContainerShort",
+          "asset": "SM_CargoContainerShort"
         },
         {
-          "export_name": "Prop_17_GEN_VARIABLE",
-          "package": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_PalletStack_01",
-          "asset": "SM_Prop_PalletStack_01"
-        },
-        {
-          "export_name": "Prop_18_GEN_VARIABLE",
-          "package": "/Game/Env/Meshes/Refinery/SM_Refinery_OilBarrel_Stack_02",
-          "asset": "SM_Refinery_OilBarrel_Stack_02"
-        },
-        {
-          "export_name": "Prop_19_GEN_VARIABLE",
-          "package": "/Game/AssetsvilleTown2/Meshes/StreetProps/SM_barrel_2",
-          "asset": "SM_barrel_2"
-        },
-        {
-          "export_name": "Prop_20_GEN_VARIABLE",
+          "export_name": "Prop_11_GEN_VARIABLE",
           "package": "/Game/Env/Meshes/Refinery/SM_Steelbeams_01A",
           "asset": "SM_Steelbeams_01A"
         },
         {
+          "export_name": "Prop_12_GEN_VARIABLE",
+          "package": "/Game/Env/Meshes/Refinery/SM_SteelCoil_01",
+          "asset": "SM_SteelCoil_01"
+        },
+        {
+          "export_name": "Prop_13_GEN_VARIABLE",
+          "package": "/Game/Env/Meshes/Refinery/SM_SteelCoil_01",
+          "asset": "SM_SteelCoil_01"
+        },
+        {
+          "export_name": "Prop_14_GEN_VARIABLE",
+          "package": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_Beam_Stack_01",
+          "asset": "SM_Prop_Beam_Stack_01"
+        },
+        {
+          "export_name": "Prop_15_GEN_VARIABLE",
+          "package": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_Crate_Stack_01",
+          "asset": "SM_Prop_Crate_Stack_01"
+        },
+        {
+          "export_name": "Prop_16_GEN_VARIABLE",
+          "package": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_Crate_01",
+          "asset": "SM_Prop_Crate_01"
+        },
+        {
+          "export_name": "Prop_17_GEN_VARIABLE",
+          "package": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_Crate_01",
+          "asset": "SM_Prop_Crate_01"
+        },
+        {
+          "export_name": "Prop_18_GEN_VARIABLE",
+          "package": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_PalletStack_01",
+          "asset": "SM_Prop_PalletStack_01"
+        },
+        {
+          "export_name": "Prop_19_GEN_VARIABLE",
+          "package": "/Game/PolygonFarm/Meshes/Props/SM_Prop_PalletCrate_01",
+          "asset": "SM_Prop_PalletCrate_01"
+        },
+        {
+          "export_name": "Prop_20_GEN_VARIABLE",
+          "package": "/Game/Models/PolygonGangWarfare/Meshes/Vehicles/SM_Veh_Forklift_01",
+          "asset": "SM_Veh_Forklift_01"
+        },
+        {
           "export_name": "Prop_21_GEN_VARIABLE",
-          "package": "/Game/AssetsvilleTown2/Meshes/StreetProps/SM_toolbox",
-          "asset": "SM_toolbox"
+          "package": "/Game/Env/Meshes/Refinery/SM_Refinery_Lamp_01",
+          "asset": "SM_Refinery_Lamp_01"
         },
         {
           "export_name": "Prop_22_GEN_VARIABLE",
-          "package": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_Wirespool_01",
-          "asset": "SM_Prop_Wirespool_01"
+          "package": "/Game/Env/Meshes/Refinery/SM_Refinery_Lamp_01",
+          "asset": "SM_Refinery_Lamp_01"
         }
       ],
       "clear_static_meshes": [
@@ -13724,15 +13678,15 @@
             {
               "path": "RelativeLocation",
               "op": "set_vector",
-              "x": -10.4,
-              "y": 961.4,
-              "z": 3.54
+              "x": -860.0,
+              "y": 1480.0,
+              "z": 0.0
             },
             {
               "path": "RelativeRotation",
               "op": "set_rotator",
               "pitch": 0.0,
-              "yaw": 0.0,
+              "yaw": 180.0,
               "roll": 0.0
             }
           ]
@@ -13743,15 +13697,15 @@
             {
               "path": "RelativeLocation",
               "op": "set_vector",
-              "x": -1650.0,
-              "y": 900.0,
-              "z": 2.08
+              "x": 1280.0,
+              "y": 1020.0,
+              "z": 70.0
             },
             {
               "path": "RelativeRotation",
               "op": "set_rotator",
               "pitch": 0.0,
-              "yaw": 96.0,
+              "yaw": 0.0,
               "roll": 0.0
             }
           ]
@@ -13762,15 +13716,15 @@
             {
               "path": "RelativeLocation",
               "op": "set_vector",
-              "x": 1700.0,
-              "y": 1800.0,
-              "z": 0.0
+              "x": 860.0,
+              "y": -240.0,
+              "z": 2.0
             },
             {
               "path": "RelativeRotation",
               "op": "set_rotator",
               "pitch": 0.0,
-              "yaw": 0.0,
+              "yaw": -6.0,
               "roll": 0.0
             }
           ]
@@ -13781,15 +13735,15 @@
             {
               "path": "RelativeLocation",
               "op": "set_vector",
-              "x": -1756.6,
-              "y": -284.4,
+              "x": -1940.0,
+              "y": -140.0,
               "z": 0.0
             },
             {
               "path": "RelativeRotation",
               "op": "set_rotator",
               "pitch": 0.0,
-              "yaw": 0.0,
+              "yaw": 2.0,
               "roll": 0.0
             }
           ]
@@ -13800,15 +13754,15 @@
             {
               "path": "RelativeLocation",
               "op": "set_vector",
-              "x": -995.0,
-              "y": -347.9,
-              "z": 0.0
+              "x": -1940.0,
+              "y": -140.0,
+              "z": 251.0
             },
             {
               "path": "RelativeRotation",
               "op": "set_rotator",
               "pitch": 0.0,
-              "yaw": 0.0,
+              "yaw": -3.0,
               "roll": 0.0
             }
           ]
@@ -13819,8 +13773,8 @@
             {
               "path": "RelativeLocation",
               "op": "set_vector",
-              "x": 1615.4,
-              "y": 743.3,
+              "x": 350.0,
+              "y": 1680.0,
               "z": 0.0
             },
             {
@@ -13838,103 +13792,8 @@
             {
               "path": "RelativeLocation",
               "op": "set_vector",
-              "x": -1699.6,
-              "y": -471.9,
-              "z": 0.0
-            },
-            {
-              "path": "RelativeRotation",
-              "op": "set_rotator",
-              "pitch": 0.0,
-              "yaw": 0.0,
-              "roll": 0.0
-            }
-          ]
-        },
-        {
-          "export_name": "Prop_07_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeLocation",
-              "op": "set_vector",
-              "x": -1168.7,
-              "y": -562.4,
-              "z": 0.21
-            },
-            {
-              "path": "RelativeRotation",
-              "op": "set_rotator",
-              "pitch": 0.0,
-              "yaw": 11.0,
-              "roll": 0.0
-            }
-          ]
-        },
-        {
-          "export_name": "Prop_08_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeLocation",
-              "op": "set_vector",
-              "x": -570.0,
-              "y": -480.0,
-              "z": 0.21
-            },
-            {
-              "path": "RelativeRotation",
-              "op": "set_rotator",
-              "pitch": 0.0,
-              "yaw": -8.0,
-              "roll": 0.0
-            }
-          ]
-        },
-        {
-          "export_name": "Prop_09_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeLocation",
-              "op": "set_vector",
-              "x": 1503.2,
-              "y": 247.5,
-              "z": 0.0
-            },
-            {
-              "path": "RelativeRotation",
-              "op": "set_rotator",
-              "pitch": 0.0,
-              "yaw": -6.0,
-              "roll": 0.0
-            }
-          ]
-        },
-        {
-          "export_name": "Prop_10_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeLocation",
-              "op": "set_vector",
-              "x": -2048.9,
-              "y": -515.6,
-              "z": 0.0
-            },
-            {
-              "path": "RelativeRotation",
-              "op": "set_rotator",
-              "pitch": 0.0,
-              "yaw": 9.0,
-              "roll": 0.0
-            }
-          ]
-        },
-        {
-          "export_name": "Prop_11_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeLocation",
-              "op": "set_vector",
-              "x": -2100.0,
-              "y": -100.0,
+              "x": 350.0,
+              "y": 1320.0,
               "z": 0.0
             },
             {
@@ -13947,20 +13806,115 @@
           ]
         },
         {
-          "export_name": "Prop_12_GEN_VARIABLE",
+          "export_name": "Prop_07_GEN_VARIABLE",
           "patches": [
             {
               "path": "RelativeLocation",
               "op": "set_vector",
-              "x": -2100.0,
-              "y": -100.0,
-              "z": 100.5
+              "x": 350.0,
+              "y": 1020.0,
+              "z": 0.0
             },
             {
               "path": "RelativeRotation",
               "op": "set_rotator",
               "pitch": 0.0,
-              "yaw": -7.0,
+              "yaw": 84.0,
+              "roll": 0.0
+            }
+          ]
+        },
+        {
+          "export_name": "Prop_08_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 340.0,
+              "y": 680.0,
+              "z": 0.0
+            },
+            {
+              "path": "RelativeRotation",
+              "op": "set_rotator",
+              "pitch": 0.0,
+              "yaw": 0.0,
+              "roll": 0.0
+            }
+          ]
+        },
+        {
+          "export_name": "Prop_09_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 340.0,
+              "y": 640.0,
+              "z": 122.86
+            },
+            {
+              "path": "RelativeRotation",
+              "op": "set_rotator",
+              "pitch": 0.0,
+              "yaw": 11.0,
+              "roll": 0.0
+            }
+          ]
+        },
+        {
+          "export_name": "Prop_10_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 340.0,
+              "y": 420.0,
+              "z": 0.0
+            },
+            {
+              "path": "RelativeRotation",
+              "op": "set_rotator",
+              "pitch": 0.0,
+              "yaw": 90.0,
+              "roll": 0.0
+            }
+          ]
+        },
+        {
+          "export_name": "Prop_11_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 620.0,
+              "y": 280.0,
+              "z": 3.0
+            },
+            {
+              "path": "RelativeRotation",
+              "op": "set_rotator",
+              "pitch": 0.0,
+              "yaw": -15.0,
+              "roll": 0.0
+            }
+          ]
+        },
+        {
+          "export_name": "Prop_12_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 880.0,
+              "y": 280.0,
+              "z": 3.0
+            },
+            {
+              "path": "RelativeRotation",
+              "op": "set_rotator",
+              "pitch": 0.0,
+              "yaw": 18.0,
               "roll": 0.0
             }
           ]
@@ -13971,15 +13925,15 @@
             {
               "path": "RelativeLocation",
               "op": "set_vector",
-              "x": -2090.5,
-              "y": 360.0,
+              "x": -1240.0,
+              "y": -40.0,
               "z": 0.0
             },
             {
               "path": "RelativeRotation",
               "op": "set_rotator",
               "pitch": 0.0,
-              "yaw": 0.0,
+              "yaw": 4.0,
               "roll": 0.0
             }
           ]
@@ -13990,123 +13944,9 @@
             {
               "path": "RelativeLocation",
               "op": "set_vector",
-              "x": -1900.0,
-              "y": 2000.0,
+              "x": -1240.0,
+              "y": -340.0,
               "z": 0.0
-            },
-            {
-              "path": "RelativeRotation",
-              "op": "set_rotator",
-              "pitch": 0.0,
-              "yaw": 14.0,
-              "roll": 0.0
-            }
-          ]
-        },
-        {
-          "export_name": "Prop_15_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeLocation",
-              "op": "set_vector",
-              "x": -1672.2,
-              "y": 2050.0,
-              "z": 10.0
-            },
-            {
-              "path": "RelativeRotation",
-              "op": "set_rotator",
-              "pitch": 0.0,
-              "yaw": 0.0,
-              "roll": 0.0
-            }
-          ]
-        },
-        {
-          "export_name": "Prop_16_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeLocation",
-              "op": "set_vector",
-              "x": 1600.0,
-              "y": -350.0,
-              "z": 0.0
-            },
-            {
-              "path": "RelativeRotation",
-              "op": "set_rotator",
-              "pitch": 0.0,
-              "yaw": 9.0,
-              "roll": 0.0
-            }
-          ]
-        },
-        {
-          "export_name": "Prop_17_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeLocation",
-              "op": "set_vector",
-              "x": 1600.0,
-              "y": -350.0,
-              "z": 17.58
-            },
-            {
-              "path": "RelativeRotation",
-              "op": "set_rotator",
-              "pitch": 0.0,
-              "yaw": -12.0,
-              "roll": 0.0
-            }
-          ]
-        },
-        {
-          "export_name": "Prop_18_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeLocation",
-              "op": "set_vector",
-              "x": 1980.0,
-              "y": -350.0,
-              "z": 0.0
-            },
-            {
-              "path": "RelativeRotation",
-              "op": "set_rotator",
-              "pitch": 0.0,
-              "yaw": -6.0,
-              "roll": 0.0
-            }
-          ]
-        },
-        {
-          "export_name": "Prop_19_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeLocation",
-              "op": "set_vector",
-              "x": 1980.0,
-              "y": -350.0,
-              "z": 17.43
-            },
-            {
-              "path": "RelativeRotation",
-              "op": "set_rotator",
-              "pitch": 0.0,
-              "yaw": 8.0,
-              "roll": 0.0
-            }
-          ]
-        },
-        {
-          "export_name": "Prop_20_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeLocation",
-              "op": "set_vector",
-              "x": 1980.0,
-              "y": -350.0,
-              "z": 117.93
             },
             {
               "path": "RelativeRotation",
@@ -14118,13 +13958,89 @@
           ]
         },
         {
-          "export_name": "Prop_21_GEN_VARIABLE",
+          "export_name": "Prop_15_GEN_VARIABLE",
           "patches": [
             {
               "path": "RelativeLocation",
               "op": "set_vector",
-              "x": 1340.0,
-              "y": 677.1,
+              "x": -740.0,
+              "y": -40.0,
+              "z": 0.0
+            },
+            {
+              "path": "RelativeRotation",
+              "op": "set_rotator",
+              "pitch": 0.0,
+              "yaw": 12.0,
+              "roll": 0.0
+            }
+          ]
+        },
+        {
+          "export_name": "Prop_16_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": -740.0,
+              "y": -260.0,
+              "z": 0.0
+            },
+            {
+              "path": "RelativeRotation",
+              "op": "set_rotator",
+              "pitch": 0.0,
+              "yaw": -14.0,
+              "roll": 0.0
+            }
+          ]
+        },
+        {
+          "export_name": "Prop_17_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": -460.0,
+              "y": -60.0,
+              "z": 0.0
+            },
+            {
+              "path": "RelativeRotation",
+              "op": "set_rotator",
+              "pitch": 0.0,
+              "yaw": 8.0,
+              "roll": 0.0
+            }
+          ]
+        },
+        {
+          "export_name": "Prop_18_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": -460.0,
+              "y": -360.0,
+              "z": 0.0
+            },
+            {
+              "path": "RelativeRotation",
+              "op": "set_rotator",
+              "pitch": 0.0,
+              "yaw": 88.0,
+              "roll": 0.0
+            }
+          ]
+        },
+        {
+          "export_name": "Prop_19_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": -160.0,
+              "y": 60.0,
               "z": 0.0
             },
             {
@@ -14137,14 +14053,14 @@
           ]
         },
         {
-          "export_name": "Prop_22_GEN_VARIABLE",
+          "export_name": "Prop_20_GEN_VARIABLE",
           "patches": [
             {
               "path": "RelativeLocation",
               "op": "set_vector",
-              "x": 1900.0,
-              "y": 400.0,
-              "z": 0.0
+              "x": -160.0,
+              "y": 60.0,
+              "z": 163.75
             },
             {
               "path": "RelativeRotation",
@@ -14156,20 +14072,58 @@
           ]
         },
         {
-          "export_name": "Prop_23_GEN_VARIABLE",
+          "export_name": "Prop_21_GEN_VARIABLE",
           "patches": [
             {
               "path": "RelativeLocation",
               "op": "set_vector",
-              "x": 1810.0,
-              "y": 900.0,
+              "x": -160.0,
+              "y": -220.0,
               "z": 0.0
             },
             {
               "path": "RelativeRotation",
               "op": "set_rotator",
               "pitch": 0.0,
-              "yaw": 13.0,
+              "yaw": -7.0,
+              "roll": 0.0
+            }
+          ]
+        },
+        {
+          "export_name": "Prop_22_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": -160.0,
+              "y": -220.0,
+              "z": 142.46
+            },
+            {
+              "path": "RelativeRotation",
+              "op": "set_rotator",
+              "pitch": 0.0,
+              "yaw": 10.0,
+              "roll": 0.0
+            }
+          ]
+        },
+        {
+          "export_name": "Prop_23_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 80.0,
+              "y": 40.0,
+              "z": 0.0
+            },
+            {
+              "path": "RelativeRotation",
+              "op": "set_rotator",
+              "pitch": 0.0,
+              "yaw": 9.0,
               "roll": 0.0
             }
           ]
@@ -14180,15 +14134,15 @@
             {
               "path": "RelativeLocation",
               "op": "set_vector",
-              "x": 1700.0,
-              "y": 1150.0,
-              "z": 0.0
+              "x": 80.0,
+              "y": 40.0,
+              "z": 81.83
             },
             {
               "path": "RelativeRotation",
               "op": "set_rotator",
               "pitch": 0.0,
-              "yaw": -9.0,
+              "yaw": -6.0,
               "roll": 0.0
             }
           ]
@@ -14199,9 +14153,9 @@
             {
               "path": "RelativeLocation",
               "op": "set_vector",
-              "x": 2010.0,
-              "y": 900.0,
-              "z": 0.0
+              "x": 2040.0,
+              "y": 420.0,
+              "z": 21.0
             },
             {
               "path": "RelativeRotation",
@@ -14218,15 +14172,15 @@
             {
               "path": "RelativeLocation",
               "op": "set_vector",
-              "x": 1532.5,
-              "y": 1042.9,
+              "x": -120.0,
+              "y": -520.0,
               "z": 0.0
             },
             {
               "path": "RelativeRotation",
               "op": "set_rotator",
               "pitch": 0.0,
-              "yaw": 0.0,
+              "yaw": 26.0,
               "roll": 0.0
             }
           ]
@@ -14237,85 +14191,9 @@
             {
               "path": "RelativeLocation",
               "op": "set_vector",
-              "x": 200.0,
-              "y": -450.0,
+              "x": -2040.0,
+              "y": -620.0,
               "z": 0.0
-            },
-            {
-              "path": "RelativeRotation",
-              "op": "set_rotator",
-              "pitch": 0.0,
-              "yaw": 22.0,
-              "roll": 0.0
-            }
-          ]
-        },
-        {
-          "export_name": "Prop_28_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeLocation",
-              "op": "set_vector",
-              "x": 1400.0,
-              "y": 1350.0,
-              "z": 0.0
-            },
-            {
-              "path": "RelativeRotation",
-              "op": "set_rotator",
-              "pitch": 0.0,
-              "yaw": 11.0,
-              "roll": 0.0
-            }
-          ]
-        },
-        {
-          "export_name": "Prop_29_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeLocation",
-              "op": "set_vector",
-              "x": 1372.5,
-              "y": 1147.6,
-              "z": 0.14
-            },
-            {
-              "path": "RelativeRotation",
-              "op": "set_rotator",
-              "pitch": 0.0,
-              "yaw": 5.0,
-              "roll": 0.0
-            }
-          ]
-        },
-        {
-          "export_name": "Prop_30_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeLocation",
-              "op": "set_vector",
-              "x": 1300.0,
-              "y": -100.0,
-              "z": 0.21
-            },
-            {
-              "path": "RelativeRotation",
-              "op": "set_rotator",
-              "pitch": 0.0,
-              "yaw": 8.0,
-              "roll": 0.0
-            }
-          ]
-        },
-        {
-          "export_name": "Prop_31_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeLocation",
-              "op": "set_vector",
-              "x": 1575.0,
-              "y": 1350.0,
-              "z": 10.0
             },
             {
               "path": "RelativeRotation",
@@ -14327,58 +14205,20 @@
           ]
         },
         {
-          "export_name": "Prop_32_GEN_VARIABLE",
+          "export_name": "Prop_28_GEN_VARIABLE",
           "patches": [
             {
               "path": "RelativeLocation",
               "op": "set_vector",
-              "x": 1300.0,
-              "y": 1335.0,
+              "x": 2040.0,
+              "y": -620.0,
               "z": 0.0
             },
             {
               "path": "RelativeRotation",
               "op": "set_rotator",
               "pitch": 0.0,
-              "yaw": -12.0,
-              "roll": 0.0
-            }
-          ]
-        },
-        {
-          "export_name": "Prop_33_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeLocation",
-              "op": "set_vector",
-              "x": -320.0,
-              "y": -350.0,
-              "z": 0.14
-            },
-            {
-              "path": "RelativeRotation",
-              "op": "set_rotator",
-              "pitch": 0.0,
-              "yaw": 5.0,
-              "roll": 0.0
-            }
-          ]
-        },
-        {
-          "export_name": "Prop_34_GEN_VARIABLE",
-          "patches": [
-            {
-              "path": "RelativeLocation",
-              "op": "set_vector",
-              "x": -1211.1,
-              "y": 138.9,
-              "z": 0.0
-            },
-            {
-              "path": "RelativeRotation",
-              "op": "set_rotator",
-              "pitch": 0.0,
-              "yaw": -7.0,
+              "yaw": 0.0,
               "roll": 0.0
             }
           ]
@@ -14397,93 +14237,93 @@
         },
         {
           "export_name": "Prop_01_GEN_VARIABLE",
+          "package": "/Game/Env/Meshes/Garage/SM_Garage_01",
+          "asset": "SM_Garage_01"
+        },
+        {
+          "export_name": "Prop_02_GEN_VARIABLE",
           "package": "/Game/AssetsvilleTown2/Meshes/Props/SM_CraneMobile_01",
           "asset": "SM_CraneMobile_01"
         },
         {
-          "export_name": "Prop_02_GEN_VARIABLE",
-          "package": "/Game/AssetsvilleTown2/Meshes/Buildings/SM_Shed_01",
-          "asset": "SM_Shed_01"
-        },
-        {
           "export_name": "Prop_03_GEN_VARIABLE",
-          "package": "/Game/Env/Meshes/Refinery/SM_Steelbeams_01A",
-          "asset": "SM_Steelbeams_01A"
+          "package": "/Game/AssetsvilleTown2/Meshes/StreetProps/SM_CargoContainerShort",
+          "asset": "SM_CargoContainerShort"
         },
         {
           "export_name": "Prop_04_GEN_VARIABLE",
-          "package": "/Game/Env/Meshes/Refinery/SM_Steelbeams_01A",
-          "asset": "SM_Steelbeams_01A"
+          "package": "/Game/AssetsvilleTown2/Meshes/StreetProps/SM_CargoContainerShort",
+          "asset": "SM_CargoContainerShort"
         },
         {
           "export_name": "Prop_05_GEN_VARIABLE",
-          "package": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_Pipe_Stack_01",
-          "asset": "SM_Prop_Pipe_Stack_01"
+          "package": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_Generator_Large_01",
+          "asset": "SM_Prop_Generator_Large_01"
         },
         {
           "export_name": "Prop_06_GEN_VARIABLE",
-          "package": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_Pipe_Stack_01",
-          "asset": "SM_Prop_Pipe_Stack_01"
+          "package": "/Game/Env/Meshes/Refinery/SM_Refinery_OilBarrel_Stack_03",
+          "asset": "SM_Refinery_OilBarrel_Stack_03"
         },
         {
           "export_name": "Prop_07_GEN_VARIABLE",
-          "package": "/Game/Env/Meshes/Refinery/SM_SteelCoil_01",
-          "asset": "SM_SteelCoil_01"
+          "package": "/Game/Env/Meshes/Refinery/SM_Refinery_OilBarrel_Pallet_01",
+          "asset": "SM_Refinery_OilBarrel_Pallet_01"
         },
         {
           "export_name": "Prop_08_GEN_VARIABLE",
-          "package": "/Game/Env/Meshes/Refinery/SM_SteelCoil_01",
-          "asset": "SM_SteelCoil_01"
+          "package": "/Game/AssetsvilleTown2/Meshes/StreetProps/SM_workbench",
+          "asset": "SM_workbench"
         },
         {
           "export_name": "Prop_09_GEN_VARIABLE",
-          "package": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_Wirespool_01",
-          "asset": "SM_Prop_Wirespool_01"
-        },
-        {
-          "export_name": "Prop_10_GEN_VARIABLE",
-          "package": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_Wirespool_01",
-          "asset": "SM_Prop_Wirespool_01"
-        },
-        {
-          "export_name": "Prop_11_GEN_VARIABLE",
-          "package": "/Game/Models/PolygonStreetRacer/Meshes/Props/SM_Prop_WorkBench_01",
-          "asset": "SM_Prop_WorkBench_01"
-        },
-        {
-          "export_name": "Prop_12_GEN_VARIABLE",
           "package": "/Game/AssetsvilleTown2/Meshes/StreetProps/SM_toolbox",
           "asset": "SM_toolbox"
         },
         {
-          "export_name": "Prop_13_GEN_VARIABLE",
+          "export_name": "Prop_10_GEN_VARIABLE",
           "package": "/Game/Models/PolygonStreetRacer/Meshes/Props/SM_Prop_ToolCabinet_01_Preset",
           "asset": "SM_Prop_ToolCabinet_01_Preset"
         },
         {
+          "export_name": "Prop_11_GEN_VARIABLE",
+          "package": "/Game/AssetsvilleTown2/Meshes/StreetProps/SM_TireSet_02",
+          "asset": "SM_TireSet_02"
+        },
+        {
+          "export_name": "Prop_12_GEN_VARIABLE",
+          "package": "/Game/AssetsvilleTown2/Meshes/StreetProps/SM_TireSet_02",
+          "asset": "SM_TireSet_02"
+        },
+        {
+          "export_name": "Prop_13_GEN_VARIABLE",
+          "package": "/Game/Env/Meshes/Refinery/SM_Steelbeams_01A",
+          "asset": "SM_Steelbeams_01A"
+        },
+        {
           "export_name": "Prop_14_GEN_VARIABLE",
-          "package": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_Compressor_01",
-          "asset": "SM_Prop_Compressor_01"
+          "package": "/Game/Env/Meshes/Refinery/SM_Steelbeams_01A",
+          "asset": "SM_Steelbeams_01A"
         },
         {
           "export_name": "Prop_15_GEN_VARIABLE",
-          "package": "/Game/Env/Meshes/Refinery/SM_Refinery_Generator_01",
-          "asset": "SM_Refinery_Generator_01"
+          "package": "/Game/Env/Meshes/Refinery/SM_SteelCoil_01",
+          "asset": "SM_SteelCoil_01"
         },
         {
           "export_name": "Prop_16_GEN_VARIABLE",
-          "package": "/Game/Env/Meshes/Prop/Decoration/SM_WoodPallet_01",
-          "asset": "SM_WoodPallet_01"
+          "package": "/Game/Env/Meshes/Refinery/SM_SteelCoil_01",
+          "asset": "SM_SteelCoil_01"
         },
         {
           "export_name": "Prop_17_GEN_VARIABLE",
-          "package": "/Game/AssetsvilleTown2/Meshes/StreetProps/SM_carton_box_pallete",
-          "asset": "SM_carton_box_pallete"
+          "package": "/Game/Env/Meshes/Refinery/SM_SteelCoil_01",
+          "asset": "SM_SteelCoil_01"
         },
         {
           "export_name": "Prop_18_GEN_VARIABLE",
-          "package": "/Game/Env/Meshes/Prop/Decoration/SM_WoodPallet_01",
-          "asset": "SM_WoodPallet_01"
+          "package": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_Beam_Stack_01",
+          "asset": "SM_Prop_Beam_Stack_01"
         },
         {
           "export_name": "Prop_19_GEN_VARIABLE",
@@ -14497,76 +14337,52 @@
         },
         {
           "export_name": "Prop_21_GEN_VARIABLE",
-          "package": "/Game/AssetsvilleTown2/Meshes/StreetProps/SM_CargoContainerShort",
-          "asset": "SM_CargoContainerShort"
-        },
-        {
-          "export_name": "Prop_22_GEN_VARIABLE",
-          "package": "/Game/AssetsvilleTown2/Meshes/StreetProps/SM_CargoContainerShort",
-          "asset": "SM_CargoContainerShort"
-        },
-        {
-          "export_name": "Prop_23_GEN_VARIABLE",
           "package": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_PalletStack_01",
           "asset": "SM_Prop_PalletStack_01"
         },
         {
+          "export_name": "Prop_22_GEN_VARIABLE",
+          "package": "/Game/PolygonFarm/Meshes/Props/SM_Prop_PalletCrate_01",
+          "asset": "SM_Prop_PalletCrate_01"
+        },
+        {
+          "export_name": "Prop_23_GEN_VARIABLE",
+          "package": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_Crate_01",
+          "asset": "SM_Prop_Crate_01"
+        },
+        {
           "export_name": "Prop_24_GEN_VARIABLE",
-          "package": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_PalletStack_02",
-          "asset": "SM_Prop_PalletStack_02"
+          "package": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_Crate_01",
+          "asset": "SM_Prop_Crate_01"
         },
         {
           "export_name": "Prop_25_GEN_VARIABLE",
-          "package": "/Game/Env/Meshes/Refinery/SM_Refinery_OilBarrel_Stack_02",
-          "asset": "SM_Refinery_OilBarrel_Stack_02"
+          "package": "/Game/Env/Meshes/Prop/Decoration/SM_WoodRack_01",
+          "asset": "SM_WoodRack_01"
         },
         {
           "export_name": "Prop_26_GEN_VARIABLE",
-          "package": "/Game/AssetsvilleTown2/Meshes/StreetProps/SM_barrel_2",
-          "asset": "SM_barrel_2"
-        },
-        {
-          "export_name": "Prop_27_GEN_VARIABLE",
           "package": "/Game/Models/PolygonGangWarfare/Meshes/Vehicles/SM_Veh_Forklift_01",
           "asset": "SM_Veh_Forklift_01"
         },
         {
+          "export_name": "Prop_27_GEN_VARIABLE",
+          "package": "/Game/Env/Meshes/Refinery/SM_Refinery_Lamp_01",
+          "asset": "SM_Refinery_Lamp_01"
+        },
+        {
           "export_name": "Prop_28_GEN_VARIABLE",
-          "package": "/Game/AssetsvilleTown2/Meshes/StreetProps/SM_toolbox",
-          "asset": "SM_toolbox"
-        },
-        {
-          "export_name": "Prop_29_GEN_VARIABLE",
-          "package": "/Game/AssetsvilleTown2/Meshes/StreetProps/SM_carton_box_pallete",
-          "asset": "SM_carton_box_pallete"
-        },
-        {
-          "export_name": "Prop_30_GEN_VARIABLE",
-          "package": "/Game/Env/Meshes/Refinery/SM_SteelCoil_01",
-          "asset": "SM_SteelCoil_01"
-        },
-        {
-          "export_name": "Prop_31_GEN_VARIABLE",
-          "package": "/Game/Env/Meshes/Refinery/SM_Refinery_Generator_01",
-          "asset": "SM_Refinery_Generator_01"
-        },
-        {
-          "export_name": "Prop_32_GEN_VARIABLE",
-          "package": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_Compressor_01",
-          "asset": "SM_Prop_Compressor_01"
-        },
-        {
-          "export_name": "Prop_33_GEN_VARIABLE",
-          "package": "/Game/AssetsvilleTown2/Meshes/StreetProps/SM_carton_box_pallete",
-          "asset": "SM_carton_box_pallete"
-        },
-        {
-          "export_name": "Prop_34_GEN_VARIABLE",
-          "package": "/Game/Models/PolygonConstruction/Meshes/Props/SM_Prop_Beam_Stack_01",
-          "asset": "SM_Prop_Beam_Stack_01"
+          "package": "/Game/Env/Meshes/Refinery/SM_Refinery_Lamp_01",
+          "asset": "SM_Refinery_Lamp_01"
         }
       ],
       "clear_static_meshes": [
+        "Prop_29_GEN_VARIABLE",
+        "Prop_30_GEN_VARIABLE",
+        "Prop_31_GEN_VARIABLE",
+        "Prop_32_GEN_VARIABLE",
+        "Prop_33_GEN_VARIABLE",
+        "Prop_34_GEN_VARIABLE",
         "Prop_35_GEN_VARIABLE",
         "Prop_36_GEN_VARIABLE",
         "Prop_37_GEN_VARIABLE",
