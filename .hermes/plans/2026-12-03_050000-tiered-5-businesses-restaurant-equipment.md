@@ -5,7 +5,7 @@
 Five distinct player-built businesses, each progressing across **4 native `FMTBuildingRow.Steps`** (`Step 0` vanilla construction site → `Step 1` Small T1 → `Step 2` Medium T2 → `Step 3` Large T3):
 
 - **AMC Brickworks** (`45×45 m`, 50×50 m+ plot): 16×16 → 30×30 → 45×45 m — construction backbone (`BrickPallet`, `QuicklimePallet`)
-- **AMC Glassworks** (`45×45 m`, 50×50 m+ plot): 16×16 → 30×30 → 45×45 m — extra-fragile glass (`GlassPanePallet`, `GlassBottleBox`, `BottlePallete`)
+- **AMC Glassworks** (`45×45 m`, 50×50 m+ plot): **2-step only** (Construction → final `45×45 m` `AMC_Glassworks_T3`, no upgrade tiers) — extra-fragile glass (`GlassPanePallet`, `GlassBottleBox`, `BottlePallete`)
 - **AMC Glasshouse** (`45×45 m`, 50×50 m+ plot): 16×16 → 30×30 → 45×45 m — year-round farm produce (`OrangeBoxes`, `ChilliPallet`, `PumpkinPallet`, `HempPallet`) → feeds Restaurant
 - **AMC Restaurant** (`25×25 m`, fits 30×30 m town plot): 12×12 → 19×19 → ≤25×25 m — accepts farm produce, meat/cheese, live fish → timed takeaway food to **residents** (`CargoType=Food`, `bTimer=True`)
 - **AMC Equipment Workshop** (`45×45 m`, 50×50 m+ plot): 16×16 → 30×30 → 45×45 m — accepts metal products → pumps, refrigerators, generators, oversized construction & mining equipment to industries

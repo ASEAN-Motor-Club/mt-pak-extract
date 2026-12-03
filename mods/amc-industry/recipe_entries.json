@@ -89,53 +89,6 @@
       ]
     },
     {
-      "delivery_point": "AMC_Glassworks_T1_DP",
-      "template_path": "Factory_Bottle.uasset",
-      "replace_production": true,
-      "transforms": [
-        {
-          "inputs": {
-            "Sand": 8,
-            "QuicklimePallet": 1,
-            "Fuel": 1
-          },
-          "output_cargo": "GlassPanePallet",
-          "output_count": 3,
-          "production_time": 900,
-          "hidden": false
-        }
-      ]
-    },
-    {
-      "delivery_point": "AMC_Glassworks_T2_DP",
-      "template_path": "Factory_Bottle.uasset",
-      "replace_production": true,
-      "transforms": [
-        {
-          "inputs": {
-            "Sand": 8,
-            "QuicklimePallet": 1,
-            "Fuel": 1
-          },
-          "output_cargo": "GlassPanePallet",
-          "output_count": 3,
-          "production_time": 660,
-          "hidden": false
-        },
-        {
-          "inputs": {
-            "FineSand": 6,
-            "QuicklimePallet": 1,
-            "Fuel": 1
-          },
-          "output_cargo": "GlassBottleBox",
-          "output_count": 4,
-          "production_time": 600,
-          "hidden": false
-        }
-      ]
-    },
-    {
       "delivery_point": "AMC_Glassworks_T3_DP",
       "template_path": "Factory_Bottle.uasset",
       "replace_production": true,
@@ -668,60 +621,6 @@
       ]
     },
     {
-      "delivery_point": "AMC_Glassworks_T1_DP",
-      "template_path": "Factory_Bottle.uasset",
-      "replace_storage": true,
-      "entries": [
-        {
-          "cargo_key": "GlassPanePallet",
-          "max_storage": 18
-        },
-        {
-          "cargo_key": "Sand",
-          "max_storage": 24
-        },
-        {
-          "cargo_key": "QuicklimePallet",
-          "max_storage": 8
-        },
-        {
-          "cargo_key": "Fuel",
-          "max_storage": 8
-        }
-      ]
-    },
-    {
-      "delivery_point": "AMC_Glassworks_T2_DP",
-      "template_path": "Factory_Bottle.uasset",
-      "replace_storage": true,
-      "entries": [
-        {
-          "cargo_key": "GlassPanePallet",
-          "max_storage": 36
-        },
-        {
-          "cargo_key": "GlassBottleBox",
-          "max_storage": 32
-        },
-        {
-          "cargo_key": "Sand",
-          "max_storage": 32
-        },
-        {
-          "cargo_key": "FineSand",
-          "max_storage": 24
-        },
-        {
-          "cargo_key": "QuicklimePallet",
-          "max_storage": 16
-        },
-        {
-          "cargo_key": "Fuel",
-          "max_storage": 12
-        }
-      ]
-    },
-    {
       "delivery_point": "AMC_Glassworks_T3_DP",
       "template_path": "Factory_Bottle.uasset",
       "replace_storage": true,
@@ -1177,48 +1076,6 @@
       ]
     },
     {
-      "delivery_point": "AMC_Glassworks_T1_DP",
-      "template_path": "Factory_Bottle.uasset",
-      "patches": [
-        {
-          "path": "MissionPointType",
-          "op": "set_enum",
-          "value": "EDeliveryMissionPointType::Factory"
-        },
-        {
-          "path": "PaymentMultiplier",
-          "op": "set",
-          "value": 1.0
-        },
-        {
-          "path": "MaxStorage",
-          "op": "set",
-          "value": 24
-        }
-      ]
-    },
-    {
-      "delivery_point": "AMC_Glassworks_T2_DP",
-      "template_path": "Factory_Bottle.uasset",
-      "patches": [
-        {
-          "path": "MissionPointType",
-          "op": "set_enum",
-          "value": "EDeliveryMissionPointType::Factory"
-        },
-        {
-          "path": "PaymentMultiplier",
-          "op": "set",
-          "value": 1.0
-        },
-        {
-          "path": "MaxStorage",
-          "op": "set",
-          "value": 36
-        }
-      ]
-    },
-    {
       "delivery_point": "AMC_Glassworks_T3_DP",
       "template_path": "Factory_Bottle.uasset",
       "patches": [
@@ -1478,46 +1335,6 @@
         },
         {
           "cargo_key": "QuicklimePallet",
-          "cargo_type": "None",
-          "min_cargo": 1,
-          "max_cargo": 2,
-          "max_deliveries": 3,
-          "priority": 0
-        }
-      ]
-    },
-    {
-      "delivery_point": "AMC_Glassworks_T1_DP",
-      "template_path": "Factory_Bottle.uasset",
-      "template_asset": "Factory_Bottle.uasset",
-      "replace": true,
-      "entries": [
-        {
-          "cargo_key": "GlassPanePallet",
-          "cargo_type": "None",
-          "min_cargo": 1,
-          "max_cargo": 2,
-          "max_deliveries": 3,
-          "priority": 0
-        }
-      ]
-    },
-    {
-      "delivery_point": "AMC_Glassworks_T2_DP",
-      "template_path": "Factory_Bottle.uasset",
-      "template_asset": "Factory_Bottle.uasset",
-      "replace": true,
-      "entries": [
-        {
-          "cargo_key": "GlassPanePallet",
-          "cargo_type": "None",
-          "min_cargo": 1,
-          "max_cargo": 2,
-          "max_deliveries": 3,
-          "priority": 0
-        },
-        {
-          "cargo_key": "GlassBottleBox",
           "cargo_type": "None",
           "min_cargo": 1,
           "max_cargo": 2,
@@ -1799,20 +1616,6 @@
           "cargo_type": "None",
           "payment_multiplier": 1.15,
           "max_storage": 2
-        }
-      ]
-    },
-    {
-      "delivery_point": "AMC_Glassworks_T2_DP",
-      "template_path": "Factory_Bottle.uasset",
-      "template_asset": "Factory_Bottle.uasset",
-      "replace": false,
-      "entries": [
-        {
-          "cargo_key": "IndGenerator",
-          "cargo_type": "None",
-          "payment_multiplier": 1.15,
-          "max_storage": 4
         }
       ]
     },
