@@ -1,11 +1,11 @@
 {
-  "name": "amc-pyramid",
-  "display_name": "AMC_IndustryBuildings",
-  "version": "0.9.4",
-  "type": "building",
-  "prefix": "zzz_",
-  "script": "scripts/create_buildingpack.py",
-  "configs": [
-    "building_entries.json"
-  ]
+ "name": "amc-pyramid",
+ "display_name": "AMC_IndustryBuildings",
+ "version": "0.9.6",
+ "type": "building",
+ "prefix": "zzz_",
+ "script": "scripts/create_buildingpack.py",
+ "configs": [
+  "building_entries.json"
+ ]
 }
