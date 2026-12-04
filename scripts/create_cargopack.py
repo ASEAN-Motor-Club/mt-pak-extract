@@ -18,6 +18,7 @@ Usage:
 
 import argparse
 import json
+import re
 import shutil
 import subprocess
 import os
@@ -53,6 +54,154 @@ def expected_name_patches(cdo_patches):
         if isinstance(value, str) and value:
             expected[patch.get("path", "")] = value
     return expected
+
+
+RE_PROD_ENTRY = re.compile(r"^\s*\[(\d+)\]\s+\d+ \(StructProperty\):\s*$")
+RE_PROD_PAIR = re.compile(r"^\s*(?:\[\d+\]\s+)?([A-Za-z_][\w]*) = (-?\d+(?:\.\d+)?)\s*$")
+RE_PROD_TIME = re.compile(r"ProductionTimeSeconds \(Float\): ([\d.]+)")
+RE_PROD_HIDDEN = re.compile(r"bHidden \(Bool\): (True|False)")
+
+
+def parse_production_configs(dump_text):
+    """Read the cooked ProductionConfigs array back out of a DP dump.
+
+    Returns a list of {"inputs": {cargo: n}, "outputs": {cargo: n},
+    "time": seconds, "hidden": bool} in serialised order. This is the ground
+    truth: what the shipped asset actually produces, not what the spec asked for.
+    """
+    lines = dump_text.splitlines()
+    # Scope to the ProductionConfigs block: everything nested deeper than the
+    # property line itself. StorageConfigs/DemandConfigs further down reuse the
+    # same "[n] n (StructProperty):" shape and would otherwise be parsed as recipes.
+    start, indent = None, 0
+    for i, line in enumerate(lines):
+        if "ProductionConfigs (Array[" in line:
+            start = i
+            indent = len(line) - len(line.lstrip())
+            break
+    if start is None:
+        return []
+    body = []
+    for line in lines[start + 1:]:
+        if not line.strip():
+            continue
+        if (len(line) - len(line.lstrip())) <= indent:
+            break
+        body.append(line)
+
+    entries, cur, mode = [], None, None
+    for line in body:
+        if "[" in line and "(StructProperty):" in line and "ProductionConfigs" not in line:
+            m = RE_PROD_ENTRY.match(line)
+            if m:
+                cur = {"inputs": {}, "outputs": {}, "time": None, "hidden": False}
+                entries.append(cur)
+                mode = None
+                continue
+        if cur is None:
+            continue
+        if "InputCargos (Map):" in line:
+            mode = "inputs"
+            continue
+        if "OutputCargos (Map):" in line:
+            mode = "outputs"
+            continue
+        mt = RE_PROD_TIME.search(line)
+        if mt:
+            cur["time"] = float(mt.group(1))
+            mode = None
+            continue
+        mh = RE_PROD_HIDDEN.search(line)
+        if mh:
+            cur["hidden"] = mh.group(1) == "True"
+            mode = None
+            continue
+        if mode:
+            mp = RE_PROD_PAIR.match(line)
+            if mp:
+                cur[mode][mp.group(1)] = float(mp.group(2))
+            elif "(Map):" in line or "(StructProperty):" in line or "(Array[" in line:
+                mode = None
+    return entries
+
+
+def _norm_cargo_map(m):
+    return {str(k): float(v) for k, v in (m or {}).items()}
+
+
+def expected_production_configs(recipes):
+    """Normalise a spec's recipe list into the same shape parse_production_configs emits."""
+    out = []
+    for item in recipes or []:
+        rec = item[1] if isinstance(item, tuple) else item
+        outs = rec.get("output_cargos")
+        if outs is None:
+            outs = {rec.get("output_cargo"): rec.get("output_count", 1)}
+        out.append({
+            "inputs": _norm_cargo_map(rec.get("input_cargos")),
+            "outputs": _norm_cargo_map(outs),
+            "time": float(rec["production_time"]) if rec.get("production_time") is not None else None,
+            "hidden": bool(rec.get("hidden", False)),
+        })
+    return out
+
+
+def _recipe_key(rec):
+    return (tuple(sorted(rec["inputs"].items())), tuple(sorted(rec["outputs"].items())))
+
+
+def check_recipe_gate(dp_name, dump_text, expected):
+    """Assert the built DP produces exactly the recipes the spec declares.
+
+    The older gate only looked for each output cargo name somewhere in the array,
+    which passes when a factory ships an extra recipe (the "glassworks also sells
+    bottled water" class of bug), when an input amount is wrong, or when a
+    production time is copy-pasted from a sibling plant.
+    """
+    if not expected:
+        return []
+    built = parse_production_configs(dump_text)
+    if not built:
+        return [f"{dp_name}: ProductionConfigs could not be parsed from the dump "
+                f"(expected {len(expected)} recipe(s))"]
+    errors = []
+    if len(built) != len(expected):
+        errors.append(
+            f"{dp_name}: cooked ProductionConfigs has {len(built)} entr(y/ies) but the "
+            f"spec declares {len(expected)}"
+        )
+
+    def fmt(rec):
+        ins = ", ".join(f"{k}x{v:g}" for k, v in sorted(rec["inputs"].items())) or "-"
+        outs = ", ".join(f"{k}x{v:g}" for k, v in sorted(rec["outputs"].items())) or "-"
+        return f"{ins} -> {outs} ({rec['time']}s)"
+
+    remaining = list(built)
+    for exp in expected:
+        match = next((b for b in remaining if _recipe_key(b) == _recipe_key(exp)), None)
+        if match is None:
+            errors.append(
+                f"{dp_name}: missing recipe {fmt(exp)} — cooked array has "
+                + ("; ".join(fmt(b) for b in remaining) if remaining else "nothing matching")
+            )
+            continue
+        remaining.remove(match)
+        if exp["time"] is not None and match["time"] is not None \
+                and abs(match["time"] - exp["time"]) > 0.01:
+            errors.append(
+                f"{dp_name}: recipe {fmt(exp)} cooked with ProductionTimeSeconds "
+                f"{match['time']:g}, spec says {exp['time']:g}"
+            )
+        if match["hidden"] != exp["hidden"]:
+            errors.append(
+                f"{dp_name}: recipe {fmt(exp)} bHidden={match['hidden']}, spec says {exp['hidden']}"
+            )
+    for extra in remaining:
+        errors.append(
+            f"{dp_name}: UNEXPECTED recipe {fmt(extra)} — the spec does not declare it. "
+            f"A factory must not produce cargos its recipe list never mentions."
+        )
+    return errors
 
 
 def check_dp_name_gate(dp_name, dump_text, uexp_bytes, expected):
@@ -1209,14 +1358,12 @@ class CargoModBuilder(ModBuilder):
             prod_text = "\n".join(prod_block)
             if not prod_block or "ProductionConfigs (Array[0])" in prod_text:
                 self.fail(f"Dump-gate failed for {dp_name}: ProductionConfigs empty after patching")
-            for item in work["recipes"]:
-                rec = item[1] if isinstance(item, tuple) else item
-                for out_cargo in (rec.get("output_cargos") or {}):
-                    if out_cargo not in prod_text:
-                        self.fail(
-                            f"Dump-gate failed for {dp_name}: expected output cargo "
-                            f"{out_cargo!r} missing from ProductionConfigs"
-                        )
+            recipe_failures = check_recipe_gate(
+                dp_name, out, expected_production_configs(work["recipes"]))
+            if recipe_failures:
+                self.fail(
+                    "Dump-gate failed for " + dp_name + ":\n  "
+                    + "\n  ".join(recipe_failures))
         if work.get("storage") and "StorageConfigs (Array[0])" in out:
             self.fail(f"Dump-gate failed for {dp_name}: StorageConfigs is Array[0]")
 
