@@ -1659,14 +1659,14 @@
           "path": "Steps[0].Materials",
           "op": "set_fname_int_map",
           "value": {
-            "Cement": 36,
-            "Limestone": 20,
-            "Sand": 12,
-            "lHBeam_6m": 24,
-            "SteelCoil_10t": 16,
-            "CopperRodCoil_2t": 8,
-            "CircuitBoardPallet": 4,
-            "Fuel": 160
+            "Cement": 40,
+            "Limestone": 24,
+            "Sand": 16,
+            "lHBeam_6m": 30,
+            "SteelCoil_10t": 20,
+            "CopperRodCoil_2t": 6,
+            "CircuitBoardPallet": 6,
+            "Fuel": 200
           }
         },
         {
@@ -1685,7 +1685,7 @@
           "path": "Steps[1].Materials",
           "op": "set_fname_int_map",
           "value": {
-            "Missile": 5
+            "Missile": 3
           }
         },
         {
@@ -1703,7 +1703,14 @@
         {
           "path": "Steps[2].Materials",
           "op": "set_fname_int_map",
-          "value": {}
+          "value": {
+            "SteelCoil_10t": 30,
+            "lHBeam_6m": 40,
+            "CopperRodCoil_2t": 8,
+            "CircuitBoardPallet": 20,
+            "GlassPanePallet": 20,
+            "Fuel": 500
+          }
         },
         {
           "path": "FloatingBufferDistanceOverride",
@@ -1727,10 +1734,12 @@
           "path": "Steps[0].Materials",
           "op": "set_fname_int_map",
           "value": {
-            "Cement": 18,
-            "Limestone": 10,
-            "lHBeam_6m": 8,
-            "SteelCoil_10t": 4
+            "Cement": 24,
+            "Limestone": 12,
+            "Sand": 8,
+            "lHBeam_6m": 10,
+            "SteelCoil_10t": 6,
+            "Fuel": 100
           }
         },
         {
@@ -1752,10 +1761,10 @@
             "SteelCoil_10t": 10,
             "lHBeam_6m": 16,
             "WoodPlank_14ft_5t": 12,
-            "PlasticPipes_6m": 6,
-            "CircuitBoardPallet": 4,
-            "GlassPanePallet": 8,
-            "Fuel": 80
+            "PlasticPipes_6m": 8,
+            "CopperRodCoil_2t": 4,
+            "CircuitBoardPallet": 6,
+            "Fuel": 160
           }
         },
         {
@@ -1773,7 +1782,16 @@
         {
           "path": "Steps[2].Materials",
           "op": "set_fname_int_map",
-          "value": {}
+          "value": {
+            "SteelCoil_10t": 24,
+            "lHBeam_6m": 36,
+            "CopperRodCoil_2t": 6,
+            "CircuitBoardPallet": 18,
+            "GlassPanePallet": 16,
+            "WoodPlank_14ft_5t": 20,
+            "PlasticPipes_6m": 10,
+            "Fuel": 400
+          }
         },
         {
           "path": "FloatingBufferDistanceOverride",
@@ -1797,12 +1815,13 @@
           "path": "Steps[0].Materials",
           "op": "set_fname_int_map",
           "value": {
-            "Cement": 18,
+            "Cement": 20,
             "Limestone": 10,
+            "Sand": 6,
             "lHBeam_6m": 8,
-            "SteelCoil_10t": 4,
-            "PlasticPipes_6m": 8,
-            "Fuel": 80
+            "SteelCoil_10t": 6,
+            "PlasticPipes_6m": 10,
+            "Fuel": 120
           }
         },
         {
@@ -1824,7 +1843,7 @@
             "SteelCoil_10t": 8,
             "lHBeam_6m": 8,
             "PlasticPipes_6m": 8,
-            "CopperRodCoil_2t": 6,
+            "CopperRodCoil_2t": 4,
             "CircuitBoardPallet": 8,
             "Fuel": 160
           }
@@ -1844,7 +1863,15 @@
         {
           "path": "Steps[2].Materials",
           "op": "set_fname_int_map",
-          "value": {}
+          "value": {
+            "SteelCoil_10t": 18,
+            "lHBeam_6m": 26,
+            "PlasticPipes_6m": 16,
+            "CopperRodCoil_2t": 8,
+            "CircuitBoardPallet": 18,
+            "GlassPanePallet": 12,
+            "Fuel": 420
+          }
         },
         {
           "path": "FloatingBufferDistanceOverride",

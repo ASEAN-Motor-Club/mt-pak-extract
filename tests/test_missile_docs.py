@@ -48,10 +48,13 @@ LABEL = {
 BUILDING_ORDER = [
     ("AMC_MissilePad_01", 0),
     ("AMC_MissilePad_01", 1),
+    ("AMC_MissilePad_01", 2),
     ("AMC_MissileFactory_01", 0),
     ("AMC_MissileFactory_01", 1),
+    ("AMC_MissileFactory_01", 2),
     ("AMC_Centrifuge_01", 0),
     ("AMC_Centrifuge_01", 1),
+    ("AMC_Centrifuge_01", 2),
 ]
 
 

@@ -311,7 +311,7 @@
           "input_cargos": {
             "SteelCoil_10t": 4,
             "lHBeam_6m": 6,
-            "CopperRodCoil_2t": 9,
+            "CopperRodCoil_2t": 6,
             "CircuitBoardPallet": 4,
             "EnrichedUranium": 3,
             "Fuel": 240
@@ -333,7 +333,7 @@
           "input_cargos": {
             "SteelCoil_10t": 6,
             "lHBeam_6m": 8,
-            "CopperRodCoil_2t": 12,
+            "CopperRodCoil_2t": 8,
             "CircuitBoardPallet": 4,
             "GlassPanePallet": 12,
             "EnrichedUranium": 3,
