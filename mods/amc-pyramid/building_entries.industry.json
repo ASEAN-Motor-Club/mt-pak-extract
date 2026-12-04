@@ -162,7 +162,7 @@
               "path": "RelativeLocation",
               "op": "set_vector",
               "x": 0.0,
-              "y": -1700.0,
+              "y": -1950.0,
               "z": 50.0
             }
           ]
@@ -173,7 +173,7 @@
             {
               "path": "RelativeLocation",
               "op": "set_vector",
-              "x": 1700.0,
+              "x": 1900.0,
               "y": 0.0,
               "z": 50.0
             }
@@ -186,7 +186,7 @@
               "path": "RelativeLocation",
               "op": "set_vector",
               "x": 0.0,
-              "y": -1700.0,
+              "y": -1950.0,
               "z": 50.0
             },
             {
@@ -282,7 +282,7 @@
           "export": "ChildActor_GEN_VARIABLE",
           "offset": [
             0,
-            -2100,
+            -1950,
             50
           ],
           "scale": [
@@ -308,7 +308,7 @@
           "export": "DeliveryLocator",
           "offset": [
             0,
-            -2100,
+            -1950,
             50
           ]
         },
@@ -5587,6 +5587,9 @@
             }
           ]
         }
+      ],
+      "dp_mesh_exempt": [
+        "SM_AMC_Pyramid_01_Construction"
       ]
     },
     {
