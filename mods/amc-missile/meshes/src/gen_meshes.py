@@ -436,81 +436,150 @@ def build_missile_vertical(m, z0=0.0, scale=1.0, segs=32):
 
 
 def build_missile():
-    """SM_AMC_Missile — HORIZONTAL Hwasong-17-scale parade ICBM on 4-bolster steel cradle.
+    """SM_AMC_Missile — Realistic ~20.2 m Hwasong-17 parade ICBM on military steel cradle.
 
-    Length ~19.7 m along X (-990..+995 cm), width ~2.46 m along Y, height ~2.65 m.
-    Massive North-Korean parade ICBM presence for heavy flatbeds/lowboys.
+    Length ~20.2 m along X (-1010..+1010 cm), width ~2.36 m along Y, height ~2.62 m.
+    Dark charcoal-black booster + crisp white parade telemetry/RV bands + metallic steel
+    interstage/weld collars + large 4-nozzle gimbaled cluster with turbopump ducting +
+    blunted ogive MIRV shroud + heavy concrete-grey/steel military transport cradle.
     """
     m = Mesh()
-    # Build horizontal missile centerline at Z = 165 cm, X = -980..+992 cm (scale = 0.58 -> 19.72 m)
-    s = 0.58
-    x0 = -980.0
-    cz = 165.0
-    prof = _icbm_profile(scale=s, z0=x0)
-    m.lathe(prof, cx=0.0, cy=cz, segs=32, axis='x', smooth=True)
+    cz = 154.0  # centerline height above flatbed deck (Z=0)
 
-    # 4 aft engine nozzle bells extending toward -X
+    # ---- 1. Multi-stage Hwasong-17 revolved fuselage profile (X = -920 .. +1010 cm) ----
+    # (radius_cm, x_cm, material)
+    prof = [
+        # Recessed aft heat-shield bulkhead -> flared thrust skirt (O 2.04 m at base)
+        (76.0, -920.0, BLACK),
+        (102.0, -920.0, STEEL),
+        (103.0, -895.0, STEEL),
+        (102.0, -890.0, BLACK),
+        (95.0,  -780.0, BLACK),   # flared aft thrust skirt
+        # Stage 1 main booster (O 1.90 m, deep charcoal with raised steel rib collars)
+        (95.0,  -555.0, BLACK),
+        (97.5,  -550.0, STEEL),
+        (97.5,  -525.0, STEEL),
+        (95.0,  -520.0, BLACK),
+        (95.0,  -255.0, BLACK),
+        (97.5,  -250.0, STEEL),
+        (97.5,  -225.0, STEEL),
+        (95.0,  -220.0, BLACK),
+        (95.0,   -15.0, BLACK),
+        # Enclosed heavy tapered interstage adapter (clear diameter step 95 -> 84 cm)
+        (97.5,   -10.0, STEEL),
+        (97.5,    15.0, STEEL),
+        (93.0,    20.0, CONCRETE),
+        (85.0,   130.0, CONCRETE),
+        (87.0,   135.0, STEEL),
+        (87.0,   160.0, STEEL),
+        # Stage 2 booster (O 1.68 m) with iconic Hwasong-17 white parade band
+        (84.0,   165.0, BLACK),
+        (84.0,   310.0, BLACK),
+        (84.4,   314.0, WHITE),
+        (84.4,   430.0, WHITE),
+        (84.0,   434.0, BLACK),
+        (84.0,   585.0, BLACK),
+        # MIRV payload shroud collar + crisp white upper shroud
+        (87.0,   590.0, STEEL),
+        (87.0,   618.0, STEEL),
+        (85.5,   622.0, WHITE),
+        (85.5,   745.0, WHITE),
+    ]
+    # Blunter, realistic Hwasong-17 MIRV ogive shroud (X = 745 .. 1010 cm, 265 cm)
+    x_og0, x_og1 = 745.0, 1010.0
+    r_base, r_tip = 85.5, 22.0
+    og_steps = 16
+    for i in range(1, og_steps + 1):
+        t = i / og_steps
+        x_cur = x_og0 + (x_og1 - x_og0) * t
+        r_cur = r_tip + (r_base - r_tip) * math.pow(max(0.0, 1.0 - t), 0.52)
+        mat = BLACK if t > 0.58 else WHITE
+        prof.append((r_cur, x_cur, mat))
+    # Rounded ablative nose cap
+    prof.append((12.0, 1016.0, BLACK))
+
+    m.lathe(prof, cx=0.0, cy=cz, segs=36, axis='x', smooth=True)
+
+    # ---- 2. Large 4-nozzle gimbaled main engine cluster (fills ~70% of aft bulkhead) ----
     for k in range(4):
         ang = TAU * k / 4 + math.pi / 4
-        ny = 72.0 * s * math.cos(ang)
-        nz = cz + 72.0 * s * math.sin(ang)
-        bell = [(56.0 * s, x0 - 95.0 * s, COURSE), (30.0 * s, x0 + 15.0 * s, COURSE)]
-        m.lathe(bell, cx=ny, cy=nz, segs=14, axis='x', smooth=True)
+        ny = 46.0 * math.cos(ang)
+        nz = cz + 46.0 * math.sin(ang)
+        bell = [
+            (43.0, -1010.0, STEEL),
+            (40.0, -1004.0, BLACK),
+            (22.0,  -915.0, BLACK),
+            (27.0,  -915.0, STEEL),
+        ]
+        m.lathe(bell, cx=ny, cy=nz, segs=20, axis='x', smooth=True)
+        # Gimbal actuator strut + propellant feed elbow per nozzle
+        m.member(STEEL, (-915.0, ny * 1.45, cz + (nz - cz) * 1.45),
+                 (-965.0, ny * 1.15, cz + (nz - cz) * 1.15), t=6.0, uv_scale=40.0)
+    # Central turbopump manifold & gas-generator exhaust pipe
+    m.lathe([(18.0, -980.0, BLACK), (24.0, -915.0, STEEL)], cx=0.0, cy=cz, segs=14, axis='x', smooth=True)
 
-    # Dorsal cable raceway along top (+Z) of hull
-    m.box(COURSE, x0 + 140.0 * s, x0 + 2650.0 * s, -10.0, 10.0,
-          cz + 146.0 * s, cz + 174.0 * s, uv_scale=80.0)
-
-    # 4 beveled cruciform fins at 45 deg (so bottom pair clears flatbed deck cleanly)
+    # ---- 3. Compact low-profile aft aerodynamic stabilizer strakes (45 deg) ----
     for k in range(4):
         ang = TAU * k / 4 + math.pi / 4
         ca, sa = math.cos(ang), math.sin(ang)
 
         def rot_x(x_along, r_rad, t_tan):
-            return (x0 + x_along, r_rad * ca - t_tan * sa, cz + r_rad * sa + t_tan * ca)
+            return (x_along, r_rad * ca - t_tan * sa, cz + r_rad * sa + t_tan * ca)
 
-        inner = [rot_x(50.0 * s, 148.0 * s, -16.0 * s),
-                 rot_x(50.0 * s, 148.0 * s, 16.0 * s),
-                 rot_x(660.0 * s, 148.0 * s, 16.0 * s),
-                 rot_x(660.0 * s, 148.0 * s, -16.0 * s)]
-        outer = [rot_x(130.0 * s, 290.0 * s, -6.0 * s),
-                 rot_x(130.0 * s, 290.0 * s, 6.0 * s),
-                 rot_x(470.0 * s, 290.0 * s, 6.0 * s),
-                 rot_x(470.0 * s, 290.0 * s, -6.0 * s)]
-        m.hexa(BLACK, inner + outer, uv_scale=80.0)
+        inner = [rot_x(-905.0, 96.0, -7.0),
+                 rot_x(-905.0, 96.0,  7.0),
+                 rot_x(-720.0, 93.0,  7.0),
+                 rot_x(-720.0, 93.0, -7.0)]
+        outer = [rot_x(-890.0, 126.0, -2.5),
+                 rot_x(-890.0, 126.0,  2.5),
+                 rot_x(-770.0, 122.0,  2.5),
+                 rot_x(-770.0, 122.0, -2.5)]
+        m.hexa(BLACK, inner + outer, uv_scale=60.0)
 
-    # ---- Heavy steel parade / transport cradle (Z = 0..165 cm) ----
-    # Two longitudinal I-beam skids
+    # ---- 4. Dorsal & side propellant/cable raceways + interstage stiffeners ----
+    m.box(STEEL, -820.0, 585.0, -13.0, 13.0, cz + 82.0, cz + 104.0, uv_scale=80.0)
+    m.box(BLACK, -805.0, 575.0, -8.0, 8.0, cz + 102.0, cz + 111.0, uv_scale=80.0)
+    for cx_clamp in range(-760, 560, 165):
+        m.box(STEEL, cx_clamp - 9.0, cx_clamp + 9.0, -16.0, 16.0, cz + 80.0, cz + 113.0, uv_scale=60.0)
     for sy in (-1, 1):
-        m.box(STEEL, -820.0, 720.0, sy * 104.0 - 16.0, sy * 104.0 + 16.0, 0.0, 26.0, uv_scale=120.0)
-        # Side forklift pockets / tie-down brackets
-        for tx in (-720.0, -360.0, 0.0, 360.0, 660.0):
-            m.box(YELLOW, tx - 22.0, tx + 22.0, sy * 118.0 - 10.0, sy * 118.0 + 10.0,
-                  4.0, 32.0, uv_scale=60.0)
+        m.box(STEEL, 180.0, 560.0, sy * 83.0 - 9.0, sy * 83.0 + 9.0, cz - 9.0, cz + 9.0, uv_scale=60.0)
+        # External interstage axial stiffener ribs
+        for k in range(8):
+            ang = TAU * k / 8
+            ry = 93.5 * math.cos(ang)
+            rz = cz + 93.5 * math.sin(ang)
+            m.member(STEEL, (15.0, ry, rz), (135.0, ry * 0.92, cz + (rz - cz) * 0.92), t=7.0, uv_scale=40.0)
 
-    # 4 V-cradle support bolsters with rubberized black pads + yellow clamping arcs
-    for bx in (-620.0, -210.0, 200.0, 600.0):
-        # Crossbeam
-        m.box(STEEL, bx - 24.0, bx + 24.0, -120.0, 120.0, 0.0, 32.0, uv_scale=100.0)
-        # Left/right angled cradle cheeks supporting the hull underside
+    # ---- 5. Heavy Military Steel Transport Cradle (contrasting CONCRETE grey + STEEL) ----
+    for sy in (-1, 1):
+        yc = sy * 94.0
+        m.box(CONCRETE, -820.0, 720.0, yc - 17.0, yc + 17.0, 0.0, 7.0, uv_scale=120.0)
+        m.box(CONCRETE, -820.0, 720.0, yc - 5.5, yc + 5.5, 7.0, 25.0, uv_scale=120.0)
+        m.box(STEEL,    -820.0, 720.0, yc - 17.0, yc + 17.0, 25.0, 32.0, uv_scale=120.0)
+        for tx in (-750.0, -400.0, -50.0, 300.0, 640.0):
+            m.box(STEEL, tx - 14.0, tx + 14.0, yc + sy * 17.0, yc + sy * 25.0, 6.0, 28.0, uv_scale=60.0)
+
+    for bx in (-630.0, -230.0, 170.0, 560.0):
+        m.box(CONCRETE, bx - 22.0, bx + 22.0, -112.0, 112.0, 0.0, 32.0, uv_scale=100.0)
+        m.box(STEEL,    bx - 24.0, bx + 24.0, -114.0, 114.0, 28.0, 34.0, uv_scale=100.0)
         for sy in (-1, 1):
             c_pts = [
-                (bx - 18.0, sy * 112.0, 28.0), (bx + 18.0, sy * 112.0, 28.0),
-                (bx + 18.0, sy * 44.0, 28.0), (bx - 18.0, sy * 44.0, 28.0),
-                (bx - 18.0, sy * 105.0, 148.0), (bx + 18.0, sy * 105.0, 148.0),
-                (bx + 18.0, sy * 48.0, 108.0), (bx - 18.0, sy * 48.0, 108.0),
+                (bx - 16.0, sy * 104.0, 32.0), (bx + 16.0, sy * 104.0, 32.0),
+                (bx + 16.0, sy * 40.0,  32.0), (bx - 16.0, sy * 40.0,  32.0),
+                (bx - 16.0, sy * 96.0, 138.0), (bx + 16.0, sy * 96.0, 138.0),
+                (bx + 16.0, sy * 46.0,  96.0), (bx - 16.0, sy * 46.0,  96.0),
             ]
-            m.hexa(YELLOW, c_pts, uv_scale=80.0)
-            # Center saddle chock
-            m.box(BLACK, bx - 16.0, bx + 16.0, -48.0, 48.0, 28.0, 104.0, uv_scale=60.0)
-        # Overhead tie-down strap arch over the hull
-        strap_r = 93.0
-        for s_i in range(12):
-            a0 = math.pi * s_i / 12.0
-            a1 = math.pi * (s_i + 1) / 12.0
+            m.hexa(CONCRETE, c_pts, uv_scale=80.0)
+            m.box(STEEL, bx - 20.0, bx + 20.0, sy * 96.0 - 4.0, sy * 96.0 + 4.0, 32.0, 138.0, uv_scale=60.0)
+            m.box(STEEL, bx - 10.0, bx + 10.0, sy * 106.0 - 6.0, sy * 106.0 + 6.0, 44.0, 78.0, uv_scale=40.0)
+        m.box(BLACK, bx - 18.0, bx + 18.0, -48.0, 48.0, 32.0, 86.0, uv_scale=60.0)
+        strap_r = 97.5 if bx < 0 else (86.5 if bx < 500 else 88.0)
+        for s_i in range(14):
+            a0 = math.pi * s_i / 14.0
+            a1 = math.pi * (s_i + 1) / 14.0
             p0 = (bx, strap_r * math.cos(a0), cz + strap_r * math.sin(a0))
             p1 = (bx, strap_r * math.cos(a1), cz + strap_r * math.sin(a1))
-            m.member(YELLOW, p0, p1, t=10.0, uv_scale=40.0)
+            m.member(STEEL, p0, p1, t=6.5, uv_scale=40.0)
     return m
 
 
