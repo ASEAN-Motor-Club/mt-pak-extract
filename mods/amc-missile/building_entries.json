@@ -1,6 +1,6 @@
 {
   "mod_name": "AMC_Missile",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "game_version": "0.7.20",
   "prefix": "zzz_",
   "skip_parent_composite": false,
@@ -1659,9 +1659,9 @@
           "path": "Steps[0].Materials",
           "op": "set_fname_int_map",
           "value": {
-            "Cement": 40,
-            "Limestone": 24,
-            "Sand": 16,
+            "Cement": 100,
+            "Limestone": 120,
+            "Sand": 90,
             "lHBeam_6m": 30,
             "SteelCoil_10t": 20,
             "CopperRodCoil_2t": 6,
@@ -1704,6 +1704,9 @@
           "path": "Steps[2].Materials",
           "op": "set_fname_int_map",
           "value": {
+            "Cement": 140,
+            "Limestone": 150,
+            "Sand": 110,
             "SteelCoil_10t": 30,
             "lHBeam_6m": 40,
             "CopperRodCoil_2t": 8,
@@ -1734,9 +1737,9 @@
           "path": "Steps[0].Materials",
           "op": "set_fname_int_map",
           "value": {
-            "Cement": 24,
-            "Limestone": 12,
-            "Sand": 8,
+            "Cement": 40,
+            "Limestone": 34,
+            "Sand": 24,
             "lHBeam_6m": 10,
             "SteelCoil_10t": 6,
             "Fuel": 100
@@ -1758,9 +1761,12 @@
           "path": "Steps[1].Materials",
           "op": "set_fname_int_map",
           "value": {
+            "Cement": 60,
+            "Limestone": 46,
+            "Sand": 30,
             "SteelCoil_10t": 10,
             "lHBeam_6m": 16,
-            "WoodPlank_14ft_5t": 12,
+            "WoodPlank_14ft_5t": 32,
             "PlasticPipes_6m": 8,
             "CopperRodCoil_2t": 4,
             "CircuitBoardPallet": 6,
@@ -1783,11 +1789,14 @@
           "path": "Steps[2].Materials",
           "op": "set_fname_int_map",
           "value": {
+            "Cement": 100,
+            "Limestone": 96,
+            "Sand": 64,
             "SteelCoil_10t": 24,
             "lHBeam_6m": 36,
             "CopperRodCoil_2t": 6,
             "CircuitBoardPallet": 18,
-            "WoodPlank_14ft_5t": 20,
+            "WoodPlank_14ft_5t": 56,
             "PlasticPipes_6m": 26,
             "Fuel": 400
           }
@@ -1814,9 +1823,9 @@
           "path": "Steps[0].Materials",
           "op": "set_fname_int_map",
           "value": {
-            "Cement": 20,
-            "Limestone": 10,
-            "Sand": 6,
+            "Cement": 36,
+            "Limestone": 30,
+            "Sand": 20,
             "lHBeam_6m": 8,
             "SteelCoil_10t": 6,
             "PlasticPipes_6m": 10,
@@ -1839,6 +1848,9 @@
           "path": "Steps[1].Materials",
           "op": "set_fname_int_map",
           "value": {
+            "Cement": 50,
+            "Limestone": 40,
+            "Sand": 26,
             "SteelCoil_10t": 8,
             "lHBeam_6m": 8,
             "PlasticPipes_6m": 8,
@@ -1863,6 +1875,9 @@
           "path": "Steps[2].Materials",
           "op": "set_fname_int_map",
           "value": {
+            "Cement": 90,
+            "Limestone": 80,
+            "Sand": 56,
             "SteelCoil_10t": 18,
             "lHBeam_6m": 26,
             "PlasticPipes_6m": 28,
