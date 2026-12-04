@@ -3,534 +3,605 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AMC Missiles | ASEAN Motor Club</title>
-<meta name="description" content="Documentation for the AMC Missiles mod for Motor Town: the uranium chain, the three buildable facilities, every recipe and cargo.">
+<title>AMC-TM-07-20-01 | AMC MISSILES</title>
+<meta name="description" content="Technical manual for the AMC Missiles system: cargo specifications, facility construction schedules, production orders and installation procedure.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#0c0e12; --panel:#141821; --panel-2:#1a1f2a; --line:#252c3a;
-  --txt:#e7ebf3; --muted:#9aa4b8; --dim:#6d7789;
-  --amber:#f2a71b; --amber-dim:#a87410;
-  --green:#3ddc97; --red:#ff6b6b; --blue:#5aa9ff;
+  --bg:#0a0c0a;
+  --panel:#10140f;
+  --panel-2:#151a13;
+  --rule:#2a3227;
+  --rule-hi:#3d4a37;
+  --ink:#d6dbd0;
+  --ink-dim:#8b9684;
+  --ink-faint:#5d6757;
+  --amber:#d9a227;
+  --amber-dim:#7a5c14;
+  --olive:#8fa87a;
+  --caution:#c4a02a;
+  --warn:#b04b3a;
+  --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --disp:"Oswald",Impact,"Arial Narrow",sans-serif;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
 body{
-  margin:0; background:var(--bg); color:var(--txt);
-  font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
-  font-size:16px; line-height:1.65; -webkit-font-smoothing:antialiased;
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:var(--mono); font-size:14px; line-height:1.6;
+  background-image:
+    linear-gradient(rgba(143,168,122,.028) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(143,168,122,.028) 1px, transparent 1px);
+  background-size:48px 48px;
+  background-attachment:fixed;
 }
-a{color:var(--amber); text-decoration:none}
-a:hover{text-decoration:underline}
-.wrap{max-width:1080px; margin:0 auto; padding:0 20px}
+a{color:var(--amber); text-decoration:none; border-bottom:1px dotted var(--amber-dim)}
+a:hover{border-bottom-style:solid}
+.wrap{max-width:1060px; margin:0 auto; padding:0 18px}
 
-/* nav */
-.topbar{border-bottom:1px solid var(--line); background:rgba(12,14,18,.92); position:sticky; top:0; z-index:10; backdrop-filter:blur(8px)}
-.topbar .wrap{display:flex; align-items:center; gap:16px; height:56px}
-.brand{font-weight:800; letter-spacing:.02em}
-.brand span{color:var(--amber)}
-.topbar nav{margin-left:auto; display:flex; gap:18px; font-size:14px; font-weight:500}
-.topbar nav a{color:var(--muted)}
-.topbar nav a:hover{color:var(--txt); text-decoration:none}
-
-/* hero */
-header.hero{position:relative; overflow:hidden; border-bottom:1px solid var(--line)}
-header.hero::before{
-  content:""; position:absolute; inset:-40% -10% auto -10%; height:520px;
-  background:radial-gradient(closest-side, rgba(242,167,27,.16), transparent 70%);
-  pointer-events:none;
+.classbar{
+  background:var(--olive); color:#0a0c0a; font-size:11px; font-weight:700;
+  letter-spacing:.28em; text-transform:uppercase; text-align:center;
+  padding:5px 8px;
 }
-header.hero .wrap{position:relative; padding:64px 20px 48px}
-.eyebrow{display:inline-flex; align-items:center; gap:8px; font-size:12px; letter-spacing:.14em;
-  text-transform:uppercase; color:var(--amber); font-weight:700; margin-bottom:18px}
-.eyebrow::before{content:""; width:22px; height:2px; background:var(--amber); display:inline-block}
-h1{font-size:clamp(34px,5vw,54px); line-height:1.08; margin:0 0 16px; letter-spacing:-.02em}
-h1 em{font-style:normal; color:var(--amber)}
-.lede{font-size:18px; color:var(--muted); max-width:70ch; margin:0 0 28px}
-.chips{display:flex; flex-wrap:wrap; gap:10px}
-.chip{font-size:13px; font-weight:600; padding:6px 12px; border-radius:999px;
-  border:1px solid var(--line); background:var(--panel); color:var(--muted)}
-.chip b{color:var(--txt)}
+.classbar.bottom{background:var(--amber);}
 
-/* sections */
-section{padding:56px 0 8px}
-h2{font-size:clamp(24px,3vw,32px); margin:0 0 8px; letter-spacing:-.01em}
-h2 .num{color:var(--amber); font-variant-numeric:tabular-nums; margin-right:10px}
-.sub{color:var(--muted); margin:0 0 28px; max-width:76ch}
+.dochead{border-bottom:2px solid var(--rule-hi); padding:26px 0 0}
+.headrow{display:flex; justify-content:space-between; align-items:flex-end; gap:16px; flex-wrap:wrap; border-bottom:1px solid var(--rule); padding-bottom:12px}
+.pub{font-family:var(--disp); font-size:11px; letter-spacing:.3em; text-transform:uppercase; color:var(--ink-dim)}
+.sysname{
+  font-family:var(--disp); font-weight:700; text-transform:uppercase;
+  font-size:clamp(40px,8vw,86px); line-height:.92; letter-spacing:.02em;
+  margin:18px 0 6px; color:var(--ink);
+}
+.sysname b{color:var(--amber); font-weight:700}
+.subsys{font-size:12px; letter-spacing:.22em; text-transform:uppercase; color:var(--ink-dim); margin-bottom:22px}
 
-/* chain */
-.chain{display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin:0 0 8px}
-@media(max-width:820px){.chain{grid-template-columns:1fr}}
-.node{background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:18px; position:relative}
-.node .k{font-size:11px; letter-spacing:.12em; text-transform:uppercase; color:var(--dim); font-weight:700}
-.node .t{font-weight:700; margin:6px 0 4px; font-size:15px}
-.node .d{font-size:13px; color:var(--muted)}
-.node.src{border-color:rgba(90,169,255,.35)}
-.node.mid{border-color:rgba(61,220,151,.35)}
-.node.end{border-color:rgba(242,167,27,.45)}
-.chain-note{font-size:13px; color:var(--dim); margin-top:14px}
+.plate{
+  display:grid; grid-template-columns:repeat(4,1fr);
+  border:1px solid var(--rule-hi); border-bottom:none; margin-bottom:26px;
+}
+.plate div{border-right:1px solid var(--rule); border-bottom:1px solid var(--rule); padding:9px 12px}
+.plate div:nth-child(4n){border-right:none}
+.plate dt{font-size:9.5px; letter-spacing:.18em; text-transform:uppercase; color:var(--ink-faint); margin:0 0 3px}
+.plate dd{margin:0; font-size:13px; font-weight:600; letter-spacing:.05em}
+.plate dd.ok{color:var(--olive)}
+.plate dd.hot{color:var(--amber)}
 
-/* cards */
-.grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:16px}
-.card{background:var(--panel); border:1px solid var(--line); border-radius:16px; overflow:hidden}
-.card-h{padding:18px 20px; border-bottom:1px solid var(--line); display:flex; align-items:baseline; gap:10px; flex-wrap:wrap}
-.card-h h3{margin:0; font-size:17px}
-.tag{font-size:11px; font-weight:700; letter-spacing:.08em; text-transform:uppercase;
-  padding:3px 8px; border-radius:6px; background:var(--panel-2); color:var(--muted); border:1px solid var(--line)}
-.tag.dump{color:var(--blue); border-color:rgba(90,169,255,.35)}
-.tag.flat{color:var(--green); border-color:rgba(61,220,151,.35)}
-.tag.frag{color:var(--red); border-color:rgba(255,107,107,.35)}
-.card-b{padding:16px 20px 20px}
-.kv{display:grid; grid-template-columns:auto 1fr; gap:6px 16px; font-size:14px; margin:0}
-.kv dt{color:var(--dim)}
-.kv dd{margin:0; text-align:right; font-variant-numeric:tabular-nums; font-weight:600}
+section{padding:34px 0 4px; border-top:1px solid var(--rule)}
+.snum{
+  font-family:var(--disp); font-size:26px; font-weight:600; color:var(--amber);
+  letter-spacing:.06em; margin:0 0 2px;
+}
+.shead{font-family:var(--disp); font-size:19px; font-weight:500; text-transform:uppercase;
+  letter-spacing:.16em; margin:0 0 14px; padding-bottom:8px; border-bottom:1px solid var(--rule-hi)}
+h3{font-family:var(--disp); font-size:14px; font-weight:600; text-transform:uppercase;
+  letter-spacing:.14em; margin:26px 0 10px; color:var(--olive)}
+p{margin:0 0 12px; max-width:88ch}
+.lead{color:var(--ink-dim)}
 
-/* tables */
-.tbl-wrap{overflow-x:auto; border:1px solid var(--line); border-radius:14px; margin-top:16px}
-table{border-collapse:collapse; width:100%; min-width:520px; font-size:14px}
-caption{text-align:left; padding:14px 16px 0; font-size:12px; letter-spacing:.1em;
-  text-transform:uppercase; color:var(--dim); font-weight:700}
-th,td{padding:11px 16px; text-align:left; border-bottom:1px solid var(--line)}
-th{background:var(--panel-2); color:var(--muted); font-size:12px; letter-spacing:.06em;
-  text-transform:uppercase; font-weight:700; white-space:nowrap}
+.flow{display:grid; grid-template-columns:repeat(4,1fr); border:1px solid var(--rule-hi); margin:16px 0 6px}
+.flow > div{padding:12px 14px; border-right:1px solid var(--rule); position:relative}
+.flow > div:last-child{border-right:none}
+.flow .st{font-size:9.5px; letter-spacing:.18em; text-transform:uppercase; color:var(--ink-faint)}
+.flow .nm{font-family:var(--disp); font-size:14px; letter-spacing:.06em; text-transform:uppercase; margin:3px 0 4px; color:var(--ink)}
+.flow .ds{font-size:11.5px; color:var(--ink-dim); line-height:1.45}
+.flow > div::after{
+  content:"\203A"; position:absolute; right:-7px; top:50%; transform:translateY(-50%);
+  color:var(--amber-dim); font-size:18px; z-index:2; background:var(--bg); padding:0 2px;
+}
+.flow > div:last-child::after{content:none}
+
+figure{margin:14px 0 8px}
+figcaption{font-size:10px; letter-spacing:.16em; text-transform:uppercase; color:var(--ink-faint); margin-bottom:6px}
+.tbl-wrap{overflow-x:auto; border:1px solid var(--rule-hi)}
+table{border-collapse:collapse; width:100%; min-width:520px; font-size:12.5px}
+th,td{padding:7px 11px; text-align:left; border-right:1px solid var(--rule); border-bottom:1px solid var(--rule)}
+th:last-child,td:last-child{border-right:none}
+tr:last-child td{border-bottom:none}
+thead th{background:var(--panel-2); color:var(--olive); font-size:10px; font-weight:600;
+  letter-spacing:.14em; text-transform:uppercase; border-bottom:1px solid var(--rule-hi)}
 td.n{text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap}
-tbody tr:last-child td{border-bottom:none}
-tbody tr:hover{background:rgba(255,255,255,.02)}
-.cargo{color:var(--amber); font-weight:600}
-.out{color:var(--green); font-weight:600}
-.money{color:var(--amber); font-variant-numeric:tabular-nums; font-weight:700}
+tbody tr:nth-child(even){background:rgba(255,255,255,.012)}
+.item{color:var(--ink); font-weight:600}
+.out{color:var(--amber); font-weight:600}
+.unit{color:var(--ink-faint)}
 
-/* building block */
-.bld{margin:0 0 20px; background:var(--panel); border:1px solid var(--line); border-radius:16px; overflow:hidden}
-.bld-h{display:flex; align-items:center; gap:12px; flex-wrap:wrap; padding:18px 20px; background:var(--panel-2); border-bottom:1px solid var(--line)}
-.bld-h h3{margin:0; font-size:18px}
-.bld-h .cost{margin-left:auto; font-weight:800; color:var(--amber); font-variant-numeric:tabular-nums}
-.bld-b{padding:6px 20px 20px}
+.spec{border:1px solid var(--rule-hi); margin:0 0 18px}
+.spec > header{
+  background:var(--panel-2); border-bottom:1px solid var(--rule-hi);
+  padding:8px 12px; display:flex; align-items:center; gap:10px;
+}
+.spec > header .nm{font-family:var(--disp); font-size:14px; letter-spacing:.16em; text-transform:uppercase}
+.spec > header .cls{margin-left:auto; font-size:9.5px; letter-spacing:.18em; text-transform:uppercase;
+  border:1px solid var(--rule-hi); padding:2px 7px; color:var(--ink-dim)}
+.spec > dl{display:grid; grid-template-columns:1fr 1fr; margin:0}
+.spec > dl > div{padding:7px 12px; border-bottom:1px solid var(--rule); display:flex; justify-content:space-between; gap:12px}
+.spec > dl > div:nth-child(odd){border-right:1px solid var(--rule)}
+.spec > dl > div:last-child,.spec > dl > div:nth-last-child(2):nth-child(odd){border-bottom:none}
+.spec dt{color:var(--ink-faint); font-size:11.5px; letter-spacing:.06em}
+.spec dd{margin:0; font-weight:600; font-variant-numeric:tabular-nums; white-space:nowrap}
 
-/* callout */
-.note{display:flex; gap:14px; padding:16px 18px; border-radius:12px; margin:22px 0;
-  background:rgba(242,167,27,.07); border:1px solid rgba(242,167,27,.28); font-size:14.5px}
-.note .i{flex:none; color:var(--amber); font-weight:800}
-.note p{margin:0; color:var(--txt)}
-.note p+p{margin-top:8px}
+.note{border-left:3px solid var(--caution); background:rgba(196,160,42,.06);
+  padding:10px 14px; margin:16px 0; font-size:12.5px}
+.note.warn{border-left-color:var(--warn); background:rgba(176,75,58,.07)}
+.note .lb{font-size:10px; font-weight:700; letter-spacing:.2em; text-transform:uppercase;
+  color:var(--caution); display:block; margin-bottom:3px}
+.note.warn .lb{color:var(--warn)}
+.note p{margin:0}
+.note p+p{margin-top:6px}
 
-/* install */
-.files{display:grid; gap:10px; margin-top:18px}
-.file{display:flex; gap:14px; align-items:center; background:var(--panel); border:1px solid var(--line);
-  border-radius:12px; padding:14px 16px; font-size:14px}
-.file code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:13px; color:var(--txt); word-break:break-all}
-.file .sz{margin-left:auto; color:var(--dim); font-variant-numeric:tabular-nums; white-space:nowrap}
-ol.steps{margin:18px 0 0; padding-left:22px; color:var(--muted)}
-ol.steps li{margin-bottom:10px}
-ol.steps b{color:var(--txt)}
+.filelist{border:1px solid var(--rule-hi); margin:14px 0}
+.filelist div{display:flex; gap:14px; padding:8px 12px; border-bottom:1px solid var(--rule); font-size:12px}
+.filelist div:last-child{border-bottom:none}
+.filelist .fn{color:var(--ink); word-break:break-all}
+.filelist .sz{margin-left:auto; color:var(--ink-faint); white-space:nowrap; font-variant-numeric:tabular-nums}
 
-footer{border-top:1px solid var(--line); margin-top:64px; padding:32px 0 48px; color:var(--dim); font-size:13px}
-footer .wrap{display:flex; gap:16px; flex-wrap:wrap; justify-content:space-between}
+ol.proc{list-style:none; counter-reset:s; margin:14px 0 0; padding:0}
+ol.proc li{counter-increment:s; position:relative; padding:0 0 12px 44px; margin:0}
+ol.proc li::before{
+  content:counter(s,decimal-leading-zero); position:absolute; left:0; top:0;
+  font-size:11px; font-weight:700; color:var(--amber); border:1px solid var(--amber-dim);
+  width:30px; text-align:center; padding:1px 0;
+}
+ol.proc b{color:var(--ink)}
+
+footer{margin-top:40px; border-top:2px solid var(--rule-hi); padding:16px 0 40px;
+  font-size:10.5px; letter-spacing:.14em; text-transform:uppercase; color:var(--ink-faint)}
+footer .wrap{display:flex; justify-content:space-between; gap:14px; flex-wrap:wrap}
+
+@media(max-width:820px){
+  .plate{grid-template-columns:1fr 1fr}
+  .plate div:nth-child(4n){border-right:1px solid var(--rule)}
+  .plate div:nth-child(2n){border-right:none}
+  .flow{grid-template-columns:1fr}
+  .flow > div{border-right:none; border-bottom:1px solid var(--rule)}
+  .flow > div:last-child{border-bottom:none}
+  .flow > div::after{content:none}
+  .spec > dl{grid-template-columns:1fr}
+  .spec > dl > div:nth-child(odd){border-right:none}
+  .plate dd{font-size:12px}
+}
 </style>
 </head>
 <body>
 
-<div class="topbar">
-  <div class="wrap">
-    <div class="brand">ASEAN <span>Motor</span> Club</div>
-    <nav>
-      <a href="#chain">Chain</a>
-      <a href="#cargos">Cargos</a>
-      <a href="#buildings">Buildings</a>
-      <a href="#recipes">Recipes</a>
-      <a href="#install">Install</a>
-    </nav>
-  </div>
-</div>
+<div class="classbar">Unclassified &middot; Community Distribution &middot; No Export Control</div>
 
-<header class="hero">
-  <div class="wrap">
-    <div class="eyebrow">Club mod &middot; Motor Town 0.7.20</div>
-    <h1>AMC <em>Missiles</em></h1>
-    <p class="lede">
-      A full industrial chain for Motor Town. Mine uranium at Dongsan, enrich it into a
-      transport cask, machine the airframe and guidance, then stand the finished missile up on
-      a launch complex you built yourself. Three constructible facilities, three new cargos,
-      everything moving on ordinary game trucks.
-    </p>
-    <div class="chips">
-      <span class="chip">Version <b>0.1.0</b></span>
-      <span class="chip">Game <b>0.7.20</b></span>
-      <span class="chip"><b>3</b> facilities</span>
-      <span class="chip"><b>3</b> cargos</span>
-      <span class="chip"><b>5</b> production recipes</span>
-    </div>
+<div class="wrap dochead">
+  <div class="headrow">
+    <div class="pub">ASEAN Motor Club &middot; Armament Directorate</div>
+    <div class="pub">Technical Manual</div>
   </div>
-</header>
+  <div class="sysname">AMC <b>MISSILES</b></div>
+  <div class="subsys">Operations and Maintenance Manual &middot; Guided Airframe, Surface Emplaced</div>
+
+  <dl class="plate">
+    <div><dt>Doc Ref</dt><dd>AMC-TM-07-20-01</dd></div>
+    <div><dt>System</dt><dd>AMC-MSL-01</dd></div>
+    <div><dt>Mod Revision</dt><dd>0.1.0</dd></div>
+    <div><dt>Game Build</dt><dd>Motor Town 0.7.20</dd></div>
+    <div><dt>Status</dt><dd class="ok">Serviceable</dd></div>
+    <div><dt>Facilities</dt><dd>03</dd></div>
+    <div><dt>Cargo Types</dt><dd>03</dd></div>
+    <div><dt>Production Orders</dt><dd>05</dd></div>
+  </dl>
+</div>
 
 <div class="wrap">
 
-<section id="chain">
-  <h2><span class="num">01</span>How the chain runs</h2>
-  <p class="sub">
-    Uranium ore leaves the quarry, becomes a cask of enriched material, becomes an assembled
-    missile, then goes vertical on the pad. Each stage is a separate place you have to build and
-    staff with your own hauling.
-  </p>
-  <div class="chain">
-    <div class="node src">
-      <div class="k">Source</div>
-      <div class="t">Dongsan Quarry #5</div>
-      <div class="d">Uranium ore trickles out alongside the limestone, 1 per 4 minutes.</div>
-    </div>
-    <div class="node mid">
-      <div class="k">Refine</div>
-      <div class="t">Uranium Enrichment Plant</div>
-      <div class="d">12 ore plus fuel becomes one shielded cask of enriched uranium.</div>
-    </div>
-    <div class="node mid">
-      <div class="k">Assemble</div>
-      <div class="t">Missile Assembly Plant</div>
-      <div class="d">Steel, beams, copper, electronics and one cask build the missile.</div>
-    </div>
-    <div class="node end">
-      <div class="k">Launch</div>
-      <div class="t">Missile Launch Complex</div>
-      <div class="d">Raise the pad, then stand the missile on the rail. The T1 pad itself is built with five finished missiles.</div>
-    </div>
-  </div>
-  <p class="chain-note">
-    You do not have to build all three. A plant can be bought and left at its ground-breaking
-    stage, or upgraded to T1 and T2 later. Only the launch complex consumes missiles as a
-    building material.
-  </p>
-</section>
+<section>
+  <div class="snum">1.0</div>
+  <h2 class="shead">General</h2>
 
-<section id="cargos">
-  <h2><span class="num">02</span>Cargos</h2>
-  <p class="sub">
-    All three travel in standard game trucks. Uranium ore is a dump load like iron ore, so any
-    tipper works. The cask and the missile need a flatbed.
+  <p class="lead">
+    This manual covers the AMC Missiles system: one four stage supply chain, three constructible
+    facilities and three cargo types. Everything moves on standard game vehicles. No custom
+    trailers, no special attachment points, no server side scripting.
   </p>
 
-  <div class="grid">
-    <div class="card">
-      <div class="card-h">
-        <h3>Uranium Ore</h3>
-        <span class="tag dump">Dump</span>
-      </div>
-      <div class="card-b">
-        <dl class="kv">
-          <dt>Weight per unit</dt><dd>2,400 to 4,200 kg</dd>
-          <dt>Load size</dt><dd>5 to 20 units</dd>
-          <dt>Payment</dt><dd>550 per km</dd>
-          <dt>Bulk bonus</dt><dd>1.3 &times;</dd>
-        </dl>
-        <p class="chain-note" style="margin-top:14px">
-          Heavier than an iron ore load of the same size, so check your axle limit before you
-          take a full bed.
-        </p>
-      </div>
+  <h3>1.1 Supply Chain</h3>
+  <div class="flow">
+    <div>
+      <div class="st">Stage 1 &middot; Extract</div>
+      <div class="nm">Dongsan Quarry 05</div>
+      <div class="ds">Uranium ore produced as a secondary output, 1 unit per 4 minutes.</div>
     </div>
-
-    <div class="card">
-      <div class="card-h">
-        <h3>Enriched Uranium</h3>
-        <span class="tag flat">Flatbed</span>
-        <span class="tag frag">Fragile</span>
-      </div>
-      <div class="card-b">
-        <dl class="kv">
-          <dt>Weight</dt><dd>11,500 to 12,500 kg</dd>
-          <dt>Per load</dt><dd>1 cask</dd>
-          <dt>Payment</dt><dd>2,500 per km</dd>
-          <dt>Fragility</dt><dd>0.8</dd>
-        </dl>
-        <p class="chain-note" style="margin-top:14px">
-          Rides with a countdown. Drive smoothly and fast enough and it arrives intact. Crashing
-          it loses the delivery.
-        </p>
-      </div>
+    <div>
+      <div class="st">Stage 2 &middot; Refine</div>
+      <div class="nm">Enrichment Plant</div>
+      <div class="ds">12 ore plus fuel converts to 1 shielded cask of enriched uranium.</div>
     </div>
-
-    <div class="card">
-      <div class="card-h">
-        <h3>Ballistic Missile</h3>
-        <span class="tag flat">Flatbed</span>
-        <span class="tag">Oversize</span>
-      </div>
-      <div class="card-b">
-        <dl class="kv">
-          <dt>Weight</dt><dd>32,000 to 36,000 kg</dd>
-          <dt>Per load</dt><dd>1 missile</dd>
-          <dt>Payment</dt><dd>3,200 per km</dd>
-          <dt>Bulk bonus</dt><dd>1.5 &times;</dd>
-        </dl>
-        <p class="chain-note" style="margin-top:14px">
-          The heaviest load in the mod. It will not stack, so one flatbed carries exactly one.
-        </p>
-      </div>
+    <div>
+      <div class="st">Stage 3 &middot; Assemble</div>
+      <div class="nm">Assembly Plant</div>
+      <div class="ds">Steel, beams, copper, electronics and 1 cask produce 1 missile.</div>
     </div>
-  </div>
-</section>
-
-<section id="buildings">
-  <h2><span class="num">03</span>Buildings</h2>
-  <p class="sub">
-    Each facility has three stages: a ground-breaking Site, then T1, then T2. Site and T1 ask
-    for materials hauled to the gate. T2 is free of materials and only needs the upgrade action.
-    All three sit on a normal housing plot, so plan a 40 by 40 metre footprint and a clear gate.
-  </p>
-
-  <!-- Launch Complex -->
-  <div class="bld">
-    <div class="bld-h">
-      <h3>Missile Launch Complex</h3>
-      <span class="cost">24,000,000</span>
+    <div>
+      <div class="st">Stage 4 &middot; Emplace</div>
+      <div class="nm">Launch Complex</div>
+      <div class="ds">Pad construction consumes 5 finished missiles. T2 receives the airframe.</div>
     </div>
-    <div class="bld-b">
-      <div class="tbl-wrap">
-        <table>
-          <caption>Site stage materials</caption>
-          <thead><tr><th>Material</th><th class="n">Quantity</th></tr></thead>
-          <tbody>
-            <tr><td>Cement</td><td class="n">36</td></tr>
-            <tr><td>Limestone</td><td class="n">20</td></tr>
-            <tr><td>Sand</td><td class="n">12</td></tr>
-            <tr><td>I-beam, 6 m</td><td class="n">24</td></tr>
-            <tr><td>Steel coil, 10 t</td><td class="n">16</td></tr>
-            <tr><td>Copper rod coil, 2 t</td><td class="n">8</td></tr>
-            <tr><td>Circuit board pallet</td><td class="n">4</td></tr>
-            <tr><td>Fuel</td><td class="n">160</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <div class="tbl-wrap">
-        <table>
-          <caption>T1 stage materials</caption>
-          <thead><tr><th>Material</th><th class="n">Quantity</th></tr></thead>
-          <tbody>
-            <tr><td class="out">Ballistic Missile</td><td class="n">5</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <div class="note">
-        <div class="i">!</div>
-        <p>
-          The T1 pad is built with five finished missiles. You need a working Assembly Plant
-          before the launch complex can leave its ground-breaking stage.
-        </p>
-      </div>
-    </div>
-  </div>
-
-  <!-- Assembly Plant -->
-  <div class="bld">
-    <div class="bld-h">
-      <h3>Missile Assembly Plant</h3>
-      <span class="cost">6,000,000</span>
-    </div>
-    <div class="bld-b">
-      <div class="tbl-wrap">
-        <table>
-          <caption>Site stage materials</caption>
-          <thead><tr><th>Material</th><th class="n">Quantity</th></tr></thead>
-          <tbody>
-            <tr><td>Cement</td><td class="n">18</td></tr>
-            <tr><td>Limestone</td><td class="n">10</td></tr>
-            <tr><td>I-beam, 6 m</td><td class="n">8</td></tr>
-            <tr><td>Steel coil, 10 t</td><td class="n">4</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <div class="tbl-wrap">
-        <table>
-          <caption>T1 stage materials</caption>
-          <thead><tr><th>Material</th><th class="n">Quantity</th></tr></thead>
-          <tbody>
-            <tr><td>Steel coil, 10 t</td><td class="n">10</td></tr>
-            <tr><td>I-beam, 6 m</td><td class="n">16</td></tr>
-            <tr><td>Wood plank, 14 ft</td><td class="n">12</td></tr>
-            <tr><td>Plastic pipe, 6 m</td><td class="n">6</td></tr>
-            <tr><td>Circuit board pallet</td><td class="n">4</td></tr>
-            <tr><td>Glass pane pallet</td><td class="n">8</td></tr>
-            <tr><td>Fuel</td><td class="n">80</td></tr>
-          </tbody>
-        </table>
-      </div>
-    </div>
-  </div>
-
-  <!-- Enrichment Plant -->
-  <div class="bld">
-    <div class="bld-h">
-      <h3>Uranium Enrichment Plant</h3>
-      <span class="cost">8,000,000</span>
-    </div>
-    <div class="bld-b">
-      <div class="tbl-wrap">
-        <table>
-          <caption>Site stage materials</caption>
-          <thead><tr><th>Material</th><th class="n">Quantity</th></tr></thead>
-          <tbody>
-            <tr><td>Cement</td><td class="n">18</td></tr>
-            <tr><td>Limestone</td><td class="n">10</td></tr>
-            <tr><td>I-beam, 6 m</td><td class="n">8</td></tr>
-            <tr><td>Steel coil, 10 t</td><td class="n">4</td></tr>
-            <tr><td>Plastic pipe, 6 m</td><td class="n">8</td></tr>
-            <tr><td>Fuel</td><td class="n">80</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <div class="tbl-wrap">
-        <table>
-          <caption>T1 stage materials</caption>
-          <thead><tr><th>Material</th><th class="n">Quantity</th></tr></thead>
-          <tbody>
-            <tr><td>Steel coil, 10 t</td><td class="n">8</td></tr>
-            <tr><td>I-beam, 6 m</td><td class="n">8</td></tr>
-            <tr><td>Plastic pipe, 6 m</td><td class="n">8</td></tr>
-            <tr><td>Copper rod coil, 2 t</td><td class="n">6</td></tr>
-            <tr><td>Circuit board pallet</td><td class="n">8</td></tr>
-            <tr><td>Fuel</td><td class="n">160</td></tr>
-          </tbody>
-        </table>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="recipes">
-  <h2><span class="num">04</span>Recipes and storage</h2>
-  <p class="sub">
-    Times are the base production time before any upgrades. Storage is what each point can hold
-    before it stops accepting deliveries.
-  </p>
-
-  <div class="tbl-wrap">
-    <table>
-      <caption>Production recipes</caption>
-      <thead>
-        <tr><th>Made at</th><th>Inputs</th><th>Output</th><th class="n">Time</th></tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td>Dongsan Quarry #5</td>
-          <td>None, it is a source</td>
-          <td class="out">Uranium Ore &times; 1</td>
-          <td class="n">4 min</td>
-        </tr>
-        <tr>
-          <td>Enrichment Plant T1</td>
-          <td><span class="cargo">Uranium Ore 12</span> + <span class="cargo">Fuel 60</span></td>
-          <td class="out">Enriched Uranium &times; 1</td>
-          <td class="n">30 min</td>
-        </tr>
-        <tr>
-          <td>Enrichment Plant T2</td>
-          <td><span class="cargo">Uranium Ore 12</span> + <span class="cargo">Fuel 60</span></td>
-          <td class="out">Enriched Uranium &times; 1</td>
-          <td class="n">15 min</td>
-        </tr>
-        <tr>
-          <td>Assembly Plant T1</td>
-          <td>
-            <span class="cargo">Steel coil 3</span>, <span class="cargo">I-beam 4</span>,
-            <span class="cargo">Copper rod 3</span>, <span class="cargo">Circuit board 3</span>,
-            <span class="cargo">Enriched Uranium 1</span>, <span class="cargo">Fuel 80</span>
-          </td>
-          <td class="out">Ballistic Missile &times; 1</td>
-          <td class="n">20 min</td>
-        </tr>
-        <tr>
-          <td>Assembly Plant T2</td>
-          <td>
-            <span class="cargo">Steel coil 4</span>, <span class="cargo">I-beam 6</span>,
-            <span class="cargo">Copper rod 4</span>, <span class="cargo">Circuit board 4</span>,
-            <span class="cargo">Glass pane 4</span>, <span class="cargo">Enriched Uranium 1</span>,
-            <span class="cargo">Fuel 80</span>
-          </td>
-          <td class="out">Ballistic Missile &times; 1</td>
-          <td class="n">15 min</td>
-        </tr>
-      </tbody>
-    </table>
-  </div>
-
-  <div class="tbl-wrap">
-    <table>
-      <caption>Storage capacity per facility</caption>
-      <thead><tr><th>Facility</th><th>Cargo</th><th class="n">Capacity</th></tr></thead>
-      <tbody>
-        <tr><td>Enrichment Plant T1</td><td class="cargo">Uranium Ore</td><td class="n">48</td></tr>
-        <tr><td>Enrichment Plant T1</td><td class="cargo">Fuel</td><td class="n">240</td></tr>
-        <tr><td>Enrichment Plant T1</td><td class="cargo">Enriched Uranium</td><td class="n">4</td></tr>
-        <tr><td>Enrichment Plant T2</td><td class="cargo">Uranium Ore</td><td class="n">48</td></tr>
-        <tr><td>Enrichment Plant T2</td><td class="cargo">Fuel</td><td class="n">240</td></tr>
-        <tr><td>Enrichment Plant T2</td><td class="cargo">Enriched Uranium</td><td class="n">6</td></tr>
-        <tr><td>Assembly Plant T1</td><td class="cargo">Ballistic Missile</td><td class="n">1</td></tr>
-        <tr><td>Assembly Plant T1</td><td class="cargo">Enriched Uranium</td><td class="n">4</td></tr>
-        <tr><td>Assembly Plant T1</td><td class="cargo">Fuel</td><td class="n">240</td></tr>
-        <tr><td>Assembly Plant T2</td><td class="cargo">Ballistic Missile</td><td class="n">2</td></tr>
-        <tr><td>Assembly Plant T2</td><td class="cargo">Enriched Uranium</td><td class="n">4</td></tr>
-        <tr><td>Assembly Plant T2</td><td class="cargo">Fuel</td><td class="n">240</td></tr>
-      </tbody>
-    </table>
-  </div>
-
-  <div class="tbl-wrap">
-    <table>
-      <caption>NPC hauling from your facilities</caption>
-      <thead><tr><th>Facility</th><th>Auto-shipped cargo</th><th class="n">Concurrent contracts</th></tr></thead>
-      <tbody>
-        <tr><td>Enrichment Plant T1</td><td class="out">Enriched Uranium</td><td class="n">3</td></tr>
-        <tr><td>Enrichment Plant T2</td><td class="out">Enriched Uranium</td><td class="n">4</td></tr>
-        <tr><td>Assembly Plant T1</td><td class="out">Ballistic Missile</td><td class="n">2</td></tr>
-        <tr><td>Assembly Plant T2</td><td class="out">Ballistic Missile</td><td class="n">3</td></tr>
-      </tbody>
-    </table>
   </div>
 
   <div class="note">
-    <div class="i">i</div>
+    <span class="lb">Note</span>
     <p>
-      Your finished missiles leave the Assembly Plant on NPC contracts. If you want to keep one for
-      the launch pad, cancel or finish the contract first, or you may find the rack empty.
+      Facilities are independent. Any one can be purchased and left at the ground breaking stage
+      indefinitely, or upgraded later. Only the Launch Complex consumes finished missiles as a
+      construction material.
     </p>
   </div>
 </section>
 
-<section id="install">
-  <h2><span class="num">05</span>Installing</h2>
-  <p class="sub">
-    Three files ship together. The client pak and the cargo pak both go on your machine. The
-    server pak is only for people running their own Motor Town server on the same version.
+<section>
+  <div class="snum">2.0</div>
+  <h2 class="shead">Cargo Specifications</h2>
+
+  <p class="lead">
+    Reference section. All three types load on unmodified game vehicles and obey normal weight,
+    volume and damage rules.
   </p>
 
-  <div class="files">
-    <div class="file">
-      <code>zzz_AMC_Missile_v0.1.0_0.7.20_CLIENT_101_P.pak</code>
-      <span class="sz">12.5 MB</span>
+  <div class="spec">
+    <header>
+      <span class="nm">2.1 &nbsp; Uranium Ore</span>
+      <span class="cls">Bulk &middot; Dump</span>
+    </header>
+    <dl>
+      <div><dt>Class</dt><dd>Dump body</dd></div>
+      <div><dt>Stacking</dt><dd>No</dd></div>
+      <div><dt>Unit mass</dt><dd>2,400 to 4,200 kg</dd></div>
+      <div><dt>Units per load</dt><dd>5 to 20</dd></div>
+      <div><dt>Payment rate</dt><dd>550 / km</dd></div>
+      <div><dt>Rate multiplier</dt><dd>1.3&times;</dd></div>
+    </dl>
+  </div>
+  <p>
+    Behaves as a dump load, so tippers and bulk trailers accept it. Heavier per unit than an iron
+    ore load of equal count. Verify axle limits before a full bed.
+  </p>
+
+  <div class="spec">
+    <header>
+      <span class="nm">2.2 &nbsp; Enriched Uranium</span>
+      <span class="cls">Restricted &middot; Flatbed</span>
+    </header>
+    <dl>
+      <div><dt>Class</dt><dd>Flatbed only</dd></div>
+      <div><dt>Units per load</dt><dd>1 cask</dd></div>
+      <div><dt>Mass</dt><dd>11,500 to 12,500 kg</dd></div>
+      <div><dt>Fragility factor</dt><dd>0.8</dd></div>
+      <div><dt>Payment rate</dt><dd>2,500 / km</dd></div>
+      <div><dt>Handling</dt><dd>Timed delivery</dd></div>
+    </dl>
+  </div>
+  <p>
+    Ships as a single shielded transport cask. The delivery runs against a clock. Smooth driving
+    and maintained speed protect the payload. A collision destroys the contract.
+  </p>
+
+  <div class="spec">
+    <header>
+      <span class="nm">2.3 &nbsp; Ballistic Missile</span>
+      <span class="cls">Oversize &middot; Flatbed</span>
+    </header>
+    <dl>
+      <div><dt>Class</dt><dd>Flatbed only</dd></div>
+      <div><dt>Units per load</dt><dd>1 airframe</dd></div>
+      <div><dt>Mass</dt><dd>32,000 to 36,000 kg</dd></div>
+      <div><dt>Stacking</dt><dd>No</dd></div>
+      <div><dt>Payment rate</dt><dd>3,200 / km</dd></div>
+      <div><dt>Rate multiplier</dt><dd>1.5&times;</dd></div>
+    </dl>
+  </div>
+  <p>
+    Heaviest item in the system and the highest value per kilometre. One flatbed carries exactly
+    one airframe.
+  </p>
+</section>
+
+<section>
+  <div class="snum">3.0</div>
+  <h2 class="shead">Facility Construction</h2>
+
+  <p class="lead">
+    Each facility has three stages: Site, T1 and T2. Site and T1 require material deliveries to
+    the gate. T2 requires no materials and is applied through the upgrade action. All three
+    occupy a standard housing plot. Reserve a 40 by 40 metre footprint and keep the gate face
+    clear for trucks.
+  </p>
+
+  <h3>3.1 Launch Complex &middot; Missile Launch Complex</h3>
+  <p><span class="unit">Blueprint cost</span> <b class="out">24,000,000</b></p>
+
+  <figure>
+    <figcaption>Table 3.1a &middot; Site stage material schedule</figcaption>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Material</th><th class="n">Qty</th></tr></thead>
+        <tbody>
+          <tr><td class="item">Cement</td><td class="n">36</td></tr>
+          <tr><td class="item">Limestone</td><td class="n">20</td></tr>
+          <tr><td class="item">Sand</td><td class="n">12</td></tr>
+          <tr><td class="item">I-beam, 6 m</td><td class="n">24</td></tr>
+          <tr><td class="item">Steel coil, 10 t</td><td class="n">16</td></tr>
+          <tr><td class="item">Copper rod coil, 2 t</td><td class="n">8</td></tr>
+          <tr><td class="item">Circuit board pallet</td><td class="n">4</td></tr>
+          <tr><td class="item">Fuel</td><td class="n">160</td></tr>
+        </tbody>
+      </table>
     </div>
-    <div class="file">
-      <code>zzz_AMC_MissileCargo_v0.1.0_0.7.20_DTFCompat_101_P.pak</code>
-      <span class="sz">1.9 MB</span>
+  </figure>
+
+  <figure>
+    <figcaption>Table 3.1b &middot; T1 stage material schedule</figcaption>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Material</th><th class="n">Qty</th></tr></thead>
+        <tbody>
+          <tr><td class="item out">Ballistic Missile</td><td class="n">5</td></tr>
+        </tbody>
+      </table>
     </div>
-    <div class="file">
-      <code>zzz_AMC_Missile_v0.1.0_0.7.20_SERVER_101_P.pak</code>
-      <span class="sz">12.5 MB</span>
-    </div>
+  </figure>
+
+  <div class="note warn">
+    <span class="lb">Caution</span>
+    <p>
+      The T1 pad is erected with five finished missiles. An operating Assembly Plant is a
+      prerequisite for this facility leaving the ground breaking stage.
+    </p>
   </div>
 
-  <ol class="steps">
-    <li><b>Close Motor Town.</b> Paks are read once at launch.</li>
-    <li>Drop the client and cargo paks into <b>MotorTown/Content/Paks</b> in your game folder.</li>
-    <li>Launch and open the build menu. The three blueprints appear with the rest of the housing items.</li>
-    <li>Have a 40 by 40 metre plot free. The gate side needs clear ground for trucks to reach the delivery point.</li>
-  </ol>
+  <h3>3.2 Assembly Plant &middot; Missile Assembly Plant</h3>
+  <p><span class="unit">Blueprint cost</span> <b class="out">6,000,000</b></p>
+
+  <figure>
+    <figcaption>Table 3.2a &middot; Site stage material schedule</figcaption>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Material</th><th class="n">Qty</th></tr></thead>
+        <tbody>
+          <tr><td class="item">Cement</td><td class="n">18</td></tr>
+          <tr><td class="item">Limestone</td><td class="n">10</td></tr>
+          <tr><td class="item">I-beam, 6 m</td><td class="n">8</td></tr>
+          <tr><td class="item">Steel coil, 10 t</td><td class="n">4</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </figure>
+
+  <figure>
+    <figcaption>Table 3.2b &middot; T1 stage material schedule</figcaption>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Material</th><th class="n">Qty</th></tr></thead>
+        <tbody>
+          <tr><td class="item">Steel coil, 10 t</td><td class="n">10</td></tr>
+          <tr><td class="item">I-beam, 6 m</td><td class="n">16</td></tr>
+          <tr><td class="item">Wood plank, 14 ft</td><td class="n">12</td></tr>
+          <tr><td class="item">Plastic pipe, 6 m</td><td class="n">6</td></tr>
+          <tr><td class="item">Circuit board pallet</td><td class="n">4</td></tr>
+          <tr><td class="item">Glass pane pallet</td><td class="n">8</td></tr>
+          <tr><td class="item">Fuel</td><td class="n">80</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </figure>
+
+  <h3>3.3 Enrichment Plant &middot; Uranium Enrichment Plant</h3>
+  <p><span class="unit">Blueprint cost</span> <b class="out">8,000,000</b></p>
+
+  <figure>
+    <figcaption>Table 3.3a &middot; Site stage material schedule</figcaption>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Material</th><th class="n">Qty</th></tr></thead>
+        <tbody>
+          <tr><td class="item">Cement</td><td class="n">18</td></tr>
+          <tr><td class="item">Limestone</td><td class="n">10</td></tr>
+          <tr><td class="item">I-beam, 6 m</td><td class="n">8</td></tr>
+          <tr><td class="item">Steel coil, 10 t</td><td class="n">4</td></tr>
+          <tr><td class="item">Plastic pipe, 6 m</td><td class="n">8</td></tr>
+          <tr><td class="item">Fuel</td><td class="n">80</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </figure>
+
+  <figure>
+    <figcaption>Table 3.3b &middot; T1 stage material schedule</figcaption>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Material</th><th class="n">Qty</th></tr></thead>
+        <tbody>
+          <tr><td class="item">Steel coil, 10 t</td><td class="n">8</td></tr>
+          <tr><td class="item">I-beam, 6 m</td><td class="n">8</td></tr>
+          <tr><td class="item">Plastic pipe, 6 m</td><td class="n">8</td></tr>
+          <tr><td class="item">Copper rod coil, 2 t</td><td class="n">6</td></tr>
+          <tr><td class="item">Circuit board pallet</td><td class="n">8</td></tr>
+          <tr><td class="item">Fuel</td><td class="n">160</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </figure>
+</section>
+
+<section>
+  <div class="snum">4.0</div>
+  <h2 class="shead">Production Orders</h2>
+
+  <p class="lead">
+    Cycle times are quoted at base rate before any upgrade bonus. Inputs must be present in
+    facility storage before a cycle starts.
+  </p>
+
+  <figure>
+    <figcaption>Table 4.1 &middot; Production and conversion schedule</figcaption>
+    <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr><th>Facility</th><th>Inputs</th><th>Output</th><th class="n">Cycle</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="item">Quarry 05</td>
+            <td class="unit">Nil &middot; source node</td>
+            <td class="out">Uranium Ore &times; 1</td>
+            <td class="n">4 min</td>
+          </tr>
+          <tr>
+            <td class="item">Enrichment T1</td>
+            <td><span class="item">Uranium Ore</span> 12 &nbsp;/&nbsp; <span class="item">Fuel</span> 60</td>
+            <td class="out">Enriched Uranium &times; 1</td>
+            <td class="n">30 min</td>
+          </tr>
+          <tr>
+            <td class="item">Enrichment T2</td>
+            <td><span class="item">Uranium Ore</span> 12 &nbsp;/&nbsp; <span class="item">Fuel</span> 60</td>
+            <td class="out">Enriched Uranium &times; 1</td>
+            <td class="n">15 min</td>
+          </tr>
+          <tr>
+            <td class="item">Assembly T1</td>
+            <td>
+              <span class="item">Steel coil</span> 3 / <span class="item">I-beam</span> 4 /
+              <span class="item">Copper rod</span> 3 / <span class="item">Circuit board</span> 3 /
+              <span class="item">Enriched Uranium</span> 1 / <span class="item">Fuel</span> 80
+            </td>
+            <td class="out">Ballistic Missile &times; 1</td>
+            <td class="n">20 min</td>
+          </tr>
+          <tr>
+            <td class="item">Assembly T2</td>
+            <td>
+              <span class="item">Steel coil</span> 4 / <span class="item">I-beam</span> 6 /
+              <span class="item">Copper rod</span> 4 / <span class="item">Circuit board</span> 4 /
+              <span class="item">Glass pane</span> 4 / <span class="item">Enriched Uranium</span> 1 /
+              <span class="item">Fuel</span> 80
+            </td>
+            <td class="out">Ballistic Missile &times; 1</td>
+            <td class="n">15 min</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </figure>
+</section>
+
+<section>
+  <div class="snum">5.0</div>
+  <h2 class="shead">Storage and Transfer</h2>
+
+  <p class="lead">
+    A facility stops accepting deliveries once a line reaches capacity. Clear the output before
+    hauling more input.
+  </p>
+
+  <figure>
+    <figcaption>Table 5.1 &middot; Storage capacity by facility</figcaption>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Facility</th><th>Cargo</th><th class="n">Capacity</th></tr></thead>
+        <tbody>
+          <tr><td class="item">Enrichment T1</td><td>Uranium Ore</td><td class="n">48</td></tr>
+          <tr><td class="item">Enrichment T1</td><td>Fuel</td><td class="n">240</td></tr>
+          <tr><td class="item">Enrichment T1</td><td>Enriched Uranium</td><td class="n">4</td></tr>
+          <tr><td class="item">Enrichment T2</td><td>Uranium Ore</td><td class="n">48</td></tr>
+          <tr><td class="item">Enrichment T2</td><td>Fuel</td><td class="n">240</td></tr>
+          <tr><td class="item">Enrichment T2</td><td>Enriched Uranium</td><td class="n">6</td></tr>
+          <tr><td class="item">Assembly T1</td><td>Ballistic Missile</td><td class="n">1</td></tr>
+          <tr><td class="item">Assembly T1</td><td>Enriched Uranium</td><td class="n">4</td></tr>
+          <tr><td class="item">Assembly T1</td><td>Fuel</td><td class="n">240</td></tr>
+          <tr><td class="item">Assembly T2</td><td>Ballistic Missile</td><td class="n">2</td></tr>
+          <tr><td class="item">Assembly T2</td><td>Enriched Uranium</td><td class="n">4</td></tr>
+          <tr><td class="item">Assembly T2</td><td>Fuel</td><td class="n">240</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </figure>
+
+  <figure>
+    <figcaption>Table 5.2 &middot; Outbound hauling contracts generated per facility</figcaption>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Facility</th><th>Cargo</th><th class="n">Concurrent</th></tr></thead>
+        <tbody>
+          <tr><td class="item">Enrichment T1</td><td class="out">Enriched Uranium</td><td class="n">3</td></tr>
+          <tr><td class="item">Enrichment T2</td><td class="out">Enriched Uranium</td><td class="n">4</td></tr>
+          <tr><td class="item">Assembly T1</td><td class="out">Ballistic Missile</td><td class="n">2</td></tr>
+          <tr><td class="item">Assembly T2</td><td class="out">Ballistic Missile</td><td class="n">3</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </figure>
 
   <div class="note">
-    <div class="i">!</div>
+    <span class="lb">Note</span>
     <p>
-      The pak must match your game version. A pak built for a different Motor Town build will not
-      load, and on a server it takes the server down with it. This release targets 0.7.20.
+      Finished missiles leave the Assembly Plant on generated contracts. To retain an airframe for
+      your own launch pad, complete or cancel the contract first, otherwise the rack may be empty
+      when you arrive.
+    </p>
+  </div>
+</section>
+
+<section>
+  <div class="snum">6.0</div>
+  <h2 class="shead">Installation Procedure</h2>
+
+  <p class="lead">
+    Three files ship as one release. Client and cargo packages install on your own machine. The
+    server package is only for operators running a Motor Town server on the matching build.
+  </p>
+
+  <div class="filelist">
+    <div><span class="fn">zzz_AMC_Missile_v0.1.0_0.7.20_CLIENT_101_P.pak</span><span class="sz">12.5 MB</span></div>
+    <div><span class="fn">zzz_AMC_MissileCargo_v0.1.0_0.7.20_DTFCompat_101_P.pak</span><span class="sz">1.9 MB</span></div>
+    <div><span class="fn">zzz_AMC_Missile_v0.1.0_0.7.20_SERVER_101_P.pak</span><span class="sz">12.5 MB</span></div>
+  </div>
+
+  <ol class="proc">
+    <li><b>Close Motor Town.</b> Packages are read once at launch. A running client rewrites its config on exit.</li>
+    <li><b>Place the client and cargo packages</b> in <b>MotorTown/Content/Paks</b> inside the game directory.</li>
+    <li><b>Launch the game.</b> The three blueprints appear in the housing build menu with the standard catalogue.</li>
+    <li><b>Survey the plot.</b> Confirm 40 by 40 metres of clear ground and an unobstructed gate face for truck access to the delivery point.</li>
+  </ol>
+
+  <div class="note warn">
+    <span class="lb">Warning</span>
+    <p>
+      Package build must match the game build exactly. A package compiled for another Motor Town
+      version will not load, and on a server it terminates the server process. This release targets
+      build 0.7.20.
+    </p>
+  </div>
+</section>
+
+<section>
+  <div class="snum">7.0</div>
+  <h2 class="shead">Reference</h2>
+  <p class="lead">
+    Revision history and distribution statement.
+  </p>
+  <figure>
+    <figcaption>Table 7.1 &middot; Revision record</figcaption>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Revision</th><th>Build</th><th>Change</th></tr></thead>
+        <tbody>
+          <tr><td class="item">0.1.0</td><td>0.7.20</td><td>Initial issue. Three facilities, three cargo types, five production orders.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </figure>
+  <div class="note">
+    <span class="lb">Distribution</span>
+    <p>
+      Approved for public release to the ASEAN Motor Club community. No export control applies.
+      This is a modification for a video game and describes no real hardware.
     </p>
   </div>
 </section>
@@ -539,10 +610,12 @@ footer .wrap{display:flex; gap:16px; flex-wrap:wrap; justify-content:space-betwe
 
 <footer>
   <div class="wrap">
-    <div>AMC Missiles 0.1.0 &middot; Motor Town 0.7.20 &middot; made for the ASEAN Motor Club</div>
-    <div><a href="https://www.aseanmotorclub.com/">Back to aseanmotorclub.com</a></div>
+    <div>AMC-TM-07-20-01 &nbsp;&middot;&nbsp; End of document</div>
+    <div><a href="https://www.aseanmotorclub.com/">aseanmotorclub.com</a></div>
   </div>
 </footer>
+
+<div class="classbar bottom">Unclassified &middot; Community Distribution &middot; No Export Control</div>
 
 </body>
 </html>
