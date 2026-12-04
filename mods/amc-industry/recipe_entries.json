@@ -480,6 +480,11 @@
       "template_path": "Factory_Bottle.uasset",
       "patches": [
         {
+          "path": "MissionPointName",
+          "op": "set_or_create_localization_guid",
+          "value": "Brickworks"
+        },
+        {
           "path": "MissionPointType",
           "op": "set_enum",
           "value": "EDeliveryMissionPointType::Factory"
@@ -500,6 +505,11 @@
       "delivery_point": "AMC_Brickworks_T2_DP",
       "template_path": "Factory_Bottle.uasset",
       "patches": [
+        {
+          "path": "MissionPointName",
+          "op": "set_or_create_localization_guid",
+          "value": "Brickworks"
+        },
         {
           "path": "MissionPointType",
           "op": "set_enum",
@@ -522,6 +532,11 @@
       "template_path": "Factory_Bottle.uasset",
       "patches": [
         {
+          "path": "MissionPointName",
+          "op": "set_or_create_localization_guid",
+          "value": "Brickworks"
+        },
+        {
           "path": "MissionPointType",
           "op": "set_enum",
           "value": "EDeliveryMissionPointType::Factory"
@@ -542,6 +557,11 @@
       "delivery_point": "AMC_Glassworks_T3_DP",
       "template_path": "Factory_Bottle.uasset",
       "patches": [
+        {
+          "path": "MissionPointName",
+          "op": "set_or_create_localization_guid",
+          "value": "Glassworks"
+        },
         {
           "path": "MissionPointType",
           "op": "set_enum",
@@ -564,6 +584,11 @@
       "template_path": "Factory_Bottle.uasset",
       "patches": [
         {
+          "path": "MissionPointName",
+          "op": "set_or_create_localization_guid",
+          "value": "Glasshouse"
+        },
+        {
           "path": "MissionPointType",
           "op": "set_enum",
           "value": "EDeliveryMissionPointType::Factory"
@@ -584,6 +609,11 @@
       "delivery_point": "AMC_Glasshouse_T2_DP",
       "template_path": "Factory_Bottle.uasset",
       "patches": [
+        {
+          "path": "MissionPointName",
+          "op": "set_or_create_localization_guid",
+          "value": "Glasshouse"
+        },
         {
           "path": "MissionPointType",
           "op": "set_enum",
@@ -606,6 +636,11 @@
       "template_path": "Factory_Bottle.uasset",
       "patches": [
         {
+          "path": "MissionPointName",
+          "op": "set_or_create_localization_guid",
+          "value": "Glasshouse"
+        },
+        {
           "path": "MissionPointType",
           "op": "set_enum",
           "value": "EDeliveryMissionPointType::Factory"
@@ -626,6 +661,11 @@
       "delivery_point": "AMC_Restaurant_T1_DP",
       "template_path": "Factory_Bottle.uasset",
       "patches": [
+        {
+          "path": "MissionPointName",
+          "op": "set_or_create_localization_guid",
+          "value": "Roadside Restaurant"
+        },
         {
           "path": "MissionPointType",
           "op": "set_enum",
@@ -648,6 +688,11 @@
       "template_path": "Factory_Bottle.uasset",
       "patches": [
         {
+          "path": "MissionPointName",
+          "op": "set_or_create_localization_guid",
+          "value": "Roadside Restaurant"
+        },
+        {
           "path": "MissionPointType",
           "op": "set_enum",
           "value": "EDeliveryMissionPointType::Factory"
@@ -668,6 +713,11 @@
       "delivery_point": "AMC_Restaurant_T3_DP",
       "template_path": "Factory_Bottle.uasset",
       "patches": [
+        {
+          "path": "MissionPointName",
+          "op": "set_or_create_localization_guid",
+          "value": "Roadside Restaurant"
+        },
         {
           "path": "MissionPointType",
           "op": "set_enum",
@@ -690,6 +740,11 @@
       "template_path": "Factory_Bottle.uasset",
       "patches": [
         {
+          "path": "MissionPointName",
+          "op": "set_or_create_localization_guid",
+          "value": "Equipment Workshop"
+        },
+        {
           "path": "MissionPointType",
           "op": "set_enum",
           "value": "EDeliveryMissionPointType::Factory"
@@ -711,6 +766,11 @@
       "template_path": "Factory_Bottle.uasset",
       "patches": [
         {
+          "path": "MissionPointName",
+          "op": "set_or_create_localization_guid",
+          "value": "Equipment Workshop"
+        },
+        {
           "path": "MissionPointType",
           "op": "set_enum",
           "value": "EDeliveryMissionPointType::Factory"
@@ -731,6 +791,11 @@
       "delivery_point": "AMC_EquipmentWorkshop_T3_DP",
       "template_path": "Factory_Bottle.uasset",
       "patches": [
+        {
+          "path": "MissionPointName",
+          "op": "set_or_create_localization_guid",
+          "value": "Equipment Workshop"
+        },
         {
           "path": "MissionPointType",
           "op": "set_enum",

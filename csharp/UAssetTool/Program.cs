@@ -47,6 +47,7 @@ class Program
         bool patchRowsMode = args.Contains("--patch-rows");
         bool patchExportMode = args.Contains("--patch-export-props");
         bool patchNamedExportsMode = args.Contains("--patch-named-exports");
+        bool patchImportsMode = args.Contains("--patch-imports");
         bool alignImportsMode = args.Contains("--align-imports");
         bool dumpMode = args.Contains("--dump");
         bool ptProbe = args.Contains("--ptprobe");
@@ -166,6 +167,14 @@ class Program
             var templatePath = args.ElementAtOrDefault(idx + 2) ?? Path.Combine(RootDir, "template.uasset");
             var outputDir = args.ElementAtOrDefault(idx + 3) ?? RootDir;
             PatchNamedExports(configPath, templatePath, outputDir);
+        }
+        else if (patchImportsMode)
+        {
+            var idx = Array.IndexOf(args, "--patch-imports");
+            var configPath = args.ElementAtOrDefault(idx + 1) ?? "config.json";
+            var templatePath = args.ElementAtOrDefault(idx + 2) ?? Path.Combine(RootDir, "template.uasset");
+            var outputDir = args.ElementAtOrDefault(idx + 3) ?? RootDir;
+            PatchImports(configPath, templatePath, outputDir);
         }
         else if (alignImportsMode)
         {
@@ -697,14 +706,14 @@ class Program
         // child DataTable serve as a new standalone table with the SAME
         // RowStruct/property schema but only our rows. Applied after row
         // construction so template rows stay available while cloning.
-        if (root.TryGetProperty("keep_only_rows", out var keepRows))
+        if (root.TryGetProperty("keep_only_rows", out var keepRows2))
         {
-            var keep = new HashSet<string>();
-            foreach (var nameEl in keepRows.EnumerateArray())
-                keep.Add(nameEl.GetString()!);
-            int beforePrune = dtExport.Table.Data.Count;
-            dtExport.Table.Data.RemoveAll(r => !keep.Contains(r.Name.Value.Value));
-            Console.WriteLine($"Kept only {dtExport.Table.Data.Count} rows (removed {beforePrune - dtExport.Table.Data.Count})");
+            var keep2 = new HashSet<string>();
+            foreach (var nameEl in keepRows2.EnumerateArray())
+                keep2.Add(nameEl.GetString()!);
+            int beforePrune2 = dtExport.Table.Data.Count;
+            dtExport.Table.Data.RemoveAll(r => !keep2.Contains(r.Name.Value.Value));
+            Console.WriteLine($"Kept only {dtExport.Table.Data.Count} rows (removed {beforePrune2 - dtExport.Table.Data.Count})");
         }
 
         Console.WriteLine($"Total rows: {dtExport.Table.Data.Count}");
@@ -949,6 +958,78 @@ class Program
         }
     }
     
+    // ========================================================================
+    // --patch-imports: Retarget import class/package/name in place
+    // ========================================================================
+    static void PatchImports(string configPath, string templatePath, string outputDir)
+    {
+        if (!File.Exists(configPath)) { Console.WriteLine($"Error: Config not found: {configPath}"); return; }
+        if (!File.Exists(templatePath)) { Console.WriteLine($"Error: Template not found: {templatePath}"); return; }
+
+        var configJson = File.ReadAllText(configPath);
+        using var doc = JsonDocument.Parse(configJson);
+        var root = doc.RootElement;
+
+        Console.WriteLine($"Loading: {Path.GetFileName(templatePath)}");
+        var asset = new UAsset(templatePath, EngineVersion.VER_UE5_5, Mappings);
+
+        int changes = 0;
+        if (root.TryGetProperty("import_replacements", out var irProp))
+        {
+            foreach (var replacement in irProp.EnumerateArray())
+            {
+                var matchClass = replacement.TryGetProperty("match_class", out var mcProp) ? mcProp.GetString() : null;
+                var matchName = replacement.TryGetProperty("match_name", out var mnProp) ? mnProp.GetString() : null;
+                var newPkgPath = replacement.TryGetProperty("new_package_path", out var npProp) ? npProp.GetString() : null;
+                var newImpName = replacement.TryGetProperty("new_name", out var nnProp) ? nnProp.GetString() : null;
+                var newClass = replacement.TryGetProperty("new_class", out var ncProp) ? ncProp.GetString() : null;
+
+                if (newPkgPath == null && newImpName == null && newClass == null)
+                {
+                    Console.WriteLine("  WARNING: replacement has no new_package_path/new_name/new_class");
+                    continue;
+                }
+
+                for (int i = 0; i < asset.Imports.Count; i++)
+                {
+                    var imp = asset.Imports[i];
+                    if (matchClass != null && imp.ClassName.Value.Value != matchClass) continue;
+                    if (matchName != null && imp.ObjectName.Value.Value != matchName) continue;
+
+                    Console.WriteLine($"  Import[{i}]: {imp.ClassName.Value.Value} {imp.ObjectName.Value.Value}");
+                    if (newClass != null)
+                    {
+                        imp.ClassName = FName.FromString(asset, newClass);
+                        Console.WriteLine($"    class -> {newClass}");
+                    }
+                    if (newImpName != null)
+                    {
+                        imp.ObjectName = FName.FromString(asset, newImpName);
+                        Console.WriteLine($"    name  -> {newImpName}");
+                    }
+                    if (newPkgPath != null && imp.OuterIndex.Index < 0)
+                    {
+                        int pkgIdx = -imp.OuterIndex.Index - 1;
+                        if (pkgIdx >= 0 && pkgIdx < asset.Imports.Count)
+                        {
+                            asset.Imports[pkgIdx].ObjectName = FName.FromString(asset, newPkgPath);
+                            Console.WriteLine($"    pkg   -> {newPkgPath}");
+                        }
+                    }
+                    changes++;
+                }
+            }
+        }
+
+        var outputFileName = root.TryGetProperty("output_filename", out var ofProp)
+            ? ofProp.GetString()!
+            : Path.GetFileNameWithoutExtension(templatePath);
+        Directory.CreateDirectory(outputDir);
+        var outputPath = Path.Combine(outputDir, $"{outputFileName}.uasset");
+        asset.Write(outputPath);
+        Console.WriteLine($"Changed {changes} import(s). Written: {outputFileName}.uasset + .uexp to {outputDir}");
+    }
+
     // ========================================================================
     // --patch-export-props: Patch properties on the main export directly
     // ========================================================================
@@ -1905,6 +1986,40 @@ class Program
                 break;
             }
             
+            case "set_or_create_localization_guid":
+            {
+                // Text properties that equal the parent default are NOT serialised into a
+                // cooked CDO, so set_localization_guid silently no-ops on them (e.g.
+                // MissionPointName on DPs cloned from Factory_Bottle -> nameless delivery
+                // point on the board). Create the property when it is absent.
+                var (container, prop) = ResolvePropertyWithContainer(properties, path);
+                string? displayText = patch.TryGetProperty("value", out var vProp) ? vProp.GetString() : null;
+                if (prop is TextPropertyData)
+                {
+                    SetLocalizationGuid(prop, displayText);
+                }
+                else if (prop != null)
+                {
+                    SetLocalizationGuid(prop, displayText);
+                }
+                else if (container != null)
+                {
+                    var leafName = FName.FromString(asset, path.Split('.').Last());
+                    var newProp = new TextPropertyData(leafName);
+                    newProp.HistoryType = TextHistoryType.None;
+                    newProp.Namespace = FString.FromString("");
+                    newProp.Value = FString.FromString("");
+                    newProp.CultureInvariantString = FString.FromString(displayText ?? "");
+                    container.Add(newProp);
+                    Console.WriteLine($"    Created text: {path} = {displayText}");
+                }
+                else
+                {
+                    Console.WriteLine($"    Warning: Cannot create '{path}' — no container found");
+                }
+                break;
+            }
+
             case "set_display_name":
             {
                 var prop = ResolveProperty(properties, path);

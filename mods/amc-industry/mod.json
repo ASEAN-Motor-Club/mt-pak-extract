@@ -1,7 +1,7 @@
 {
   "name": "amc-industry",
   "display_name": "AMC_Industry",
-  "version": "0.5.3",
+  "version": "0.5.4",
   "type": "cargo",
   "prefix": "zzz_",
   "script": "scripts/create_cargopack.py",
