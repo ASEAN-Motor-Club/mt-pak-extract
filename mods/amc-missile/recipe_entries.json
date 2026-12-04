@@ -313,7 +313,7 @@
             "lHBeam_6m": 12,
             "CopperRodCoil_2t": 9,
             "CircuitBoardPallet": 9,
-            "EnrichedUranium": 9,
+            "EnrichedUranium": 3,
             "Fuel": 240
           },
           "output_cargos": {
@@ -336,7 +336,7 @@
             "CopperRodCoil_2t": 12,
             "CircuitBoardPallet": 12,
             "GlassPanePallet": 12,
-            "EnrichedUranium": 9,
+            "EnrichedUranium": 3,
             "Fuel": 240
           },
           "output_cargos": {
