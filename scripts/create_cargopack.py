@@ -136,7 +136,8 @@ def expected_production_configs(recipes):
         rec = item[1] if isinstance(item, tuple) else item
         outs = rec.get("output_cargos")
         if outs is None:
-            outs = {rec.get("output_cargo"): rec.get("output_count", 1)}
+            cargo_key = rec.get("output_cargo") or rec.get("cargo")
+            outs = {cargo_key: rec.get("output_count", 1)} if cargo_key else {}
         out.append({
             "inputs": _norm_cargo_map(rec.get("input_cargos")),
             "outputs": _norm_cargo_map(outs),
@@ -150,13 +151,13 @@ def _recipe_key(rec):
     return (tuple(sorted(rec["inputs"].items())), tuple(sorted(rec["outputs"].items())))
 
 
-def check_recipe_gate(dp_name, dump_text, expected):
-    """Assert the built DP produces exactly the recipes the spec declares.
+def check_recipe_gate(dp_name, dump_text, expected, exact=True):
+    """Assert the built DP produces the recipes the spec declares.
 
-    The older gate only looked for each output cargo name somewhere in the array,
-    which passes when a factory ships an extra recipe (the "glassworks also sells
-    bottled water" class of bug), when an input amount is wrong, or when a
-    production time is copy-pasted from a sibling plant.
+    When exact=True (replace_production_configs=True), the cooked array must match
+    expected 1-for-1 (catches leftover vanilla recipes like BottlePallete). When
+    exact=False (append mode on a vanilla DP such as Mine_LimestoneRockQuarry),
+    every expected recipe must be present while vanilla entries are allowed.
     """
     if not expected:
         return []
@@ -165,7 +166,7 @@ def check_recipe_gate(dp_name, dump_text, expected):
         return [f"{dp_name}: ProductionConfigs could not be parsed from the dump "
                 f"(expected {len(expected)} recipe(s))"]
     errors = []
-    if len(built) != len(expected):
+    if exact and len(built) != len(expected):
         errors.append(
             f"{dp_name}: cooked ProductionConfigs has {len(built)} entr(y/ies) but the "
             f"spec declares {len(expected)}"
@@ -196,11 +197,12 @@ def check_recipe_gate(dp_name, dump_text, expected):
             errors.append(
                 f"{dp_name}: recipe {fmt(exp)} bHidden={match['hidden']}, spec says {exp['hidden']}"
             )
-    for extra in remaining:
-        errors.append(
-            f"{dp_name}: UNEXPECTED recipe {fmt(extra)} — the spec does not declare it. "
-            f"A factory must not produce cargos its recipe list never mentions."
-        )
+    if exact:
+        for extra in remaining:
+            errors.append(
+                f"{dp_name}: UNEXPECTED recipe {fmt(extra)} — the spec does not declare it. "
+                f"A factory must not produce cargos its recipe list never mentions."
+            )
     return errors
 
 
@@ -1359,7 +1361,8 @@ class CargoModBuilder(ModBuilder):
             if not prod_block or "ProductionConfigs (Array[0])" in prod_text:
                 self.fail(f"Dump-gate failed for {dp_name}: ProductionConfigs empty after patching")
             recipe_failures = check_recipe_gate(
-                dp_name, out, expected_production_configs(work["recipes"]))
+                dp_name, out, expected_production_configs(work["recipes"]),
+                exact=bool(work.get("replace_production_configs", False)))
             if recipe_failures:
                 self.fail(
                     "Dump-gate failed for " + dp_name + ":\n  "
