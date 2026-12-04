@@ -90,7 +90,8 @@ def import_and_bind(name, slot_map):
     opts.import_materials = False
     opts.import_as_skeletal = False
     opts.static_mesh_import_data.combine_meshes = True
-    opts.static_mesh_import_data.auto_generate_collision = True
+    is_cargo = (name == "SM_AMC_Missile")
+    opts.static_mesh_import_data.auto_generate_collision = is_cargo
     opts.static_mesh_import_data.build_nanite = False
     task.options = opts
     at.import_asset_tasks([task])
@@ -111,6 +112,21 @@ def import_and_bind(name, slot_map):
             mats[i].set_editor_property("material_interface", None)
             log("  %s slot[%d] %s -> UNBOUND" % (name, i, sname))
     mesh.set_editor_property("static_materials", mats)
+    if name != "SM_AMC_Missile":
+        bs = mesh.get_editor_property("body_setup")
+        if bs:
+            bs.set_editor_property(
+                "collision_trace_flag",
+                unreal.CollisionTraceFlag.CTF_USE_COMPLEX_AS_SIMPLE,
+            )
+            agg = bs.get_editor_property("agg_geom")
+            if agg:
+                agg.set_editor_property("convex_elems", [])
+                agg.set_editor_property("box_elems", [])
+                agg.set_editor_property("sphere_elems", [])
+                agg.set_editor_property("sphyl_elems", [])
+                bs.set_editor_property("agg_geom", agg)
+            log("  %s BodySetup -> CTF_USE_COMPLEX_AS_SIMPLE (simple elems cleared)" % name)
     eal.save_asset(path, only_if_is_dirty=False)
 
     b = mesh.get_bounds()
