@@ -11,6 +11,7 @@ import tempfile
 from pathlib import Path
 
 from material_validation import material_errors
+from uassettool_client import get_server
 
 
 # Local actor templates (`template_file`) are resolved relative to the repo root.
@@ -22,14 +23,29 @@ def find_gcc_lib() -> str:
     return hits[0] if hits else ""
 
 
-def find_dotnet() -> str:
-    hits = sorted(glob.glob("/nix/store/*-dotnet-sdk-wrapped-*/bin/dotnet"))
-    if hits:
-        return hits[0]
-    found = shutil.which("dotnet")
-    if not found:
-        raise RuntimeError("dotnet binary not found")
-    return found
+class SharedBuildCache:
+    """Cache work that is identical for the CLIENT and SERVER build flavors.
+
+    Actors backed by a local ``template_file`` and local ``SM_`` mesh dump
+    validation never read the flavor-specific game PAK, so their outputs are
+    byte-identical. Build/validate them once and copy into both stages.
+    """
+
+    def __init__(self, cache_dir: Path):
+        self.cache_dir = cache_dir
+        self.cache_dir.mkdir(parents=True, exist_ok=True)
+        self.actors: dict[str, dict[str, Path]] = {}
+        self.mesh_dumps: dict[tuple[str, int, int], str] = {}
+
+
+def run_uassettool(uassettool_dll: Path, args: list[str]) -> str:
+    """Run one UAssetTool command through a persistent --serve worker.
+
+    One worker per DLL is reused for the whole build; mappings are loaded once.
+    Error detection (including UAssetTool's "exit 0 with Error: on stdout"
+    behaviour) lives in uassettool_client.UAssetToolServer.
+    """
+    return get_server(uassettool_dll).run(args)
 
 
 def run_rust_tool(cmd: list[str], cwd: Path) -> str:
@@ -43,31 +59,6 @@ def run_rust_tool(cmd: list[str], cwd: Path) -> str:
     if res.returncode != 0:
         raise RuntimeError(
             f"Command failed ({res.returncode}): {' '.join(cmd)}\nSTDOUT:\n{res.stdout}\nSTDERR:\n{res.stderr}"
-        )
-    return res.stdout
-
-
-def run_uassettool(uassettool_dll: Path, args: list[str]) -> str:
-    env = os.environ.copy()
-    env.pop("LD_LIBRARY_PATH", None)
-    dotnet = find_dotnet()
-    cmd = [dotnet, "--roll-forward", "Major", str(uassettool_dll)] + args
-    res = subprocess.run(
-        cmd,
-        cwd=uassettool_dll.parent.parent.parent.parent,
-        env=env,
-        capture_output=True,
-        text=True,
-    )
-    # UAssetTool exits 0 even when it refuses an operation (e.g. missing
-    # mappings); a swallowed error used to yield a mesh-only "successful" pak.
-    if res.returncode == 0 and "\nError:" in ("\n" + (res.stdout or "")):
-        raise RuntimeError(
-            f"UAssetTool reported an error (exit 0): {' '.join(args)}\nSTDOUT:\n{res.stdout}"
-        )
-    if res.returncode != 0:
-        raise RuntimeError(
-            f"UAssetTool failed ({res.returncode}): {' '.join(args)}\nSTDOUT:\n{res.stdout}\nSTDERR:\n{res.stderr}"
         )
     return res.stdout
 
@@ -122,6 +113,7 @@ def build_flavor(
     work_root: Path,
     dtf_pak: Path | None = None,
     mod_explore: Path | None = None,
+    shared: SharedBuildCache | None = None,
 ) -> Path:
     flavor_dir = work_root / flavor.lower()
     extract_dir = flavor_dir / "extract"
@@ -347,6 +339,21 @@ def build_flavor(
         dst_dir = stage_dir / actor["pak_dir"]
         dst_dir.mkdir(parents=True, exist_ok=True)
 
+        # A locally templated actor is flavor-independent: the CLIENT and
+        # SERVER passes read the same .uasset/.uexp and apply the same config.
+        # The first pass builds/validates it; the second copies the result.
+        shared_key = None
+        if shared is not None and actor.get("template_file"):
+            shared_key = json.dumps(
+                [idx, actor, str(uassettool_dll)], sort_keys=True
+            )
+            cached = shared.actors.get(shared_key)
+            if cached is not None:
+                for ext, src in cached.items():
+                    shutil.copy2(src, dst_dir / f"{actor['new_name']}{ext}")
+                print(f"[{flavor}] Reused shared actor {actor['new_name']}")
+                continue
+
         if actor.get("exports"):
             patch_cfg = flavor_dir / f"patch_actor_{idx}.json"
             patch_cfg.write_text(
@@ -388,21 +395,15 @@ def build_flavor(
             ssm_list.append(
                 {"export_name": export_name, "package": "None", "asset": "None"}
             )
-        for ssm in ssm_list:
+        if ssm_list:
+            # One --set-static-meshes call per actor: the C# tool opens the
+            # asset once, applies all entries in order and writes it once.
+            ops_path = flavor_dir / f"ssm_ops_{idx}.json"
+            ops_path.write_text(json.dumps(ssm_list, indent=2))
             final_uasset = dst_dir / f"{actor['new_name']}.uasset"
-            # "None"/"None" clears the slot: UAssetTool adds no imports and writes a
-            # zeroed FPackageIndex with IsZero set. Missing keys default to None.
-            pkg = str(ssm.get("package", "None"))
-            mesh = str(ssm.get("asset", "None"))
             out = run_uassettool(
                 uassettool_dll,
-                [
-                    "--set-static-mesh",
-                    str(final_uasset),
-                    ssm["export_name"],
-                    pkg,
-                    mesh,
-                ],
+                ["--set-static-meshes", str(final_uasset), str(ops_path)],
             )
             for line in out.splitlines():
                 if line.strip():
@@ -484,6 +485,14 @@ def build_flavor(
                     f"ChildActorClass binding invalid (want={want_cls}, "
                     f"has_bpgc={has_bpgc}, has_ref={has_ref})"
                 )
+
+        if shared_key and shared is not None:
+            for ext in (".uasset", ".uexp"):
+                src = dst_dir / f"{actor['new_name']}{ext}"
+                if src.exists():
+                    cached_path = shared.cache_dir / f"shared_actor_{idx}{ext}"
+                    shutil.copy2(src, cached_path)
+                    shared.actors.setdefault(shared_key, {})[ext] = cached_path
 
     # Clone and configure custom DeliveryPoint sink actors
     for idx, dp in enumerate(delivery_points):
@@ -647,7 +656,16 @@ def build_flavor(
             # legitimately import their base UMaterial and must not be checked.
             if src_base.startswith("SM_"):
                 mesh_uasset = mesh_dir / f"{src_base}.uasset"
-                dump = run_uassettool(uassettool_dll, ["--dump", str(mesh_uasset)])
+                stat = mesh_uasset.stat()
+                mesh_key = (src_base, stat.st_size, stat.st_mtime_ns)
+                if shared is not None and mesh_key in shared.mesh_dumps:
+                    # Same local cooked mesh as the other flavor: dump already
+                    # validated; reuse the captured output verbatim.
+                    dump = shared.mesh_dumps[mesh_key]
+                else:
+                    dump = run_uassettool(uassettool_dll, ["--dump", str(mesh_uasset)])
+                    if shared is not None:
+                        shared.mesh_dumps[mesh_key] = dump
                 errs = material_errors(dump, src_base) + collider_errors(dump, src_base)
                 if errs:
                     raise SystemExit(
@@ -816,6 +834,7 @@ def main() -> None:
 
     with tempfile.TemporaryDirectory(prefix="mt_bldg_") as tmp:
         work_root = Path(tmp)
+        shared = SharedBuildCache(work_root / "shared")
         for flavor, pak_arg in (
             ("CLIENT", Path(args.client_pak)),
             ("SERVER", Path(args.server_pak)),
@@ -834,6 +853,7 @@ def main() -> None:
                 work_root=work_root,
                 dtf_pak=dtf_pak,
                 mod_explore=mod_explore,
+                shared=shared,
             )
 
 

@@ -20,6 +20,8 @@ import sys
 import tempfile
 from pathlib import Path
 
+from uassettool_client import get_server
+
 
 MODS_DIR = "mods"
 GAME_VERSIONS_FILE = "game_versions.json"
@@ -185,6 +187,17 @@ class ModBuilder:
         # Use build_dir for dotnet temp to avoid disk-full issues on /tmp
         if self.build_dir:
             env["TMPDIR"] = self.build_dir
+
+        dll = os.path.join(self.csharp_dir, "bin", "Release", "net8.0", "UAssetTool.dll")
+        if os.path.isfile(dll):
+            # Persistent --serve worker: mappings are loaded once for the build.
+            try:
+                out = get_server(dll).run(args, label=label)
+            except RuntimeError as exc:
+                self.fail(str(exc))
+            if out.strip():
+                print(out.strip())
+            return
 
         # Try prebuilt binary first (faster, no MSBuild)
         prebuilt = os.path.join(self.csharp_dir, "bin", "Release", "net8.0", "UAssetTool")

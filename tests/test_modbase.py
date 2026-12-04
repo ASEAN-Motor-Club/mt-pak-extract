@@ -206,35 +206,31 @@ class TestModBuilderRunDotnet(unittest.TestCase):
     def tearDown(self):
         shutil.rmtree(self.tmpdir)
 
-    @patch('subprocess.run')
-    def test_run_dotnet_passes_args(self, mock_run):
-        """run_dotnet constructs correct command with dotnet run prefix."""
-        mock_run.return_value = MagicMock(
-            returncode=0, stdout="ok", stderr="")
+    @patch('modbase.get_server')
+    @patch('modbase.os.path.isfile', return_value=True)
+    def test_run_dotnet_passes_args(self, mock_isfile, mock_get_server):
+        """run_dotnet forwards argv to the persistent UAssetTool worker."""
+        mock_get_server.return_value.run.return_value = "ok"
 
         self.builder.run_dotnet(["--add-rows", "config.json"], "add rows")
 
-        mock_run.assert_called_once()
-        args = mock_run.call_args[0][0]
-        self.assertEqual(args[:6], [
-            "dotnet", "run", "--configuration", "Release",
-            "--verbosity", "quiet"
-        ])
-        self.assertEqual(args[6], "--")
-        self.assertEqual(args[7:], ["--add-rows", "config.json"])
+        mock_get_server.return_value.run.assert_called_once_with(
+            ["--add-rows", "config.json"], label="add rows"
+        )
 
-    @patch('subprocess.run')
-    def test_run_dotnet_exits_on_failure(self, mock_run):
-        """run_dotnet exits if dotnet returns non-zero."""
-        mock_run.return_value = MagicMock(
-            returncode=1, stdout="", stderr="compilation error")
+    @patch('modbase.get_server')
+    @patch('modbase.os.path.isfile', return_value=True)
+    def test_run_dotnet_exits_on_failure(self, mock_isfile, mock_get_server):
+        """run_dotnet exits if the server reports an error."""
+        mock_get_server.return_value.run.side_effect = RuntimeError("boom")
 
         with self.assertRaises(SystemExit):
             self.builder.run_dotnet(["--bad-arg"], "bad command")
 
     @patch('subprocess.run')
-    def test_run_dotnet_uses_csharp_dir(self, mock_run):
-        """run_dotnet runs in the UAssetTool directory."""
+    @patch('modbase.os.path.isfile', return_value=False)
+    def test_run_dotnet_uses_csharp_dir(self, mock_isfile, mock_run):
+        """Without a built DLL, run_dotnet still runs in the UAssetTool directory."""
         mock_run.return_value = MagicMock(
             returncode=0, stdout="", stderr="")
 
