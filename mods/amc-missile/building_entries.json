@@ -1,0 +1,1389 @@
+{
+  "mod_name": "AMC_Missile",
+  "version": "0.1.0",
+  "game_version": "0.7.20",
+  "prefix": "zzz_",
+  "skip_parent_composite": false,
+  "standalone_tables": {
+    "MotorTown/Content/DataAsset/Buildings/Buildings_Houses": {
+      "new_name": "Buildings_AMCMissile",
+      "new_path": "/Game/DataAsset/Buildings/Buildings_AMCMissile"
+    },
+    "MotorTown/Content/DataAsset/Items/Items_Buildings": {
+      "new_name": "Items_AMCMissile",
+      "new_path": "/Game/DataAsset/Items/Items_AMCMissile"
+    }
+  },
+  "parent_composites": {
+    "MotorTown/Content/DataAsset/Buildings/Buildings": {
+      "children": [
+        {
+          "new_name": "Buildings_AMCMissile",
+          "new_path": "/Game/DataAsset/Buildings/Buildings_AMCMissile"
+        }
+      ]
+    },
+    "MotorTown/Content/DataAsset/Items/Items": {
+      "children": [
+        {
+          "new_name": "Items_AMCMissile",
+          "new_path": "/Game/DataAsset/Items/Items_AMCMissile"
+        }
+      ]
+    }
+  },
+  "delivery_points": [
+    {
+      "template_asset": "MotorTown/Content/Objects/Mission/Delivery/DeliveryPoint/Factory_Bottle",
+      "old_name": "Factory_Bottle",
+      "new_name": "AMC_MissilePad_T1_DP",
+      "new_path": "/Game/Objects/Mission/Delivery/DeliveryPoint/AMC_MissilePad_T1_DP",
+      "pak_dir": "MotorTown/Content/Objects/Mission/Delivery/DeliveryPoint",
+      "cdo_patches": [
+        {
+          "path": "MissionPointType",
+          "op": "set_enum",
+          "value": "EDeliveryMissionPointType::None"
+        },
+        {
+          "path": "MissionPointName",
+          "op": "set_localization_guid",
+          "value": "Idle Launch Pad"
+        },
+        {
+          "path": "PaymentMultiplier",
+          "op": "set",
+          "value": 1.0
+        }
+      ],
+      "sinks": [],
+      "exports": []
+    },
+    {
+      "template_asset": "MotorTown/Content/Objects/Mission/Delivery/DeliveryPoint/Factory_Bottle",
+      "old_name": "Factory_Bottle",
+      "new_name": "AMC_MissilePad_T2_DP",
+      "new_path": "/Game/Objects/Mission/Delivery/DeliveryPoint/AMC_MissilePad_T2_DP",
+      "pak_dir": "MotorTown/Content/Objects/Mission/Delivery/DeliveryPoint",
+      "cdo_patches": [
+        {
+          "path": "MissionPointType",
+          "op": "set_enum",
+          "value": "EDeliveryMissionPointType::None"
+        },
+        {
+          "path": "MissionPointName",
+          "op": "set_localization_guid",
+          "value": "Missile Silo"
+        },
+        {
+          "path": "PaymentMultiplier",
+          "op": "set",
+          "value": 1.0
+        }
+      ],
+      "sinks": [
+        {
+          "cargo": "Missile",
+          "consume_count": 1,
+          "production_time": 7200,
+          "max_storage": 4
+        }
+      ],
+      "exports": []
+    }
+  ],
+  "cloned_actors": [
+    {
+      "old_name": "AMC_FactoryBase",
+      "new_name": "AMC_MissilePad_Site",
+      "new_path": "/Game/Objects/Housing/Building/AMC_MissilePad_Site",
+      "pak_dir": "MotorTown/Content/Objects/Housing/Building",
+      "template_file": "mods/amc-pyramid/templates/AMC_FactoryBase.uasset",
+      "set_static_mesh": {
+        "export_name": "Prop_00_GEN_VARIABLE",
+        "package": "/Game/AMC/Missile/SM_AMC_MissilePad_Site",
+        "asset": "SM_AMC_MissilePad_Site"
+      },
+      "clear_static_meshes": [
+        "Prop_01_GEN_VARIABLE",
+        "Prop_02_GEN_VARIABLE",
+        "Prop_03_GEN_VARIABLE",
+        "Prop_04_GEN_VARIABLE",
+        "Prop_05_GEN_VARIABLE",
+        "Prop_06_GEN_VARIABLE",
+        "Prop_07_GEN_VARIABLE",
+        "Prop_08_GEN_VARIABLE",
+        "Prop_09_GEN_VARIABLE",
+        "Prop_10_GEN_VARIABLE",
+        "Prop_11_GEN_VARIABLE",
+        "Prop_12_GEN_VARIABLE",
+        "Prop_13_GEN_VARIABLE",
+        "Prop_14_GEN_VARIABLE",
+        "Prop_15_GEN_VARIABLE",
+        "Prop_16_GEN_VARIABLE",
+        "Prop_17_GEN_VARIABLE",
+        "Prop_18_GEN_VARIABLE",
+        "Prop_19_GEN_VARIABLE",
+        "Prop_20_GEN_VARIABLE",
+        "Prop_21_GEN_VARIABLE",
+        "Prop_22_GEN_VARIABLE",
+        "Prop_23_GEN_VARIABLE",
+        "Prop_24_GEN_VARIABLE",
+        "Prop_25_GEN_VARIABLE",
+        "Prop_26_GEN_VARIABLE",
+        "Prop_27_GEN_VARIABLE",
+        "Prop_28_GEN_VARIABLE",
+        "Prop_29_GEN_VARIABLE",
+        "Prop_30_GEN_VARIABLE",
+        "Prop_31_GEN_VARIABLE",
+        "Prop_32_GEN_VARIABLE",
+        "Prop_33_GEN_VARIABLE",
+        "Prop_34_GEN_VARIABLE",
+        "Prop_35_GEN_VARIABLE",
+        "Prop_36_GEN_VARIABLE",
+        "Prop_37_GEN_VARIABLE",
+        "Prop_38_GEN_VARIABLE",
+        "Prop_39_GEN_VARIABLE",
+        "Prop_40_GEN_VARIABLE",
+        "Prop_41_GEN_VARIABLE",
+        "Prop_42_GEN_VARIABLE",
+        "Prop_43_GEN_VARIABLE",
+        "Prop_44_GEN_VARIABLE",
+        "Prop_45_GEN_VARIABLE",
+        "Prop_46_GEN_VARIABLE",
+        "Prop_47_GEN_VARIABLE",
+        "Prop_48_GEN_VARIABLE",
+        "Prop_49_GEN_VARIABLE",
+        "Prop_50_GEN_VARIABLE",
+        "Prop_51_GEN_VARIABLE",
+        "Prop_52_GEN_VARIABLE",
+        "Prop_53_GEN_VARIABLE",
+        "Prop_54_GEN_VARIABLE",
+        "Prop_55_GEN_VARIABLE",
+        "Prop_56_GEN_VARIABLE",
+        "Prop_57_GEN_VARIABLE",
+        "Prop_58_GEN_VARIABLE",
+        "Prop_59_GEN_VARIABLE",
+        "Prop_60_GEN_VARIABLE",
+        "Prop_61_GEN_VARIABLE",
+        "Prop_62_GEN_VARIABLE",
+        "Prop_63_GEN_VARIABLE"
+      ],
+      "exports": [
+        {
+          "export_name": "AreaBoudingBox",
+          "patches": [
+            {
+              "path": "BoxExtent",
+              "op": "set_vector",
+              "x": 2000.0,
+              "y": 2000.0,
+              "z": 1100.0
+            },
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 0.0,
+              "y": 0.0,
+              "z": 1100.0
+            }
+          ]
+        },
+        {
+          "export_name": "DeliveryLocator",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": -400.0,
+              "y": -1880.0,
+              "z": 50.0
+            }
+          ]
+        },
+        {
+          "export_name": "InteractionLocator",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 480.0,
+              "y": -1940.0,
+              "z": 50.0
+            }
+          ]
+        },
+        {
+          "export_name": "ChildActor_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 0.0,
+              "y": -1880.0,
+              "z": 50.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          ]
+        },
+        {
+          "export_name": "Prop_00_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            {
+              "path": "RelativeRotation",
+              "op": "set_rotator",
+              "pitch": 0.0,
+              "yaw": 0.0,
+              "roll": 0.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 1,
+              "y": 1,
+              "z": 1
+            }
+          ]
+        }
+      ],
+      "set_child_actor_class": {
+        "export_name": "ChildActor_GEN_VARIABLE",
+        "package": "/Game/Objects/Mission/Delivery/DeliveryPoint/AMC_MissilePad_T1_DP",
+        "asset": "AMC_MissilePad_T1_DP_C"
+      }
+    },
+    {
+      "old_name": "AMC_FactoryBase",
+      "new_name": "AMC_MissilePad_T1",
+      "new_path": "/Game/Objects/Housing/Building/AMC_MissilePad_T1",
+      "pak_dir": "MotorTown/Content/Objects/Housing/Building",
+      "template_file": "mods/amc-pyramid/templates/AMC_FactoryBase.uasset",
+      "set_static_mesh": {
+        "export_name": "Prop_00_GEN_VARIABLE",
+        "package": "/Game/AMC/Missile/SM_AMC_MissilePad_T1",
+        "asset": "SM_AMC_MissilePad_T1"
+      },
+      "clear_static_meshes": [
+        "Prop_01_GEN_VARIABLE",
+        "Prop_02_GEN_VARIABLE",
+        "Prop_03_GEN_VARIABLE",
+        "Prop_04_GEN_VARIABLE",
+        "Prop_05_GEN_VARIABLE",
+        "Prop_06_GEN_VARIABLE",
+        "Prop_07_GEN_VARIABLE",
+        "Prop_08_GEN_VARIABLE",
+        "Prop_09_GEN_VARIABLE",
+        "Prop_10_GEN_VARIABLE",
+        "Prop_11_GEN_VARIABLE",
+        "Prop_12_GEN_VARIABLE",
+        "Prop_13_GEN_VARIABLE",
+        "Prop_14_GEN_VARIABLE",
+        "Prop_15_GEN_VARIABLE",
+        "Prop_16_GEN_VARIABLE",
+        "Prop_17_GEN_VARIABLE",
+        "Prop_18_GEN_VARIABLE",
+        "Prop_19_GEN_VARIABLE",
+        "Prop_20_GEN_VARIABLE",
+        "Prop_21_GEN_VARIABLE",
+        "Prop_22_GEN_VARIABLE",
+        "Prop_23_GEN_VARIABLE",
+        "Prop_24_GEN_VARIABLE",
+        "Prop_25_GEN_VARIABLE",
+        "Prop_26_GEN_VARIABLE",
+        "Prop_27_GEN_VARIABLE",
+        "Prop_28_GEN_VARIABLE",
+        "Prop_29_GEN_VARIABLE",
+        "Prop_30_GEN_VARIABLE",
+        "Prop_31_GEN_VARIABLE",
+        "Prop_32_GEN_VARIABLE",
+        "Prop_33_GEN_VARIABLE",
+        "Prop_34_GEN_VARIABLE",
+        "Prop_35_GEN_VARIABLE",
+        "Prop_36_GEN_VARIABLE",
+        "Prop_37_GEN_VARIABLE",
+        "Prop_38_GEN_VARIABLE",
+        "Prop_39_GEN_VARIABLE",
+        "Prop_40_GEN_VARIABLE",
+        "Prop_41_GEN_VARIABLE",
+        "Prop_42_GEN_VARIABLE",
+        "Prop_43_GEN_VARIABLE",
+        "Prop_44_GEN_VARIABLE",
+        "Prop_45_GEN_VARIABLE",
+        "Prop_46_GEN_VARIABLE",
+        "Prop_47_GEN_VARIABLE",
+        "Prop_48_GEN_VARIABLE",
+        "Prop_49_GEN_VARIABLE",
+        "Prop_50_GEN_VARIABLE",
+        "Prop_51_GEN_VARIABLE",
+        "Prop_52_GEN_VARIABLE",
+        "Prop_53_GEN_VARIABLE",
+        "Prop_54_GEN_VARIABLE",
+        "Prop_55_GEN_VARIABLE",
+        "Prop_56_GEN_VARIABLE",
+        "Prop_57_GEN_VARIABLE",
+        "Prop_58_GEN_VARIABLE",
+        "Prop_59_GEN_VARIABLE",
+        "Prop_60_GEN_VARIABLE",
+        "Prop_61_GEN_VARIABLE",
+        "Prop_62_GEN_VARIABLE",
+        "Prop_63_GEN_VARIABLE"
+      ],
+      "exports": [
+        {
+          "export_name": "AreaBoudingBox",
+          "patches": [
+            {
+              "path": "BoxExtent",
+              "op": "set_vector",
+              "x": 2000.0,
+              "y": 2000.0,
+              "z": 1100.0
+            },
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 0.0,
+              "y": 0.0,
+              "z": 1100.0
+            }
+          ]
+        },
+        {
+          "export_name": "DeliveryLocator",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": -400.0,
+              "y": -1880.0,
+              "z": 50.0
+            }
+          ]
+        },
+        {
+          "export_name": "InteractionLocator",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 480.0,
+              "y": -1940.0,
+              "z": 50.0
+            }
+          ]
+        },
+        {
+          "export_name": "ChildActor_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 0.0,
+              "y": -1880.0,
+              "z": 50.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          ]
+        },
+        {
+          "export_name": "Prop_00_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            {
+              "path": "RelativeRotation",
+              "op": "set_rotator",
+              "pitch": 0.0,
+              "yaw": 0.0,
+              "roll": 0.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 1,
+              "y": 1,
+              "z": 1
+            }
+          ]
+        }
+      ],
+      "set_child_actor_class": {
+        "export_name": "ChildActor_GEN_VARIABLE",
+        "package": "/Game/Objects/Mission/Delivery/DeliveryPoint/AMC_MissilePad_T1_DP",
+        "asset": "AMC_MissilePad_T1_DP_C"
+      }
+    },
+    {
+      "old_name": "AMC_FactoryBase",
+      "new_name": "AMC_MissilePad_T2",
+      "new_path": "/Game/Objects/Housing/Building/AMC_MissilePad_T2",
+      "pak_dir": "MotorTown/Content/Objects/Housing/Building",
+      "template_file": "mods/amc-pyramid/templates/AMC_FactoryBase.uasset",
+      "set_static_mesh": {
+        "export_name": "Prop_00_GEN_VARIABLE",
+        "package": "/Game/AMC/Missile/SM_AMC_MissilePad_T2",
+        "asset": "SM_AMC_MissilePad_T2"
+      },
+      "clear_static_meshes": [
+        "Prop_01_GEN_VARIABLE",
+        "Prop_02_GEN_VARIABLE",
+        "Prop_03_GEN_VARIABLE",
+        "Prop_04_GEN_VARIABLE",
+        "Prop_05_GEN_VARIABLE",
+        "Prop_06_GEN_VARIABLE",
+        "Prop_07_GEN_VARIABLE",
+        "Prop_08_GEN_VARIABLE",
+        "Prop_09_GEN_VARIABLE",
+        "Prop_10_GEN_VARIABLE",
+        "Prop_11_GEN_VARIABLE",
+        "Prop_12_GEN_VARIABLE",
+        "Prop_13_GEN_VARIABLE",
+        "Prop_14_GEN_VARIABLE",
+        "Prop_15_GEN_VARIABLE",
+        "Prop_16_GEN_VARIABLE",
+        "Prop_17_GEN_VARIABLE",
+        "Prop_18_GEN_VARIABLE",
+        "Prop_19_GEN_VARIABLE",
+        "Prop_20_GEN_VARIABLE",
+        "Prop_21_GEN_VARIABLE",
+        "Prop_22_GEN_VARIABLE",
+        "Prop_23_GEN_VARIABLE",
+        "Prop_24_GEN_VARIABLE",
+        "Prop_25_GEN_VARIABLE",
+        "Prop_26_GEN_VARIABLE",
+        "Prop_27_GEN_VARIABLE",
+        "Prop_28_GEN_VARIABLE",
+        "Prop_29_GEN_VARIABLE",
+        "Prop_30_GEN_VARIABLE",
+        "Prop_31_GEN_VARIABLE",
+        "Prop_32_GEN_VARIABLE",
+        "Prop_33_GEN_VARIABLE",
+        "Prop_34_GEN_VARIABLE",
+        "Prop_35_GEN_VARIABLE",
+        "Prop_36_GEN_VARIABLE",
+        "Prop_37_GEN_VARIABLE",
+        "Prop_38_GEN_VARIABLE",
+        "Prop_39_GEN_VARIABLE",
+        "Prop_40_GEN_VARIABLE",
+        "Prop_41_GEN_VARIABLE",
+        "Prop_42_GEN_VARIABLE",
+        "Prop_43_GEN_VARIABLE",
+        "Prop_44_GEN_VARIABLE",
+        "Prop_45_GEN_VARIABLE",
+        "Prop_46_GEN_VARIABLE",
+        "Prop_47_GEN_VARIABLE",
+        "Prop_48_GEN_VARIABLE",
+        "Prop_49_GEN_VARIABLE",
+        "Prop_50_GEN_VARIABLE",
+        "Prop_51_GEN_VARIABLE",
+        "Prop_52_GEN_VARIABLE",
+        "Prop_53_GEN_VARIABLE",
+        "Prop_54_GEN_VARIABLE",
+        "Prop_55_GEN_VARIABLE",
+        "Prop_56_GEN_VARIABLE",
+        "Prop_57_GEN_VARIABLE",
+        "Prop_58_GEN_VARIABLE",
+        "Prop_59_GEN_VARIABLE",
+        "Prop_60_GEN_VARIABLE",
+        "Prop_61_GEN_VARIABLE",
+        "Prop_62_GEN_VARIABLE",
+        "Prop_63_GEN_VARIABLE"
+      ],
+      "exports": [
+        {
+          "export_name": "AreaBoudingBox",
+          "patches": [
+            {
+              "path": "BoxExtent",
+              "op": "set_vector",
+              "x": 2000.0,
+              "y": 2000.0,
+              "z": 1100.0
+            },
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 0.0,
+              "y": 0.0,
+              "z": 1100.0
+            }
+          ]
+        },
+        {
+          "export_name": "DeliveryLocator",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": -400.0,
+              "y": -1880.0,
+              "z": 50.0
+            }
+          ]
+        },
+        {
+          "export_name": "InteractionLocator",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 480.0,
+              "y": -1940.0,
+              "z": 50.0
+            }
+          ]
+        },
+        {
+          "export_name": "ChildActor_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 0.0,
+              "y": -1880.0,
+              "z": 50.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          ]
+        },
+        {
+          "export_name": "Prop_00_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            {
+              "path": "RelativeRotation",
+              "op": "set_rotator",
+              "pitch": 0.0,
+              "yaw": 0.0,
+              "roll": 0.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 1,
+              "y": 1,
+              "z": 1
+            }
+          ]
+        }
+      ],
+      "set_child_actor_class": {
+        "export_name": "ChildActor_GEN_VARIABLE",
+        "package": "/Game/Objects/Mission/Delivery/DeliveryPoint/AMC_MissilePad_T2_DP",
+        "asset": "AMC_MissilePad_T2_DP_C"
+      }
+    },
+    {
+      "old_name": "AMC_FactoryBase",
+      "new_name": "AMC_MissileFactory_Site",
+      "new_path": "/Game/Objects/Housing/Building/AMC_MissileFactory_Site",
+      "pak_dir": "MotorTown/Content/Objects/Housing/Building",
+      "template_file": "mods/amc-pyramid/templates/AMC_FactoryBase.uasset",
+      "set_static_mesh": {
+        "export_name": "Prop_00_GEN_VARIABLE",
+        "package": "/Game/AMC/Missile/SM_AMC_MissileFactory_Site",
+        "asset": "SM_AMC_MissileFactory_Site"
+      },
+      "clear_static_meshes": [
+        "Prop_01_GEN_VARIABLE",
+        "Prop_02_GEN_VARIABLE",
+        "Prop_03_GEN_VARIABLE",
+        "Prop_04_GEN_VARIABLE",
+        "Prop_05_GEN_VARIABLE",
+        "Prop_06_GEN_VARIABLE",
+        "Prop_07_GEN_VARIABLE",
+        "Prop_08_GEN_VARIABLE",
+        "Prop_09_GEN_VARIABLE",
+        "Prop_10_GEN_VARIABLE",
+        "Prop_11_GEN_VARIABLE",
+        "Prop_12_GEN_VARIABLE",
+        "Prop_13_GEN_VARIABLE",
+        "Prop_14_GEN_VARIABLE",
+        "Prop_15_GEN_VARIABLE",
+        "Prop_16_GEN_VARIABLE",
+        "Prop_17_GEN_VARIABLE",
+        "Prop_18_GEN_VARIABLE",
+        "Prop_19_GEN_VARIABLE",
+        "Prop_20_GEN_VARIABLE",
+        "Prop_21_GEN_VARIABLE",
+        "Prop_22_GEN_VARIABLE",
+        "Prop_23_GEN_VARIABLE",
+        "Prop_24_GEN_VARIABLE",
+        "Prop_25_GEN_VARIABLE",
+        "Prop_26_GEN_VARIABLE",
+        "Prop_27_GEN_VARIABLE",
+        "Prop_28_GEN_VARIABLE",
+        "Prop_29_GEN_VARIABLE",
+        "Prop_30_GEN_VARIABLE",
+        "Prop_31_GEN_VARIABLE",
+        "Prop_32_GEN_VARIABLE",
+        "Prop_33_GEN_VARIABLE",
+        "Prop_34_GEN_VARIABLE",
+        "Prop_35_GEN_VARIABLE",
+        "Prop_36_GEN_VARIABLE",
+        "Prop_37_GEN_VARIABLE",
+        "Prop_38_GEN_VARIABLE",
+        "Prop_39_GEN_VARIABLE",
+        "Prop_40_GEN_VARIABLE",
+        "Prop_41_GEN_VARIABLE",
+        "Prop_42_GEN_VARIABLE",
+        "Prop_43_GEN_VARIABLE",
+        "Prop_44_GEN_VARIABLE",
+        "Prop_45_GEN_VARIABLE",
+        "Prop_46_GEN_VARIABLE",
+        "Prop_47_GEN_VARIABLE",
+        "Prop_48_GEN_VARIABLE",
+        "Prop_49_GEN_VARIABLE",
+        "Prop_50_GEN_VARIABLE",
+        "Prop_51_GEN_VARIABLE",
+        "Prop_52_GEN_VARIABLE",
+        "Prop_53_GEN_VARIABLE",
+        "Prop_54_GEN_VARIABLE",
+        "Prop_55_GEN_VARIABLE",
+        "Prop_56_GEN_VARIABLE",
+        "Prop_57_GEN_VARIABLE",
+        "Prop_58_GEN_VARIABLE",
+        "Prop_59_GEN_VARIABLE",
+        "Prop_60_GEN_VARIABLE",
+        "Prop_61_GEN_VARIABLE",
+        "Prop_62_GEN_VARIABLE",
+        "Prop_63_GEN_VARIABLE"
+      ],
+      "exports": [
+        {
+          "export_name": "AreaBoudingBox",
+          "patches": [
+            {
+              "path": "BoxExtent",
+              "op": "set_vector",
+              "x": 2000.0,
+              "y": 2000.0,
+              "z": 1100.0
+            },
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 0.0,
+              "y": 0.0,
+              "z": 1100.0
+            }
+          ]
+        },
+        {
+          "export_name": "DeliveryLocator",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": -400.0,
+              "y": -1880.0,
+              "z": 50.0
+            }
+          ]
+        },
+        {
+          "export_name": "InteractionLocator",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 480.0,
+              "y": -1940.0,
+              "z": 50.0
+            }
+          ]
+        },
+        {
+          "export_name": "ChildActor_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 0.0,
+              "y": -1880.0,
+              "z": 50.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          ]
+        },
+        {
+          "export_name": "Prop_00_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            {
+              "path": "RelativeRotation",
+              "op": "set_rotator",
+              "pitch": 0.0,
+              "yaw": 0.0,
+              "roll": 0.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 1,
+              "y": 1,
+              "z": 1
+            }
+          ]
+        }
+      ],
+      "set_child_actor_class": {
+        "export_name": "ChildActor_GEN_VARIABLE",
+        "package": "/Game/Objects/Mission/Delivery/DeliveryPoint/AMC_MissilePad_T1_DP",
+        "asset": "AMC_MissilePad_T1_DP_C"
+      }
+    },
+    {
+      "old_name": "AMC_FactoryBase",
+      "new_name": "AMC_MissileFactory_T1",
+      "new_path": "/Game/Objects/Housing/Building/AMC_MissileFactory_T1",
+      "pak_dir": "MotorTown/Content/Objects/Housing/Building",
+      "template_file": "mods/amc-pyramid/templates/AMC_FactoryBase.uasset",
+      "set_static_mesh": {
+        "export_name": "Prop_00_GEN_VARIABLE",
+        "package": "/Game/AMC/Missile/SM_AMC_MissileFactory_T1",
+        "asset": "SM_AMC_MissileFactory_T1"
+      },
+      "clear_static_meshes": [
+        "Prop_01_GEN_VARIABLE",
+        "Prop_02_GEN_VARIABLE",
+        "Prop_03_GEN_VARIABLE",
+        "Prop_04_GEN_VARIABLE",
+        "Prop_05_GEN_VARIABLE",
+        "Prop_06_GEN_VARIABLE",
+        "Prop_07_GEN_VARIABLE",
+        "Prop_08_GEN_VARIABLE",
+        "Prop_09_GEN_VARIABLE",
+        "Prop_10_GEN_VARIABLE",
+        "Prop_11_GEN_VARIABLE",
+        "Prop_12_GEN_VARIABLE",
+        "Prop_13_GEN_VARIABLE",
+        "Prop_14_GEN_VARIABLE",
+        "Prop_15_GEN_VARIABLE",
+        "Prop_16_GEN_VARIABLE",
+        "Prop_17_GEN_VARIABLE",
+        "Prop_18_GEN_VARIABLE",
+        "Prop_19_GEN_VARIABLE",
+        "Prop_20_GEN_VARIABLE",
+        "Prop_21_GEN_VARIABLE",
+        "Prop_22_GEN_VARIABLE",
+        "Prop_23_GEN_VARIABLE",
+        "Prop_24_GEN_VARIABLE",
+        "Prop_25_GEN_VARIABLE",
+        "Prop_26_GEN_VARIABLE",
+        "Prop_27_GEN_VARIABLE",
+        "Prop_28_GEN_VARIABLE",
+        "Prop_29_GEN_VARIABLE",
+        "Prop_30_GEN_VARIABLE",
+        "Prop_31_GEN_VARIABLE",
+        "Prop_32_GEN_VARIABLE",
+        "Prop_33_GEN_VARIABLE",
+        "Prop_34_GEN_VARIABLE",
+        "Prop_35_GEN_VARIABLE",
+        "Prop_36_GEN_VARIABLE",
+        "Prop_37_GEN_VARIABLE",
+        "Prop_38_GEN_VARIABLE",
+        "Prop_39_GEN_VARIABLE",
+        "Prop_40_GEN_VARIABLE",
+        "Prop_41_GEN_VARIABLE",
+        "Prop_42_GEN_VARIABLE",
+        "Prop_43_GEN_VARIABLE",
+        "Prop_44_GEN_VARIABLE",
+        "Prop_45_GEN_VARIABLE",
+        "Prop_46_GEN_VARIABLE",
+        "Prop_47_GEN_VARIABLE",
+        "Prop_48_GEN_VARIABLE",
+        "Prop_49_GEN_VARIABLE",
+        "Prop_50_GEN_VARIABLE",
+        "Prop_51_GEN_VARIABLE",
+        "Prop_52_GEN_VARIABLE",
+        "Prop_53_GEN_VARIABLE",
+        "Prop_54_GEN_VARIABLE",
+        "Prop_55_GEN_VARIABLE",
+        "Prop_56_GEN_VARIABLE",
+        "Prop_57_GEN_VARIABLE",
+        "Prop_58_GEN_VARIABLE",
+        "Prop_59_GEN_VARIABLE",
+        "Prop_60_GEN_VARIABLE",
+        "Prop_61_GEN_VARIABLE",
+        "Prop_62_GEN_VARIABLE",
+        "Prop_63_GEN_VARIABLE"
+      ],
+      "exports": [
+        {
+          "export_name": "AreaBoudingBox",
+          "patches": [
+            {
+              "path": "BoxExtent",
+              "op": "set_vector",
+              "x": 2000.0,
+              "y": 2000.0,
+              "z": 1100.0
+            },
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 0.0,
+              "y": 0.0,
+              "z": 1100.0
+            }
+          ]
+        },
+        {
+          "export_name": "DeliveryLocator",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": -400.0,
+              "y": -1880.0,
+              "z": 50.0
+            }
+          ]
+        },
+        {
+          "export_name": "InteractionLocator",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 480.0,
+              "y": -1940.0,
+              "z": 50.0
+            }
+          ]
+        },
+        {
+          "export_name": "ChildActor_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 0.0,
+              "y": -1880.0,
+              "z": 50.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          ]
+        },
+        {
+          "export_name": "Prop_00_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            {
+              "path": "RelativeRotation",
+              "op": "set_rotator",
+              "pitch": 0.0,
+              "yaw": 0.0,
+              "roll": 0.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 1,
+              "y": 1,
+              "z": 1
+            }
+          ]
+        }
+      ],
+      "set_child_actor_class": {
+        "export_name": "ChildActor_GEN_VARIABLE",
+        "package": "/Game/Objects/Mission/Delivery/DeliveryPoint/AMC_MissileFactory_T1_DP",
+        "asset": "AMC_MissileFactory_T1_DP_C"
+      }
+    },
+    {
+      "old_name": "AMC_FactoryBase",
+      "new_name": "AMC_MissileFactory_T2",
+      "new_path": "/Game/Objects/Housing/Building/AMC_MissileFactory_T2",
+      "pak_dir": "MotorTown/Content/Objects/Housing/Building",
+      "template_file": "mods/amc-pyramid/templates/AMC_FactoryBase.uasset",
+      "set_static_mesh": {
+        "export_name": "Prop_00_GEN_VARIABLE",
+        "package": "/Game/AMC/Missile/SM_AMC_MissileFactory_T2",
+        "asset": "SM_AMC_MissileFactory_T2"
+      },
+      "clear_static_meshes": [
+        "Prop_01_GEN_VARIABLE",
+        "Prop_02_GEN_VARIABLE",
+        "Prop_03_GEN_VARIABLE",
+        "Prop_04_GEN_VARIABLE",
+        "Prop_05_GEN_VARIABLE",
+        "Prop_06_GEN_VARIABLE",
+        "Prop_07_GEN_VARIABLE",
+        "Prop_08_GEN_VARIABLE",
+        "Prop_09_GEN_VARIABLE",
+        "Prop_10_GEN_VARIABLE",
+        "Prop_11_GEN_VARIABLE",
+        "Prop_12_GEN_VARIABLE",
+        "Prop_13_GEN_VARIABLE",
+        "Prop_14_GEN_VARIABLE",
+        "Prop_15_GEN_VARIABLE",
+        "Prop_16_GEN_VARIABLE",
+        "Prop_17_GEN_VARIABLE",
+        "Prop_18_GEN_VARIABLE",
+        "Prop_19_GEN_VARIABLE",
+        "Prop_20_GEN_VARIABLE",
+        "Prop_21_GEN_VARIABLE",
+        "Prop_22_GEN_VARIABLE",
+        "Prop_23_GEN_VARIABLE",
+        "Prop_24_GEN_VARIABLE",
+        "Prop_25_GEN_VARIABLE",
+        "Prop_26_GEN_VARIABLE",
+        "Prop_27_GEN_VARIABLE",
+        "Prop_28_GEN_VARIABLE",
+        "Prop_29_GEN_VARIABLE",
+        "Prop_30_GEN_VARIABLE",
+        "Prop_31_GEN_VARIABLE",
+        "Prop_32_GEN_VARIABLE",
+        "Prop_33_GEN_VARIABLE",
+        "Prop_34_GEN_VARIABLE",
+        "Prop_35_GEN_VARIABLE",
+        "Prop_36_GEN_VARIABLE",
+        "Prop_37_GEN_VARIABLE",
+        "Prop_38_GEN_VARIABLE",
+        "Prop_39_GEN_VARIABLE",
+        "Prop_40_GEN_VARIABLE",
+        "Prop_41_GEN_VARIABLE",
+        "Prop_42_GEN_VARIABLE",
+        "Prop_43_GEN_VARIABLE",
+        "Prop_44_GEN_VARIABLE",
+        "Prop_45_GEN_VARIABLE",
+        "Prop_46_GEN_VARIABLE",
+        "Prop_47_GEN_VARIABLE",
+        "Prop_48_GEN_VARIABLE",
+        "Prop_49_GEN_VARIABLE",
+        "Prop_50_GEN_VARIABLE",
+        "Prop_51_GEN_VARIABLE",
+        "Prop_52_GEN_VARIABLE",
+        "Prop_53_GEN_VARIABLE",
+        "Prop_54_GEN_VARIABLE",
+        "Prop_55_GEN_VARIABLE",
+        "Prop_56_GEN_VARIABLE",
+        "Prop_57_GEN_VARIABLE",
+        "Prop_58_GEN_VARIABLE",
+        "Prop_59_GEN_VARIABLE",
+        "Prop_60_GEN_VARIABLE",
+        "Prop_61_GEN_VARIABLE",
+        "Prop_62_GEN_VARIABLE",
+        "Prop_63_GEN_VARIABLE"
+      ],
+      "exports": [
+        {
+          "export_name": "AreaBoudingBox",
+          "patches": [
+            {
+              "path": "BoxExtent",
+              "op": "set_vector",
+              "x": 2000.0,
+              "y": 2000.0,
+              "z": 1100.0
+            },
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 0.0,
+              "y": 0.0,
+              "z": 1100.0
+            }
+          ]
+        },
+        {
+          "export_name": "DeliveryLocator",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": -400.0,
+              "y": -1880.0,
+              "z": 50.0
+            }
+          ]
+        },
+        {
+          "export_name": "InteractionLocator",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 480.0,
+              "y": -1940.0,
+              "z": 50.0
+            }
+          ]
+        },
+        {
+          "export_name": "ChildActor_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 0.0,
+              "y": -1880.0,
+              "z": 50.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          ]
+        },
+        {
+          "export_name": "Prop_00_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            {
+              "path": "RelativeRotation",
+              "op": "set_rotator",
+              "pitch": 0.0,
+              "yaw": 0.0,
+              "roll": 0.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 1,
+              "y": 1,
+              "z": 1
+            }
+          ]
+        }
+      ],
+      "set_child_actor_class": {
+        "export_name": "ChildActor_GEN_VARIABLE",
+        "package": "/Game/Objects/Mission/Delivery/DeliveryPoint/AMC_MissileFactory_T2_DP",
+        "asset": "AMC_MissileFactory_T2_DP_C"
+      }
+    }
+  ],
+  "buildings": [
+    {
+      "row_name": "AMC_MissilePad_01",
+      "template_row": "LargeGarage_01",
+      "target_table": "MotorTown/Content/DataAsset/Buildings/Buildings_Houses",
+      "patches": [
+        {
+          "path": "Steps[0].ActorClass",
+          "op": "set_soft_object",
+          "package": "/Game/Objects/Housing/Building/AMC_MissilePad_Site",
+          "asset": "AMC_MissilePad_Site_C"
+        },
+        {
+          "path": "Steps[0].Materials",
+          "op": "set_fname_int_map",
+          "value": {
+            "Concrete": 36,
+            "Sand": 12,
+            "lHBeam_6m": 24,
+            "SteelCoil_10t": 16,
+            "CopperRodCoil_2t": 8,
+            "CircuitBoardPallet": 4,
+            "Fuel": 40
+          }
+        },
+        {
+          "path": "Steps[1].ActorClass",
+          "op": "set_soft_object",
+          "package": "/Game/Objects/Housing/Building/AMC_MissilePad_T1",
+          "asset": "AMC_MissilePad_T1_C"
+        },
+        {
+          "path": "Steps[1].ChildActorClass",
+          "op": "set_soft_object",
+          "package": "/Game/Objects/Mission/Delivery/DeliveryPoint/AMC_MissilePad_T1_DP",
+          "asset": "AMC_MissilePad_T1_DP_C"
+        },
+        {
+          "path": "Steps[1].Materials",
+          "op": "set_fname_int_map",
+          "value": {
+            "Missile": 5
+          }
+        },
+        {
+          "path": "Steps[2].ActorClass",
+          "op": "set_soft_object",
+          "package": "/Game/Objects/Housing/Building/AMC_MissilePad_T2",
+          "asset": "AMC_MissilePad_T2_C"
+        },
+        {
+          "path": "Steps[2].ChildActorClass",
+          "op": "set_soft_object",
+          "package": "/Game/Objects/Mission/Delivery/DeliveryPoint/AMC_MissilePad_T2_DP",
+          "asset": "AMC_MissilePad_T2_DP_C"
+        },
+        {
+          "path": "Steps[2].Materials",
+          "op": "set_fname_int_map",
+          "value": {}
+        }
+      ]
+    },
+    {
+      "row_name": "AMC_MissileFactory_01",
+      "template_row": "Depot_01",
+      "target_table": "MotorTown/Content/DataAsset/Buildings/Buildings_Houses",
+      "patches": [
+        {
+          "path": "Steps[0].ActorClass",
+          "op": "set_soft_object",
+          "package": "/Game/Objects/Housing/Building/AMC_MissileFactory_Site",
+          "asset": "AMC_MissileFactory_Site_C"
+        },
+        {
+          "path": "Steps[0].Materials",
+          "op": "set_fname_int_map",
+          "value": {
+            "Concrete": 18,
+            "lHBeam_6m": 8,
+            "SteelCoil_10t": 4
+          }
+        },
+        {
+          "path": "Steps[1].ActorClass",
+          "op": "set_soft_object",
+          "package": "/Game/Objects/Housing/Building/AMC_MissileFactory_T1",
+          "asset": "AMC_MissileFactory_T1_C"
+        },
+        {
+          "path": "Steps[1].ChildActorClass",
+          "op": "set_soft_object",
+          "package": "/Game/Objects/Mission/Delivery/DeliveryPoint/AMC_MissileFactory_T1_DP",
+          "asset": "AMC_MissileFactory_T1_DP_C"
+        },
+        {
+          "path": "Steps[1].Materials",
+          "op": "set_fname_int_map",
+          "value": {
+            "SteelCoil_10t": 10,
+            "lHBeam_6m": 16,
+            "Concrete": 18,
+            "CircuitBoardPallet": 4,
+            "GlassPanePallet": 8,
+            "Fuel": 20
+          }
+        },
+        {
+          "path": "Steps[2].ActorClass",
+          "op": "set_soft_object",
+          "package": "/Game/Objects/Housing/Building/AMC_MissileFactory_T2",
+          "asset": "AMC_MissileFactory_T2_C"
+        },
+        {
+          "path": "Steps[2].ChildActorClass",
+          "op": "set_soft_object",
+          "package": "/Game/Objects/Mission/Delivery/DeliveryPoint/AMC_MissileFactory_T2_DP",
+          "asset": "AMC_MissileFactory_T2_DP_C"
+        },
+        {
+          "path": "Steps[2].Materials",
+          "op": "set_fname_int_map",
+          "value": {}
+        }
+      ]
+    }
+  ],
+  "items": [
+    {
+      "row_name": "Blueprint_AMC_MissilePad_01",
+      "template_row": "Blueprint_Garage_01",
+      "target_table": "MotorTown/Content/DataAsset/Items/Items_Buildings",
+      "patches": [
+        {
+          "path": "BuildingKey",
+          "op": "set_name",
+          "value": "AMC_MissilePad_01"
+        },
+        {
+          "path": "ItemName",
+          "op": "set_localization_guid",
+          "value": "Missile Launch Complex"
+        },
+        {
+          "path": "ItemNameAndNumber.Name",
+          "op": "set_localization_guid",
+          "value": "Missile Launch Complex"
+        },
+        {
+          "path": "Cost",
+          "op": "set",
+          "value": 24000000
+        },
+        {
+          "path": "bNotForSale",
+          "op": "set",
+          "value": false
+        }
+      ]
+    },
+    {
+      "row_name": "Blueprint_AMC_MissileFactory_01",
+      "template_row": "Blueprint_Garage_01",
+      "target_table": "MotorTown/Content/DataAsset/Items/Items_Buildings",
+      "patches": [
+        {
+          "path": "BuildingKey",
+          "op": "set_name",
+          "value": "AMC_MissileFactory_01"
+        },
+        {
+          "path": "ItemName",
+          "op": "set_localization_guid",
+          "value": "Missile Assembly Plant"
+        },
+        {
+          "path": "ItemNameAndNumber.Name",
+          "op": "set_localization_guid",
+          "value": "Missile Assembly Plant"
+        },
+        {
+          "path": "Cost",
+          "op": "set",
+          "value": 6000000
+        },
+        {
+          "path": "bNotForSale",
+          "op": "set",
+          "value": false
+        }
+      ]
+    }
+  ],
+  "meshes": [
+    {
+      "source_name": "SM_AMC_MissilePad_Site",
+      "pak_dir": "MotorTown/Content/AMC/Missile"
+    },
+    {
+      "source_name": "SM_AMC_MissilePad_T1",
+      "pak_dir": "MotorTown/Content/AMC/Missile"
+    },
+    {
+      "source_name": "SM_AMC_MissilePad_T2",
+      "pak_dir": "MotorTown/Content/AMC/Missile"
+    },
+    {
+      "source_name": "SM_AMC_MissileFactory_Site",
+      "pak_dir": "MotorTown/Content/AMC/Missile"
+    },
+    {
+      "source_name": "SM_AMC_MissileFactory_T1",
+      "pak_dir": "MotorTown/Content/AMC/Missile"
+    },
+    {
+      "source_name": "SM_AMC_MissileFactory_T2",
+      "pak_dir": "MotorTown/Content/AMC/Missile"
+    },
+    {
+      "source_name": "M_AMC_Concrete",
+      "pak_dir": "MotorTown/Content/AMC/Missile/Materials"
+    },
+    {
+      "source_name": "M_AMC_Steel",
+      "pak_dir": "MotorTown/Content/AMC/Missile/Materials"
+    },
+    {
+      "source_name": "M_AMC_PaintWhite",
+      "pak_dir": "MotorTown/Content/AMC/Missile/Materials"
+    },
+    {
+      "source_name": "M_AMC_HazardYellow",
+      "pak_dir": "MotorTown/Content/AMC/Missile/Materials"
+    },
+    {
+      "source_name": "M_AMC_HazardBlack",
+      "pak_dir": "MotorTown/Content/AMC/Missile/Materials"
+    },
+    {
+      "source_name": "M_AMC_MissileShell",
+      "pak_dir": "MotorTown/Content/AMC/Missile/Materials"
+    },
+    {
+      "source_name": "M_AMC_MissileCourse",
+      "pak_dir": "MotorTown/Content/AMC/Missile/Materials"
+    },
+    {
+      "source_name": "M_AMC_Glass",
+      "pak_dir": "MotorTown/Content/AMC/Missile/Materials"
+    },
+    {
+      "source_name": "M_AMC_Rust",
+      "pak_dir": "MotorTown/Content/AMC/Missile/Materials"
+    },
+    {
+      "source_name": "M_AMC_Gravel",
+      "pak_dir": "MotorTown/Content/AMC/Missile/Materials"
+    }
+  ]
+}

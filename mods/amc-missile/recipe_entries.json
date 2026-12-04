@@ -1,0 +1,119 @@
+{
+  "description": "AMC_Missile",
+  "delivery_point_pak_dir": "MotorTown/Content/Objects/Mission/Delivery/DeliveryPoint",
+  "storage": [
+    {
+      "delivery_point": "AMC_MissileFactory_T1_DP",
+      "template_path": "Factory_Bottle.uasset",
+      "replace_storage": true,
+      "entries": [
+        {
+          "cargo_key": "Missile",
+          "max_storage": 1
+        }
+      ]
+    },
+    {
+      "delivery_point": "AMC_MissileFactory_T2_DP",
+      "template_path": "Factory_Bottle.uasset",
+      "replace_storage": true,
+      "entries": [
+        {
+          "cargo_key": "Missile",
+          "max_storage": 2
+        }
+      ]
+    }
+  ],
+  "cdo_patches": [
+    {
+      "delivery_point": "AMC_MissileFactory_T1_DP",
+      "template_path": "Factory_Bottle.uasset",
+      "patches": [
+        {
+          "path": "MissionPointType",
+          "op": "set_enum",
+          "value": "EDeliveryMissionPointType::Factory"
+        },
+        {
+          "path": "PaymentMultiplier",
+          "op": "set",
+          "value": 1.0
+        },
+        {
+          "path": "MaxStorage",
+          "op": "set",
+          "value": 2
+        }
+      ]
+    },
+    {
+      "delivery_point": "AMC_MissileFactory_T2_DP",
+      "template_path": "Factory_Bottle.uasset",
+      "patches": [
+        {
+          "path": "MissionPointType",
+          "op": "set_enum",
+          "value": "EDeliveryMissionPointType::Factory"
+        },
+        {
+          "path": "PaymentMultiplier",
+          "op": "set",
+          "value": 1.0
+        },
+        {
+          "path": "MaxStorage",
+          "op": "set",
+          "value": 4
+        }
+      ]
+    }
+  ],
+  "passive_supplies": [],
+  "demand_configs": [],
+  "transforms": [
+    {
+      "delivery_point": "AMC_MissileFactory_T1_DP",
+      "template_path": "Factory_Bottle.uasset",
+      "replace_production_configs": true,
+      "recipes": [
+        {
+          "production_time": 1200,
+          "hidden": false,
+          "input_cargos": {
+            "SteelCoil_10t": 3,
+            "lHBeam_6m": 4,
+            "CopperRodCoil_2t": 3,
+            "CircuitBoardPallet": 3,
+            "Fuel": 20
+          },
+          "output_cargos": {
+            "Missile": 1
+          }
+        }
+      ]
+    },
+    {
+      "delivery_point": "AMC_MissileFactory_T2_DP",
+      "template_path": "Factory_Bottle.uasset",
+      "replace_production_configs": true,
+      "recipes": [
+        {
+          "production_time": 900,
+          "hidden": false,
+          "input_cargos": {
+            "SteelCoil_10t": 4,
+            "lHBeam_6m": 6,
+            "CopperRodCoil_2t": 4,
+            "CircuitBoardPallet": 4,
+            "GlassPanePallet": 4,
+            "Fuel": 20
+          },
+          "output_cargos": {
+            "Missile": 1
+          }
+        }
+      ]
+    }
+  ]
+}

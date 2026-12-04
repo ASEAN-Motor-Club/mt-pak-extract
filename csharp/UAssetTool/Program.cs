@@ -47,6 +47,7 @@ class Program
         bool patchRowsMode = args.Contains("--patch-rows");
         bool patchExportMode = args.Contains("--patch-export-props");
         bool patchNamedExportsMode = args.Contains("--patch-named-exports");
+        bool patchImportsMode = args.Contains("--patch-imports");
         bool alignImportsMode = args.Contains("--align-imports");
         bool dumpMode = args.Contains("--dump");
         bool ptProbe = args.Contains("--ptprobe");
@@ -166,6 +167,14 @@ class Program
             var templatePath = args.ElementAtOrDefault(idx + 2) ?? Path.Combine(RootDir, "template.uasset");
             var outputDir = args.ElementAtOrDefault(idx + 3) ?? RootDir;
             PatchNamedExports(configPath, templatePath, outputDir);
+        }
+        else if (patchImportsMode)
+        {
+            var idx = Array.IndexOf(args, "--patch-imports");
+            var configPath = args.ElementAtOrDefault(idx + 1) ?? "config.json";
+            var templatePath = args.ElementAtOrDefault(idx + 2) ?? Path.Combine(RootDir, "template.uasset");
+            var outputDir = args.ElementAtOrDefault(idx + 3) ?? RootDir;
+            PatchImports(configPath, templatePath, outputDir);
         }
         else if (alignImportsMode)
         {
@@ -388,6 +397,15 @@ class Program
         
         switch (prop)
         {
+            // Numeric payloads: --dump used to print the property tree without values, which made
+            // mesh bounds (ExtendedBounds / BoundingBox) unreadable and left every prop placement
+            // an eyeballed guess.
+            case UAssetAPI.PropertyTypes.Structs.VectorPropertyData vpd:
+                Console.WriteLine($"{indent}{name} (Vector) = ({vpd.Value.X}, {vpd.Value.Y}, {vpd.Value.Z})");
+                break;
+            case UAssetAPI.PropertyTypes.Structs.RotatorPropertyData rpd:
+                Console.WriteLine($"{indent}{name} (Rotator) = (P={rpd.Value.Pitch}, Y={rpd.Value.Yaw}, R={rpd.Value.Roll})");
+                break;
             case UAssetAPI.PropertyTypes.Structs.FontDataPropertyData fd:
                 Console.WriteLine($"{indent}{name} (FontData):");
                 if (fd.Value != null)
@@ -422,6 +440,9 @@ class Program
                 break;
             case UAssetAPI.PropertyTypes.Objects.NamePropertyData np:
                 Console.WriteLine($"{indent}{name} (Name): {np.Value?.Value?.Value ?? "(null)"}");
+                break;
+            case UAssetAPI.PropertyTypes.Objects.DoublePropertyData dpd2:
+                Console.WriteLine($"{indent}{name} (Double): {dpd2.Value}");
                 break;
             case UAssetAPI.PropertyTypes.Objects.IntPropertyData ip:
                 Console.WriteLine($"{indent}{name} (Int): {ip.Value}");
@@ -681,6 +702,20 @@ class Program
             Console.WriteLine($"Kept only {dtExport.Table.Data.Count} rows (removed {beforePrune - dtExport.Table.Data.Count})");
         }
         
+        // Optional: keep only the listed row names. Lets a clone of a vanilla
+        // child DataTable serve as a new standalone table with the SAME
+        // RowStruct/property schema but only our rows. Applied after row
+        // construction so template rows stay available while cloning.
+        if (root.TryGetProperty("keep_only_rows", out var keepRows2))
+        {
+            var keep2 = new HashSet<string>();
+            foreach (var nameEl in keepRows2.EnumerateArray())
+                keep2.Add(nameEl.GetString()!);
+            int beforePrune2 = dtExport.Table.Data.Count;
+            dtExport.Table.Data.RemoveAll(r => !keep2.Contains(r.Name.Value.Value));
+            Console.WriteLine($"Kept only {dtExport.Table.Data.Count} rows (removed {beforePrune2 - dtExport.Table.Data.Count})");
+        }
+
         Console.WriteLine($"Total rows: {dtExport.Table.Data.Count}");
         asset.ResolveAncestries();
         
@@ -923,6 +958,78 @@ class Program
         }
     }
     
+    // ========================================================================
+    // --patch-imports: Retarget import class/package/name in place
+    // ========================================================================
+    static void PatchImports(string configPath, string templatePath, string outputDir)
+    {
+        if (!File.Exists(configPath)) { Console.WriteLine($"Error: Config not found: {configPath}"); return; }
+        if (!File.Exists(templatePath)) { Console.WriteLine($"Error: Template not found: {templatePath}"); return; }
+
+        var configJson = File.ReadAllText(configPath);
+        using var doc = JsonDocument.Parse(configJson);
+        var root = doc.RootElement;
+
+        Console.WriteLine($"Loading: {Path.GetFileName(templatePath)}");
+        var asset = new UAsset(templatePath, EngineVersion.VER_UE5_5, Mappings);
+
+        int changes = 0;
+        if (root.TryGetProperty("import_replacements", out var irProp))
+        {
+            foreach (var replacement in irProp.EnumerateArray())
+            {
+                var matchClass = replacement.TryGetProperty("match_class", out var mcProp) ? mcProp.GetString() : null;
+                var matchName = replacement.TryGetProperty("match_name", out var mnProp) ? mnProp.GetString() : null;
+                var newPkgPath = replacement.TryGetProperty("new_package_path", out var npProp) ? npProp.GetString() : null;
+                var newImpName = replacement.TryGetProperty("new_name", out var nnProp) ? nnProp.GetString() : null;
+                var newClass = replacement.TryGetProperty("new_class", out var ncProp) ? ncProp.GetString() : null;
+
+                if (newPkgPath == null && newImpName == null && newClass == null)
+                {
+                    Console.WriteLine("  WARNING: replacement has no new_package_path/new_name/new_class");
+                    continue;
+                }
+
+                for (int i = 0; i < asset.Imports.Count; i++)
+                {
+                    var imp = asset.Imports[i];
+                    if (matchClass != null && imp.ClassName.Value.Value != matchClass) continue;
+                    if (matchName != null && imp.ObjectName.Value.Value != matchName) continue;
+
+                    Console.WriteLine($"  Import[{i}]: {imp.ClassName.Value.Value} {imp.ObjectName.Value.Value}");
+                    if (newClass != null)
+                    {
+                        imp.ClassName = FName.FromString(asset, newClass);
+                        Console.WriteLine($"    class -> {newClass}");
+                    }
+                    if (newImpName != null)
+                    {
+                        imp.ObjectName = FName.FromString(asset, newImpName);
+                        Console.WriteLine($"    name  -> {newImpName}");
+                    }
+                    if (newPkgPath != null && imp.OuterIndex.Index < 0)
+                    {
+                        int pkgIdx = -imp.OuterIndex.Index - 1;
+                        if (pkgIdx >= 0 && pkgIdx < asset.Imports.Count)
+                        {
+                            asset.Imports[pkgIdx].ObjectName = FName.FromString(asset, newPkgPath);
+                            Console.WriteLine($"    pkg   -> {newPkgPath}");
+                        }
+                    }
+                    changes++;
+                }
+            }
+        }
+
+        var outputFileName = root.TryGetProperty("output_filename", out var ofProp)
+            ? ofProp.GetString()!
+            : Path.GetFileNameWithoutExtension(templatePath);
+        Directory.CreateDirectory(outputDir);
+        var outputPath = Path.Combine(outputDir, $"{outputFileName}.uasset");
+        asset.Write(outputPath);
+        Console.WriteLine($"Changed {changes} import(s). Written: {outputFileName}.uasset + .uexp to {outputDir}");
+    }
+
     // ========================================================================
     // --patch-export-props: Patch properties on the main export directly
     // ========================================================================
@@ -1876,9 +1983,50 @@ class Program
                     string? displayText = patch.TryGetProperty("value", out var vProp) ? vProp.GetString() : null;
                     SetLocalizationGuid(prop, displayText);
                 }
+                else
+                {
+                    // A property equal to its parent default is not serialised into a cooked
+                    // CDO, so this patch would silently do nothing. Say so loudly: the Python
+                    // build gates fail on this line.
+                    Console.WriteLine($"    WARNING: property absent, patch skipped: {path}");
+                }
                 break;
             }
             
+            case "set_or_create_localization_guid":
+            {
+                // Text properties that equal the parent default are NOT serialised into a
+                // cooked CDO, so set_localization_guid silently no-ops on them (e.g.
+                // MissionPointName on DPs cloned from Factory_Bottle -> nameless delivery
+                // point on the board). Create the property when it is absent.
+                var (container, prop) = ResolvePropertyWithContainer(properties, path);
+                string? displayText = patch.TryGetProperty("value", out var vProp) ? vProp.GetString() : null;
+                if (prop is TextPropertyData)
+                {
+                    SetLocalizationGuid(prop, displayText);
+                }
+                else if (prop != null)
+                {
+                    SetLocalizationGuid(prop, displayText);
+                }
+                else if (container != null)
+                {
+                    var leafName = FName.FromString(asset, path.Split('.').Last());
+                    var newProp = new TextPropertyData(leafName);
+                    newProp.HistoryType = TextHistoryType.None;
+                    newProp.Namespace = FString.FromString("");
+                    newProp.Value = FString.FromString("");
+                    newProp.CultureInvariantString = FString.FromString(displayText ?? "");
+                    container.Add(newProp);
+                    Console.WriteLine($"    Created text: {path} = {displayText}");
+                }
+                else
+                {
+                    Console.WriteLine($"    Warning: Cannot create '{path}' — no container found");
+                }
+                break;
+            }
+
             case "set_display_name":
             {
                 var prop = ResolveProperty(properties, path);
@@ -1916,21 +2064,44 @@ class Program
                 }
                 else if (prop == null && container != null)
                 {
-                    var newStruct = new StructPropertyData(
-                        FName.FromString(asset, leafName),
-                        FName.FromString(asset, "Vector"))
+                    // A property that is absent from a cooked export must be created as a faithful
+                    // clone of one the asset already serialises: hand-built StructPropertyData gets
+                    // its tag written but no payload, so the value silently disappears.
+                    StructPropertyData? donor = null;
+                    StructPropertyData? anyVectorDonor = null;
+                    foreach (var ex in asset.Exports)
                     {
-                        PropertyTypeName = MakeTypeName(asset, new FString("StructProperty")),
-                        Value = new List<PropertyData>
+                        if (ex is not NormalExport ne2) continue;
+                        foreach (var p2 in ne2.Data)
                         {
-                            new VectorPropertyData(FName.FromString(asset, leafName))
+                            if (p2 is StructPropertyData sp2
+                                && sp2.StructType?.Value?.Value == "Vector")
                             {
-                                Value = new FVector(x, y, z)
+                                if (anyVectorDonor == null) anyVectorDonor = sp2;
+                                if (sp2.Name.Value.Value == leafName)
+                                {
+                                    donor = sp2;
+                                    break;
+                                }
                             }
                         }
-                    };
-                    container.Add(newStruct);
-                    Console.WriteLine($"    set_vector (added): {path} = ({x}, {y}, {z})");
+                        if (donor != null) break;
+                    }
+                    if (donor == null) donor = anyVectorDonor;
+
+                    if (donor != null)
+                    {
+                        var clone = (StructPropertyData)donor.Clone();
+                        clone.Name = FName.FromString(asset, leafName);
+                        clone.IsZero = false;
+                        SetVector(clone, x, y, z, asset, leafName);
+                        container.Add(clone);
+                        Console.WriteLine($"    set_vector (cloned from donor): {path} = ({x}, {y}, {z})");
+                    }
+                    else
+                    {
+                        Console.WriteLine($"    set_vector FAILED: {path} has no donor Vector property in this asset");
+                    }
                 }
                 break;
             }
@@ -2848,7 +3019,17 @@ class Program
                 {
                     if (prop.Name.Value.Value == propName && prop is ArrayPropertyData arr)
                     {
-                        if (index < 0 || index >= arr.Value.Length) return (null, null);
+                        if (index < 0) return (null, null);
+                        if (index >= arr.Value.Length)
+                        {
+                            if (arr.Value.Length == 0) return (null, null);
+                            var grown = new PropertyData[index + 1];
+                            Array.Copy(arr.Value, grown, arr.Value.Length);
+                            var templateElem = arr.Value[arr.Value.Length - 1];
+                            for (int g = arr.Value.Length; g <= index; g++)
+                                grown[g] = DeepCloneProperty(templateElem);
+                            arr.Value = grown;
+                        }
                         found = arr.Value[index];
                         break;
                     }
@@ -3048,13 +3229,21 @@ class Program
     {
         if (prop is TextPropertyData nameTxt)
         {
+            // Custom text has no entry in the game's localisation tables, so a Base
+            // (localised-string) history resolves to EMPTY in game - the menu shows a blank
+            // label even though the source string sits in the .uexp. Invariant text
+            // (HistoryType None + CultureInvariantString) renders verbatim.
+            if (displayText != null)
+            {
+                nameTxt.HistoryType = TextHistoryType.None;
+                nameTxt.Namespace = FString.FromString("");
+                nameTxt.Value = FString.FromString("");
+                nameTxt.CultureInvariantString = FString.FromString(displayText);
+                return;
+            }
             var guid = Guid.NewGuid().ToString("N").ToUpper();
             nameTxt.Value = FString.FromString(guid.Substring(0, 32));
             nameTxt.HistoryType = TextHistoryType.Base;
-            if (displayText != null)
-            {
-                nameTxt.CultureInvariantString = FString.FromString(displayText);
-            }
         }
     }
     
@@ -3409,14 +3598,6 @@ class Program
         if (!Path.IsPathRooted(targetPath)) targetPath = Path.Combine(RootDir, targetPath);
         var asset = new UAsset(targetPath, EngineVersion.VER_UE5_5, Mappings);
 
-        var pkgImp = new Import("/Script/CoreUObject", "Package", new FPackageIndex(0), pkgPath, false, asset);
-        asset.Imports.Add(pkgImp);
-        int pkgImpIdx = -asset.Imports.Count;
-
-        var meshImp = new Import("/Script/Engine", "StaticMesh", new FPackageIndex(pkgImpIdx), assetName, false, asset);
-        asset.Imports.Add(meshImp);
-        int meshImpIdx = -asset.Imports.Count;
-
         NormalExport? smc = null;
         foreach (var exp in asset.Exports)
         {
@@ -3428,18 +3609,50 @@ class Program
         }
         if (smc == null) throw new InvalidOperationException($"{exportName} not found");
 
-        bool patched = false;
+        ObjectPropertyData? om = null;
         foreach (var p in smc.Data)
         {
-            if (p.Name.Value.Value == "StaticMesh" && p is ObjectPropertyData om)
+            if (p.Name.Value.Value == "StaticMesh" && p is ObjectPropertyData opd)
             {
-                om.IsZero = false;
-                om.Value = new FPackageIndex(meshImpIdx);
-                patched = true;
+                om = opd;
                 break;
             }
         }
-        if (!patched) throw new InvalidOperationException($"StaticMesh property not found on {exportName}");
+        if (om == null) throw new InvalidOperationException($"StaticMesh property not found on {exportName}");
+
+        // "None" clears the slot: no imports are added, the object reference is zeroed
+        // with IsZero set (required on a HasUnversioned=True UE5.5 asset, otherwise the
+        // unversioned serializer skips it and the old mesh reads back), and the old mesh
+        // import is removed from CreateBeforeSerializationDependencies.
+        bool clearing = string.Equals(pkgPath, "None", StringComparison.OrdinalIgnoreCase)
+                     || string.Equals(assetName, "None", StringComparison.OrdinalIgnoreCase);
+        if (clearing)
+        {
+            if (!om.Value.IsNull())
+                smc.CreateBeforeSerializationDependencies.Remove(om.Value);
+            om.IsZero = true;
+            om.Value = new FPackageIndex(0);
+            asset.Write(targetPath);
+            Console.WriteLine($"Cleared {exportName}.StaticMesh = None");
+            return;
+        }
+
+        // Replacing an existing mesh: drop the stale dependency on the old import so the
+        // component does not keep a dangling CreateBeforeSerializationDependencies entry
+        // for a mesh it no longer references (e.g. a /Engine/BasicShapes/Cube placeholder).
+        if (!om.Value.IsNull())
+            smc.CreateBeforeSerializationDependencies.Remove(om.Value);
+
+        var pkgImp = new Import("/Script/CoreUObject", "Package", new FPackageIndex(0), pkgPath, false, asset);
+        asset.Imports.Add(pkgImp);
+        int pkgImpIdx = -asset.Imports.Count;
+
+        var meshImp = new Import("/Script/Engine", "StaticMesh", new FPackageIndex(pkgImpIdx), assetName, false, asset);
+        asset.Imports.Add(meshImp);
+        int meshImpIdx = -asset.Imports.Count;
+
+        om.IsZero = false;
+        om.Value = new FPackageIndex(meshImpIdx);
         smc.CreateBeforeSerializationDependencies.Add(new FPackageIndex(meshImpIdx));
         asset.Write(targetPath);
         Console.WriteLine($"Set {exportName}.StaticMesh = {pkgPath}.{assetName} (Import {meshImpIdx})");
@@ -3476,14 +3689,21 @@ class Program
         if (!Path.IsPathRooted(targetPath)) targetPath = Path.Combine(RootDir, targetPath);
         var asset = new UAsset(targetPath, EngineVersion.VER_UE5_5, Mappings);
 
-        // Add Package + BlueprintGeneratedClass imports for the target ChildActorClass
-        var pkgImp = new Import("/Script/CoreUObject", "Package", new FPackageIndex(0), pkgPath, false, asset);
-        asset.Imports.Add(pkgImp);
-        int pkgImpIdx = -asset.Imports.Count;
+        bool clear = string.Equals(pkgPath, "None", StringComparison.OrdinalIgnoreCase)
+                  || string.Equals(clsName, "None", StringComparison.OrdinalIgnoreCase);
 
-        var clsImp = new Import("/Script/Engine", "BlueprintGeneratedClass", new FPackageIndex(pkgImpIdx), clsName, false, asset);
-        asset.Imports.Add(clsImp);
-        int clsImpIdx = -asset.Imports.Count;
+        int clsImpIdx = 0;
+        if (!clear)
+        {
+            // Add Package + BlueprintGeneratedClass imports for the target ChildActorClass
+            var pkgImp = new Import("/Script/CoreUObject", "Package", new FPackageIndex(0), pkgPath, false, asset);
+            asset.Imports.Add(pkgImp);
+            int pkgImpIdx = -asset.Imports.Count;
+
+            var clsImp = new Import("/Script/Engine", "BlueprintGeneratedClass", new FPackageIndex(pkgImpIdx), clsName, false, asset);
+            asset.Imports.Add(clsImp);
+            clsImpIdx = -asset.Imports.Count;
+        }
 
         NormalExport? cac = null;
         foreach (var exp in asset.Exports)
@@ -3496,11 +3716,13 @@ class Program
         }
         if (cac == null) throw new InvalidOperationException($"{compName} not found");
 
+        FPackageIndex? oldClassRef = null;
         foreach (var p in cac.Data)
         {
             if (p.Name.Value.Value == "ChildActorClass" && p is ObjectPropertyData oc)
             {
-                oc.IsZero = false;
+                if (!oc.Value.IsNull()) oldClassRef = oc.Value;
+                oc.IsZero = clear;
                 oc.Value = new FPackageIndex(clsImpIdx);
             }
             else if (p.Name.Value.Value == "ChildActorTemplate" && p is ObjectPropertyData ot)
@@ -3508,9 +3730,14 @@ class Program
                 ot.Value = new FPackageIndex(0);
             }
         }
-        cac.CreateBeforeSerializationDependencies.Add(new FPackageIndex(clsImpIdx));
+        if (oldClassRef != null)
+            cac.CreateBeforeSerializationDependencies.Remove(oldClassRef);
+        if (!clear)
+            cac.CreateBeforeSerializationDependencies.Add(new FPackageIndex(clsImpIdx));
         asset.Write(targetPath);
-        Console.WriteLine($"Set {compName}.ChildActorClass = {pkgPath}.{clsName} (Import {clsImpIdx}), ChildActorTemplate = None");
+        Console.WriteLine(clear
+            ? $"Cleared {compName}.ChildActorClass = None, ChildActorTemplate = None"
+            : $"Set {compName}.ChildActorClass = {pkgPath}.{clsName} (Import {clsImpIdx}), ChildActorTemplate = None");
     }
 
     // ===========================================================================

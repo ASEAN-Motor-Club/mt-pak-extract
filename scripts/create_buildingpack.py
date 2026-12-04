@@ -10,6 +10,8 @@ import subprocess
 import tempfile
 from pathlib import Path
 
+from material_validation import material_errors
+
 
 # Local actor templates (`template_file`) are resolved relative to the repo root.
 REPO_ROOT = Path(__file__).resolve().parent.parent
@@ -641,6 +643,16 @@ def build_flavor(
     if mesh_dir is not None:
         for mesh in cfg.get("meshes", []):
             src_base = mesh["source_name"]
+            # Validate StaticMesh slot bindings only. MIC assets in this list
+            # legitimately import their base UMaterial and must not be checked.
+            if src_base.startswith("SM_"):
+                mesh_uasset = mesh_dir / f"{src_base}.uasset"
+                dump = run_uassettool(uassettool_dll, ["--dump", str(mesh_uasset)])
+                errs = material_errors(dump, src_base) + collider_errors(dump, src_base)
+                if errs:
+                    raise SystemExit(
+                        "Mesh validation failed:\n  - " + "\n  - ".join(errs)
+                    )
             dst_dir = stage_dir / mesh["pak_dir"]
             dst_dir.mkdir(parents=True, exist_ok=True)
             for ext in (".uasset", ".uexp"):
@@ -657,11 +669,29 @@ def build_flavor(
     return out_pak
 
 
+def collider_errors(dump_text: str, label: str) -> list[str]:
+    """Fail if a building StaticMesh ships an AggGeom convex/box hull or lacks CTF_UseComplexAsSimple."""
+    errors: list[str] = []
+    if "ConvexElems (Array[" in dump_text and "ConvexElems (Array[0])" not in dump_text:
+        errors.append(
+            f"{label}: BodySetup has non-empty ConvexElems (auto_generate_collision=True "
+            f"wraps the entire building in a giant hull and seals open gates). "
+            f"Re-import with auto_generate_collision=False, clear AggGeom, and set "
+            f"CollisionTraceFlag=CTF_UseComplexAsSimple."
+        )
+    if "CTF_UseComplexAsSimple" not in dump_text:
+        errors.append(
+            f"{label}: BodySetup missing CTF_UseComplexAsSimple (building meshes must "
+            f"use per-poly complex-as-simple collision so doorways/gates stay passable)."
+        )
+    return errors
+
+
 def validate_config(cfg: dict, dtf_pak: Path | None) -> None:
     """Fail fast on schema mistakes that silently break built actors/tables."""
     errors: list[str] = []
     for actor in cfg.get("cloned_actors", []):
-        name = actor.get("name", "<unnamed>")
+        name = actor.get("new_name") or actor.get("name") or "<unnamed>"
         sac = actor.get("set_child_actor_class")
         if sac:
             asset = sac.get("asset", "")
@@ -683,6 +713,34 @@ def validate_config(cfg: dict, dtf_pak: Path | None) -> None:
                     f"cloned_actors[{name}].export_patches[{i}] uses 'export' "
                     f"instead of required 'export_name'"
                 )
+        if not actor.get("allow_oversize_bounds"):
+            for ex in actor.get("exports", []) + actor.get("export_patches", []):
+                if ex.get("export_name") == "AreaBoudingBox":
+                    ext = None
+                    loc = None
+                    scl = (1.0, 1.0, 1.0)
+                    for pt in ex.get("patches", []):
+                        if pt.get("op") == "set_vector":
+                            vec = (float(pt.get("x", 0.0)), float(pt.get("y", 0.0)), float(pt.get("z", 0.0)))
+                            if pt.get("path") == "BoxExtent":
+                                ext = vec
+                            elif pt.get("path") == "RelativeLocation":
+                                loc = vec
+                            elif pt.get("path") == "RelativeScale3D":
+                                scl = vec
+                    if ext is not None:
+                        sx, sy, sz = abs(ext[0] * scl[0]), abs(ext[1] * scl[1]), abs(ext[2] * scl[2])
+                        lz = loc[2] if loc is not None else 0.0
+                        if sx > 2000.0 or sy > 2000.0:
+                            errors.append(
+                                f"cloned_actors[{name}].AreaBoudingBox scaled XY=({sx}, {sy}) exceeds "
+                                f"2000 cm half-extent (won't fit standard 4500/5000 cm plots)"
+                            )
+                        if lz + sz > 2200.0:
+                            errors.append(
+                                f"cloned_actors[{name}].AreaBoudingBox top Z={lz + sz:.1f} cm exceeds "
+                                f"2200 cm safe ceiling (AMTHouse AreaSize.Z*0.5 is 2500 cm)"
+                            )
     if dtf_pak or cfg.get("parent_composites"):
         for section in ("buildings", "items"):
             for i, row in enumerate(cfg.get(section, [])):
