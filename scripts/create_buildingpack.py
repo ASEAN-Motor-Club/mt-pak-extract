@@ -878,6 +878,80 @@ def envelope_errors(actor: dict, bounds: dict) -> list[str]:
     return errors
 
 
+def _actor_mesh_bindings(actor: dict) -> list[dict]:
+    """Every StaticMesh assignment an actor makes, singular or plural."""
+    out = []
+    single = actor.get("set_static_mesh")
+    if isinstance(single, dict):
+        out.append(single)
+    out.extend(actor.get("set_static_meshes") or [])
+    return out
+
+
+def dp_obscured_errors(actor: dict, bounds: dict, clear_cm: float = 50.0) -> list[str]:
+    """Fail when a delivery/interaction point lands inside a mesh footprint.
+
+    A DP inside a wall or under a building is unreachable: players see the marker
+    through geometry, drive into it, and nothing happens. The box gate cannot see
+    this because both the box and the DP can be legal while the *mesh* is bigger
+    than either.
+    """
+    name = actor.get("new_name") or actor.get("name") or "<unnamed>"
+    exports = actor.get("exports", []) + actor.get("export_patches", [])
+    cleared = set(actor.get("clear_static_meshes") or [])
+
+    # Ground plates, pads and decals cannot obscure anything: a DP standing on a
+    # 20 cm concrete slab is normal. Only volumes tall enough to hide a player
+    # count as obscuring geometry.
+    MIN_OBSCURING_HEIGHT_CM = 150.0
+    exempt = set(actor.get("dp_mesh_exempt") or [])
+
+    meshes = []
+    for sm in _actor_mesh_bindings(actor):
+        comp = sm.get("export_name")
+        if not comp or comp in cleared:
+            continue
+        asset = sm.get("asset") or (sm.get("package") or "").rsplit("/", 1)[-1]
+        if asset in exempt:
+            continue
+        b = bounds.get(asset)
+        loc = _patch_vector(exports, comp, "RelativeLocation")
+        if b is None or loc is None:
+            continue  # ref-less bindings are covered by the envelope gate
+        if (b["max"][2] - b["min"][2]) < MIN_OBSCURING_HEIGHT_CM:
+            continue
+        meshes.append((comp, asset, _mesh_aabb(loc, _patch_yaw(exports, comp),
+                                               b["min"], b["max"]), b))
+
+    tests = {}
+    dp = _patch_vector(exports, "ChildActor_GEN_VARIABLE", "RelativeLocation")
+    if dp:
+        tests["ChildActor_GEN_VARIABLE"] = dp
+    dl = _patch_vector(exports, "DeliveryLocator", "RelativeLocation")
+    if dl:
+        tests["DeliveryLocator"] = dl
+    il = _patch_vector(exports, "InteractionLocator", "RelativeLocation")
+    if il:
+        tests["InteractionLocator"] = il
+
+    errors: list[str] = []
+    for comp, loc in tests.items():
+        for mcomp, asset, box, b in meshes:
+            x_lo, x_hi, y_lo, y_hi = box
+            inside_x = x_lo - clear_cm < loc[0] < x_hi + clear_cm
+            inside_y = y_lo - clear_cm < loc[1] < y_hi + clear_cm
+            if inside_x and inside_y:
+                depth = min(loc[0] - x_lo, x_hi - loc[0], loc[1] - y_lo, y_hi - loc[1])
+                where = "INSIDE" if depth > 0 else f"only {(-depth)/100:.2f} m clear"
+                errors.append(
+                    f"cloned_actors[{name}]: {comp} at ({loc[0]/100:.2f}, {loc[1]/100:.2f}) "
+                    f"is {where} mesh {asset} ({mcomp}) whose footprint spans "
+                    f"X[{x_lo/100:.2f},{x_hi/100:.2f}] Y[{y_lo/100:.2f},{y_hi/100:.2f}] m. "
+                    f"The marker is unreachable from inside geometry."
+                )
+    return errors
+
+
 def collider_errors(dump_text: str, label: str) -> list[str]:
     """Fail if a building StaticMesh ships an AggGeom convex/box hull or lacks CTF_UseComplexAsSimple."""
     errors: list[str] = []
@@ -961,6 +1035,7 @@ def validate_config(cfg: dict, dtf_pak: Path | None) -> None:
         bounds = {}
     for actor in cfg.get("cloned_actors", []):
         errors.extend(envelope_errors(actor, bounds))
+        errors.extend(dp_obscured_errors(actor, bounds))
 
     if dtf_pak or cfg.get("parent_composites"):
         for section in ("buildings", "items"):

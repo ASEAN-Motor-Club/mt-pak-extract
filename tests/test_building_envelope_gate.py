@@ -157,6 +157,78 @@ class TestEnvelopeGate(unittest.TestCase):
         self.assertEqual(envelope_errors(actor, CUBE), [])
 
 
+# --- Delivery point clarity -------------------------------------------------
+
+# A 20 m x 20 m x 8 m building volume: tall enough to hide a player.
+BIG_MESH = {"SM_Big_Building": {"min": [-1000.0, -1000.0, 0.0], "max": [1000.0, 1000.0, 800.0]}}
+# A 2 m x 2 m concrete slab, 20 cm thick: a DP standing on it is normal.
+SLAB = {"SM_Slab": {"min": [-100.0, -100.0, 0.0], "max": [100.0, 100.0, 20.0]}}
+
+
+def actor_with_mesh(asset_bounds, dp=(0.0, -1900.0, 50.0), mesh_loc=(0.0, 0.0, 0.0),
+                    yaw=0.0, **extra):
+    (asset, _), = asset_bounds.items()
+    actor = make_actor(dp=dp, props=[], **extra)
+    actor["set_static_meshes"] = [
+        {"export_name": "Prop_00_GEN_VARIABLE", "package": f"/Game/Test/{asset}", "asset": asset}
+    ]
+    actor["exports"].append({
+        "export_name": "Prop_00_GEN_VARIABLE",
+        "patches": [
+            {"path": "RelativeLocation", "op": "set_vector",
+             "x": mesh_loc[0], "y": mesh_loc[1], "z": mesh_loc[2]},
+            {"path": "RelativeRotation", "op": "set_rotator",
+             "pitch": 0.0, "yaw": yaw, "roll": 0.0},
+        ],
+    })
+    return actor
+
+
+class TestDeliveryPointClarity(unittest.TestCase):
+    def test_dp_inside_building_volume_fails(self):
+        """The Pyramid case: DP clamped to -17 m inside a mesh that reaches -17.5 m."""
+        from create_buildingpack import dp_obscured_errors
+        actor = actor_with_mesh(BIG_MESH, dp=(0.0, -500.0, 50.0))
+        errs = dp_obscured_errors(actor, BIG_MESH)
+        self.assertTrue(any("INSIDE mesh SM_Big_Building" in e for e in errs), errs)
+
+    def test_dp_clear_of_building_passes(self):
+        from create_buildingpack import dp_obscured_errors
+        actor = actor_with_mesh(BIG_MESH, dp=(0.0, -1900.0, 50.0))
+        self.assertEqual(dp_obscured_errors(actor, BIG_MESH), [])
+
+    def test_dp_on_flat_slab_is_fine(self):
+        """A 20 cm pad cannot obscure a marker; don't cry wolf on loading pads."""
+        from create_buildingpack import dp_obscured_errors
+        actor = actor_with_mesh(SLAB, dp=(0.0, 0.0, 50.0))
+        self.assertEqual(dp_obscured_errors(actor, SLAB), [])
+
+    def test_dp_hugging_a_wall_fails(self):
+        from create_buildingpack import dp_obscured_errors
+        # Mesh south edge at -10.00 m; DP at -10.20 m leaves only 20 cm.
+        actor = actor_with_mesh(BIG_MESH, dp=(0.0, -1020.0, 50.0))
+        errs = dp_obscured_errors(actor, BIG_MESH)
+        self.assertTrue(any("only 0.20 m clear" in e for e in errs), errs)
+
+    def test_explicit_mesh_exemption_is_honoured(self):
+        from create_buildingpack import dp_obscured_errors
+        actor = actor_with_mesh(BIG_MESH, dp=(0.0, -500.0, 50.0),
+                                dp_mesh_exempt=["SM_Big_Building"])
+        self.assertEqual(dp_obscured_errors(actor, BIG_MESH), [])
+
+    def test_rotated_mesh_is_checked_in_world_space(self):
+        from create_buildingpack import dp_obscured_errors
+        # 0.4 x 20 m volume. Yaw 0 leaves the DP at Y=-15 m clear; yaw 90 turns
+        # the long axis onto X, so the same point is only covered when rotated.
+        longv = {"SM_Long": {"min": [-20.0, -1000.0, 0.0], "max": [20.0, 1000.0, 400.0]}}
+        straight = actor_with_mesh(longv, dp=(-900.0, 0.0, 50.0), yaw=0.0)
+        turned = actor_with_mesh(longv, dp=(-900.0, 0.0, 50.0), yaw=90.0)
+        self.assertEqual(dp_obscured_errors(straight, longv), [])
+        self.assertTrue(dp_obscured_errors(turned, longv),
+                        "yaw=90 swings the 20 m axis onto X, so the box shrinks in Y and "
+                        "the DP at Y=-15 m must still be evaluated in world space")
+
+
 class TestMeshBoundsTable(unittest.TestCase):
     def test_table_ships_with_the_repo(self):
         """The gate must never silently skip because the table is absent."""
