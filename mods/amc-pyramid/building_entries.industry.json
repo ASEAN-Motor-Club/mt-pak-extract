@@ -1,6 +1,6 @@
 {
  "mod_name": "AMC_IndustryBuildings",
- "version": "0.9.5",
+ "version": "0.9.6",
  "game_version": "0.7.20",
  "prefix": "zzz_",
  "skip_parent_composite": false,
@@ -10978,8 +10978,8 @@
       {
        "path": "BoxExtent",
        "op": "set_vector",
-       "x": 1250.0,
-       "y": 1250.0,
+       "x": 1000.0,
+       "y": 1000.0,
        "z": 1100.0
       },
       {
@@ -10997,7 +10997,7 @@
       {
        "path": "RelativeLocation",
        "op": "set_vector",
-       "x": -500.0,
+       "x": 0.0,
        "y": -900.0,
        "z": 50.0
       }
@@ -11009,8 +11009,8 @@
       {
        "path": "RelativeLocation",
        "op": "set_vector",
-       "x": -280.0,
-       "y": -230.0,
+       "x": -400.0,
+       "y": -430.0,
        "z": 50.0
       }
      ]
@@ -11021,7 +11021,7 @@
       {
        "path": "RelativeLocation",
        "op": "set_vector",
-       "x": -500.0,
+       "x": 0.0,
        "y": -900.0,
        "z": 50.0
       },
@@ -11040,8 +11040,8 @@
       {
        "path": "RelativeLocation",
        "op": "set_vector",
-       "x": -280.0,
-       "y": -230.0,
+       "x": -400.0,
+       "y": -430.0,
        "z": 50.0
       }
      ]
@@ -11062,8 +11062,8 @@
       {
        "path": "RelativeLocation",
        "op": "set_vector",
-       "x": -280.0,
-       "y": 530.0,
+       "x": 0.0,
+       "y": 330.0,
        "z": 0.0
       },
       {
@@ -11081,8 +11081,8 @@
       {
        "path": "RelativeLocation",
        "op": "set_vector",
-       "x": 760.0,
-       "y": 250.0,
+       "x": 486.40000000000003,
+       "y": 160.0,
        "z": 0.35
       },
       {
@@ -11100,8 +11100,8 @@
       {
        "path": "RelativeLocation",
        "op": "set_vector",
-       "x": 760.0,
-       "y": 560.0,
+       "x": 486.40000000000003,
+       "y": 358.40000000000003,
        "z": 0.35
       },
       {
@@ -11119,8 +11119,8 @@
       {
        "path": "RelativeLocation",
        "op": "set_vector",
-       "x": 760.0,
-       "y": 870.0,
+       "x": 486.40000000000003,
+       "y": 556.8000000000001,
        "z": 0.35
       },
       {
@@ -11138,8 +11138,8 @@
       {
        "path": "RelativeLocation",
        "op": "set_vector",
-       "x": 760.0,
-       "y": 250.0,
+       "x": 486.40000000000003,
+       "y": 160.0,
        "z": 89.9
       },
       {
@@ -11157,8 +11157,8 @@
       {
        "path": "RelativeLocation",
        "op": "set_vector",
-       "x": 760.0,
-       "y": 560.0,
+       "x": 486.40000000000003,
+       "y": 358.40000000000003,
        "z": 89.9
       },
       {
@@ -11176,8 +11176,8 @@
       {
        "path": "RelativeLocation",
        "op": "set_vector",
-       "x": 1050.0,
-       "y": 750.0,
+       "x": 672.0,
+       "y": 480.0,
        "z": 0.0
       },
       {
@@ -11195,8 +11195,8 @@
       {
        "path": "RelativeLocation",
        "op": "set_vector",
-       "x": -100.0,
-       "y": -300.0,
+       "x": -64.0,
+       "y": -336.7,
        "z": 0.35
       },
       {
@@ -11214,8 +11214,8 @@
       {
        "path": "RelativeLocation",
        "op": "set_vector",
-       "x": 1050.0,
-       "y": 600.0,
+       "x": 672.0,
+       "y": 384.0,
        "z": 0.0
       },
       {
@@ -11233,8 +11233,8 @@
       {
        "path": "RelativeLocation",
        "op": "set_vector",
-       "x": 1050.0,
-       "y": 900.0,
+       "x": 672.0,
+       "y": 576.0,
        "z": 0.0
       },
       {
@@ -11252,8 +11252,8 @@
       {
        "path": "RelativeLocation",
        "op": "set_vector",
-       "x": 1050.0,
-       "y": -250.0,
+       "x": 672.0,
+       "y": -160.0,
        "z": 0.0
       },
       {
@@ -11271,8 +11271,8 @@
       {
        "path": "RelativeLocation",
        "op": "set_vector",
-       "x": 950.0,
-       "y": -420.0,
+       "x": 601.36,
+       "y": -268.8,
        "z": 0.0
       },
       {
@@ -11290,8 +11290,8 @@
       {
        "path": "RelativeLocation",
        "op": "set_vector",
-       "x": -950.0,
-       "y": -420.0,
+       "x": -601.36,
+       "y": -268.8,
        "z": 0.0
       },
       {
@@ -11309,8 +11309,8 @@
       {
        "path": "RelativeLocation",
        "op": "set_vector",
-       "x": -1180.0,
-       "y": 200.0,
+       "x": -585.36,
+       "y": 128.0,
        "z": 0.0
       },
       {
@@ -11328,8 +11328,8 @@
       {
        "path": "RelativeLocation",
        "op": "set_vector",
-       "x": 1150.0,
-       "y": -150.0,
+       "x": 736.0,
+       "y": -96.0,
        "z": 0.0
       },
       {
@@ -11347,8 +11347,8 @@
       {
        "path": "RelativeLocation",
        "op": "set_vector",
-       "x": -1050.0,
-       "y": -250.0,
+       "x": -672.0,
+       "y": -160.0,
        "z": 0.0
       },
       {
@@ -11366,8 +11366,8 @@
       {
        "path": "RelativeLocation",
        "op": "set_vector",
-       "x": -1190.0,
-       "y": 900.0,
+       "x": -752.96,
+       "y": 576.0,
        "z": 0.0
       },
       {
@@ -11385,8 +11385,8 @@
       {
        "path": "RelativeLocation",
        "op": "set_vector",
-       "x": -900.0,
-       "y": -250.0,
+       "x": -576.0,
+       "y": -160.0,
        "z": 0.0
       },
       {
@@ -11404,8 +11404,8 @@
       {
        "path": "RelativeLocation",
        "op": "set_vector",
-       "x": 450.0,
-       "y": -350.0,
+       "x": 288.0,
+       "y": -224.0,
        "z": 0.0
       },
       {
@@ -11423,8 +11423,8 @@
       {
        "path": "RelativeLocation",
        "op": "set_vector",
-       "x": -1050.0,
-       "y": -200.0,
+       "x": -672.0,
+       "y": -128.0,
        "z": 0.0
       },
       {
@@ -11442,8 +11442,8 @@
       {
        "path": "RelativeLocation",
        "op": "set_vector",
-       "x": -500.0,
-       "y": -180.0,
+       "x": -320.0,
+       "y": -115.2,
        "z": 0.0
       },
       {
@@ -11461,8 +11461,8 @@
       {
        "path": "RelativeLocation",
        "op": "set_vector",
-       "x": -650.0,
-       "y": -200.0,
+       "x": -416.0,
+       "y": -128.0,
        "z": 0.0
       },
       {
@@ -11480,8 +11480,8 @@
       {
        "path": "RelativeLocation",
        "op": "set_vector",
-       "x": -800.0,
-       "y": -350.0,
+       "x": -512.0,
+       "y": -224.0,
        "z": 0.0
       },
       {
@@ -11499,8 +11499,8 @@
       {
        "path": "RelativeLocation",
        "op": "set_vector",
-       "x": -750.0,
-       "y": -450.0,
+       "x": -480.0,
+       "y": -288.0,
        "z": 0.0
       },
       {
@@ -11684,8 +11684,8 @@
       {
        "path": "BoxExtent",
        "op": "set_vector",
-       "x": 1250.0,
-       "y": 1250.0,
+       "x": 1000.0,
+       "y": 1000.0,
        "z": 1100.0
       },
       {
@@ -11703,7 +11703,7 @@
       {
        "path": "RelativeLocation",
        "op": "set_vector",
-       "x": -500.0,
+       "x": 0.0,
        "y": -900.0,
        "z": 50.0
       }
@@ -11715,8 +11715,8 @@
       {
        "path": "RelativeLocation",
        "op": "set_vector",
-       "x": -310.0,
-       "y": -230.0,
+       "x": -400.0,
+       "y": -430.0,
        "z": 50.0
       }
      ]
@@ -11727,7 +11727,7 @@
       {
        "path": "RelativeLocation",
        "op": "set_vector",
-       "x": -500.0,
+       "x": 0.0,
        "y": -900.0,
        "z": 50.0
       },
@@ -11746,8 +11746,8 @@
       {
        "path": "RelativeLocation",
        "op": "set_vector",
-       "x": -310.0,
-       "y": -230.0,
+       "x": -400.0,
+       "y": -430.0,
        "z": 50.0
       }
      ]
@@ -11768,8 +11768,8 @@
       {
        "path": "RelativeLocation",
        "op": "set_vector",
-       "x": -310.0,
-       "y": 530.0,
+       "x": 0.0,
+       "y": 330.0,
        "z": 0.0
       },
       {
@@ -11787,8 +11787,8 @@
       {
        "path": "RelativeLocation",
        "op": "set_vector",
-       "x": 860.0,
-       "y": 340.0,
+       "x": 700.0,
+       "y": 120.0,
        "z": 0.0
       },
       {
@@ -11806,8 +11806,8 @@
       {
        "path": "RelativeLocation",
        "op": "set_vector",
-       "x": 250.0,
-       "y": -300.0,
+       "x": 160.0,
+       "y": -336.7,
        "z": 0.35
       },
       {
@@ -11825,8 +11825,8 @@
       {
        "path": "RelativeLocation",
        "op": "set_vector",
-       "x": 250.0,
-       "y": -300.0,
+       "x": 160.0,
+       "y": -419.3,
        "z": 89.9
       },
       {
@@ -11844,8 +11844,8 @@
       {
        "path": "RelativeLocation",
        "op": "set_vector",
-       "x": 700.0,
-       "y": 900.0,
+       "x": 448.0,
+       "y": 576.0,
        "z": 0.35
       },
       {
@@ -11863,8 +11863,8 @@
       {
        "path": "RelativeLocation",
        "op": "set_vector",
-       "x": 1050.0,
-       "y": 850.0,
+       "x": 672.0,
+       "y": 544.0,
        "z": 0.0
       },
       {
@@ -11882,8 +11882,8 @@
       {
        "path": "RelativeLocation",
        "op": "set_vector",
-       "x": 1050.0,
-       "y": 1000.0,
+       "x": 672.0,
+       "y": 640.0,
        "z": 0.0
       },
       {
@@ -11901,8 +11901,8 @@
       {
        "path": "RelativeLocation",
        "op": "set_vector",
-       "x": 1050.0,
-       "y": -250.0,
+       "x": 672.0,
+       "y": -160.0,
        "z": 0.0
       },
       {
@@ -11920,8 +11920,8 @@
       {
        "path": "RelativeLocation",
        "op": "set_vector",
-       "x": 950.0,
-       "y": -420.0,
+       "x": 601.36,
+       "y": -268.8,
        "z": 0.0
       },
       {
@@ -11939,8 +11939,8 @@
       {
        "path": "RelativeLocation",
        "op": "set_vector",
-       "x": -950.0,
-       "y": -420.0,
+       "x": -601.36,
+       "y": -268.8,
        "z": 0.0
       },
       {
@@ -11958,8 +11958,8 @@
       {
        "path": "RelativeLocation",
        "op": "set_vector",
-       "x": -1050.0,
-       "y": -250.0,
+       "x": -672.0,
+       "y": -160.0,
        "z": 0.0
       },
       {
@@ -11977,8 +11977,8 @@
       {
        "path": "RelativeLocation",
        "op": "set_vector",
-       "x": -500.0,
-       "y": -180.0,
+       "x": -320.0,
+       "y": -115.2,
        "z": 0.0
       },
       {
@@ -11996,8 +11996,8 @@
       {
        "path": "RelativeLocation",
        "op": "set_vector",
-       "x": -1190.0,
-       "y": 900.0,
+       "x": -752.96,
+       "y": 576.0,
        "z": 0.0
       },
       {
@@ -12015,8 +12015,8 @@
       {
        "path": "RelativeLocation",
        "op": "set_vector",
-       "x": -1180.0,
-       "y": -200.0,
+       "x": -744.0,
+       "y": -128.0,
        "z": 0.0
       },
       {
@@ -12034,8 +12034,8 @@
       {
        "path": "RelativeLocation",
        "op": "set_vector",
-       "x": -900.0,
-       "y": -250.0,
+       "x": -576.0,
+       "y": -160.0,
        "z": 0.0
       },
       {
@@ -12053,8 +12053,8 @@
       {
        "path": "RelativeLocation",
        "op": "set_vector",
-       "x": -800.0,
-       "y": -350.0,
+       "x": -512.0,
+       "y": -224.0,
        "z": 0.0
       },
       {
@@ -12072,8 +12072,8 @@
       {
        "path": "RelativeLocation",
        "op": "set_vector",
-       "x": 450.0,
-       "y": -350.0,
+       "x": 288.0,
+       "y": -224.0,
        "z": 0.0
       },
       {
@@ -12091,8 +12091,8 @@
       {
        "path": "RelativeLocation",
        "op": "set_vector",
-       "x": -1050.0,
-       "y": -200.0,
+       "x": -672.0,
+       "y": -128.0,
        "z": 0.0
       },
       {
@@ -12110,8 +12110,8 @@
       {
        "path": "RelativeLocation",
        "op": "set_vector",
-       "x": -700.0,
-       "y": -180.0,
+       "x": -448.0,
+       "y": -115.2,
        "z": 0.0
       },
       {
@@ -12129,8 +12129,8 @@
       {
        "path": "RelativeLocation",
        "op": "set_vector",
-       "x": -800.0,
-       "y": -200.0,
+       "x": -512.0,
+       "y": -128.0,
        "z": 0.0
       },
       {
@@ -12148,8 +12148,8 @@
       {
        "path": "RelativeLocation",
        "op": "set_vector",
-       "x": -750.0,
-       "y": -450.0,
+       "x": -480.0,
+       "y": -288.0,
        "z": 0.0
       },
       {
@@ -15765,12 +15765,12 @@
     {
      "path": "ItemName",
      "op": "set_localization_guid",
-     "value": "Restaurant T2 (Dev) (25x25m)"
+     "value": "Restaurant T2 (Dev) (20x20m)"
     },
     {
      "path": "ItemNameAndNumber.Name",
      "op": "set_localization_guid",
-     "value": "Restaurant T2 (Dev) (25x25m)"
+     "value": "Restaurant T2 (Dev) (20x20m)"
     },
     {
      "path": "Cost",
@@ -15797,12 +15797,12 @@
     {
      "path": "ItemName",
      "op": "set_localization_guid",
-     "value": "Restaurant T3 (Dev) (25x25m)"
+     "value": "Restaurant T3 (Dev) (20x20m)"
     },
     {
      "path": "ItemNameAndNumber.Name",
      "op": "set_localization_guid",
-     "value": "Restaurant T3 (Dev) (25x25m)"
+     "value": "Restaurant T3 (Dev) (20x20m)"
     },
     {
      "path": "Cost",
