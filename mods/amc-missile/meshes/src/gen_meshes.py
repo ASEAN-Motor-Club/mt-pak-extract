@@ -517,7 +517,7 @@ def build_missile():
 # ==========================================================================
 # Shared industrial / architectural building components
 # ==========================================================================
-PAD = 2200.0
+PAD = 1960.0
 
 
 def _apron_with_curb(m, size=PAD, thick=26.0, mat=CONCRETE, curb_mat=STEEL):
@@ -724,7 +724,7 @@ def build_pad_site():
     _apron_with_curb(m, mat=GRAVEL, thick=24.0)
     # Concrete entrance driveway apron on -Y front
     m.box(CONCRETE, -660, 660, -PAD, -1100, 24.0, 30.0, uv_scale=300.0)
-    _security_fence(m, PAD - 90, z=24.0, gate_half_w=640.0)
+    _security_fence(m, PAD - 80, z=24.0, gate_half_w=620.0)
 
     # Centerpiece: Reinforced concrete launch-table foundation & flame trench under construction
     # Circular outer foundation ring (poured concrete + formwork)
@@ -748,22 +748,22 @@ def build_pad_site():
     _tower_crane(m, cx=-1180.0, cy=280.0, z0=24.0, mast_h=2100.0, jib_angle_deg=-15.0)
 
     # Site office trailer near -Y/+X front-right gate
-    _site_trailer(m, x0=900.0, y0=-1650.0, z0=24.0, w=820.0, d=340.0, h=300.0)
+    _site_trailer(m, x0=750.0, y0=-1500.0, z0=24.0, w=820.0, d=340.0, h=300.0)
 
     # Two corrugated shipping containers (tool crib / parts)
-    _shipping_container(m, x0=-1880.0, y0=-1580.0, z0=24.0, mat=RUST, axis='x')
-    _shipping_container(m, x0=-1880.0, y0=-1220.0, z0=24.0, mat=STEEL, axis='x')
+    _shipping_container(m, x0=-1720.0, y0=-1450.0, z0=24.0, mat=RUST, axis='x')
+    _shipping_container(m, x0=-1720.0, y0=-1100.0, z0=24.0, mat=STEEL, axis='x')
 
     # Material staging yard: stacked steel I-beams on dunnage & precast concrete slabs
     for i in range(5):
         by = -650.0 + i * 95.0
-        m.box(RUST, 920, 1820, by, by + 48, 44, 102, uv_scale=150.0)
-        m.box(RUST, 920, 1820, by, by + 48, 112, 170, uv_scale=150.0)
-    for bx in (1040, 1700):
+        m.box(RUST, 760, 1620, by, by + 48, 44, 102, uv_scale=150.0)
+        m.box(RUST, 760, 1620, by, by + 48, 112, 170, uv_scale=150.0)
+    for bx in (880, 1500):
         m.box(CONCRETE, bx - 30, bx + 30, -680, -180, 24, 44, uv_scale=100.0)
     # Stacked precast concrete foundation blocks
     for layer in range(3):
-        m.box(CONCRETE, 1050 + layer * 25, 1780 - layer * 25, 420 + layer * 25, 1150 - layer * 25,
+        m.box(CONCRETE, 890 + layer * 25, 1580 - layer * 25, 420 + layer * 25, 1150 - layer * 25,
               24 + layer * 78, 24 + (layer + 1) * 74, uv_scale=220.0)
     return m
 
@@ -790,21 +790,21 @@ def _launch_table(m):
 
     # Deep flame trench channel exiting toward rear (+Y) into the angled blast deflector
     for sx in (-1, 1):
-        m.box(CONCRETE, sx * 290, sx * 520, 460, 1650, 26, 340, uv_scale=250.0)
-    m.box(BLACK, -290, 290, 460, 1650, 26, 75, uv_scale=200.0)
+        m.box(CONCRETE, sx * 290, sx * 520, 460, 1520, 26, 340, uv_scale=250.0)
+    m.box(BLACK, -290, 290, 460, 1520, 26, 75, uv_scale=200.0)
 
     # Buttressed, angled concrete flame deflector wall at rear (+Y = 1750..1950)
     # (Sloped ramp face deflects exhaust upward — NOT a flat billboard on the front!)
     defl = [
-        (-950, 1620, 26), (950, 1620, 26), (950, 2000, 26), (-950, 2000, 26),
-        (-950, 1840, 740), (950, 1840, 740), (950, 2000, 740), (-950, 2000, 740),
+        (-950, 1500, 26), (950, 1500, 26), (950, 1820, 26), (-950, 1820, 26),
+        (-950, 1680, 740), (950, 1680, 740), (950, 1820, 740), (-950, 1820, 740),
     ]
     m.hexa(CONCRETE, defl, uv_scale=300.0)
     # Heavy rear concrete buttresses supporting the deflector wall
     for bx in (-750, -250, 250, 750):
-        m.box(CONCRETE, bx - 55, bx + 55, 1980, 2120, 26, 680, uv_scale=200.0)
+        m.box(CONCRETE, bx - 55, bx + 55, 1800, 1920, 26, 680, uv_scale=200.0)
     # Scorched black steel blast plate on the deflector ramp
-    m.box(BLACK, -340, 340, 1640, 1810, 30, 520, uv_scale=200.0)
+    m.box(BLACK, -340, 340, 1520, 1680, 30, 520, uv_scale=200.0)
 
     # 4 bold articulated hold-down clamp arms on the launch ring (0, 90, 180, 270 deg)
     for k in range(4):
@@ -941,8 +941,8 @@ def _service_gantry(m, engaged=False):
 
 
 def _propellant_farm(m):
-    """Bermed propellant tank farm at (+1380, +650) with concrete saddles, LOX sphere & pipe bridge."""
-    fx, fy = 1380.0, 650.0
+    """Bermed propellant tank farm at (+1220, +620) with concrete saddles, LOX sphere & pipe bridge."""
+    fx, fy = 1220.0, 620.0
     z0 = 26.0
     # Concrete containment basin with raised perimeter berm walls
     m.box(CONCRETE, fx - 640, fx + 640, fy - 760, fy + 760, z0, z0 + 24, uv_scale=300.0)
@@ -978,7 +978,7 @@ def _propellant_farm(m):
         m.box(STEEL, 440, 530, py - 18, py + 18, z0, z0 + 360, uv_scale=100.0)
 
 
-def _control_bunker(m, cx=-1540.0, cy=1320.0, z0=26.0):
+def _control_bunker(m, cx=-1400.0, cy=1200.0, z0=26.0):
     """Sloped-wall reinforced concrete blockhouse with recessed blast door, slit window, radar."""
     bunk = [
         (cx - 420, cy - 320, z0), (cx + 420, cy - 320, z0),
@@ -1042,7 +1042,7 @@ def _floodlight_tower(m, cx, cy, z0=26.0, h=1450.0):
 def build_pad_t1(engaged=False):
     m = Mesh()
     _apron_with_curb(m, mat=CONCRETE, thick=26.0)
-    _security_fence(m, PAD - 90, z=26.0, gate_half_w=640.0)
+    _security_fence(m, PAD - 80, z=26.0, gate_half_w=620.0)
     _hazard_ring(m, 0.0, 0.0, 960.0, 75.0, 28.0)
     _launch_table(m)
     _service_gantry(m, engaged=engaged)
@@ -1050,7 +1050,7 @@ def build_pad_t1(engaged=False):
     _control_bunker(m)
 
     # 4 perimeter lightning protection masts with clean catenary wires between tops
-    mast_coords = [(-1780, -1720), (1780, -1720), (1780, 1780), (-1780, 1780)]
+    mast_coords = [(-1620, -1580), (1620, -1580), (1620, 1620), (-1620, 1620)]
     for mx, my in mast_coords:
         _lightning_mast(m, mx, my, z0=26.0, z1=4350.0)
     for i in range(4):
@@ -1063,9 +1063,9 @@ def build_pad_t1(engaged=False):
         _floodlight_tower(m, fx, fy, z0=26.0, h=1350.0)
 
     # Small guardhouse beside the -Y entrance gate
-    m.box(WHITE, 680, 1020, -2060, -1760, 26, 300, uv_scale=200.0)
-    m.box(STEEL, 655, 1045, -2085, -1735, 300, 328, uv_scale=180.0)
-    m.box(GLASS, 720, 980, -2066, -2045, 145, 245, uv_scale=80.0)
+    m.box(WHITE, 680, 1020, -1860, -1580, 26, 300, uv_scale=200.0)
+    m.box(STEEL, 655, 1045, -1885, -1555, 300, 328, uv_scale=180.0)
+    m.box(GLASS, 720, 980, -1866, -1845, 145, 245, uv_scale=80.0)
     return m
 
 
@@ -1083,7 +1083,7 @@ def build_factory_site():
     m = Mesh()
     _apron_with_curb(m, mat=GRAVEL, thick=24.0)
     m.box(CONCRETE, -660, 660, -PAD, -900, 24.0, 30.0, uv_scale=300.0)
-    _security_fence(m, PAD - 90, z=24.0, gate_half_w=640.0)
+    _security_fence(m, PAD - 80, z=24.0, gate_half_w=620.0)
 
     # Poured concrete assembly-hall floor slab (30 m x 16 m)
     m.box(CONCRETE, -1520, 1520, -100, 1520, 24, 58, uv_scale=350.0)
@@ -1115,14 +1115,14 @@ def build_factory_site():
     m.box(WHITE, 1435, 1475, -40, 1460, 58, eave, uv_scale=300.0)
 
     # Erection tower crane beside the steel frame
-    _tower_crane(m, cx=-1520.0, cy=-880.0, z0=24.0, mast_h=1850.0, jib_angle_deg=35.0)
+    _tower_crane(m, cx=-1420.0, cy=-820.0, z0=24.0, mast_h=1850.0, jib_angle_deg=35.0)
 
     # Site office trailer + 2 containers + material stacks
-    _site_trailer(m, x0=960.0, y0=-1660.0, z0=24.0, w=800.0, d=340.0, h=300.0)
-    _shipping_container(m, x0=-1880.0, y0=-1750.0, z0=24.0, mat=RUST, axis='x')
+    _site_trailer(m, x0=800.0, y0=-1520.0, z0=24.0, w=800.0, d=340.0, h=300.0)
+    _shipping_container(m, x0=-1720.0, y0=-1580.0, z0=24.0, mat=RUST, axis='x')
     for i in range(4):
         by = -1020.0 + i * 95.0
-        m.box(RUST, 760, 1680, by, by + 46, 42, 98, uv_scale=150.0)
+        m.box(RUST, 720, 1580, by, by + 46, 42, 98, uv_scale=150.0)
     return m
 
 
@@ -1272,7 +1272,7 @@ def _storage_rack(m, cx, cy, z0, w=580.0, d=220.0, h=420.0, levels=3):
 def build_factory_t1(vab_join=False):
     m = Mesh()
     _apron_with_curb(m, mat=CONCRETE, thick=26.0)
-    _security_fence(m, PAD - 90, z=26.0, gate_half_w=680.0)
+    _security_fence(m, PAD - 80, z=26.0, gate_half_w=620.0)
 
     # Main horizontal missile assembly hall (facing -Y street apron)
     _industrial_hall(m, -1400, 1400, 180, 1580, 26, eave=1120, rise=360,
@@ -1289,18 +1289,18 @@ def build_factory_t1(vab_join=False):
 
     # East logistics yard: component storage racks + industrial transformer cabinets
     for i in range(2):
-        _storage_rack(m, 1680, -350 + i * 380, 26, w=480, d=210, h=420)
-    m.box(STEEL, 1560, 1920, 480, 760, 26, 260, uv_scale=120.0)
-    m.box(RUST, 1560, 1920, 820, 1100, 26, 260, uv_scale=120.0)
+        _storage_rack(m, 1520, -350 + i * 380, 26, w=480, d=210, h=420)
+    m.box(STEEL, 1420, 1760, 480, 760, 26, 260, uv_scale=120.0)
+    m.box(RUST, 1420, 1760, 820, 1100, 26, 260, uv_scale=120.0)
 
     # Rooftop exhaust stacks on main hall
     for sx in (-850, 850):
         m.cyl(STEEL, r=42, z0=1250, z1=1680, cx=sx, cy=1280, segs=12)
 
     # Gate guardhouse at front-right
-    m.box(WHITE, 720, 1060, -2060, -1760, 26, 300, uv_scale=200.0)
-    m.box(STEEL, 695, 1085, -2085, -1735, 300, 328, uv_scale=180.0)
-    m.box(GLASS, 760, 1020, -2066, -2045, 145, 245, uv_scale=80.0)
+    m.box(WHITE, 720, 1060, -1860, -1580, 26, 300, uv_scale=200.0)
+    m.box(STEEL, 695, 1085, -1885, -1555, 300, 328, uv_scale=180.0)
+    m.box(GLASS, 760, 1020, -1866, -1845, 145, 245, uv_scale=80.0)
     return m
 
 
@@ -1309,7 +1309,7 @@ def build_factory_t2():
 
     # ---- High-Bay Vertical Integration Building (VAB) on west side (clean non-clipping join!) ----
     # Positioned at X = -2060..-1400 (abuts T1 hall cleanly at X = -1400!), Y = 180..1580, H = 2500 cm
-    vx0, vx1 = -2060.0, -1400.0
+    vx0, vx1 = -1860.0, -1400.0
     vy0, vy1 = 180.0, 1580.0
     vh = 2520.0
     m.box(WHITE, vx0, vx1, vy0, vy1, 26.0, vh, uv_scale=400.0)
@@ -1324,15 +1324,15 @@ def build_factory_t2():
 
     # Massive tall vertical hangar door facing -Y (5.2 m wide x 19.5 m tall) with ribbed steel panels
     vxm = (vx0 + vx1) / 2.0
-    m.box(STEEL, vxm - 260, vxm + 260, vy0 - 22, vy0 + 18, 26.0, 1980.0, uv_scale=180.0)
-    m.box(COURSE, vxm - 240, vxm + 240, vy0 - 28, vy0 + 8, 36.0, 1960.0, uv_scale=160.0)
+    m.box(STEEL, vxm - 180, vxm + 180, vy0 - 22, vy0 + 18, 26.0, 1980.0, uv_scale=180.0)
+    m.box(COURSE, vxm - 165, vxm + 165, vy0 - 28, vy0 + 8, 36.0, 1960.0, uv_scale=160.0)
     # Horizontal ribbed door panel lines
     for dz in range(280, 1920, 260):
         m.box(STEEL, vxm - 250, vxm + 250, vy0 - 34, vy0 - 18, dz, dz + 24, uv_scale=100.0)
     # Yellow/black hazard door jambs & lintel
     for sx in (-1, 1):
-        m.box(YELLOW, vxm + sx * 278 - 20, vxm + sx * 278 + 20, vy0 - 32, vy0 + 20, 26.0, 2020.0, uv_scale=120.0)
-    m.box(YELLOW, vxm - 298, vxm + 298, vy0 - 32, vy0 + 20, 1980.0, 2035.0, uv_scale=120.0)
+        m.box(YELLOW, vxm + sx * 195 - 18, vxm + sx * 195 + 18, vy0 - 32, vy0 + 20, 26.0, 2020.0, uv_scale=120.0)
+    m.box(YELLOW, vxm - 213, vxm + 213, vy0 - 32, vy0 + 20, 1980.0, 2035.0, uv_scale=120.0)
     # High-bay clerestory glazing band above door & on west wall
     m.box(GLASS, vx0 + 50, vx1 - 50, vy0 - 16, vy0 + 8, 2180.0, 2380.0, uv_scale=120.0)
     m.box(GLASS, vx0 - 16, vx0 + 8, vy0 + 120, vy1 - 120, 2180.0, 2380.0, uv_scale=120.0)
@@ -1342,7 +1342,7 @@ def build_factory_t2():
 
     # ---- 2 Cryogenic Propellant Spheres PROPERLY positioned in the east yard! ----
     for sy_c in (640.0, 1260.0):
-        sx_c, sz_c = 1830.0, 560.0
+        sx_c, sz_c = 1660.0, 560.0
         m.sphere(WHITE, sx_c, sy_c, sz_c, r=220.0, segs=22, rings=10)
         # Concrete ring footing
         m.cyl(CONCRETE, r=215, z0=26, z1=65, cx=sx_c, cy=sy_c, segs=18)
@@ -1358,12 +1358,12 @@ def build_factory_t2():
         m.box(STEEL, 1390, 1425, sy_c - 48, sy_c + 48, sz_c - 48, sz_c + 48, uv_scale=80.0)
 
     # ---- Static Rocket Engine Test Cell (rear-east corner, X = 420..1280, Y = 1620..2060) ----
-    m.box(CONCRETE, 420, 1280, 1640, 2060, 26, 620, uv_scale=250.0)
-    m.box(BLACK, 540, 1160, 1740, 2070, 80, 540, uv_scale=200.0)
+    m.box(CONCRETE, 420, 1280, 1480, 1860, 26, 620, uv_scale=250.0)
+    m.box(BLACK, 540, 1160, 1560, 1870, 80, 540, uv_scale=200.0)
     # Steel thrust frame + twin vertical exhaust stacks
-    m.box(STEEL, 520, 1180, 1680, 1980, 620, 740, uv_scale=180.0)
+    m.box(STEEL, 520, 1180, 1500, 1800, 620, 740, uv_scale=180.0)
     for ex in (660, 1040):
-        m.cyl(RUST, r=65, z0=620, z1=1180, cx=ex, cy=1880, segs=14)
+        m.cyl(RUST, r=65, z0=620, z1=1180, cx=ex, cy=1720, segs=14)
     return m
 
 

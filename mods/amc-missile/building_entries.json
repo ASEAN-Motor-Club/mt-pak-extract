@@ -177,16 +177,16 @@
             {
               "path": "BoxExtent",
               "op": "set_vector",
-              "x": 2250.0,
-              "y": 2250.0,
-              "z": 2700.0
+              "x": 2000.0,
+              "y": 2000.0,
+              "z": 1100.0
             },
             {
               "path": "RelativeLocation",
               "op": "set_vector",
               "x": 0.0,
               "y": 0.0,
-              "z": 2700.0
+              "z": 1100.0
             }
           ]
         },
@@ -196,8 +196,8 @@
             {
               "path": "RelativeLocation",
               "op": "set_vector",
-              "x": -850.0,
-              "y": -2300.0,
+              "x": -750.0,
+              "y": -2050.0,
               "z": 50.0
             }
           ]
@@ -208,8 +208,8 @@
             {
               "path": "RelativeLocation",
               "op": "set_vector",
-              "x": 950.0,
-              "y": -2050.0,
+              "x": 850.0,
+              "y": -1850.0,
               "z": 50.0
             }
           ]
@@ -221,7 +221,7 @@
               "path": "RelativeLocation",
               "op": "set_vector",
               "x": 0.0,
-              "y": -2300.0,
+              "y": -2050.0,
               "z": 50.0
             },
             {
@@ -349,16 +349,16 @@
             {
               "path": "BoxExtent",
               "op": "set_vector",
-              "x": 2250.0,
-              "y": 2250.0,
-              "z": 2700.0
+              "x": 2000.0,
+              "y": 2000.0,
+              "z": 1100.0
             },
             {
               "path": "RelativeLocation",
               "op": "set_vector",
               "x": 0.0,
               "y": 0.0,
-              "z": 2700.0
+              "z": 1100.0
             }
           ]
         },
@@ -368,8 +368,8 @@
             {
               "path": "RelativeLocation",
               "op": "set_vector",
-              "x": -850.0,
-              "y": -2300.0,
+              "x": -750.0,
+              "y": -2050.0,
               "z": 50.0
             }
           ]
@@ -380,8 +380,8 @@
             {
               "path": "RelativeLocation",
               "op": "set_vector",
-              "x": 950.0,
-              "y": -2050.0,
+              "x": 850.0,
+              "y": -1850.0,
               "z": 50.0
             }
           ]
@@ -393,7 +393,7 @@
               "path": "RelativeLocation",
               "op": "set_vector",
               "x": 0.0,
-              "y": -2300.0,
+              "y": -2050.0,
               "z": 50.0
             },
             {
@@ -521,16 +521,16 @@
             {
               "path": "BoxExtent",
               "op": "set_vector",
-              "x": 2250.0,
-              "y": 2250.0,
-              "z": 2700.0
+              "x": 2000.0,
+              "y": 2000.0,
+              "z": 1100.0
             },
             {
               "path": "RelativeLocation",
               "op": "set_vector",
               "x": 0.0,
               "y": 0.0,
-              "z": 2700.0
+              "z": 1100.0
             }
           ]
         },
@@ -540,8 +540,8 @@
             {
               "path": "RelativeLocation",
               "op": "set_vector",
-              "x": -850.0,
-              "y": -2300.0,
+              "x": -750.0,
+              "y": -2050.0,
               "z": 50.0
             }
           ]
@@ -552,8 +552,8 @@
             {
               "path": "RelativeLocation",
               "op": "set_vector",
-              "x": 950.0,
-              "y": -2050.0,
+              "x": 850.0,
+              "y": -1850.0,
               "z": 50.0
             }
           ]
@@ -565,7 +565,7 @@
               "path": "RelativeLocation",
               "op": "set_vector",
               "x": 0.0,
-              "y": -2300.0,
+              "y": -2050.0,
               "z": 50.0
             },
             {
@@ -693,16 +693,16 @@
             {
               "path": "BoxExtent",
               "op": "set_vector",
-              "x": 2250.0,
-              "y": 2250.0,
-              "z": 2700.0
+              "x": 2000.0,
+              "y": 2000.0,
+              "z": 1100.0
             },
             {
               "path": "RelativeLocation",
               "op": "set_vector",
               "x": 0.0,
               "y": 0.0,
-              "z": 2700.0
+              "z": 1100.0
             }
           ]
         },
@@ -712,8 +712,8 @@
             {
               "path": "RelativeLocation",
               "op": "set_vector",
-              "x": -850.0,
-              "y": -2300.0,
+              "x": -750.0,
+              "y": -2050.0,
               "z": 50.0
             }
           ]
@@ -724,8 +724,8 @@
             {
               "path": "RelativeLocation",
               "op": "set_vector",
-              "x": 950.0,
-              "y": -2050.0,
+              "x": 850.0,
+              "y": -1850.0,
               "z": 50.0
             }
           ]
@@ -737,7 +737,7 @@
               "path": "RelativeLocation",
               "op": "set_vector",
               "x": 0.0,
-              "y": -2300.0,
+              "y": -2050.0,
               "z": 50.0
             },
             {
@@ -865,16 +865,16 @@
             {
               "path": "BoxExtent",
               "op": "set_vector",
-              "x": 2250.0,
-              "y": 2250.0,
-              "z": 2700.0
+              "x": 2000.0,
+              "y": 2000.0,
+              "z": 1100.0
             },
             {
               "path": "RelativeLocation",
               "op": "set_vector",
               "x": 0.0,
               "y": 0.0,
-              "z": 2700.0
+              "z": 1100.0
             }
           ]
         },
@@ -884,8 +884,8 @@
             {
               "path": "RelativeLocation",
               "op": "set_vector",
-              "x": -850.0,
-              "y": -2300.0,
+              "x": -750.0,
+              "y": -2050.0,
               "z": 50.0
             }
           ]
@@ -896,8 +896,8 @@
             {
               "path": "RelativeLocation",
               "op": "set_vector",
-              "x": 950.0,
-              "y": -2050.0,
+              "x": 850.0,
+              "y": -1850.0,
               "z": 50.0
             }
           ]
@@ -909,7 +909,7 @@
               "path": "RelativeLocation",
               "op": "set_vector",
               "x": 0.0,
-              "y": -2300.0,
+              "y": -2050.0,
               "z": 50.0
             },
             {
@@ -1037,16 +1037,16 @@
             {
               "path": "BoxExtent",
               "op": "set_vector",
-              "x": 2250.0,
-              "y": 2250.0,
-              "z": 2700.0
+              "x": 2000.0,
+              "y": 2000.0,
+              "z": 1100.0
             },
             {
               "path": "RelativeLocation",
               "op": "set_vector",
               "x": 0.0,
               "y": 0.0,
-              "z": 2700.0
+              "z": 1100.0
             }
           ]
         },
@@ -1056,8 +1056,8 @@
             {
               "path": "RelativeLocation",
               "op": "set_vector",
-              "x": -850.0,
-              "y": -2300.0,
+              "x": -750.0,
+              "y": -2050.0,
               "z": 50.0
             }
           ]
@@ -1068,8 +1068,8 @@
             {
               "path": "RelativeLocation",
               "op": "set_vector",
-              "x": 950.0,
-              "y": -2050.0,
+              "x": 850.0,
+              "y": -1850.0,
               "z": 50.0
             }
           ]
@@ -1081,7 +1081,7 @@
               "path": "RelativeLocation",
               "op": "set_vector",
               "x": 0.0,
-              "y": -2300.0,
+              "y": -2050.0,
               "z": 50.0
             },
             {

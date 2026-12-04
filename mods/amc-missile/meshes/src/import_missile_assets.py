@@ -33,19 +33,21 @@ MESHES = [
     "SM_AMC_MissileFactory_T2",
 ]
 
-# slot name -> ordered keyword preference list (first asset whose name contains a
-# keyword, case-insensitive, wins). Last entry is the guaranteed fallback.
-SLOT_KEYWORDS = {
-    "M_AMC_Concrete": ["MI_Road_Concrete", "Concrete", "MI_Road"],
-    "M_AMC_Steel": ["Metal", "Steel", "Iron", "MI_Metal"],
-    "M_AMC_PaintWhite": ["White", "Paint", "Concrete"],
-    "M_AMC_HazardYellow": ["Yellow", "Hazard", "Warning", "Paint"],
-    "M_AMC_HazardBlack": ["Black", "Dark", "Metal"],
-    "M_AMC_MissileShell": ["White", "Paint", "Concrete"],
-    "M_AMC_MissileCourse": ["Metal", "Dark", "Black", "Steel"],
-    "M_AMC_Glass": ["Glass", "Window"],
-    "M_AMC_Rust": ["Rust", "Metal", "Steel"],
-    "M_AMC_Gravel": ["Gravel", "Dirt", "Ground", "Concrete"],
+# slot name -> existing vanilla Motor Town MaterialInstanceConstant.
+# Mod-owned material assets cannot render: a UMaterial master cooked outside
+# Motor Town ships without a shader map, and a MIC parented to it inherits that
+# dead parent.  Bind the game's own MICs instead (the AMC Industry fix).
+SLOT_MATERIALS = {
+    "M_AMC_Concrete": "/Game/Env/Materials/Road/MI_Road_Concrete_01",
+    "M_AMC_Steel": "/Game/Cars/Materials/Body/MI_Body_Metal",
+    "M_AMC_PaintWhite": "/Game/Env/Materials/Color/MI_MatteWhite_01",
+    "M_AMC_HazardYellow": "/Game/AssetsvilleTown2/Materials/MI_glossyYellow2",
+    "M_AMC_HazardBlack": "/Game/Env/Materials/Color/MI_GlossyBlack_01",
+    "M_AMC_MissileShell": "/Game/Env/Materials/MI_SteelCargo_01",
+    "M_AMC_MissileCourse": "/Game/Env/Materials/Color/MI_GlossyBlack_01",
+    "M_AMC_Glass": "/Game/Env/Materials/MI_FishingVil_Glass_01",
+    "M_AMC_Rust": "/Game/Env/Materials/Color/MI_MatteDarkRed_01",
+    "M_AMC_Gravel": "/Game/Env/Materials/Road/MI_Road_Concrete_02",
 }
 
 FALLBACK = "/Game/Env/Materials/Road/MI_Road_Concrete_01"
@@ -60,35 +62,14 @@ def log(msg):
     log_lines.append(str(msg))
 
 
-def scan_materials():
-    """Return {asset_name_lower: path} for every MaterialInstanceConstant in /Game."""
-    found = {}
-    for root in ("/Game/Env/Materials", "/Game/Materials", "/Game/Models",
-                 "/Game/AssetsvilleTown2", "/Game/PolygonConstruction"):
-        if not eal.does_directory_exist(root):
-            continue
-        for p in eal.list_assets(root, recursive=True, include_folder=False):
-            if "/MI_" not in p and not p.split("/")[-1].startswith("MI_"):
-                continue
-            found[p.split("/")[-1].lower()] = p
-    log("scanned %d MI_* assets" % len(found))
-    return found
-
-
-def resolve_materials(index):
+def resolve_materials():
     resolved = {}
-    for slot, keywords in SLOT_KEYWORDS.items():
-        choice = None
-        for kw in keywords:
-            kwl = kw.lower()
-            hits = sorted((n, p) for n, p in index.items() if kwl in n)
-            if hits:
-                choice = hits[0][1]
-                break
-        if choice is None:
-            choice = FALLBACK if eal.does_asset_exist(FALLBACK) else None
-        resolved[slot] = choice
-        log("slot %-22s -> %s" % (slot, choice))
+    for slot, path in SLOT_MATERIALS.items():
+        if eal.does_asset_exist(path):
+            resolved[slot] = path
+        else:
+            resolved[slot] = FALLBACK if eal.does_asset_exist(FALLBACK) else None
+        log("slot %-22s -> %s" % (slot, resolved[slot]))
     return resolved
 
 
@@ -147,8 +128,7 @@ def main():
     try:
         if not eal.does_directory_exist(DST_PATH):
             eal.make_directory(DST_PATH)
-        index = scan_materials()
-        slot_map = resolve_materials(index)
+        slot_map = resolve_materials()
         report["materials"] = slot_map
 
         imported = []
