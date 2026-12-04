@@ -33,6 +33,7 @@ PRETTY = {
     "Missile": "Ballistic Missile",
     "EnrichedUranium": "Enriched Uranium",
     "UraniumOre": "Uranium Ore",
+    "Tank_250kL": "Tank, 250 kL",
 }
 
 LABEL = {

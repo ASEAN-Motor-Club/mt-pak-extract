@@ -1,6 +1,6 @@
 {
   "mod_name": "AMC_Missile",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "game_version": "0.7.20",
   "prefix": "zzz_",
   "skip_parent_composite": false,
