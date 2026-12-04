@@ -39,11 +39,49 @@
 - `SM_AMC_Centrifuge_T2`: + second cascade hall (front-west) with cooling fan cells and pipe bridge, rear dry-cooler bank, second vent stack, extra roof units.
 - `SM_AMC_UraniumOreDrums`, `SM_AMC_UraniumCask`: cargo meshes (no Y-flip, simple collision).
 
+## Progress (2026-12-04, 11:35 UTC)
+- Cook + pull done: 12 meshes (`SM_AMC_Centrifuge_*`, pad/factory sets, `SM_AMC_Missile`,
+  `SM_AMC_UraniumCask`, `SM_AMC_UraniumOreDrums`), materials bound 12/12
+  (`MATERIAL_BINDINGS_OK`), composites re-extracted from the industry `_100_P` +
+  pyramid paks.
+- `scripts/build-missile.sh` → `BUILD_OK`:
+  `zzz_AMC_Missile_v0.1.0_0.7.20_CLIENT_101_P.pak` (20.3 MB),
+  `..._SERVER_101_P.pak` (20.4 MB),
+  `zzz_AMC_MissileCargo_v0.1.0_0.7.20_DTFCompat_101_P.pak` (1.9 MB).
+- Artifact checks (`/opt/data/cache/scratch/amc-missile-cook/verify-uranium.py`) →
+  `ARTIFACT_CHECKS_OK`: 3 Buildings + 3 Items rows in both flavors, 9 cloned actors,
+  3 cargo rows with `EnrichedUranium bTimer=true`, DP name maps carry every recipe
+  cargo, quarry has `UraniumOre` + `LimestoneRock`, no `Concrete` in configs.
+- Still open: Windows client install + `Jeju_World` probe + spawn both uranium
+  cargos (task 4). Not started.
+
+## Findings that change the spec
+1. **Per-cargo `StorageConfigs` is dead on 0.7.20.** No cooked template ships a
+   non-empty array (`Factory_Bottle`, `Factory_Toy` and the *shipped industry DPs*
+   are all `Array[0]`). `--patch-cdo-arrays` clones `entry[0]` as the struct
+   template, so with no donor it aborts (`Error: No StorageConfigs in template`)
+   and, with a client-side donor, crashes the writer on server-flavor name maps
+   (`NameMapOutOfRangeException: MTDeliveryStorageConfig`). `create_buildingpack.py`
+   now skips the array with a NOTE; caps fall back to the DP `MaxStorage` int, the
+   same mechanism every AMC Industry factory ships with. `recipe_entries.json`
+   keeps its `storage` blocks, but they are write-only — do not treat the listed
+   max_storage values as enforced.
+2. **`UAssetTool --dump` cannot be trusted for DP CDOs on 0.7.20.** The
+   `MTDelivery*` structs do not match our `Mappings.usmap`; parsing desyncs at
+   `MTDeliveryPassiveSupply`, so `StorageConfigs` reads `Array[0]`, `MaxStorage`
+   reads garbage, and bogus rows appear. That is also why cargopack's
+   `StorageConfigs is Array[0]` dump-gate passes silently. Validate DPs against
+   the asset **name map** (every patched cargo key is registered there) and
+   DataTables against the `Rows (N):` header, not the parsed row list.
+3. `Cargos_AMCMissile` also carries `Transformer_5MVA` inherited from the cloned
+   industry child table. Harmless but it is not part of this mod's spec.
+
 ## Remaining tasks
-1. Cook on Windows: upload OBJs (3 centrifuge + 2 cargo), `mm_run.ps1` → `mm_fix_run.ps1` → `mm_recook.ps1`, pull: building meshes → `building_meshes/`, cargo meshes → `meshes/`; `fix_missile_material_imports.py` (now globs all `meshes/SM_AMC_*`).
-2. `extract-composites.sh` + `build-missile.sh` → BUILD_OK with all gates.
-3. Artifact checks: `Buildings_AMCMissile` / `Items_AMCMissile` 3 rows; `Cargos_AMCMissile` Missile + UraniumOre + EnrichedUranium; quarry dump lists LimestoneRock + UraniumOre; EnrichedUranium row has bTimer=true; no Concrete; zero DP overlap.
-4. Client install + Jeju_World probe + spawn both uranium cargos.
+1. Windows client: install the three paks, `Jeju_World` probe, spawn
+   `UraniumOre` + `EnrichedUranium`.
+2. Optional cleanup: prune `Transformer_5MVA` from the cargo child table.
+3. Re-run `create_buildingpack.py` after the new envelope/DP-clearance gates
+   (`90d3b1c`, `a53e945`) before any release build.
 
 ## Risks
 - Schedule_I also patches `Mine_LimestoneRockQuarry`: keep this cargo pak off servers that run Schedule_I until merged.
