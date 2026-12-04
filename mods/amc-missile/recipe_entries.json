@@ -309,12 +309,12 @@
           "production_time": 1200,
           "hidden": false,
           "input_cargos": {
-            "SteelCoil_10t": 3,
-            "lHBeam_6m": 4,
-            "CopperRodCoil_2t": 3,
-            "CircuitBoardPallet": 3,
-            "EnrichedUranium": 3,
-            "Fuel": 80
+            "SteelCoil_10t": 9,
+            "lHBeam_6m": 12,
+            "CopperRodCoil_2t": 9,
+            "CircuitBoardPallet": 9,
+            "EnrichedUranium": 9,
+            "Fuel": 240
           },
           "output_cargos": {
             "Missile": 1
@@ -331,13 +331,13 @@
           "production_time": 900,
           "hidden": false,
           "input_cargos": {
-            "SteelCoil_10t": 4,
-            "lHBeam_6m": 6,
-            "CopperRodCoil_2t": 4,
-            "CircuitBoardPallet": 4,
-            "GlassPanePallet": 4,
-            "EnrichedUranium": 3,
-            "Fuel": 80
+            "SteelCoil_10t": 12,
+            "lHBeam_6m": 18,
+            "CopperRodCoil_2t": 12,
+            "CircuitBoardPallet": 12,
+            "GlassPanePallet": 12,
+            "EnrichedUranium": 9,
+            "Fuel": 240
           },
           "output_cargos": {
             "Missile": 1
@@ -354,7 +354,7 @@
           "production_time": 1800,
           "hidden": false,
           "input_cargos": {
-            "UraniumOre": 20,
+            "UraniumOre": 12,
             "Fuel": 60
           },
           "output_cargos": {
@@ -372,7 +372,7 @@
           "production_time": 900,
           "hidden": false,
           "input_cargos": {
-            "UraniumOre": 20,
+            "UraniumOre": 12,
             "Fuel": 60
           },
           "output_cargos": {
