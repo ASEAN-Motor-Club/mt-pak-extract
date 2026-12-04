@@ -312,7 +312,7 @@
             "SteelCoil_10t": 9,
             "lHBeam_6m": 12,
             "CopperRodCoil_2t": 9,
-            "CircuitBoardPallet": 9,
+            "CircuitBoardPallet": 4,
             "EnrichedUranium": 3,
             "Fuel": 240
           },
@@ -334,7 +334,7 @@
             "SteelCoil_10t": 12,
             "lHBeam_6m": 18,
             "CopperRodCoil_2t": 12,
-            "CircuitBoardPallet": 12,
+            "CircuitBoardPallet": 4,
             "GlassPanePallet": 12,
             "EnrichedUranium": 3,
             "Fuel": 240
