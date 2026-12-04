@@ -475,7 +475,11 @@ class CargoModBuilder(ModBuilder):
                         {"path": "DumpCargoSurfaceMaterial", "op": "null_ref"},
                     ]
                 ),
-                {"path": "bTimer", "op": "set", "value": False},
+                # Only force bTimer off for non-timer cargos: an unconditional
+                # False here overwrote the timer block above, so every
+                # "timer": true cargo shipped without a timer.
+                *([] if entry.get("timer") else
+                  [{"path": "bTimer", "op": "set", "value": False}]),
                 {"path": "bHoldingOffsetUsingItemBounds", "op": "set",
                  "value": False},
                 {"path": "Colors", "op": "clear_array"},

@@ -39,7 +39,7 @@ ENV = {
 }
 
 MESHES = sorted((MOD / "building_meshes").glob("SM_AMC_*.uasset")) + [
-    MOD / "meshes" / "SM_AMC_Missile.uasset"
+    p for p in sorted((MOD / "meshes").glob("SM_AMC_*.uasset"))
 ]
 
 MAT_IMPORT = re.compile(

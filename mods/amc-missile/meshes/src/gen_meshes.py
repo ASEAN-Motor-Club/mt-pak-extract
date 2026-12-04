@@ -1154,54 +1154,39 @@ def build_factory_site():
     m.box(CONCRETE, -660, 660, -PAD, -900, 24.0, 30.0, uv_scale=300.0)
     _security_fence(m, PAD - 80, z=24.0, gate_half_w=620.0)
 
-    # Poured assembly-hall floor slab (24 m x 16 m)
-    m.box(CONCRETE, -1470, 1070, -100, 1520, 24, 58, uv_scale=350.0)
+    # Poured concrete assembly-hall floor slab (30 m x 16 m)
+    m.box(CONCRETE, -1520, 1520, -100, 1520, 24, 58, uv_scale=350.0)
 
-    # Half-erected steel portal frame (5 frames, 6 m bays) for the assembly hall
+    # Half-erected steel portal frame (6 pairs of heavy steel I-beam columns + roof trusses)
     eave = 1080.0
     ridge = 1380.0
-    col_xs = [-1400, -800, -200, 400, 1000]
+    col_xs = [-1450, -870, -290, 290, 870, 1450]
     for cx in col_xs:
         for cy in (-40, 1460):
+            # Concrete pier + vertical steel column
             m.box(CONCRETE, cx - 55, cx + 55, cy - 55, cy + 55, 58, 125, uv_scale=120.0)
             m.box(STEEL, cx - 26, cx + 26, cy - 26, cy + 26, 125, eave, uv_scale=150.0)
+        # Pitched roof truss spanning Y = -40..1460
         m.member(STEEL, (cx, -40, eave), (cx, 710, ridge), t=36.0)
         m.member(STEEL, (cx, 1460, eave), (cx, 710, ridge), t=36.0)
         m.member(STEEL, (cx, -40, eave - 40), (cx, 1460, eave - 40), t=28.0)
         m.member(STEEL, (cx, 710, eave - 40), (cx, 710, ridge), t=26.0)
         for ty in (240, 1180):
             m.member(STEEL, (cx, ty, eave - 40), (cx, ty, eave + (ridge - eave) * 0.4), t=22.0)
+
+    # Longitudinal eave beams & ridge purlin
     for cy in (-40, 1460):
-        m.member(STEEL, (-1400, cy, eave), (1000, cy, eave), t=32.0)
-    m.member(STEEL, (-1400, 710, ridge), (1000, 710, ridge), t=32.0)
+        m.member(STEEL, (-1450, cy, eave), (1450, cy, eave), t=32.0)
+    m.member(STEEL, (-1450, 710, ridge), (1450, 710, ridge), t=32.0)
 
-    # Partial cladding on the rear bay
-    m.box(WHITE, 400, 1000, 1445, 1485, 58, eave, uv_scale=300.0)
-
-    # ---- Centrifuge wing: slab + rising reinforced-concrete walls with rebar starters ----
-    m.box(CONCRETE, 1080, 1800, 180, 1580, 24, 58, uv_scale=300.0)
-    m.box(CONCRETE, 1080, 1800, 1535, 1580, 58, 420, uv_scale=250.0)
-    m.box(CONCRETE, 1755, 1800, 180, 1535, 58, 300, uv_scale=250.0)
-    for x in range(1110, 1780, 60):
-        m.member(STEEL, (x, 1557, 420), (x, 1557, 530), t=4.0, uv_scale=40.0)
-    for y in range(210, 1520, 60):
-        m.member(STEEL, (1777, y, 300), (1777, y, 410), t=4.0, uv_scale=40.0)
-    # Plywood formwork panels propped against the east wall
-    m.box(RUST, 1725, 1755, 300, 1400, 58, 420, uv_scale=150.0)
-    for y in (420, 860, 1300):
-        m.member(STEEL, (1740, y, 380), (1500, y, 58), t=10.0, uv_scale=40.0)
-
-    # Precast cascade-hall wall panels stacked on timber dunnage
-    for dx in (1200, 1660):
-        m.box(RUST, dx, dx + 40, -600, -260, 24, 34, uv_scale=60.0)
-    for i in range(4):
-        z = 34 + i * 28
-        m.box(CONCRETE, 1150, 1750, -600, -260, z, z + 25, uv_scale=200.0)
+    # Partial corrugated wall cladding installed on rear + east bay (shows active progress!)
+    m.box(WHITE, 290, 1450, 1445, 1485, 58, eave, uv_scale=300.0)
+    m.box(WHITE, 1435, 1475, -40, 1460, 58, eave, uv_scale=300.0)
 
     # Erection tower crane beside the steel frame
     _tower_crane(m, cx=-1420.0, cy=-820.0, z0=24.0, mast_h=1850.0, jib_angle_deg=35.0)
 
-    # Site office trailer + container + steel stacks
+    # Site office trailer + 2 containers + material stacks
     _site_trailer(m, x0=800.0, y0=-1520.0, z0=24.0, w=800.0, d=340.0, h=300.0)
     _shipping_container(m, x0=-1720.0, y0=-1580.0, z0=24.0, mat=RUST, axis='x')
     for i in range(4):
@@ -1289,14 +1274,13 @@ def build_uranium_ore():
     return m
 
 
-def build_uranium_cask():
+def _uranium_cask_local(m):
     """SM_AMC_UraniumCask - EnrichedUranium cargo.
 
     Horizontal finned transport cask (O1.6 m over fins, 3.6 m body) with orange impact
     limiters, lifting trunnions and a valve guard, strapped on a steel skid.
     ~5.5 x 1.9 x 2.2 m, ~12 t.
     """
-    m = Mesh()
     cz = 120.0   # cask axis height
     BL = 180.0   # body half-length
     LL = 70.0    # impact limiter length
@@ -1356,6 +1340,27 @@ def build_uranium_cask():
                      (sx, 82 * math.cos(a1), cz + 82 * math.sin(a1)), t=6.0, uv_scale=40.0)
         for sy in (-1, 1):
             m.member(BLACK, (sx, sy * 82.0, cz), (sx, sy * 72.0, 22.0), t=6.0, uv_scale=40.0)
+
+
+def _merge_offset(dst, src, ox, oy, oz):
+    for mat, tris in src.tris.items():
+        for a, b, c in tris:
+            pts = [src.verts[i[0] - 1] for i in (a, b, c)]
+            nrm = [src.normals[i[2] - 1] for i in (a, b, c)]
+            uvs = [src.uvs[i[1] - 1] for i in (a, b, c)]
+            dst.tri(mat, *[(p[0] + ox, p[1] + oy, p[2] + oz) for p in pts], uvs=tuple(uvs), norms=nrm)
+
+
+def _uranium_cask(m, ox=0.0, oy=0.0, oz=0.0):
+    sub = Mesh()
+    _uranium_cask_local(sub)
+    _merge_offset(m, sub, ox, oy, oz)
+
+
+def build_uranium_cask():
+    """SM_AMC_UraniumCask - EnrichedUranium cargo (finned transport cask on a skid, ~5.4 x 2.1 x 2.15 m)."""
+    m = Mesh()
+    _uranium_cask_local(m)
     return m
 
 
@@ -1546,68 +1551,28 @@ def build_factory_t1(vab_join=False):
     _apron_with_curb(m, mat=CONCRETE, thick=26.0)
     _security_fence(m, PAD - 80, z=26.0, gate_half_w=620.0)
 
-    # Missile assembly hall (24 m x 14 m), hangar door centred at X = -200
-    _industrial_hall(m, -1400, 1000, 180, 1580, 26, eave=1120, rise=360,
+    # Main horizontal missile assembly hall (facing -Y street apron)
+    _industrial_hall(m, -1400, 1400, 180, 1580, 26, eave=1120, rise=360,
                      door_w=1180, door_h=820, overhang_x0=0.0 if vab_join else None)
 
-    # A-frame gantry crane over the loading apron, aligned with the hangar door
-    _bridge_gantry_crane(m, x0=-1100, x1=700, y0=-1080, y1=-440, z0=26, h=1240)
+    # Heavy A-frame overhead gantry crane spanning the -Y loading apron
+    _bridge_gantry_crane(m, x0=-1220, x1=1220, y0=-1080, y1=-440, z0=26, h=1240)
 
-    # Missile stage on its assembly cradle in the loading bay
-    m.tank_horiz(SHELL, -200.0, -760.0, 165.0, r=86.0, length=740.0, axis='x', segs=22, band_mat=YELLOW)
-    for sx in (-460, -200, 60):
+    # Partially assembled missile stage resting on assembly cradle in the loading bay!
+    # (Immediately tells the player this is a MISSILE assembly plant!)
+    m.tank_horiz(SHELL, 0.0, -760.0, 165.0, r=86.0, length=740.0, axis='x', segs=22, band_mat=YELLOW)
+    for sx in (-260, 0, 260):
         m.box(YELLOW, sx - 24, sx + 24, -860, -660, 26, 115, uv_scale=80.0)
 
-    # Rooftop exhaust stacks on the assembly hall
-    for sx in (-1000, 500):
+    # East logistics yard: component storage racks + industrial transformer cabinets
+    for i in range(2):
+        _storage_rack(m, 1520, -350 + i * 380, 26, w=480, d=210, h=420)
+    m.box(STEEL, 1420, 1760, 480, 760, 26, 260, uv_scale=120.0)
+    m.box(RUST, 1420, 1760, 820, 1100, 26, 260, uv_scale=120.0)
+
+    # Rooftop exhaust stacks on main hall
+    for sx in (-850, 850):
         m.cyl(STEEL, r=42, z0=1250, z1=1680, cx=sx, cy=1280, segs=12)
-
-    # ---- Centrifuge cascade wing (east, 7.2 m x 14 m x 9.5 m, windowless) ----
-    wx0, wx1, wy0, wy1, wh = 1080.0, 1800.0, 180.0, 1580.0, 980.0
-    _centrifuge_hall(m, wx0, wx1, wy0, wy1, 26.0, wh)
-    _louver(m, 1100, 1240, wy0 - 22, 640, 900)
-    # Process-pipe bridges from the assembly hall into the wing
-    for py in (800.0, 1150.0):
-        m.box(STEEL, 990, 1090, py - 22, py + 22, 690, 734, uv_scale=60.0)
-        m.box(YELLOW, 1030, 1050, py - 26, py + 26, 686, 738, uv_scale=40.0)
-    m.box(BLACK, 990, 1090, 960, 1000, 560, 580, uv_scale=60.0)   # cable tray
-    # Roof: 3 air handlers with fans, cascade header pipes, vent stack
-    for uy in (480.0, 900.0, 1320.0):
-        m.box(STEEL, 1150, 1450, uy - 130, uy + 130, wh, wh + 170, uv_scale=100.0)
-        for fx in (1230.0, 1370.0):
-            m.cyl(STEEL, r=58, z0=wh + 170, z1=wh + 200, cx=fx, cy=uy, segs=14, caps=False)
-            m.cyl(BLACK, r=54, z0=wh + 175, z1=wh + 182, cx=fx, cy=uy, segs=14)
-    for hy in (360.0, 1440.0):
-        m.member(STEEL, (1540, hy, wh + 30), (1540, 1440 if hy < 900 else 360, wh + 30), t=18.0, uv_scale=60.0)
-    m.cyl(STEEL, r=55, z0=wh, z1=1650, cx=1650, cy=1400, segs=14)
-    m.cyl(YELLOW, r=60, z0=1560, z1=1590, cx=1650, cy=1400, segs=14, caps=False)
-
-    # Front of the wing: personnel airlock + drum receiving dock + roll-up door + trefoil
-    m.box(WHITE, 1090, 1210, 20, wy0, 26, 300, uv_scale=150.0)
-    m.box(STEEL, 1080, 1220, 10, wy0, 300, 320, uv_scale=100.0)
-    m.box(STEEL, 1115, 1185, 12, 20, 26, 240, uv_scale=60.0)
-    m.box(BLACK, 1122, 1178, 6, 12, 32, 232, uv_scale=60.0)
-    m.box(CONCRETE, 1220, 1760, -260, wy0, 26, 146, uv_scale=200.0)          # dock
-    m.box(STEEL, 1220, 1760, -266, -258, 130, 148, uv_scale=80.0)            # edge angle
-    for bx in (1350.0, 1630.0):
-        m.box(BLACK, bx - 30, bx + 30, -278, -260, 60, 130, uv_scale=40.0)   # bumpers
-    for py in (-230.0, -60.0, 120.0):
-        m.cyl(YELLOW, r=5, z0=146, z1=250, cx=1236, cy=py, segs=8)
-    m.member(YELLOW, (1236, -230, 250), (1236, 120, 250), t=8.0, uv_scale=40.0)
-    m.box(STEEL, 1330, 1650, wy0 - 6, wy0, 146, 560, uv_scale=120.0)        # roll-up door
-    for dz in range(176, 560, 36):
-        m.box(STEEL, 1330, 1650, wy0 - 10, wy0 - 6, dz, dz + 6, uv_scale=60.0)
-    for jx in (1310.0, 1670.0):
-        m.box(YELLOW, jx - 18, jx + 18, wy0 - 12, wy0, 146, 580, uv_scale=60.0)
-    m.box(STEEL, 1220, 1760, -200, wy0, 640, 665, uv_scale=120.0)          # dock canopy
-    for tx in (1260.0, 1720.0):
-        m.member(STEEL, (tx, wy0, 940), (tx, -190, 665), t=8.0, uv_scale=40.0)
-    for px in (1300.0, 1680.0):
-        _drum_pallet(m, px, -150.0, 146.0, placards=False)
-    _trefoil(m, (1490.0, wy0, 790.0), (1, 0, 0), (0, 0, 1), (0, -1, 0), 110.0)
-
-    # Centrifuge power substation (front-east yard)
-    _substation(m, 1200.0, -1600.0)
 
     # Gate guardhouse at front-right
     m.box(WHITE, 720, 1060, -1860, -1580, 26, 300, uv_scale=200.0)
@@ -1619,62 +1584,262 @@ def build_factory_t1(vab_join=False):
 def build_factory_t2():
     m = build_factory_t1(vab_join=True)
 
-    # ---- High-Bay Vertical Integration Building (VAB) on the west side ----
+    # ---- High-Bay Vertical Integration Building (VAB) on west side (clean non-clipping join!) ----
+    # Positioned at X = -2060..-1400 (abuts T1 hall cleanly at X = -1400!), Y = 180..1580, H = 2500 cm
     vx0, vx1 = -1860.0, -1400.0
     vy0, vy1 = 180.0, 1580.0
     vh = 2520.0
     m.box(WHITE, vx0, vx1, vy0, vy1, 26.0, vh, uv_scale=400.0)
+    # Concrete base plinth
     m.box(CONCRETE, vx0 - 16, vx1 + 10, vy0 - 16, vy1 + 16, 26.0, 220.0, uv_scale=250.0)
+    # Proper thick roof parapet wall (no paper-thin flap!)
     m.box(STEEL, vx0 - 24, vx1 + 24, vy0 - 24, vy1 + 24, vh, vh + 75.0, uv_scale=200.0)
     m.box(CONCRETE, vx0 + 25, vx1 - 25, vy0 + 25, vy1 - 25, vh - 10, vh + 25.0, uv_scale=250.0)
+    # Rooftop bridge-crane penthouse + telemetry mast
     m.box(STEEL, vx0 + 90, vx1 - 90, vy0 + 220, vy1 - 220, vh + 25, vh + 240, uv_scale=180.0)
     m.cyl(RUST, r=24, z0=vh + 240, z1=vh + 620, cx=(vx0 + vx1) / 2, cy=(vy0 + vy1) / 2, segs=10)
+
+    # Massive tall vertical hangar door facing -Y (5.2 m wide x 19.5 m tall) with ribbed steel panels
     vxm = (vx0 + vx1) / 2.0
     m.box(STEEL, vxm - 180, vxm + 180, vy0 - 22, vy0 + 18, 26.0, 1980.0, uv_scale=180.0)
     m.box(COURSE, vxm - 165, vxm + 165, vy0 - 28, vy0 + 8, 36.0, 1960.0, uv_scale=160.0)
+    # Horizontal ribbed door panel lines
     for dz in range(280, 1920, 260):
         m.box(STEEL, vxm - 250, vxm + 250, vy0 - 34, vy0 - 18, dz, dz + 24, uv_scale=100.0)
+    # Yellow/black hazard door jambs & lintel
     for sx in (-1, 1):
         m.box(YELLOW, vxm + sx * 195 - 18, vxm + sx * 195 + 18, vy0 - 32, vy0 + 20, 26.0, 2020.0, uv_scale=120.0)
     m.box(YELLOW, vxm - 213, vxm + 213, vy0 - 32, vy0 + 20, 1980.0, 2035.0, uv_scale=120.0)
+    # High-bay clerestory glazing band above door & on west wall
     m.box(GLASS, vx0 + 50, vx1 - 50, vy0 - 16, vy0 + 8, 2180.0, 2380.0, uv_scale=120.0)
     m.box(GLASS, vx0 - 16, vx0 + 8, vy0 + 120, vy1 - 120, 2180.0, 2380.0, uv_scale=120.0)
+    # Vertical structural steel ribs on west facade
     for ry in (vy0 + 80, vy0 + 480, vy0 + 880, vy0 + 1280):
         m.box(STEEL, vx0 - 32, vx0 + 12, ry - 20, ry + 20, 26.0, vh, uv_scale=180.0)
 
-    # ---- 2 cryogenic propellant spheres in the front-west yard ----
-    for sy_c in (-1250.0, -700.0):
-        sx_c, sz_c = -1600.0, 560.0
+    # ---- 2 Cryogenic Propellant Spheres PROPERLY positioned in the east yard! ----
+    for sy_c in (640.0, 1260.0):
+        sx_c, sz_c = 1660.0, 560.0
         m.sphere(WHITE, sx_c, sy_c, sz_c, r=220.0, segs=22, rings=10)
+        # Concrete ring footing
         m.cyl(CONCRETE, r=215, z0=26, z1=65, cx=sx_c, cy=sy_c, segs=18)
+        # 6 angled steel support legs properly anchored at (sx_c, sy_c)
         for k in range(6):
             a = TAU * k / 6
             m.member(STEEL, (sx_c + 165 * math.cos(a), sy_c + 165 * math.sin(a), 65),
                      (sx_c + 210 * math.cos(a), sy_c + 210 * math.sin(a), sz_c), t=24.0)
+        # Equatorial hazard band ring
         m.cyl(YELLOW, r=226, z0=sz_c - 16, z1=sz_c + 16, cx=sx_c, cy=sy_c, segs=22, caps=False)
-        m.box(WHITE, sx_c + 210, -1250, sy_c - 20, sy_c + 20, sz_c - 20, sz_c + 20, uv_scale=100.0)
-    # Feed main running north into the assembly hall front wall
-    m.box(WHITE, -1270, -1230, -1270, 180, 540, 580, uv_scale=100.0)
-    m.box(STEEL, -1290, -1210, 150, 190, 520, 600, uv_scale=60.0)
-    for py in (-950.0, -420.0, -40.0):
-        m.member(STEEL, (-1250, py, 26), (-1250, py, 540), t=16.0, uv_scale=40.0)
+        # Overhead cryo feed pipe + steel wall penetration flange into the east hall wall
+        m.box(WHITE, 1390, sx_c - 200, sy_c - 20, sy_c + 20, sz_c - 20, sz_c + 20, uv_scale=100.0)
+        m.box(STEEL, 1390, 1425, sy_c - 48, sy_c + 48, sz_c - 48, sz_c + 48, uv_scale=80.0)
 
-    # ---- Second centrifuge cascade hall (front-east) + cooling cells ----
-    hx0, hx1, hy0, hy1, hh = 1080.0, 1800.0, -1100.0, -330.0, 860.0
+    # ---- Static Rocket Engine Test Cell (rear-east corner, X = 420..1280, Y = 1620..2060) ----
+    m.box(CONCRETE, 420, 1280, 1480, 1860, 26, 620, uv_scale=250.0)
+    m.box(BLACK, 540, 1160, 1560, 1870, 80, 540, uv_scale=200.0)
+    # Steel thrust frame + twin vertical exhaust stacks
+    m.box(STEEL, 520, 1180, 1500, 1800, 620, 740, uv_scale=180.0)
+    for ex in (660, 1040):
+        m.cyl(RUST, r=65, z0=620, z1=1180, cx=ex, cy=1720, segs=14)
+    return m
+
+
+# ==========================================================================
+# Uranium Enrichment Plant (separate building) — Site / T1 / T2
+# ==========================================================================
+def _drum_dock(m, x0, x1, y0, y1, door_c, trefoil_c=None):
+    """Drum receiving dock against a wall at y1 (wall faces -Y): dock, bumpers, rail, canopy,
+    roll-up door, 2 drum pallets."""
+    m.box(CONCRETE, x0, x1, y0, y1, 26, 146, uv_scale=200.0)
+    m.box(STEEL, x0, x1, y0 - 6, y0 + 2, 130, 148, uv_scale=80.0)
+    span = x1 - x0
+    for bx in (x0 + span * 0.25, x0 + span * 0.75):
+        m.box(BLACK, bx - 30, bx + 30, y0 - 18, y0, 60, 130, uv_scale=40.0)
+    for py in (y0 + 30, (y0 + y1) / 2.0, y1 - 50):
+        m.cyl(YELLOW, r=5, z0=146, z1=250, cx=x0 + 16, cy=py, segs=8)
+    m.member(YELLOW, (x0 + 16, y0 + 30, 250), (x0 + 16, y1 - 50, 250), t=8.0, uv_scale=40.0)
+    m.box(STEEL, door_c - 160, door_c + 160, y1 - 6, y1, 146, 560, uv_scale=120.0)
+    for dz in range(176, 560, 36):
+        m.box(STEEL, door_c - 160, door_c + 160, y1 - 10, y1 - 6, dz, dz + 6, uv_scale=60.0)
+    for jx in (door_c - 180, door_c + 180):
+        m.box(YELLOW, jx - 18, jx + 18, y1 - 12, y1, 146, 580, uv_scale=60.0)
+    m.box(STEEL, x0, x1, y0 + 60, y1, 640, 665, uv_scale=120.0)
+    for tx in (x0 + 40, x1 - 40):
+        m.member(STEEL, (tx, y1, 940), (tx, y0 + 70, 665), t=8.0, uv_scale=40.0)
+    for px in (x0 + 120, x1 - 120):
+        _drum_pallet(m, px, y0 + 100, 146.0, placards=False)
+    if trefoil_c is not None:
+        _trefoil(m, (trefoil_c, y1, 790.0), (1, 0, 0), (0, 0, 1), (0, -1, 0), 110.0)
+
+
+def _air_handler(m, cx, cy, z0, w=300.0, d=260.0):
+    m.box(STEEL, cx - w / 2, cx + w / 2, cy - d / 2, cy + d / 2, z0, z0 + 170, uv_scale=100.0)
+    for fx in (cx - w * 0.24, cx + w * 0.24):
+        m.cyl(STEEL, r=58, z0=z0 + 170, z1=z0 + 200, cx=fx, cy=cy, segs=14, caps=False)
+        m.cyl(BLACK, r=54, z0=z0 + 175, z1=z0 + 182, cx=fx, cy=cy, segs=14)
+
+
+def _vent_stack(m, cx, cy, z0, z1, r=60.0):
+    m.cyl(STEEL, r=r, z0=z0, z1=z1, cx=cx, cy=cy, segs=14)
+    m.cyl(YELLOW, r=r + 5, z0=z1 - 90, z1=z1 - 60, cx=cx, cy=cy, segs=14, caps=False)
+    m.cyl(STEEL, r=r + 8, z0=z0, z1=z0 + 40, cx=cx, cy=cy, segs=14)
+
+
+def _autoclave(m, cx, cy, cz=170.0, r=110.0, length=360.0):
+    """UF6 feed/withdrawal autoclave: horizontal pressure vessel (along Y) on saddles."""
+    m.tank_horiz(WHITE, cx, cy, cz, r=r, length=length, axis='y', segs=22, band_mat=YELLOW)
+    for sy in (-1, 1):
+        m.box(STEEL, cx - r + 10, cx + r - 10, cy + sy * length * 0.33 - 18, cy + sy * length * 0.33 + 18,
+              26, cz - r * 0.55, uv_scale=60.0)
+    # Bolted closure flange on the -Y end
+    m.box(STEEL, cx - r * 0.6, cx + r * 0.6, cy - length / 2 - r * 0.62, cy - length / 2 - r * 0.5,
+          cz - r * 0.6, cz + r * 0.6, uv_scale=40.0)
+
+
+def _cask_portal_crane(m, x0, x1, y0, y1, h=700.0, z0=40.0):
+    for x in (x0, x1):
+        for y in (y0, y1):
+            m.member(YELLOW, (x, y, z0), (x, y, z0 + h), t=40.0, uv_scale=80.0)
+        m.box(YELLOW, x - 30, x + 30, y0 - 20, y1 + 20, z0 + h, z0 + h + 60, uv_scale=100.0)
+    for y in (y0, y1):
+        m.box(YELLOW, x0 - 30, x1 + 30, y - 20, y + 20, z0 + h, z0 + h + 60, uv_scale=100.0)
+    xm, ym = (x0 + x1) / 2.0, (y0 + y1) / 2.0
+    m.box(STEEL, xm - 70, xm + 70, y0 - 10, y1 + 10, z0 + h + 60, z0 + h + 90, uv_scale=80.0)
+    m.box(STEEL, xm - 50, xm + 50, ym - 50, ym + 50, z0 + h - 60, z0 + h, uv_scale=60.0)
+    for dx in (-25, 25):
+        m.member(STEEL, (xm + dx, ym, z0 + h - 60), (xm + dx, ym, z0 + 380), t=6.0, uv_scale=30.0)
+    m.box(BLACK, xm - 40, xm + 40, ym - 20, ym + 20, z0 + 340, z0 + 380, uv_scale=40.0)
+
+
+CEN_HALL = (-1700.0, 1300.0, 300.0, 1500.0, 1000.0)   # x0, x1, y0, y1, height
+
+
+def build_centrifuge_site():
+    m = Mesh()
+    _apron_with_curb(m, mat=GRAVEL, thick=24.0)
+    m.box(CONCRETE, -660, 660, -PAD, -900, 24.0, 30.0, uv_scale=300.0)
+    _security_fence(m, PAD - 80, z=24.0, gate_half_w=620.0)
+    x0, x1, y0, y1, _h = CEN_HALL
+    # Cascade-hall slab + rising reinforced-concrete walls with rebar starters
+    m.box(CONCRETE, x0, x1, y0, y1, 24, 58, uv_scale=350.0)
+    m.box(CONCRETE, x0, x1, y1 - 45, y1, 58, 450, uv_scale=250.0)
+    m.box(CONCRETE, x0, x0 + 45, y0, y1 - 45, 58, 300, uv_scale=250.0)
+    m.box(CONCRETE, x0 + 45, -600, y0, y0 + 45, 58, 250, uv_scale=250.0)
+    for x in range(int(x0) + 30, int(x1) - 10, 60):
+        m.member(STEEL, (x, y1 - 22, 450), (x, y1 - 22, 560), t=4.0, uv_scale=40.0)
+    for y in range(int(y0) + 30, int(y1) - 60, 60):
+        m.member(STEEL, (x0 + 22, y, 300), (x0 + 22, y, 410), t=4.0, uv_scale=40.0)
+    for x in range(int(x0) + 80, -620, 60):
+        m.member(STEEL, (x, y0 + 22, 250), (x, y0 + 22, 350), t=4.0, uv_scale=40.0)
+    # Plywood formwork + raking props on the front wall
+    m.box(RUST, x0 + 45, -600, y0 - 25, y0, 58, 420, uv_scale=150.0)
+    for x in (-1500.0, -1100.0, -750.0):
+        m.member(STEEL, (x, y0 - 12, 380), (x, y0 - 300, 58), t=10.0, uv_scale=40.0)
+    # Precast columns already standing along the east half of the front line
+    for x in (-300.0, 300.0, 900.0):
+        m.box(CONCRETE, x - 30, x + 30, y0, y0 + 60, 58, 1000, uv_scale=150.0)
+    # UF6 autoclave delivered on timber cribbing (east yard)
+    for cy in (760.0, 1040.0):
+        for k in range(3):
+            m.box(RUST, 1500, 1680, cy - 40 + 0, cy + 40, 24 + k * 12, 34 + k * 12, uv_scale=60.0)
+    m.tank_horiz(WHITE, 1590.0, 900.0, 170.0, r=110.0, length=360.0, axis='y', segs=22, band_mat=YELLOW)
+    # Precast wall panels on dunnage
+    for dx in (1200, 1660):
+        m.box(RUST, dx, dx + 40, -600, -260, 24, 34, uv_scale=60.0)
+    for i in range(4):
+        z = 34 + i * 28
+        m.box(CONCRETE, 1150, 1750, -600, -260, z, z + 25, uv_scale=200.0)
+    _tower_crane(m, cx=-1200.0, cy=-700.0, z0=24.0, mast_h=1850.0, jib_angle_deg=35.0)
+    _site_trailer(m, x0=800.0, y0=-1520.0, z0=24.0, w=800.0, d=340.0, h=300.0)
+    _shipping_container(m, x0=-1720.0, y0=-1580.0, z0=24.0, mat=RUST, axis='x')
+    for i in range(4):
+        by = -1020.0 + i * 95.0
+        m.box(RUST, 720, 1580, by, by + 46, 42, 98, uv_scale=150.0)
+    return m
+
+
+def build_centrifuge_t1():
+    m = Mesh()
+    _apron_with_curb(m, mat=CONCRETE, thick=26.0)
+    _security_fence(m, PAD - 80, z=26.0, gate_half_w=620.0)
+    x0, x1, y0, y1, h = CEN_HALL
+
+    # ---- Main cascade hall (30 x 12 x 10 m, windowless reinforced concrete) ----
+    _centrifuge_hall(m, x0, x1, y0, y1, 26.0, h)
+    for lx in (500.0, 860.0):
+        _louver(m, lx, lx + 260, y0 - 22, 600, 900)
+    for ax in (-1300.0, -600.0, 100.0, 800.0):
+        _air_handler(m, ax, 900.0, h)
+    for hy in (620.0, 1180.0):
+        m.member(STEEL, (x0 + 100, hy, h + 30), (x1 - 100, hy, h + 30), t=18.0, uv_scale=60.0)
+    _vent_stack(m, 1100.0, 1350.0, h, 1800.0)
+
+    # ---- Drum receiving dock (front-west of the gate lane) ----
+    _drum_dock(m, -1500.0, -500.0, -160.0, y0, door_c=-1000.0, trefoil_c=-1000.0)
+
+    # ---- Glazed control annex (front-east of the gate lane) ----
+    m.box(WHITE, 300, 1100, 60, y0, 26, 440, uv_scale=200.0)
+    m.box(STEEL, 290, 1110, 50, y0, 440, 462, uv_scale=150.0)
+    m.box(GLASS, 560, 1050, 52, 60, 220, 360, uv_scale=100.0)
+    m.box(STEEL, 400, 520, 52, 60, 26, 250, uv_scale=60.0)
+    m.box(BLACK, 415, 505, 46, 52, 32, 240, uv_scale=60.0)
+    m.box(STEEL, 360, 560, -80, 60, 270, 290, uv_scale=80.0)
+    m.cyl(WHITE, r=10, z0=462, z1=900, cx=1040, cy=180, segs=8)          # telemetry mast
+    _trefoil(m, (200.0, y0 - 22.0, 600.0), (1, 0, 0), (0, 0, 1), (0, -1, 0), 60.0)
+
+    # ---- UF6 feed & withdrawal autoclaves (east yard) piped into the hall ----
+    for cy in (640.0, 1160.0):
+        _autoclave(m, 1590.0, cy)
+        m.box(STEEL, x1, 1480, cy - 15, cy + 15, 230, 260, uv_scale=40.0)
+
+    # ---- Enriched-cask staging pad with portal crane (front-east) ----
+    m.box(CONCRETE, 1100, 1800, -900, -200, 26, 40, uv_scale=200.0)
+    _uranium_cask(m, 1450.0, -550.0, 40.0)
+    _cask_portal_crane(m, 1140.0, 1760.0, -820.0, -280.0)
+
+    # ---- Power substation (front-west) + gate guardhouse (front-right) ----
+    _substation(m, -1800.0, -1600.0)
+    m.box(WHITE, 720, 1060, -1860, -1580, 26, 300, uv_scale=200.0)
+    m.box(STEEL, 695, 1085, -1885, -1555, 300, 328, uv_scale=180.0)
+    m.box(GLASS, 760, 1020, -1866, -1845, 145, 245, uv_scale=80.0)
+    return m
+
+
+def build_centrifuge_t2():
+    """T2 = more cascades (faster enrichment): 2nd cascade hall, rear dry coolers, 2nd stack."""
+    m = build_centrifuge_t1()
+    x0, x1, y0, y1, h = CEN_HALL
+    # ---- Second cascade hall (front-west) ----
+    hx0, hx1, hy0, hy1, hh = -1800.0, -800.0, -1050.0, -400.0, 860.0
     _centrifuge_hall(m, hx0, hx1, hy0, hy1, 26.0, hh)
-    m.box(STEEL, 1140, 1300, hy0 - 10, hy0, 26, 290, uv_scale=60.0)
-    m.box(BLACK, 1155, 1285, hy0 - 16, hy0 - 10, 32, 280, uv_scale=60.0)
-    _trefoil(m, (1520.0, hy0 - 22.0, 520.0), (1, 0, 0), (0, 0, 1), (0, -1, 0), 100.0)
-    _louver(m, 1100, 1260, hy0 - 22, 560, 780)
-    for cx0 in (1130.0, 1450.0):
-        m.box(STEEL, cx0, cx0 + 300, -1040, -640, hh, hh + 260, uv_scale=100.0)
-        _louver(m, cx0 + 20, cx0 + 280, -1040, hh + 30, hh + 230)
-        m.cyl(STEEL, r=120, z0=hh + 260, z1=hh + 340, cx=cx0 + 150, cy=-840, segs=18, caps=False)
-        m.cyl(BLACK, r=114, z0=hh + 280, z1=hh + 290, cx=cx0 + 150, cy=-840, segs=18)
-    # Overhead process-pipe bridge over the drum dock into the first cascade wing
-    for px in (1705.0, 1750.0):
-        m.box(STEEL, px - 15, px + 15, hy1 - 10, 190, 760, 790, uv_scale=60.0)
-    m.member(STEEL, (1727, -40, 146), (1727, -40, 760), t=20.0, uv_scale=40.0)
+    m.box(STEEL, -1720, -1580, hy0 - 10, hy0, 26, 290, uv_scale=60.0)
+    m.box(BLACK, -1705, -1595, hy0 - 16, hy0 - 10, 32, 280, uv_scale=60.0)
+    _trefoil(m, (-1250.0, hy0 - 22.0, 520.0), (1, 0, 0), (0, 0, 1), (0, -1, 0), 100.0)
+    _louver(m, -1000, -840, hy0 - 22, 560, 780)
+    for cx0 in (-1760.0, -1440.0):
+        m.box(STEEL, cx0, cx0 + 300, -980, -620, hh, hh + 260, uv_scale=100.0)
+        _louver(m, cx0 + 20, cx0 + 280, -980, hh + 30, hh + 230)
+        m.cyl(STEEL, r=120, z0=hh + 260, z1=hh + 340, cx=cx0 + 150, cy=-800, segs=18, caps=False)
+        m.cyl(BLACK, r=114, z0=hh + 280, z1=hh + 290, cx=cx0 + 150, cy=-800, segs=18)
+    _air_handler(m, -960.0, -720.0, hh, w=240.0, d=220.0)
+    # Process-pipe bridge from hall 2 into the main hall (west of the dock)
+    for px in (-1665.0, -1625.0):
+        m.box(STEEL, px - 15, px + 15, hy1 - 10, y0 + 10, 700, 730, uv_scale=60.0)
+    m.member(STEEL, (-1645, -100, 26), (-1645, -100, 700), t=20.0, uv_scale=40.0)
+    m.box(STEEL, -1690, -1600, -115, -85, 690, 700, uv_scale=40.0)
+    # ---- Rear dry-cooler bank ----
+    for ux in (-1500.0, -800.0, -100.0, 600.0):
+        m.box(STEEL, ux, ux + 500, 1560, 1820, 26, 280, uv_scale=120.0)
+        _louver(m, ux + 20, ux + 480, 1560, 60, 250)
+        for fx in (ux + 125, ux + 375):
+            m.cyl(STEEL, r=95, z0=280, z1=320, cx=fx, cy=1690, segs=16, caps=False)
+            m.cyl(BLACK, r=90, z0=290, z1=298, cx=fx, cy=1690, segs=16)
+    for ux in (-1250.0, 850.0):
+        m.member(STEEL, (ux, 1560, 200), (ux, y1, 200), t=24.0, uv_scale=40.0)
+    # ---- Extra rooftop gear + second vent stack ----
+    _vent_stack(m, -1500.0, 1350.0, h, 1800.0)
+    for ax in (-950.0, 450.0):
+        _air_handler(m, ax, 450.0, h, w=240.0, d=200.0)
     return m
 
 
@@ -1690,6 +1855,9 @@ BUILDERS = {
     "SM_AMC_MissileFactory_Site": build_factory_site,
     "SM_AMC_MissileFactory_T1": build_factory_t1,
     "SM_AMC_MissileFactory_T2": build_factory_t2,
+    "SM_AMC_Centrifuge_Site": build_centrifuge_site,
+    "SM_AMC_Centrifuge_T1": build_centrifuge_t1,
+    "SM_AMC_Centrifuge_T2": build_centrifuge_t2,
 }
 
 

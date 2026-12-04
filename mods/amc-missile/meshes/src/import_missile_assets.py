@@ -31,7 +31,14 @@ MESHES = [
     "SM_AMC_MissileFactory_Site",
     "SM_AMC_MissileFactory_T1",
     "SM_AMC_MissileFactory_T2",
+    "SM_AMC_Centrifuge_Site",
+    "SM_AMC_Centrifuge_T1",
+    "SM_AMC_Centrifuge_T2",
+    "SM_AMC_UraniumOreDrums",
+    "SM_AMC_UraniumCask",
 ]
+
+CARGO_MESHES = {"SM_AMC_Missile", "SM_AMC_UraniumOreDrums", "SM_AMC_UraniumCask"}
 
 # slot name -> existing vanilla Motor Town MaterialInstanceConstant.
 # Mod-owned material assets cannot render: a UMaterial master cooked outside
@@ -90,7 +97,7 @@ def import_and_bind(name, slot_map):
     opts.import_materials = False
     opts.import_as_skeletal = False
     opts.static_mesh_import_data.combine_meshes = True
-    is_cargo = (name == "SM_AMC_Missile")
+    is_cargo = name in CARGO_MESHES
     opts.static_mesh_import_data.auto_generate_collision = is_cargo
     opts.static_mesh_import_data.build_nanite = False
     task.options = opts
@@ -112,7 +119,7 @@ def import_and_bind(name, slot_map):
             mats[i].set_editor_property("material_interface", None)
             log("  %s slot[%d] %s -> UNBOUND" % (name, i, sname))
     mesh.set_editor_property("static_materials", mats)
-    if name != "SM_AMC_Missile":
+    if name not in CARGO_MESHES:
         bs = mesh.get_editor_property("body_setup")
         if bs:
             bs.set_editor_property(

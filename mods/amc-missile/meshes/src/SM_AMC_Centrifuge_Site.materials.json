@@ -1,0 +1,43 @@
+{
+  "mesh": "SM_AMC_Centrifuge_Site",
+  "verts": 17604,
+  "tris": 5868,
+  "degenerate_tris_skipped": 0,
+  "signed_volume_cm3": 1262489394.0,
+  "material_slots": [
+    "M_AMC_Concrete",
+    "M_AMC_Steel",
+    "M_AMC_PaintWhite",
+    "M_AMC_HazardYellow",
+    "M_AMC_HazardBlack",
+    "M_AMC_MissileCourse",
+    "M_AMC_Glass",
+    "M_AMC_Rust",
+    "M_AMC_Gravel"
+  ],
+  "tris_per_material": {
+    "M_AMC_Concrete": 204,
+    "M_AMC_Steel": 2548,
+    "M_AMC_PaintWhite": 540,
+    "M_AMC_HazardYellow": 2132,
+    "M_AMC_HazardBlack": 96,
+    "M_AMC_MissileCourse": 12,
+    "M_AMC_Glass": 48,
+    "M_AMC_Rust": 276,
+    "M_AMC_Gravel": 12
+  },
+  "bounds_cm": {
+    "x": [
+      -2000.0,
+      2000.0
+    ],
+    "y": [
+      -2000.0,
+      2000.0
+    ],
+    "z": [
+      -18.0,
+      2451.8
+    ]
+  }
+}

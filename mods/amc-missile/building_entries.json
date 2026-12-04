@@ -1125,6 +1125,522 @@
         "package": "/Game/Objects/Mission/Delivery/DeliveryPoint/AMC_MissileFactory_T2_DP",
         "asset": "AMC_MissileFactory_T2_DP_C"
       }
+    },
+    {
+      "old_name": "AMC_FactoryBase",
+      "new_name": "AMC_Centrifuge_Site",
+      "new_path": "/Game/Objects/Housing/Building/AMC_Centrifuge_Site",
+      "pak_dir": "MotorTown/Content/Objects/Housing/Building",
+      "template_file": "mods/amc-pyramid/templates/AMC_FactoryBase.uasset",
+      "set_static_mesh": {
+        "export_name": "Prop_00_GEN_VARIABLE",
+        "package": "/Game/AMC/Missile/SM_AMC_Centrifuge_Site",
+        "asset": "SM_AMC_Centrifuge_Site"
+      },
+      "clear_static_meshes": [
+        "Prop_01_GEN_VARIABLE",
+        "Prop_02_GEN_VARIABLE",
+        "Prop_03_GEN_VARIABLE",
+        "Prop_04_GEN_VARIABLE",
+        "Prop_05_GEN_VARIABLE",
+        "Prop_06_GEN_VARIABLE",
+        "Prop_07_GEN_VARIABLE",
+        "Prop_08_GEN_VARIABLE",
+        "Prop_09_GEN_VARIABLE",
+        "Prop_10_GEN_VARIABLE",
+        "Prop_11_GEN_VARIABLE",
+        "Prop_12_GEN_VARIABLE",
+        "Prop_13_GEN_VARIABLE",
+        "Prop_14_GEN_VARIABLE",
+        "Prop_15_GEN_VARIABLE",
+        "Prop_16_GEN_VARIABLE",
+        "Prop_17_GEN_VARIABLE",
+        "Prop_18_GEN_VARIABLE",
+        "Prop_19_GEN_VARIABLE",
+        "Prop_20_GEN_VARIABLE",
+        "Prop_21_GEN_VARIABLE",
+        "Prop_22_GEN_VARIABLE",
+        "Prop_23_GEN_VARIABLE",
+        "Prop_24_GEN_VARIABLE",
+        "Prop_25_GEN_VARIABLE",
+        "Prop_26_GEN_VARIABLE",
+        "Prop_27_GEN_VARIABLE",
+        "Prop_28_GEN_VARIABLE",
+        "Prop_29_GEN_VARIABLE",
+        "Prop_30_GEN_VARIABLE",
+        "Prop_31_GEN_VARIABLE",
+        "Prop_32_GEN_VARIABLE",
+        "Prop_33_GEN_VARIABLE",
+        "Prop_34_GEN_VARIABLE",
+        "Prop_35_GEN_VARIABLE",
+        "Prop_36_GEN_VARIABLE",
+        "Prop_37_GEN_VARIABLE",
+        "Prop_38_GEN_VARIABLE",
+        "Prop_39_GEN_VARIABLE",
+        "Prop_40_GEN_VARIABLE",
+        "Prop_41_GEN_VARIABLE",
+        "Prop_42_GEN_VARIABLE",
+        "Prop_43_GEN_VARIABLE",
+        "Prop_44_GEN_VARIABLE",
+        "Prop_45_GEN_VARIABLE",
+        "Prop_46_GEN_VARIABLE",
+        "Prop_47_GEN_VARIABLE",
+        "Prop_48_GEN_VARIABLE",
+        "Prop_49_GEN_VARIABLE",
+        "Prop_50_GEN_VARIABLE",
+        "Prop_51_GEN_VARIABLE",
+        "Prop_52_GEN_VARIABLE",
+        "Prop_53_GEN_VARIABLE",
+        "Prop_54_GEN_VARIABLE",
+        "Prop_55_GEN_VARIABLE",
+        "Prop_56_GEN_VARIABLE",
+        "Prop_57_GEN_VARIABLE",
+        "Prop_58_GEN_VARIABLE",
+        "Prop_59_GEN_VARIABLE",
+        "Prop_60_GEN_VARIABLE",
+        "Prop_61_GEN_VARIABLE",
+        "Prop_62_GEN_VARIABLE",
+        "Prop_63_GEN_VARIABLE"
+      ],
+      "exports": [
+        {
+          "export_name": "AreaBoudingBox",
+          "patches": [
+            {
+              "path": "BoxExtent",
+              "op": "set_vector",
+              "x": 2000.0,
+              "y": 2000.0,
+              "z": 1100.0
+            },
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 0.0,
+              "y": 0.0,
+              "z": 1100.0
+            }
+          ]
+        },
+        {
+          "export_name": "DeliveryLocator",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": -400.0,
+              "y": -1880.0,
+              "z": 50.0
+            }
+          ]
+        },
+        {
+          "export_name": "InteractionLocator",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 480.0,
+              "y": -1940.0,
+              "z": 50.0
+            }
+          ]
+        },
+        {
+          "export_name": "ChildActor_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 0.0,
+              "y": -1880.0,
+              "z": 50.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          ]
+        },
+        {
+          "export_name": "Prop_00_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            {
+              "path": "RelativeRotation",
+              "op": "set_rotator",
+              "pitch": 0.0,
+              "yaw": 0.0,
+              "roll": 0.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 1,
+              "y": 1,
+              "z": 1
+            }
+          ]
+        }
+      ],
+      "set_child_actor_class": {
+        "export_name": "ChildActor_GEN_VARIABLE",
+        "package": "/Game/Objects/Mission/Delivery/DeliveryPoint/AMC_MissilePad_T1_DP",
+        "asset": "AMC_MissilePad_T1_DP_C"
+      }
+    },
+    {
+      "old_name": "AMC_FactoryBase",
+      "new_name": "AMC_Centrifuge_T1",
+      "new_path": "/Game/Objects/Housing/Building/AMC_Centrifuge_T1",
+      "pak_dir": "MotorTown/Content/Objects/Housing/Building",
+      "template_file": "mods/amc-pyramid/templates/AMC_FactoryBase.uasset",
+      "set_static_mesh": {
+        "export_name": "Prop_00_GEN_VARIABLE",
+        "package": "/Game/AMC/Missile/SM_AMC_Centrifuge_T1",
+        "asset": "SM_AMC_Centrifuge_T1"
+      },
+      "clear_static_meshes": [
+        "Prop_01_GEN_VARIABLE",
+        "Prop_02_GEN_VARIABLE",
+        "Prop_03_GEN_VARIABLE",
+        "Prop_04_GEN_VARIABLE",
+        "Prop_05_GEN_VARIABLE",
+        "Prop_06_GEN_VARIABLE",
+        "Prop_07_GEN_VARIABLE",
+        "Prop_08_GEN_VARIABLE",
+        "Prop_09_GEN_VARIABLE",
+        "Prop_10_GEN_VARIABLE",
+        "Prop_11_GEN_VARIABLE",
+        "Prop_12_GEN_VARIABLE",
+        "Prop_13_GEN_VARIABLE",
+        "Prop_14_GEN_VARIABLE",
+        "Prop_15_GEN_VARIABLE",
+        "Prop_16_GEN_VARIABLE",
+        "Prop_17_GEN_VARIABLE",
+        "Prop_18_GEN_VARIABLE",
+        "Prop_19_GEN_VARIABLE",
+        "Prop_20_GEN_VARIABLE",
+        "Prop_21_GEN_VARIABLE",
+        "Prop_22_GEN_VARIABLE",
+        "Prop_23_GEN_VARIABLE",
+        "Prop_24_GEN_VARIABLE",
+        "Prop_25_GEN_VARIABLE",
+        "Prop_26_GEN_VARIABLE",
+        "Prop_27_GEN_VARIABLE",
+        "Prop_28_GEN_VARIABLE",
+        "Prop_29_GEN_VARIABLE",
+        "Prop_30_GEN_VARIABLE",
+        "Prop_31_GEN_VARIABLE",
+        "Prop_32_GEN_VARIABLE",
+        "Prop_33_GEN_VARIABLE",
+        "Prop_34_GEN_VARIABLE",
+        "Prop_35_GEN_VARIABLE",
+        "Prop_36_GEN_VARIABLE",
+        "Prop_37_GEN_VARIABLE",
+        "Prop_38_GEN_VARIABLE",
+        "Prop_39_GEN_VARIABLE",
+        "Prop_40_GEN_VARIABLE",
+        "Prop_41_GEN_VARIABLE",
+        "Prop_42_GEN_VARIABLE",
+        "Prop_43_GEN_VARIABLE",
+        "Prop_44_GEN_VARIABLE",
+        "Prop_45_GEN_VARIABLE",
+        "Prop_46_GEN_VARIABLE",
+        "Prop_47_GEN_VARIABLE",
+        "Prop_48_GEN_VARIABLE",
+        "Prop_49_GEN_VARIABLE",
+        "Prop_50_GEN_VARIABLE",
+        "Prop_51_GEN_VARIABLE",
+        "Prop_52_GEN_VARIABLE",
+        "Prop_53_GEN_VARIABLE",
+        "Prop_54_GEN_VARIABLE",
+        "Prop_55_GEN_VARIABLE",
+        "Prop_56_GEN_VARIABLE",
+        "Prop_57_GEN_VARIABLE",
+        "Prop_58_GEN_VARIABLE",
+        "Prop_59_GEN_VARIABLE",
+        "Prop_60_GEN_VARIABLE",
+        "Prop_61_GEN_VARIABLE",
+        "Prop_62_GEN_VARIABLE",
+        "Prop_63_GEN_VARIABLE"
+      ],
+      "exports": [
+        {
+          "export_name": "AreaBoudingBox",
+          "patches": [
+            {
+              "path": "BoxExtent",
+              "op": "set_vector",
+              "x": 2000.0,
+              "y": 2000.0,
+              "z": 1100.0
+            },
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 0.0,
+              "y": 0.0,
+              "z": 1100.0
+            }
+          ]
+        },
+        {
+          "export_name": "DeliveryLocator",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": -400.0,
+              "y": -1880.0,
+              "z": 50.0
+            }
+          ]
+        },
+        {
+          "export_name": "InteractionLocator",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 480.0,
+              "y": -1940.0,
+              "z": 50.0
+            }
+          ]
+        },
+        {
+          "export_name": "ChildActor_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 0.0,
+              "y": -1880.0,
+              "z": 50.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          ]
+        },
+        {
+          "export_name": "Prop_00_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            {
+              "path": "RelativeRotation",
+              "op": "set_rotator",
+              "pitch": 0.0,
+              "yaw": 0.0,
+              "roll": 0.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 1,
+              "y": 1,
+              "z": 1
+            }
+          ]
+        }
+      ],
+      "set_child_actor_class": {
+        "export_name": "ChildActor_GEN_VARIABLE",
+        "package": "/Game/Objects/Mission/Delivery/DeliveryPoint/AMC_Centrifuge_T1_DP",
+        "asset": "AMC_Centrifuge_T1_DP_C"
+      }
+    },
+    {
+      "old_name": "AMC_FactoryBase",
+      "new_name": "AMC_Centrifuge_T2",
+      "new_path": "/Game/Objects/Housing/Building/AMC_Centrifuge_T2",
+      "pak_dir": "MotorTown/Content/Objects/Housing/Building",
+      "template_file": "mods/amc-pyramid/templates/AMC_FactoryBase.uasset",
+      "set_static_mesh": {
+        "export_name": "Prop_00_GEN_VARIABLE",
+        "package": "/Game/AMC/Missile/SM_AMC_Centrifuge_T2",
+        "asset": "SM_AMC_Centrifuge_T2"
+      },
+      "clear_static_meshes": [
+        "Prop_01_GEN_VARIABLE",
+        "Prop_02_GEN_VARIABLE",
+        "Prop_03_GEN_VARIABLE",
+        "Prop_04_GEN_VARIABLE",
+        "Prop_05_GEN_VARIABLE",
+        "Prop_06_GEN_VARIABLE",
+        "Prop_07_GEN_VARIABLE",
+        "Prop_08_GEN_VARIABLE",
+        "Prop_09_GEN_VARIABLE",
+        "Prop_10_GEN_VARIABLE",
+        "Prop_11_GEN_VARIABLE",
+        "Prop_12_GEN_VARIABLE",
+        "Prop_13_GEN_VARIABLE",
+        "Prop_14_GEN_VARIABLE",
+        "Prop_15_GEN_VARIABLE",
+        "Prop_16_GEN_VARIABLE",
+        "Prop_17_GEN_VARIABLE",
+        "Prop_18_GEN_VARIABLE",
+        "Prop_19_GEN_VARIABLE",
+        "Prop_20_GEN_VARIABLE",
+        "Prop_21_GEN_VARIABLE",
+        "Prop_22_GEN_VARIABLE",
+        "Prop_23_GEN_VARIABLE",
+        "Prop_24_GEN_VARIABLE",
+        "Prop_25_GEN_VARIABLE",
+        "Prop_26_GEN_VARIABLE",
+        "Prop_27_GEN_VARIABLE",
+        "Prop_28_GEN_VARIABLE",
+        "Prop_29_GEN_VARIABLE",
+        "Prop_30_GEN_VARIABLE",
+        "Prop_31_GEN_VARIABLE",
+        "Prop_32_GEN_VARIABLE",
+        "Prop_33_GEN_VARIABLE",
+        "Prop_34_GEN_VARIABLE",
+        "Prop_35_GEN_VARIABLE",
+        "Prop_36_GEN_VARIABLE",
+        "Prop_37_GEN_VARIABLE",
+        "Prop_38_GEN_VARIABLE",
+        "Prop_39_GEN_VARIABLE",
+        "Prop_40_GEN_VARIABLE",
+        "Prop_41_GEN_VARIABLE",
+        "Prop_42_GEN_VARIABLE",
+        "Prop_43_GEN_VARIABLE",
+        "Prop_44_GEN_VARIABLE",
+        "Prop_45_GEN_VARIABLE",
+        "Prop_46_GEN_VARIABLE",
+        "Prop_47_GEN_VARIABLE",
+        "Prop_48_GEN_VARIABLE",
+        "Prop_49_GEN_VARIABLE",
+        "Prop_50_GEN_VARIABLE",
+        "Prop_51_GEN_VARIABLE",
+        "Prop_52_GEN_VARIABLE",
+        "Prop_53_GEN_VARIABLE",
+        "Prop_54_GEN_VARIABLE",
+        "Prop_55_GEN_VARIABLE",
+        "Prop_56_GEN_VARIABLE",
+        "Prop_57_GEN_VARIABLE",
+        "Prop_58_GEN_VARIABLE",
+        "Prop_59_GEN_VARIABLE",
+        "Prop_60_GEN_VARIABLE",
+        "Prop_61_GEN_VARIABLE",
+        "Prop_62_GEN_VARIABLE",
+        "Prop_63_GEN_VARIABLE"
+      ],
+      "exports": [
+        {
+          "export_name": "AreaBoudingBox",
+          "patches": [
+            {
+              "path": "BoxExtent",
+              "op": "set_vector",
+              "x": 2000.0,
+              "y": 2000.0,
+              "z": 1100.0
+            },
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 0.0,
+              "y": 0.0,
+              "z": 1100.0
+            }
+          ]
+        },
+        {
+          "export_name": "DeliveryLocator",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": -400.0,
+              "y": -1880.0,
+              "z": 50.0
+            }
+          ]
+        },
+        {
+          "export_name": "InteractionLocator",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 480.0,
+              "y": -1940.0,
+              "z": 50.0
+            }
+          ]
+        },
+        {
+          "export_name": "ChildActor_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 0.0,
+              "y": -1880.0,
+              "z": 50.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          ]
+        },
+        {
+          "export_name": "Prop_00_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            {
+              "path": "RelativeRotation",
+              "op": "set_rotator",
+              "pitch": 0.0,
+              "yaw": 0.0,
+              "roll": 0.0
+            },
+            {
+              "path": "RelativeScale3D",
+              "op": "set_vector",
+              "x": 1,
+              "y": 1,
+              "z": 1
+            }
+          ]
+        }
+      ],
+      "set_child_actor_class": {
+        "export_name": "ChildActor_GEN_VARIABLE",
+        "package": "/Game/Objects/Mission/Delivery/DeliveryPoint/AMC_Centrifuge_T2_DP",
+        "asset": "AMC_Centrifuge_T2_DP_C"
+      }
     }
   ],
   "buildings": [
@@ -1143,13 +1659,14 @@
           "path": "Steps[0].Materials",
           "op": "set_fname_int_map",
           "value": {
-            "Concrete": 36,
+            "Cement": 36,
+            "Limestone": 20,
             "Sand": 12,
             "lHBeam_6m": 24,
             "SteelCoil_10t": 16,
             "CopperRodCoil_2t": 8,
             "CircuitBoardPallet": 4,
-            "Fuel": 40
+            "Fuel": 160
           }
         },
         {
@@ -1205,7 +1722,8 @@
           "path": "Steps[0].Materials",
           "op": "set_fname_int_map",
           "value": {
-            "Concrete": 18,
+            "Cement": 18,
+            "Limestone": 10,
             "lHBeam_6m": 8,
             "SteelCoil_10t": 4
           }
@@ -1228,10 +1746,11 @@
           "value": {
             "SteelCoil_10t": 10,
             "lHBeam_6m": 16,
-            "Concrete": 18,
+            "WoodPlank_14ft_5t": 12,
+            "PlasticPipes_6m": 6,
             "CircuitBoardPallet": 4,
             "GlassPanePallet": 8,
-            "Fuel": 20
+            "Fuel": 80
           }
         },
         {
@@ -1245,6 +1764,72 @@
           "op": "set_soft_object",
           "package": "/Game/Objects/Mission/Delivery/DeliveryPoint/AMC_MissileFactory_T2_DP",
           "asset": "AMC_MissileFactory_T2_DP_C"
+        },
+        {
+          "path": "Steps[2].Materials",
+          "op": "set_fname_int_map",
+          "value": {}
+        }
+      ]
+    },
+    {
+      "row_name": "AMC_Centrifuge_01",
+      "template_row": "Depot_01",
+      "target_table": "MotorTown/Content/DataAsset/Buildings/Buildings_Houses",
+      "patches": [
+        {
+          "path": "Steps[0].ActorClass",
+          "op": "set_soft_object",
+          "package": "/Game/Objects/Housing/Building/AMC_Centrifuge_Site",
+          "asset": "AMC_Centrifuge_Site_C"
+        },
+        {
+          "path": "Steps[0].Materials",
+          "op": "set_fname_int_map",
+          "value": {
+            "Cement": 18,
+            "Limestone": 10,
+            "lHBeam_6m": 8,
+            "SteelCoil_10t": 4,
+            "PlasticPipes_6m": 8,
+            "Fuel": 80
+          }
+        },
+        {
+          "path": "Steps[1].ActorClass",
+          "op": "set_soft_object",
+          "package": "/Game/Objects/Housing/Building/AMC_Centrifuge_T1",
+          "asset": "AMC_Centrifuge_T1_C"
+        },
+        {
+          "path": "Steps[1].ChildActorClass",
+          "op": "set_soft_object",
+          "package": "/Game/Objects/Mission/Delivery/DeliveryPoint/AMC_Centrifuge_T1_DP",
+          "asset": "AMC_Centrifuge_T1_DP_C"
+        },
+        {
+          "path": "Steps[1].Materials",
+          "op": "set_fname_int_map",
+          "value": {
+            "SteelCoil_10t": 8,
+            "lHBeam_6m": 8,
+            "PlasticPipes_6m": 8,
+            "CopperRodCoil_2t": 6,
+            "CircuitBoardPallet": 8,
+            "Fuel": 160
+          }
+        },
+        {
+          "path": "Steps[2].ActorClass",
+          "op": "set_soft_object",
+          "package": "/Game/Objects/Housing/Building/AMC_Centrifuge_T2",
+          "asset": "AMC_Centrifuge_T2_C"
+        },
+        {
+          "path": "Steps[2].ChildActorClass",
+          "op": "set_soft_object",
+          "package": "/Game/Objects/Mission/Delivery/DeliveryPoint/AMC_Centrifuge_T2_DP",
+          "asset": "AMC_Centrifuge_T2_DP_C"
         },
         {
           "path": "Steps[2].Materials",
@@ -1318,6 +1903,38 @@
           "value": false
         }
       ]
+    },
+    {
+      "row_name": "Blueprint_AMC_Centrifuge_01",
+      "template_row": "Blueprint_Garage_01",
+      "target_table": "MotorTown/Content/DataAsset/Items/Items_Buildings",
+      "patches": [
+        {
+          "path": "BuildingKey",
+          "op": "set_name",
+          "value": "AMC_Centrifuge_01"
+        },
+        {
+          "path": "ItemName",
+          "op": "set_localization_guid",
+          "value": "Uranium Enrichment Plant"
+        },
+        {
+          "path": "ItemNameAndNumber.Name",
+          "op": "set_localization_guid",
+          "value": "Uranium Enrichment Plant"
+        },
+        {
+          "path": "Cost",
+          "op": "set",
+          "value": 8000000
+        },
+        {
+          "path": "bNotForSale",
+          "op": "set",
+          "value": false
+        }
+      ]
     }
   ],
   "meshes": [
@@ -1343,6 +1960,18 @@
     },
     {
       "source_name": "SM_AMC_MissileFactory_T2",
+      "pak_dir": "MotorTown/Content/AMC/Missile"
+    },
+    {
+      "source_name": "SM_AMC_Centrifuge_Site",
+      "pak_dir": "MotorTown/Content/AMC/Missile"
+    },
+    {
+      "source_name": "SM_AMC_Centrifuge_T1",
+      "pak_dir": "MotorTown/Content/AMC/Missile"
+    },
+    {
+      "source_name": "SM_AMC_Centrifuge_T2",
       "pak_dir": "MotorTown/Content/AMC/Missile"
     },
     {
