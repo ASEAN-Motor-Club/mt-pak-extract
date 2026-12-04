@@ -506,33 +506,43 @@ footer .wrap{display:flex; justify-content:space-between; gap:14px; flex-wrap:wr
       <table>
         <thead><tr><th>Facility</th><th>Cargo</th><th class="n">Capacity</th></tr></thead>
         <tbody>
+          <tr><td class="item">Quarry 05</td><td>Uranium Ore</td><td class="n">40</td></tr>
           <tr><td class="item">Enrichment T1</td><td>Uranium Ore</td><td class="n">48</td></tr>
           <tr><td class="item">Enrichment T1</td><td>Fuel</td><td class="n">240</td></tr>
           <tr><td class="item">Enrichment T1</td><td>Enriched Uranium</td><td class="n">4</td></tr>
           <tr><td class="item">Enrichment T2</td><td>Uranium Ore</td><td class="n">48</td></tr>
           <tr><td class="item">Enrichment T2</td><td>Fuel</td><td class="n">240</td></tr>
           <tr><td class="item">Enrichment T2</td><td>Enriched Uranium</td><td class="n">6</td></tr>
-          <tr><td class="item">Assembly T1</td><td>Ballistic Missile</td><td class="n">1</td></tr>
+          <tr><td class="item">Assembly T1</td><td>Steel coil, 10 t</td><td class="n">9</td></tr>
+          <tr><td class="item">Assembly T1</td><td>I-beam, 6 m</td><td class="n">12</td></tr>
+          <tr><td class="item">Assembly T1</td><td>Copper rod coil, 2 t</td><td class="n">9</td></tr>
+          <tr><td class="item">Assembly T1</td><td>Circuit board pallet</td><td class="n">9</td></tr>
           <tr><td class="item">Assembly T1</td><td>Enriched Uranium</td><td class="n">4</td></tr>
           <tr><td class="item">Assembly T1</td><td>Fuel</td><td class="n">240</td></tr>
-          <tr><td class="item">Assembly T2</td><td>Ballistic Missile</td><td class="n">2</td></tr>
+          <tr><td class="item">Assembly T1</td><td>Ballistic Missile</td><td class="n">1</td></tr>
+          <tr><td class="item">Assembly T2</td><td>Steel coil, 10 t</td><td class="n">12</td></tr>
+          <tr><td class="item">Assembly T2</td><td>I-beam, 6 m</td><td class="n">18</td></tr>
+          <tr><td class="item">Assembly T2</td><td>Copper rod coil, 2 t</td><td class="n">12</td></tr>
+          <tr><td class="item">Assembly T2</td><td>Circuit board pallet</td><td class="n">12</td></tr>
+          <tr><td class="item">Assembly T2</td><td>Glass pane pallet</td><td class="n">12</td></tr>
           <tr><td class="item">Assembly T2</td><td>Enriched Uranium</td><td class="n">4</td></tr>
           <tr><td class="item">Assembly T2</td><td>Fuel</td><td class="n">240</td></tr>
+          <tr><td class="item">Assembly T2</td><td>Ballistic Missile</td><td class="n">2</td></tr>
         </tbody>
       </table>
     </div>
   </figure>
 
   <figure>
-    <figcaption>Table 5.2 &middot; Outbound hauling contracts generated per facility</figcaption>
+    <figcaption>Table 5.2 &middot; Time to fill the output line from empty</figcaption>
     <div class="tbl-wrap">
       <table>
-        <thead><tr><th>Facility</th><th>Cargo</th><th class="n">Concurrent</th></tr></thead>
+        <thead><tr><th>Facility</th><th>Cargo</th><th class="n">Cycle</th><th class="n">Buffer</th><th class="n">Full in</th></tr></thead>
         <tbody>
-          <tr><td class="item">Enrichment T1</td><td class="out">Enriched Uranium</td><td class="n">3</td></tr>
-          <tr><td class="item">Enrichment T2</td><td class="out">Enriched Uranium</td><td class="n">4</td></tr>
-          <tr><td class="item">Assembly T1</td><td class="out">Ballistic Missile</td><td class="n">2</td></tr>
-          <tr><td class="item">Assembly T2</td><td class="out">Ballistic Missile</td><td class="n">3</td></tr>
+          <tr><td class="item">Enrichment T1</td><td class="out">Enriched Uranium</td><td class="n">30 min</td><td class="n">4</td><td class="n">2 h</td></tr>
+          <tr><td class="item">Enrichment T2</td><td class="out">Enriched Uranium</td><td class="n">15 min</td><td class="n">6</td><td class="n">1 h 30</td></tr>
+          <tr><td class="item">Assembly T1</td><td class="out">Ballistic Missile</td><td class="n">20 min</td><td class="n">1</td><td class="n">20 min</td></tr>
+          <tr><td class="item">Assembly T2</td><td class="out">Ballistic Missile</td><td class="n">15 min</td><td class="n">2</td><td class="n">30 min</td></tr>
         </tbody>
       </table>
     </div>
