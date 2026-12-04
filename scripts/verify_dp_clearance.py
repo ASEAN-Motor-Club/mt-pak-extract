@@ -23,7 +23,8 @@ from pathlib import Path
 REPO_ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO_ROOT / "scripts"))
 
-from create_buildingpack import _mesh_aabb, find_dotnet, load_mesh_bounds  # noqa: E402
+from create_buildingpack import _mesh_aabb, load_mesh_bounds  # noqa: E402
+from uassettool_client import find_dotnet, run_uassettool  # noqa: E402
 
 EXPLORE = "/opt/data/workspace/mt-pak-extract-wt-0720/target/release/mod_explore"
 DLL = REPO_ROOT / "csharp" / "UAssetTool" / "bin" / "Release" / "net8.0" / "UAssetTool.dll"
@@ -50,10 +51,14 @@ def dump_actor(workdir: Path, pak: Path, name: str) -> str:
     env = dict(os.environ)
     env.setdefault("DOTNET_ROLL_FORWARD", "Major")
     env.setdefault("DOTNET_SYSTEM_GLOBALIZATION_INVARIANT", "1")
-    r = subprocess.run([find_dotnet(), str(DLL), "--dump", str(ua)],
-                       cwd=str(REPO_ROOT / "csharp" / "UAssetTool"),
-                       capture_output=True, text=True, env=env)
-    return r.stdout + r.stderr
+    try:
+        return run_uassettool(DLL, ["--dump", str(ua)])
+    except Exception as exc:      # server died: fall back to a one-shot call
+        print(f"  (dump via server failed: {exc})")
+        r = subprocess.run([find_dotnet(), str(DLL), "--dump", str(ua)],
+                           cwd=str(REPO_ROOT / "csharp" / "UAssetTool"),
+                           capture_output=True, text=True, env=env)
+        return r.stdout + r.stderr
 
 
 def export_block(text: str, comp: str) -> str:
