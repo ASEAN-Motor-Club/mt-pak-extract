@@ -854,9 +854,13 @@ def envelope_errors(actor: dict, bounds: dict) -> list[str]:
         content_y_hi = max(b[3] for b in prop_boxes)
         content_x_lo = min(b[0] for b in prop_boxes)
         content_x_hi = max(b[1] for b in prop_boxes)
-        gap_y = min(abs(dp[1] - content_y_lo), abs(dp[1] - content_y_hi))
-        gap_x = min(abs(dp[0] - content_x_lo), abs(dp[0] - content_x_hi))
-        gap = max(gap_y, gap_x)
+        # Separation, not centre distance: a DP whose X lies inside the content's
+        # X span is only `dy` away from it, however wide the building is.
+        gap_x = 0.0 if content_x_lo <= dp[0] <= content_x_hi else min(
+            abs(dp[0] - content_x_lo), abs(dp[0] - content_x_hi))
+        gap_y = 0.0 if content_y_lo <= dp[1] <= content_y_hi else min(
+            abs(dp[1] - content_y_lo), abs(dp[1] - content_y_hi))
+        gap = max(gap_x, gap_y)
         if gap > APRON_MAX_CM:
             errors.append(
                 f"cloned_actors[{name}]: delivery point is {gap/100:.1f} m from the "
