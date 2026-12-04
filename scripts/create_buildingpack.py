@@ -4,6 +4,7 @@
 import argparse
 import glob
 import json
+import math
 import os
 import shutil
 import subprocess
@@ -16,6 +17,17 @@ from uassettool_client import get_server
 
 # Local actor templates (`template_file`) are resolved relative to the repo root.
 REPO_ROOT = Path(__file__).resolve().parent.parent
+
+# Measured per-mesh bounds (ExtendedBounds, cm) for every shipped static mesh.
+# Generated from the mt-mesh-catalog index so the envelope gate has no runtime
+# dependency on the 830 MB pak cache: scripts/gen_mesh_envelope_bounds.py.
+MESH_BOUNDS_PATH = REPO_ROOT / "data" / "mesh_envelope_bounds.json"
+
+# Clear apron between the loading content and the delivery-point marker.
+APRON_MIN_CM = 300.0   # a truck must be able to pull up between content and DP
+APRON_MAX_CM = 600.0   # further than this and the DP parks in the next field,
+                       # stretching the actor's occupied footprint past the plot
+ENVELOPE_TOLERANCE_CM = 5.0
 
 
 def find_gcc_lib() -> str:
@@ -599,22 +611,31 @@ def build_flavor(
                 for e in dp["storage"]
             ]
 
+        # StorageConfigs template must be a DP whose cooked CDO actually carries a
+        # non-empty StorageConfigs array: --patch-cdo-arrays clones entry[0] as the
+        # struct template. No 0.7.20 template ships one (Factory_Bottle /
+        # Factory_Toy / the industry DPs all serialise Array[0]), and the
+        # cross-asset fallback either aborts the array or crashes the writer on
+        # server-flavor name maps. So only fill StorageConfigs when the cloned DP
+        # already carries entries; otherwise leave it alone and rely on the
+        # MaxStorage int patch like the industry DPs do.
+        if storage_entries:
+            print(
+                f"[{flavor}] NOTE {dp['new_name']}: {len(storage_entries)} storage "
+                f"entr(ies) skipped — no 0.7.20 donor DP with a non-empty "
+                f"StorageConfigs array; use MaxStorage instead"
+            )
+        arrays = [
+            {
+                "property_name": "ProductionConfigs",
+                "template_source": str(tpl_uasset),
+                "replace": True,
+                "entries": prod_entries,
+            }
+        ]
         cdo_arrays_cfg = {
             "output_filename": dp["new_name"],
-            "arrays": [
-                {
-                    "property_name": "ProductionConfigs",
-                    "template_source": str(tpl_uasset),
-                    "replace": True,
-                    "entries": prod_entries,
-                },
-                {
-                    "property_name": "StorageConfigs",
-                    "template_source": str(tpl_uasset),
-                    "replace": True,
-                    "entries": storage_entries,
-                },
-            ],
+            "arrays": arrays,
         }
         if dp.get("cdo_patches"):
             cdo_arrays_cfg["cdo_patches"] = dp["cdo_patches"]
@@ -685,6 +706,172 @@ def build_flavor(
     )
     print(f"[{flavor}] Packed {out_pak}:\n{pack_out.strip()}")
     return out_pak
+
+
+def load_mesh_bounds(path: Path | None = None) -> dict:
+    """Load the measured mesh bounds table ({asset name: {min, max}} in cm)."""
+    p = Path(path) if path else MESH_BOUNDS_PATH
+    if not p.is_file():
+        raise FileNotFoundError(
+            f"mesh bounds table missing: {p} — regenerate with "
+            f"scripts/gen_mesh_envelope_bounds.py (the envelope gate must not "
+            f"silently skip)"
+        )
+    return json.loads(p.read_text())["meshes"]
+
+
+def _rot_xy(x: float, y: float, yaw_deg: float) -> tuple[float, float]:
+    a = math.radians(yaw_deg)
+    c, s = math.cos(a), math.sin(a)
+    return (x * c - y * s, x * s + y * c)
+
+
+def _patch_vector(exports: list[dict], export_name: str, prop: str) -> tuple[float, float, float] | None:
+    for ex in exports:
+        if ex.get("export_name") != export_name:
+            continue
+        for pt in ex.get("patches", []):
+            if pt.get("path") == prop and pt.get("op") == "set_vector":
+                return (float(pt.get("x", 0.0)), float(pt.get("y", 0.0)), float(pt.get("z", 0.0)))
+    return None
+
+
+def _patch_yaw(exports: list[dict], export_name: str) -> float:
+    for ex in exports:
+        if ex.get("export_name") != export_name:
+            continue
+        for pt in ex.get("patches", []):
+            if pt.get("path") == "RelativeRotation" and pt.get("op") == "set_rotator":
+                return float(pt.get("yaw", 0.0))
+    return 0.0
+
+
+def _mesh_aabb(loc, yaw, mn, mx) -> tuple[float, float, float, float]:
+    """World XY AABB of a mesh placed at `loc` with yaw rotation."""
+    corners = [(mn[0], mn[1]), (mx[0], mn[1]), (mx[0], mx[1]), (mn[0], mx[1])]
+    pts = [_rot_xy(cx, cy, yaw) for cx, cy in corners]
+    xs = [loc[0] + p[0] for p in pts]
+    ys = [loc[1] + p[1] for p in pts]
+    return min(xs), max(xs), min(ys), max(ys)
+
+
+def envelope_errors(actor: dict, bounds: dict) -> list[str]:
+    """Fail if the actor's real occupied envelope escapes its plot footprint.
+
+    Three failure modes, all seen in the tiered industry set:
+
+    1. A prop's measured bounds stick out of `AreaBoudingBox` — the box then
+       under-reports the footprint and the vendor size is a lie.
+    2. A locator (`ChildActor`, `DeliveryLocator`, `InteractionLocator`) sits
+       outside the box, so the delivery point lands outside the plot.
+    3. The delivery point is parked far from the loading content, inflating the
+       actor's occupied footprint far beyond the building itself.
+    """
+    name = actor.get("new_name") or actor.get("name") or "<unnamed>"
+    if actor.get("allow_envelope_overflow"):
+        return []
+
+    exports = actor.get("exports", []) + actor.get("export_patches", [])
+    ext = _patch_vector(exports, "AreaBoudingBox", "BoxExtent")
+    if ext is None:
+        return []  # no declared box to check against
+    box_loc = _patch_vector(exports, "AreaBoudingBox", "RelativeLocation") or (0.0, 0.0, 0.0)
+    scale = _patch_vector(exports, "AreaBoudingBox", "RelativeScale3D") or (1.0, 1.0, 1.0)
+    half_x = abs(ext[0] * scale[0])
+    half_y = abs(ext[1] * scale[1])
+    if half_x <= 0 or half_y <= 0:
+        return []
+    x_lo, x_hi = box_loc[0] - half_x, box_loc[0] + half_x
+    y_lo, y_hi = box_loc[1] - half_y, box_loc[1] + half_y
+
+    errors: list[str] = []
+
+    # 1. Props must fit inside the box.
+    cleared = set(actor.get("clear_static_meshes") or [])
+    prop_boxes = []
+    for sm in actor.get("set_static_meshes", []):
+        comp = sm.get("export_name")
+        if not comp or comp in cleared:
+            continue
+        asset = sm.get("asset") or (sm.get("package") or "").rsplit("/", 1)[-1]
+        b = bounds.get(asset)
+        if b is None:
+            errors.append(
+                f"cloned_actors[{name}]: {comp} uses mesh {asset!r} with no entry in "
+                f"data/mesh_envelope_bounds.json — cannot verify the envelope. "
+                f"Regenerate with scripts/gen_mesh_envelope_bounds.py"
+            )
+            continue
+        loc = _patch_vector(exports, comp, "RelativeLocation")
+        if loc is None:
+            errors.append(
+                f"cloned_actors[{name}]: {comp} has a StaticMesh binding but no "
+                f"RelativeLocation in exports[] — envelope unverifiable"
+            )
+            continue
+        a = _mesh_aabb(loc, _patch_yaw(exports, comp), b["min"], b["max"])
+        prop_boxes.append(a)
+        over = []
+        if a[0] < x_lo - ENVELOPE_TOLERANCE_CM:
+            over.append(f"X min {a[0]/100:.2f} m < {x_lo/100:.2f} m")
+        if a[1] > x_hi + ENVELOPE_TOLERANCE_CM:
+            over.append(f"X max {a[1]/100:.2f} m > {x_hi/100:.2f} m")
+        if a[2] < y_lo - ENVELOPE_TOLERANCE_CM:
+            over.append(f"Y min {a[2]/100:.2f} m < {y_lo/100:.2f} m")
+        if a[3] > y_hi + ENVELOPE_TOLERANCE_CM:
+            over.append(f"Y max {a[3]/100:.2f} m > {y_hi/100:.2f} m")
+        if over:
+            errors.append(
+                f"cloned_actors[{name}]: {comp} ({asset}) sticks out of "
+                f"AreaBoudingBox {2*half_x/100:.1f}x{2*half_y/100:.1f} m — "
+                + "; ".join(over)
+                + " (the box under-reports the real footprint)"
+            )
+
+    # 2. Locators must be inside the box.
+    locators = {}
+    for comp in ("DeliveryLocator", "ChildActor_GEN_VARIABLE", "InteractionLocator"):
+        loc = _patch_vector(exports, comp, "RelativeLocation")
+        if loc is not None:
+            locators[comp] = loc
+    for comp, loc in locators.items():
+        out = []
+        if not (x_lo - ENVELOPE_TOLERANCE_CM <= loc[0] <= x_hi + ENVELOPE_TOLERANCE_CM):
+            out.append(f"X {loc[0]/100:.2f} m outside [{x_lo/100:.2f}, {x_hi/100:.2f}]")
+        if not (y_lo - ENVELOPE_TOLERANCE_CM <= loc[1] <= y_hi + ENVELOPE_TOLERANCE_CM):
+            out.append(f"Y {loc[1]/100:.2f} m outside [{y_lo/100:.2f}, {y_hi/100:.2f}]")
+        if out:
+            errors.append(
+                f"cloned_actors[{name}]: {comp} at ({loc[0]/100:.2f}, {loc[1]/100:.2f}) "
+                f"sits outside AreaBoudingBox — " + "; ".join(out)
+                + ". The delivery point lands off the plot; pull it inside the box."
+            )
+
+    # 3. DP must sit a short, truck-sized distance from the loading content.
+    dp = locators.get("ChildActor_GEN_VARIABLE") or locators.get("DeliveryLocator")
+    if dp is not None and prop_boxes:
+        content_y_lo = min(b[2] for b in prop_boxes)
+        content_y_hi = max(b[3] for b in prop_boxes)
+        content_x_lo = min(b[0] for b in prop_boxes)
+        content_x_hi = max(b[1] for b in prop_boxes)
+        gap_y = min(abs(dp[1] - content_y_lo), abs(dp[1] - content_y_hi))
+        gap_x = min(abs(dp[0] - content_x_lo), abs(dp[0] - content_x_hi))
+        gap = max(gap_y, gap_x)
+        if gap > APRON_MAX_CM:
+            errors.append(
+                f"cloned_actors[{name}]: delivery point is {gap/100:.1f} m from the "
+                f"nearest content (limit {APRON_MAX_CM/100:.1f} m). A distant DP "
+                f"stretches the building's occupied footprint past the plot even "
+                f"when the box looks fine."
+            )
+        elif gap < APRON_MIN_CM:
+            errors.append(
+                f"cloned_actors[{name}]: delivery point is only {gap/100:.1f} m from "
+                f"the nearest content (need {APRON_MIN_CM/100:.1f} m clear apron) — "
+                f"the loading ramp will overlap the DP."
+            )
+
+    return errors
 
 
 def collider_errors(dump_text: str, label: str) -> list[str]:
@@ -759,6 +946,18 @@ def validate_config(cfg: dict, dtf_pak: Path | None) -> None:
                                 f"cloned_actors[{name}].AreaBoudingBox top Z={lz + sz:.1f} cm exceeds "
                                 f"2200 cm safe ceiling (AMTHouse AreaSize.Z*0.5 is 2500 cm)"
                             )
+    # Envelope gate: the box must actually contain the props and the locators, and
+    # the delivery point must sit a truck-sized apron from the content. Without
+    # this, a DP parked 8 m past the last prop silently stretches the building's
+    # occupied footprint past the plot while AreaBoudingBox still looks legal.
+    try:
+        bounds = load_mesh_bounds(cfg.get("mesh_bounds_path"))
+    except FileNotFoundError as exc:
+        errors.append(str(exc))
+        bounds = {}
+    for actor in cfg.get("cloned_actors", []):
+        errors.extend(envelope_errors(actor, bounds))
+
     if dtf_pak or cfg.get("parent_composites"):
         for section in ("buildings", "items"):
             for i, row in enumerate(cfg.get(section, [])):
