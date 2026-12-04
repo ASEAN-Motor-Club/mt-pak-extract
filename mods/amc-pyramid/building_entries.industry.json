@@ -14237,6 +14237,11 @@
           "x": 1.0,
           "y": 1.0,
           "z": 1.0
+        },
+        {
+          "path": "FloatingBufferDistanceOverride",
+          "op": "set",
+          "value": 500.0
         }
       ]
     },
@@ -14635,6 +14640,11 @@
           "op": "set_soft_object",
           "package": "/Game/Objects/Mission/Delivery/DeliveryPoint/AMC_Brickworks_T1_DP",
           "asset": "AMC_Brickworks_T1_DP_C"
+        },
+        {
+          "path": "FloatingBufferDistanceOverride",
+          "op": "set",
+          "value": 500.0
         }
       ],
       "target_table": "MotorTown/Content/DataAsset/Buildings/Buildings_Houses"
@@ -14654,6 +14664,11 @@
           "op": "set_soft_object",
           "package": "/Game/Objects/Mission/Delivery/DeliveryPoint/AMC_Brickworks_T2_DP",
           "asset": "AMC_Brickworks_T2_DP_C"
+        },
+        {
+          "path": "FloatingBufferDistanceOverride",
+          "op": "set",
+          "value": 500.0
         }
       ],
       "target_table": "MotorTown/Content/DataAsset/Buildings/Buildings_Houses"
@@ -14673,6 +14688,11 @@
           "op": "set_soft_object",
           "package": "/Game/Objects/Mission/Delivery/DeliveryPoint/AMC_Brickworks_T3_DP",
           "asset": "AMC_Brickworks_T3_DP_C"
+        },
+        {
+          "path": "FloatingBufferDistanceOverride",
+          "op": "set",
+          "value": 500.0
         }
       ],
       "target_table": "MotorTown/Content/DataAsset/Buildings/Buildings_Houses"
@@ -14692,6 +14712,11 @@
           "op": "set_soft_object",
           "package": "/Game/Objects/Mission/Delivery/DeliveryPoint/AMC_Glassworks_T3_DP",
           "asset": "AMC_Glassworks_T3_DP_C"
+        },
+        {
+          "path": "FloatingBufferDistanceOverride",
+          "op": "set",
+          "value": 500.0
         }
       ],
       "target_table": "MotorTown/Content/DataAsset/Buildings/Buildings_Houses"
@@ -14711,6 +14736,11 @@
           "op": "set_soft_object",
           "package": "/Game/Objects/Mission/Delivery/DeliveryPoint/AMC_Glasshouse_T1_DP",
           "asset": "AMC_Glasshouse_T1_DP_C"
+        },
+        {
+          "path": "FloatingBufferDistanceOverride",
+          "op": "set",
+          "value": 500.0
         }
       ],
       "target_table": "MotorTown/Content/DataAsset/Buildings/Buildings_Houses"
@@ -14730,6 +14760,11 @@
           "op": "set_soft_object",
           "package": "/Game/Objects/Mission/Delivery/DeliveryPoint/AMC_Glasshouse_T2_DP",
           "asset": "AMC_Glasshouse_T2_DP_C"
+        },
+        {
+          "path": "FloatingBufferDistanceOverride",
+          "op": "set",
+          "value": 500.0
         }
       ],
       "target_table": "MotorTown/Content/DataAsset/Buildings/Buildings_Houses"
@@ -14749,6 +14784,11 @@
           "op": "set_soft_object",
           "package": "/Game/Objects/Mission/Delivery/DeliveryPoint/AMC_Glasshouse_T3_DP",
           "asset": "AMC_Glasshouse_T3_DP_C"
+        },
+        {
+          "path": "FloatingBufferDistanceOverride",
+          "op": "set",
+          "value": 500.0
         }
       ],
       "target_table": "MotorTown/Content/DataAsset/Buildings/Buildings_Houses"
@@ -14825,6 +14865,11 @@
           "op": "set_soft_object",
           "package": "/Game/Objects/Mission/Delivery/DeliveryPoint/AMC_EquipmentWorkshop_T1_DP",
           "asset": "AMC_EquipmentWorkshop_T1_DP_C"
+        },
+        {
+          "path": "FloatingBufferDistanceOverride",
+          "op": "set",
+          "value": 500.0
         }
       ],
       "target_table": "MotorTown/Content/DataAsset/Buildings/Buildings_Houses"
@@ -14844,6 +14889,11 @@
           "op": "set_soft_object",
           "package": "/Game/Objects/Mission/Delivery/DeliveryPoint/AMC_EquipmentWorkshop_T2_DP",
           "asset": "AMC_EquipmentWorkshop_T2_DP_C"
+        },
+        {
+          "path": "FloatingBufferDistanceOverride",
+          "op": "set",
+          "value": 500.0
         }
       ],
       "target_table": "MotorTown/Content/DataAsset/Buildings/Buildings_Houses"
@@ -14863,6 +14913,11 @@
           "op": "set_soft_object",
           "package": "/Game/Objects/Mission/Delivery/DeliveryPoint/AMC_EquipmentWorkshop_T3_DP",
           "asset": "AMC_EquipmentWorkshop_T3_DP_C"
+        },
+        {
+          "path": "FloatingBufferDistanceOverride",
+          "op": "set",
+          "value": 500.0
         }
       ],
       "target_table": "MotorTown/Content/DataAsset/Buildings/Buildings_Houses"

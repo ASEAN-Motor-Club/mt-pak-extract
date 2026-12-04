@@ -6,6 +6,7 @@ import glob
 import json
 import math
 import os
+import re
 import shutil
 import subprocess
 import tempfile
@@ -698,7 +699,11 @@ def build_flavor(
                     dump = run_uassettool(uassettool_dll, ["--dump", str(mesh_uasset)])
                     if shared is not None:
                         shared.mesh_dumps[mesh_key] = dump
-                errs = material_errors(dump, src_base) + collider_errors(dump, src_base)
+                errs = (
+                    material_errors(dump, src_base)
+                    + collider_errors(dump, src_base)
+                    + mesh_bounds_errors(dump, src_base)
+                )
                 if errs:
                     raise SystemExit(
                         "Mesh validation failed:\n  - " + "\n  - ".join(errs)
@@ -964,21 +969,111 @@ def dp_obscured_errors(actor: dict, bounds: dict, clear_cm: float = 50.0) -> lis
 
 
 def collider_errors(dump_text: str, label: str) -> list[str]:
-    """Fail if a building StaticMesh ships an auto-generated ConvexElem hull or has neither BoxElems nor CTF_UseComplexAsSimple."""
+    """Fail if a building StaticMesh ships an auto-generated ConvexElem hull or lacks explicit BoxElems.
+
+    Motor Town's placement check rejects buildings with CTF_UseComplexAsSimple +
+    empty AggGeom ("Cannot build here: Overlap" / "Not valid location"), while
+    auto_generate_collision=True wraps the compound in one giant convex hull
+    that seals open gates and DPs. Require explicit non-blocking BoxElems with
+    no ConvexElems.
+    """
     errors: list[str] = []
     if "ConvexElems (Array[" in dump_text and "ConvexElems (Array[0])" not in dump_text:
         errors.append(
             f"{label}: BodySetup has non-empty ConvexElems (auto_generate_collision=True "
             f"wraps the entire building in a giant hull and seals open gates). "
-            f"Re-import with auto_generate_collision=False and either explicit non-blocking "
-            f"BoxElems (CTF_UseDefault) or CTF_UseComplexAsSimple."
+            f"Re-import with auto_generate_collision=False and explicit non-blocking "
+            f"BoxElems (CTF_UseDefault)."
         )
     has_box = "BoxElems (Array[" in dump_text and "BoxElems (Array[0])" not in dump_text
-    has_ctf = "CTF_UseComplexAsSimple" in dump_text
-    if not has_box and not has_ctf:
+    if not has_box:
         errors.append(
-            f"{label}: BodySetup has neither explicit BoxElems nor CTF_UseComplexAsSimple."
+            f"{label}: BodySetup has no explicit BoxElems (empty AggGeom / "
+            f"CTF_UseComplexAsSimple triggers placement rejection in Motor Town). "
+            f"Author explicit non-blocking BoxElems with CTF_UseDefault."
         )
+    return errors
+
+
+_VEC_RE = re.compile(r"\(\s*([-+]?\d+(?:\.\d+)?)\s*,\s*([-+]?\d+(?:\.\d+)?)\s*,\s*([-+]?\d+(?:\.\d+)?)\s*\)")
+
+
+def mesh_bounds_errors(dump_text: str, label: str, max_top_z: float = 2500.0) -> list[str]:
+    """Fail if a building StaticMesh's ExtendedBounds top Z exceeds the 50m plot ceiling (2500 cm)."""
+    in_eb = False
+    orig_z: float | None = None
+    ext_z: float | None = None
+    for line in dump_text.splitlines():
+        s = line.strip()
+        if s.startswith("ExtendedBounds (StructProperty):"):
+            in_eb = True
+            continue
+        if in_eb:
+            if s.startswith("Origin (Vector) ="):
+                m = _VEC_RE.search(s)
+                if m:
+                    orig_z = float(m.group(3))
+            elif s.startswith("BoxExtent (Vector) ="):
+                m = _VEC_RE.search(s)
+                if m:
+                    ext_z = float(m.group(3))
+            elif s.startswith("SphereRadius"):
+                break
+    if orig_z is not None and ext_z is not None and (orig_z + ext_z) > max_top_z:
+        return [
+            f"{label}: ExtendedBounds top Z={orig_z + ext_z:.1f} cm exceeds "
+            f"{max_top_z:.0f} cm plot ceiling (AMTHouse AreaSize.Z*0.5). "
+            f"Clamp ExtendedBounds + RenderData::Bounds (preserving SphereRadius) "
+            f"or shorten the mesh."
+        ]
+    return []
+
+
+def floating_buffer_errors(cfg: dict) -> list[str]:
+    """Fail if a large building row (>= 30x30 m) omits FloatingBufferDistanceOverride >= 200 cm,
+    or references nonexistent MTBuildingRow properties like bSkipFloatingCheckOnBuild."""
+    errors: list[str] = []
+    actor_xy: dict[str, tuple[float, float]] = {}
+    for actor in cfg.get("cloned_actors", []):
+        name = actor.get("new_name") or actor.get("name") or ""
+        for ex in actor.get("exports", []) + actor.get("export_patches", []):
+            if ex.get("export_name") == "AreaBoudingBox":
+                ext = None
+                scl = (1.0, 1.0, 1.0)
+                for pt in ex.get("patches", []):
+                    if pt.get("op") == "set_vector":
+                        vec = (float(pt.get("x", 0.0)), float(pt.get("y", 0.0)), float(pt.get("z", 0.0)))
+                        if pt.get("path") == "BoxExtent":
+                            ext = vec
+                        elif pt.get("path") == "RelativeScale3D":
+                            scl = vec
+                if ext is not None:
+                    actor_xy[name] = (abs(ext[0] * scl[0]), abs(ext[1] * scl[1]))
+
+    for row in cfg.get("buildings", []):
+        rname = row.get("row_name", "<unnamed>")
+        actor_name = None
+        fb: float | None = None
+        for pt in row.get("patches", []):
+            path = pt.get("path", "")
+            if path == "bSkipFloatingCheckOnBuild":
+                errors.append(
+                    f"buildings[{rname}]: 'bSkipFloatingCheckOnBuild' is not a valid "
+                    f"MTBuildingRow property in 0.7.20 — use 'FloatingBufferDistanceOverride' instead."
+                )
+            elif path == "Steps[0].ActorClass":
+                actor_name = (pt.get("asset") or "").removesuffix("_C")
+            elif path == "FloatingBufferDistanceOverride":
+                fb = float(pt.get("value", 0.0))
+        if not row.get("allow_zero_floating_buffer") and actor_name in actor_xy:
+            sx, sy = actor_xy[actor_name]
+            if max(sx, sy) >= 1500.0 and (fb is None or fb < 200.0):
+                errors.append(
+                    f"buildings[{rname}] ({actor_name}, {2*sx/100:.0f}x{2*sy/100:.0f} m): "
+                    f"large footprint requires FloatingBufferDistanceOverride >= 200.0 "
+                    f"(got {fb}) to pass Motor Town's 4-corner ground-support check "
+                    f"('Cannot build here: Not valid location')."
+                )
     return errors
 
 
@@ -1048,6 +1143,7 @@ def validate_config(cfg: dict, dtf_pak: Path | None) -> None:
     for actor in cfg.get("cloned_actors", []):
         errors.extend(envelope_errors(actor, bounds))
         errors.extend(dp_obscured_errors(actor, bounds))
+    errors.extend(floating_buffer_errors(cfg))
 
     if dtf_pak or cfg.get("parent_composites"):
         for section in ("buildings", "items"):
