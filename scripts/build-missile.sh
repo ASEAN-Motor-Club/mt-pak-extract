@@ -55,16 +55,16 @@ python3 scripts/create_cargopack.py \
   --config mods/amc-missile/cargo_entries.json \
   --recipes mods/amc-missile/recipe_entries.json \
   --cargos-template "$CARGOS_TPL" \
-  --output mods/amc-missile/builds/zzz_AMC_MissileCargo_v0.1.0_0.7.20_DTFCompat_P.pak || { echo "CARGOPACK FAILED"; exit 1; }
+  --output mods/amc-missile/builds/zzz_AMC_MissileCargo_v0.1.1_0.7.20_DTFCompat_P.pak || { echo "CARGOPACK FAILED"; exit 1; }
 
 echo "=== install-order names (_101_P outranks industry _100_P) ==="
 for flavor in CLIENT SERVER; do
-  src="mods/amc-missile/builds/zzz_AMC_Missile_v0.1.0_0.7.20_${flavor}_P.pak"
+  src="mods/amc-missile/builds/zzz_AMC_Missile_v0.1.1_0.7.20_${flavor}_P.pak"
   if [ -f "$src" ]; then
-    mv -f "$src" "mods/amc-missile/builds/zzz_AMC_Missile_v0.1.0_0.7.20_${flavor}_101_P.pak"
+    mv -f "$src" "mods/amc-missile/builds/zzz_AMC_Missile_v0.1.1_0.7.20_${flavor}_101_P.pak"
   fi
 done
-mv -f mods/amc-missile/builds/zzz_AMC_MissileCargo_v0.1.0_0.7.20_DTFCompat_P.pak \
-      mods/amc-missile/builds/zzz_AMC_MissileCargo_v0.1.0_0.7.20_DTFCompat_101_P.pak
+mv -f mods/amc-missile/builds/zzz_AMC_MissileCargo_v0.1.1_0.7.20_DTFCompat_P.pak \
+      mods/amc-missile/builds/zzz_AMC_MissileCargo_v0.1.1_0.7.20_DTFCompat_101_P.pak
 ls -la mods/amc-missile/builds/*_101_P.pak
 echo "BUILD_OK"
