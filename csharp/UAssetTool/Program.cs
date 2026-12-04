@@ -2088,6 +2088,7 @@ class Program
                 }
                 else if (container != null)
                 {
+                    asset.AddNameReference(FString.FromString("TextProperty"));
                     var leafName = FName.FromString(asset, path.Split('.').Last());
                     var newProp = new TextPropertyData(leafName);
                     newProp.HistoryType = TextHistoryType.None;

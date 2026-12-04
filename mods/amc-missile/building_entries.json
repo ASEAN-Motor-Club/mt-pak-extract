@@ -47,7 +47,7 @@
         },
         {
           "path": "MissionPointName",
-          "op": "set_localization_guid",
+          "op": "set_or_create_localization_guid",
           "value": "Idle Launch Pad"
         },
         {
@@ -73,7 +73,7 @@
         },
         {
           "path": "MissionPointName",
-          "op": "set_localization_guid",
+          "op": "set_or_create_localization_guid",
           "value": "Missile Silo"
         },
         {

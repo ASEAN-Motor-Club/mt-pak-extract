@@ -132,6 +132,11 @@
       "template_path": "Factory_Bottle.uasset",
       "patches": [
         {
+          "path": "MissionPointName",
+          "op": "set_or_create_localization_guid",
+          "value": "Missile Assembly Plant"
+        },
+        {
           "path": "MissionPointType",
           "op": "set_enum",
           "value": "EDeliveryMissionPointType::Factory"
@@ -152,6 +157,11 @@
       "delivery_point": "AMC_MissileFactory_T2_DP",
       "template_path": "Factory_Bottle.uasset",
       "patches": [
+        {
+          "path": "MissionPointName",
+          "op": "set_or_create_localization_guid",
+          "value": "Missile Assembly Plant"
+        },
         {
           "path": "MissionPointType",
           "op": "set_enum",
@@ -222,7 +232,72 @@
       ]
     }
   ],
-  "passive_supplies": [],
+  "passive_supplies": [
+    {
+      "delivery_point": "AMC_MissileFactory_T1_DP",
+      "template_path": "Factory_Bottle.uasset",
+      "template_asset": "Factory_Bottle.uasset",
+      "replace": true,
+      "entries": [
+        {
+          "cargo_key": "Missile",
+          "cargo_type": "None",
+          "min_cargo": 1,
+          "max_cargo": 1,
+          "max_deliveries": 2,
+          "priority": 0
+        }
+      ]
+    },
+    {
+      "delivery_point": "AMC_MissileFactory_T2_DP",
+      "template_path": "Factory_Bottle.uasset",
+      "template_asset": "Factory_Bottle.uasset",
+      "replace": true,
+      "entries": [
+        {
+          "cargo_key": "Missile",
+          "cargo_type": "None",
+          "min_cargo": 1,
+          "max_cargo": 1,
+          "max_deliveries": 3,
+          "priority": 0
+        }
+      ]
+    },
+    {
+      "delivery_point": "AMC_Centrifuge_T1_DP",
+      "template_path": "Factory_Bottle.uasset",
+      "template_asset": "Factory_Bottle.uasset",
+      "replace": true,
+      "entries": [
+        {
+          "cargo_key": "EnrichedUranium",
+          "cargo_type": "None",
+          "min_cargo": 1,
+          "max_cargo": 1,
+          "max_deliveries": 3,
+          "priority": 0
+        }
+      ]
+    },
+    {
+      "delivery_point": "AMC_Centrifuge_T2_DP",
+      "template_path": "Factory_Bottle.uasset",
+      "template_asset": "Factory_Bottle.uasset",
+      "replace": true,
+      "entries": [
+        {
+          "cargo_key": "EnrichedUranium",
+          "cargo_type": "None",
+          "min_cargo": 1,
+          "max_cargo": 1,
+          "max_deliveries": 4,
+          "priority": 0
+        }
+      ]
+    }
+  ],
   "demand_configs": [],
   "transforms": [
     {

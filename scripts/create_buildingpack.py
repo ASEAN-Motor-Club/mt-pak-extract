@@ -633,6 +633,17 @@ def build_flavor(
                 "entries": prod_entries,
             }
         ]
+        # Factory_Bottle ships PassiveSupplies=[GlassBottleBox] (bottled water/bottles).
+        # Clear it on cloned sink/idle DPs so they don't keep spawning bottle jobs.
+        if tpl_uasset.stem == "Factory_Bottle":
+            arrays.append(
+                {
+                    "property_name": "PassiveSupplies",
+                    "template_source": str(tpl_uasset),
+                    "replace": True,
+                    "entries": [],
+                }
+            )
         cdo_arrays_cfg = {
             "output_filename": dp["new_name"],
             "arrays": arrays,
