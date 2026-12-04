@@ -23,6 +23,71 @@ import subprocess
 import os
 
 from modbase import ModBuilder, add_common_args, load_mod_config, compute_output_path, resolve_game_version
+from material_validation import material_errors
+
+
+# Text patches that targeted a property missing from the cooked CDO print this.
+# It means the write was a no-op: the property equalled its parent default and was
+# never serialised, so the game renders a blank label. Build gates fail on it.
+SKIPPED_PATCH_MARKER = "WARNING: property absent, patch skipped"
+
+# Properties whose value ends up visible to the player as a name.
+NAME_PROPERTIES = ("MissionPointName", "PointName", "DeliveryPointName")
+
+
+def expected_name_patches(cdo_patches):
+    """Map {property path: expected string} for every localisation-guid patch.
+
+    Only ``set_localization_guid`` / ``set_or_create_localization_guid`` ops with a
+    literal ``value`` produce a name we can assert on; GUID-only rotations are skipped.
+    """
+    expected = {}
+    for patch in cdo_patches or []:
+        if patch.get("op") not in (
+            "set_localization_guid",
+            "set_or_create_localization_guid",
+        ):
+            continue
+        value = patch.get("value")
+        if isinstance(value, str) and value:
+            expected[patch.get("path", "")] = value
+    return expected
+
+
+def check_dp_name_gate(dp_name, dump_text, uexp_bytes, expected):
+    """Return failure messages proving a delivery point really carries its name.
+
+    Three independent assertions, because this bug failed silently three ways:
+    the patch ran against an absent property, the property never got serialised,
+    and the string never reached the .uexp. Any one alone can pass on a broken build.
+    """
+    failures = []
+
+    if SKIPPED_PATCH_MARKER in dump_text:
+        skipped = [
+            line.strip()
+            for line in dump_text.splitlines()
+            if SKIPPED_PATCH_MARKER in line
+        ]
+        failures.append(
+            f"{dp_name}: {len(skipped)} text patch(es) silently skipped because the "
+            f"property is absent from the cooked CDO — first: {skipped[0]}"
+        )
+
+    for path, value in expected.items():
+        if path not in NAME_PROPERTIES:
+            continue
+        if f"{path} (TextProperty) IsZero=False" not in dump_text:
+            failures.append(
+                f"{dp_name}: {path} is not serialised in the cooked CDO "
+                f"(expected {value!r})"
+            )
+        if value.encode("utf-8") not in uexp_bytes:
+            failures.append(
+                f"{dp_name}: {path} value {value!r} is missing from the cooked .uexp"
+            )
+
+    return failures
 
 
 class CargoModBuilder(ModBuilder):
@@ -1147,6 +1212,24 @@ class CargoModBuilder(ModBuilder):
         if work.get("storage") and "StorageConfigs (Array[0])" in out:
             self.fail(f"Dump-gate failed for {dp_name}: StorageConfigs is Array[0]")
 
+        # Display-name gate: a text patch against a property that the parent CDO never
+        # serialised is a silent no-op, and the player sees a blank factory name.
+        dp_uexp = os.path.join(self.recipes_output_dir, f"{dp_name}.uexp")
+        uexp_bytes = b""
+        if os.path.isfile(dp_uexp):
+            with open(dp_uexp, "rb") as fh:
+                uexp_bytes = fh.read()
+        name_failures = check_dp_name_gate(
+            dp_name, out, uexp_bytes, expected_name_patches(work.get("cdo"))
+        )
+        if name_failures:
+            self.fail(
+                "Dump-gate failed for "
+                + dp_name
+                + ":\n  "
+                + "\n  ".join(name_failures)
+            )
+
     def assemble_pak(self):
         """Stage DataTables, blueprints, and delivery point assets."""
         self.log_step(4, "Assemble PAK directory")
@@ -1191,11 +1274,26 @@ class CargoModBuilder(ModBuilder):
         if os.path.isdir(mesh_dir):
             staged_meshes = 0
             for fname in sorted(os.listdir(mesh_dir)):
-                if fname.endswith(".uasset"):
-                    asset_path = os.path.join(mesh_dir, fname)
-                    asset_name = fname[:-7]
-                    self.stage_asset(asset_path, "AMC/Cargo", name=asset_name)
-                    staged_meshes += 1
+                if not fname.endswith(".uasset"):
+                    continue
+                asset_name = fname[:-7]
+                if asset_name.startswith("M_AMC_"):
+                    self.log(f"  Skipping mod-owned material asset {fname} (vanilla MICs only)")
+                    continue
+                asset_path = os.path.join(mesh_dir, fname)
+                if asset_name.startswith("SM_"):
+                    prebuilt = os.path.join(self.csharp_dir, "bin", "Release", "net8.0", "UAssetTool")
+                    cmd = [prebuilt, "--dump", asset_path] if os.path.isfile(prebuilt) else [
+                        "dotnet", "run", "--configuration", "Release", "--verbosity", "quiet", "--", "--dump", asset_path
+                    ]
+                    res = subprocess.run(cmd, cwd=self.csharp_dir, capture_output=True, text=True)
+                    if res.returncode != 0:
+                        self.fail(f"Material dump failed for {fname}: {res.stderr[:400]}")
+                    errs = material_errors(res.stdout + "\n" + res.stderr, asset_name)
+                    if errs:
+                        self.fail("Material validation failed:\n  - " + "\n  - ".join(errs))
+                self.stage_asset(asset_path, "AMC/Cargo", name=asset_name)
+                staged_meshes += 1
             if staged_meshes:
                 self.log(f"  Staged {staged_meshes} custom cooked mesh/material asset(s) to AMC/Cargo")
 

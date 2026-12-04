@@ -1983,6 +1983,13 @@ class Program
                     string? displayText = patch.TryGetProperty("value", out var vProp) ? vProp.GetString() : null;
                     SetLocalizationGuid(prop, displayText);
                 }
+                else
+                {
+                    // A property equal to its parent default is not serialised into a cooked
+                    // CDO, so this patch would silently do nothing. Say so loudly: the Python
+                    // build gates fail on this line.
+                    Console.WriteLine($"    WARNING: property absent, patch skipped: {path}");
+                }
                 break;
             }
             
