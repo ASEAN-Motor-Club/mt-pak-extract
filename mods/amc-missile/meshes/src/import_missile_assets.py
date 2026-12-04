@@ -40,6 +40,62 @@ MESHES = [
 
 CARGO_MESHES = {"SM_AMC_Missile", "SM_AMC_UraniumOreDrums", "SM_AMC_UraniumCask"}
 
+# Explicit simple box colliders (cx, cy, cz, sx, sy, sz) for building meshes.
+# Motor Town's placement check rejects buildings with CTF_UseComplexAsSimple + 0
+# simple shapes ("Cannot build here: Overlap" / "Not valid location"), while
+# auto_generate_collision=True wraps the entire 40x40 m compound in one giant
+# convex hull that seals the front gate and DP. Explicit BoxElems with
+# CTF_USE_DEFAULT give valid simple collision while keeping the front gate
+# (X=-560..+560), apron (Y=-1960..-1300), DeliveryLocator, DP, and
+# InteractionLocator 100% open. All boxes sit at Z_min >= 10 cm (above ground).
+_PERIMETER_BOXES = [
+    # Back, left, right perimeter walls
+    (0.0, 1940.0, 130.0, 3880.0, 40.0, 240.0),
+    (-1940.0, 0.0, 130.0, 40.0, 3880.0, 240.0),
+    (1940.0, 0.0, 130.0, 40.0, 3880.0, 240.0),
+    # Front walls flanking the 11.2 m open gate (X=-560..+560)
+    (-1260.0, -1940.0, 130.0, 1400.0, 40.0, 240.0),
+    (1260.0, -1940.0, 130.0, 1400.0, 40.0, 240.0),
+]
+
+BUILDING_BOX_COLLIDERS = {
+    "SM_AMC_MissilePad_Site": _PERIMETER_BOXES + [
+        (0.0, 0.0, 90.0, 1240.0, 1240.0, 160.0),
+        (-1180.0, 280.0, 1000.0, 260.0, 260.0, 1980.0),
+    ],
+    "SM_AMC_MissilePad_T1": _PERIMETER_BOXES + [
+        (0.0, 0.0, 220.0, 1300.0, 1300.0, 420.0),
+        (0.0, 820.0, 1080.0, 620.0, 620.0, 2140.0),
+        (1420.0, -200.0, 200.0, 480.0, 720.0, 380.0),
+        (-1420.0, 150.0, 240.0, 520.0, 1100.0, 460.0),
+    ],
+    "SM_AMC_MissilePad_T2": _PERIMETER_BOXES + [
+        (0.0, 0.0, 220.0, 1300.0, 1300.0, 420.0),
+        (0.0, 820.0, 1080.0, 620.0, 620.0, 2140.0),
+        (1420.0, -200.0, 200.0, 480.0, 720.0, 380.0),
+        (-1420.0, 150.0, 240.0, 520.0, 1100.0, 460.0),
+    ],
+    "SM_AMC_MissileFactory_Site": _PERIMETER_BOXES + [
+        (0.0, 880.0, 90.0, 2800.0, 1400.0, 160.0),
+    ],
+    "SM_AMC_MissileFactory_T1": _PERIMETER_BOXES + [
+        (0.0, 880.0, 620.0, 2800.0, 1400.0, 1220.0),
+    ],
+    "SM_AMC_MissileFactory_T2": _PERIMETER_BOXES + [
+        (0.0, 880.0, 620.0, 2800.0, 1400.0, 1220.0),
+        (-1100.0, -300.0, 1080.0, 900.0, 900.0, 2140.0),
+    ],
+    "SM_AMC_Centrifuge_Site": _PERIMETER_BOXES + [
+        (0.0, 650.0, 90.0, 2600.0, 1500.0, 160.0),
+    ],
+    "SM_AMC_Centrifuge_T1": _PERIMETER_BOXES + [
+        (0.0, 650.0, 550.0, 2600.0, 1400.0, 1080.0),
+    ],
+    "SM_AMC_Centrifuge_T2": _PERIMETER_BOXES + [
+        (0.0, 650.0, 700.0, 3000.0, 1600.0, 1380.0),
+    ],
+}
+
 # slot name -> existing vanilla Motor Town MaterialInstanceConstant.
 # Mod-owned material assets cannot render: a UMaterial master cooked outside
 # Motor Town ships without a shader map, and a MIC parented to it inherits that
@@ -124,16 +180,25 @@ def import_and_bind(name, slot_map):
         if bs:
             bs.set_editor_property(
                 "collision_trace_flag",
-                unreal.CollisionTraceFlag.CTF_USE_COMPLEX_AS_SIMPLE,
+                unreal.CollisionTraceFlag.CTF_USE_DEFAULT,
             )
             agg = bs.get_editor_property("agg_geom")
             if agg:
+                boxes = []
+                for cx, cy, cz, sx, sy, sz in BUILDING_BOX_COLLIDERS.get(name, _PERIMETER_BOXES):
+                    b = unreal.KBoxElem()
+                    b.set_editor_property("center", unreal.Vector(cx, cy, cz))
+                    b.set_editor_property("rotation", unreal.Rotator(0.0, 0.0, 0.0))
+                    b.set_editor_property("x", sx)
+                    b.set_editor_property("y", sy)
+                    b.set_editor_property("z", sz)
+                    boxes.append(b)
                 agg.set_editor_property("convex_elems", [])
-                agg.set_editor_property("box_elems", [])
+                agg.set_editor_property("box_elems", boxes)
                 agg.set_editor_property("sphere_elems", [])
                 agg.set_editor_property("sphyl_elems", [])
                 bs.set_editor_property("agg_geom", agg)
-            log("  %s BodySetup -> CTF_USE_COMPLEX_AS_SIMPLE (simple elems cleared)" % name)
+            log("  %s BodySetup -> CTF_USE_DEFAULT (%d explicit BoxElems)" % (name, len(boxes)))
     eal.save_asset(path, only_if_is_dirty=False)
 
     b = mesh.get_bounds()
@@ -167,6 +232,8 @@ def main():
         # cook map: one actor per mesh so the cooker follows every reference
         les = unreal.get_editor_subsystem(unreal.LevelEditorSubsystem)
         map_path = "%s/CookMap" % DST_PATH
+        if eal.does_asset_exist(map_path):
+            eal.delete_asset(map_path)
         les.new_level(map_path)
         actors = unreal.get_editor_subsystem(unreal.EditorActorSubsystem)
         for i, (mesh, info) in enumerate(imported):

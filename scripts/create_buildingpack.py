@@ -964,19 +964,20 @@ def dp_obscured_errors(actor: dict, bounds: dict, clear_cm: float = 50.0) -> lis
 
 
 def collider_errors(dump_text: str, label: str) -> list[str]:
-    """Fail if a building StaticMesh ships an AggGeom convex/box hull or lacks CTF_UseComplexAsSimple."""
+    """Fail if a building StaticMesh ships an auto-generated ConvexElem hull or has neither BoxElems nor CTF_UseComplexAsSimple."""
     errors: list[str] = []
     if "ConvexElems (Array[" in dump_text and "ConvexElems (Array[0])" not in dump_text:
         errors.append(
             f"{label}: BodySetup has non-empty ConvexElems (auto_generate_collision=True "
             f"wraps the entire building in a giant hull and seals open gates). "
-            f"Re-import with auto_generate_collision=False, clear AggGeom, and set "
-            f"CollisionTraceFlag=CTF_UseComplexAsSimple."
+            f"Re-import with auto_generate_collision=False and either explicit non-blocking "
+            f"BoxElems (CTF_UseDefault) or CTF_UseComplexAsSimple."
         )
-    if "CTF_UseComplexAsSimple" not in dump_text:
+    has_box = "BoxElems (Array[" in dump_text and "BoxElems (Array[0])" not in dump_text
+    has_ctf = "CTF_UseComplexAsSimple" in dump_text
+    if not has_box and not has_ctf:
         errors.append(
-            f"{label}: BodySetup missing CTF_UseComplexAsSimple (building meshes must "
-            f"use per-poly complex-as-simple collision so doorways/gates stay passable)."
+            f"{label}: BodySetup has neither explicit BoxElems nor CTF_UseComplexAsSimple."
         )
     return errors
 
