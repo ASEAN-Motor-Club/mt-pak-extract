@@ -1,0 +1,399 @@
+{
+  "description": "AMC_Missile",
+  "delivery_point_pak_dir": "MotorTown/Content/Objects/Mission/Delivery/DeliveryPoint",
+  "storage": [
+    {
+      "delivery_point": "AMC_MissileFactory_T1_DP",
+      "template_path": "Factory_Bottle.uasset",
+      "replace_storage": true,
+      "entries": [
+        {
+          "cargo_key": "Missile",
+          "max_storage": 1
+        },
+        {
+          "cargo_key": "SteelCoil_10t",
+          "max_storage": 9
+        },
+        {
+          "cargo_key": "lHBeam_6m",
+          "max_storage": 12
+        },
+        {
+          "cargo_key": "CopperRodCoil_2t",
+          "max_storage": 9
+        },
+        {
+          "cargo_key": "CircuitBoardPallet",
+          "max_storage": 9
+        },
+        {
+          "cargo_key": "EnrichedUranium",
+          "max_storage": 10
+        },
+        {
+          "cargo_key": "Fuel",
+          "max_storage": 240
+        }
+      ]
+    },
+    {
+      "delivery_point": "AMC_MissileFactory_T2_DP",
+      "template_path": "Factory_Bottle.uasset",
+      "replace_storage": true,
+      "entries": [
+        {
+          "cargo_key": "Missile",
+          "max_storage": 2
+        },
+        {
+          "cargo_key": "SteelCoil_10t",
+          "max_storage": 12
+        },
+        {
+          "cargo_key": "lHBeam_6m",
+          "max_storage": 18
+        },
+        {
+          "cargo_key": "CopperRodCoil_2t",
+          "max_storage": 12
+        },
+        {
+          "cargo_key": "CircuitBoardPallet",
+          "max_storage": 12
+        },
+        {
+          "cargo_key": "EnrichedUranium",
+          "max_storage": 15
+        },
+        {
+          "cargo_key": "Fuel",
+          "max_storage": 240
+        },
+        {
+          "cargo_key": "PlasticPipes_6m",
+          "max_storage": 12
+        }
+      ]
+    },
+    {
+      "delivery_point": "AMC_Centrifuge_T1_DP",
+      "template_path": "Factory_Bottle.uasset",
+      "replace_storage": true,
+      "entries": [
+        {
+          "cargo_key": "UraniumOre",
+          "max_storage": 48
+        },
+        {
+          "cargo_key": "Fuel",
+          "max_storage": 240
+        },
+        {
+          "cargo_key": "EnrichedUranium",
+          "max_storage": 8
+        }
+      ]
+    },
+    {
+      "delivery_point": "AMC_Centrifuge_T2_DP",
+      "template_path": "Factory_Bottle.uasset",
+      "replace_storage": true,
+      "entries": [
+        {
+          "cargo_key": "UraniumOre",
+          "max_storage": 48
+        },
+        {
+          "cargo_key": "Fuel",
+          "max_storage": 240
+        },
+        {
+          "cargo_key": "EnrichedUranium",
+          "max_storage": 12
+        }
+      ]
+    },
+    {
+      "delivery_point": "Mine_LimestoneRockQuarry",
+      "template_path": "Mine_LimestoneRockQuarry.uasset",
+      "replace_storage": false,
+      "entries": [
+        {
+          "cargo_key": "UraniumOre",
+          "max_storage": 40
+        }
+      ]
+    }
+  ],
+  "cdo_patches": [
+    {
+      "delivery_point": "AMC_MissileFactory_T1_DP",
+      "template_path": "Factory_Bottle.uasset",
+      "patches": [
+        {
+          "path": "MissionPointName",
+          "op": "set_or_create_localization_guid",
+          "value": "Missile Assembly Plant"
+        },
+        {
+          "path": "MissionPointType",
+          "op": "set_enum",
+          "value": "EDeliveryMissionPointType::Factory"
+        },
+        {
+          "path": "PaymentMultiplier",
+          "op": "set",
+          "value": 1.0
+        },
+        {
+          "path": "MaxStorage",
+          "op": "set",
+          "value": 240
+        }
+      ]
+    },
+    {
+      "delivery_point": "AMC_MissileFactory_T2_DP",
+      "template_path": "Factory_Bottle.uasset",
+      "patches": [
+        {
+          "path": "MissionPointName",
+          "op": "set_or_create_localization_guid",
+          "value": "Missile Assembly Plant"
+        },
+        {
+          "path": "MissionPointType",
+          "op": "set_enum",
+          "value": "EDeliveryMissionPointType::Factory"
+        },
+        {
+          "path": "PaymentMultiplier",
+          "op": "set",
+          "value": 1.0
+        },
+        {
+          "path": "MaxStorage",
+          "op": "set",
+          "value": 240
+        }
+      ]
+    },
+    {
+      "delivery_point": "AMC_Centrifuge_T1_DP",
+      "template_path": "Factory_Bottle.uasset",
+      "patches": [
+        {
+          "path": "MissionPointName",
+          "op": "set_or_create_localization_guid",
+          "value": "Uranium Enrichment Plant"
+        },
+        {
+          "path": "MissionPointType",
+          "op": "set_enum",
+          "value": "EDeliveryMissionPointType::Factory"
+        },
+        {
+          "path": "PaymentMultiplier",
+          "op": "set",
+          "value": 1.0
+        },
+        {
+          "path": "MaxStorage",
+          "op": "set",
+          "value": 240
+        }
+      ]
+    },
+    {
+      "delivery_point": "AMC_Centrifuge_T2_DP",
+      "template_path": "Factory_Bottle.uasset",
+      "patches": [
+        {
+          "path": "MissionPointName",
+          "op": "set_or_create_localization_guid",
+          "value": "Uranium Enrichment Plant"
+        },
+        {
+          "path": "MissionPointType",
+          "op": "set_enum",
+          "value": "EDeliveryMissionPointType::Factory"
+        },
+        {
+          "path": "PaymentMultiplier",
+          "op": "set",
+          "value": 1.0
+        },
+        {
+          "path": "MaxStorage",
+          "op": "set",
+          "value": 240
+        }
+      ]
+    }
+  ],
+  "passive_supplies": [
+    {
+      "delivery_point": "AMC_MissileFactory_T1_DP",
+      "template_path": "Factory_Bottle.uasset",
+      "template_asset": "Factory_Bottle.uasset",
+      "replace": true,
+      "entries": [
+        {
+          "cargo_key": "Missile",
+          "cargo_type": "None",
+          "min_cargo": 1,
+          "max_cargo": 1,
+          "max_deliveries": 2,
+          "priority": 0
+        }
+      ]
+    },
+    {
+      "delivery_point": "AMC_MissileFactory_T2_DP",
+      "template_path": "Factory_Bottle.uasset",
+      "template_asset": "Factory_Bottle.uasset",
+      "replace": true,
+      "entries": [
+        {
+          "cargo_key": "Missile",
+          "cargo_type": "None",
+          "min_cargo": 1,
+          "max_cargo": 1,
+          "max_deliveries": 3,
+          "priority": 0
+        }
+      ]
+    },
+    {
+      "delivery_point": "AMC_Centrifuge_T1_DP",
+      "template_path": "Factory_Bottle.uasset",
+      "template_asset": "Factory_Bottle.uasset",
+      "replace": true,
+      "entries": [
+        {
+          "cargo_key": "EnrichedUranium",
+          "cargo_type": "None",
+          "min_cargo": 1,
+          "max_cargo": 1,
+          "max_deliveries": 3,
+          "priority": 0
+        }
+      ]
+    },
+    {
+      "delivery_point": "AMC_Centrifuge_T2_DP",
+      "template_path": "Factory_Bottle.uasset",
+      "template_asset": "Factory_Bottle.uasset",
+      "replace": true,
+      "entries": [
+        {
+          "cargo_key": "EnrichedUranium",
+          "cargo_type": "None",
+          "min_cargo": 1,
+          "max_cargo": 1,
+          "max_deliveries": 4,
+          "priority": 0
+        }
+      ]
+    }
+  ],
+  "demand_configs": [],
+  "transforms": [
+    {
+      "delivery_point": "AMC_MissileFactory_T1_DP",
+      "template_path": "Factory_Bottle.uasset",
+      "replace_production_configs": true,
+      "recipes": [
+        {
+          "production_time": 1200,
+          "hidden": false,
+          "input_cargos": {
+            "SteelCoil_10t": 4,
+            "lHBeam_6m": 6,
+            "CopperRodCoil_2t": 6,
+            "CircuitBoardPallet": 4,
+            "EnrichedUranium": 3,
+            "Fuel": 240
+          },
+          "output_cargos": {
+            "Missile": 1
+          }
+        }
+      ]
+    },
+    {
+      "delivery_point": "AMC_MissileFactory_T2_DP",
+      "template_path": "Factory_Bottle.uasset",
+      "replace_production_configs": true,
+      "recipes": [
+        {
+          "production_time": 900,
+          "hidden": false,
+          "input_cargos": {
+            "SteelCoil_10t": 6,
+            "lHBeam_6m": 8,
+            "CopperRodCoil_2t": 8,
+            "CircuitBoardPallet": 4,
+            "EnrichedUranium": 3,
+            "Fuel": 240,
+            "PlasticPipes_6m": 6
+          },
+          "output_cargos": {
+            "Missile": 1
+          }
+        }
+      ]
+    },
+    {
+      "delivery_point": "AMC_Centrifuge_T1_DP",
+      "template_path": "Factory_Bottle.uasset",
+      "replace_production_configs": true,
+      "recipes": [
+        {
+          "production_time": 1800,
+          "hidden": false,
+          "input_cargos": {
+            "UraniumOre": 12,
+            "Fuel": 60
+          },
+          "output_cargos": {
+            "EnrichedUranium": 1
+          }
+        }
+      ]
+    },
+    {
+      "delivery_point": "AMC_Centrifuge_T2_DP",
+      "template_path": "Factory_Bottle.uasset",
+      "replace_production_configs": true,
+      "recipes": [
+        {
+          "production_time": 900,
+          "hidden": false,
+          "input_cargos": {
+            "UraniumOre": 12,
+            "Fuel": 60
+          },
+          "output_cargos": {
+            "EnrichedUranium": 1
+          }
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "delivery_point": "Mine_LimestoneRockQuarry",
+      "template_path": "Mine_LimestoneRockQuarry.uasset",
+      "replace_production_configs": false,
+      "recipes": [
+        {
+          "cargo": "UraniumOre",
+          "production_time": 240,
+          "hidden": false
+        }
+      ]
+    }
+  ]
+}

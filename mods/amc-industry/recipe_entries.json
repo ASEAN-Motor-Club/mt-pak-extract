@@ -1,0 +1,2198 @@
+{
+  "description": "AMC Industry v0.4.0 \u2014 5-business x 3-tier Delivery Points (Brickworks, Glassworks, Glasshouse, Restaurant, EquipmentWorkshop)",
+  "delivery_point_pak_dir": "Objects/Mission/Delivery/DeliveryPoint",
+  "storage": [
+    {
+      "delivery_point": "AMC_Brickworks_T1_DP",
+      "template_path": "Factory_Bottle.uasset",
+      "replace_storage": true,
+      "entries": [
+        {
+          "cargo_key": "BrickPallet",
+          "max_storage": 20
+        },
+        {
+          "cargo_key": "Limestone",
+          "max_storage": 24
+        },
+        {
+          "cargo_key": "Sand",
+          "max_storage": 18
+        },
+        {
+          "cargo_key": "Fuel",
+          "max_storage": 8
+        }
+      ]
+    },
+    {
+      "delivery_point": "AMC_Brickworks_T2_DP",
+      "template_path": "Factory_Bottle.uasset",
+      "replace_storage": true,
+      "entries": [
+        {
+          "cargo_key": "BrickPallet",
+          "max_storage": 45
+        },
+        {
+          "cargo_key": "Limestone",
+          "max_storage": 40
+        },
+        {
+          "cargo_key": "Sand",
+          "max_storage": 36
+        },
+        {
+          "cargo_key": "Fuel",
+          "max_storage": 12
+        },
+        {
+          "cargo_key": "Coal",
+          "max_storage": 16
+        }
+      ]
+    },
+    {
+      "delivery_point": "AMC_Brickworks_T3_DP",
+      "template_path": "Factory_Bottle.uasset",
+      "replace_storage": true,
+      "entries": [
+        {
+          "cargo_key": "BrickPallet",
+          "max_storage": 80
+        },
+        {
+          "cargo_key": "QuicklimePallet",
+          "max_storage": 32
+        },
+        {
+          "cargo_key": "Limestone",
+          "max_storage": 64
+        },
+        {
+          "cargo_key": "Sand",
+          "max_storage": 48
+        },
+        {
+          "cargo_key": "Fuel",
+          "max_storage": 16
+        },
+        {
+          "cargo_key": "Coal",
+          "max_storage": 24
+        }
+      ]
+    },
+    {
+      "delivery_point": "AMC_Glassworks_T3_DP",
+      "template_path": "Factory_Bottle.uasset",
+      "replace_storage": true,
+      "entries": [
+        {
+          "cargo_key": "GlassPanePallet",
+          "max_storage": 64
+        },
+        {
+          "cargo_key": "GlassBottleBox",
+          "max_storage": 40
+        },
+        {
+          "cargo_key": "BottlePallete",
+          "max_storage": 32
+        },
+        {
+          "cargo_key": "Sand",
+          "max_storage": 48
+        },
+        {
+          "cargo_key": "FineSand",
+          "max_storage": 48
+        },
+        {
+          "cargo_key": "QuicklimePallet",
+          "max_storage": 24
+        },
+        {
+          "cargo_key": "Fuel",
+          "max_storage": 18
+        }
+      ]
+    },
+    {
+      "delivery_point": "AMC_Glasshouse_T1_DP",
+      "template_path": "Factory_Bottle.uasset",
+      "replace_storage": true,
+      "entries": [
+        {
+          "cargo_key": "OrangeBoxes",
+          "max_storage": 24
+        },
+        {
+          "cargo_key": "Sand",
+          "max_storage": 16
+        },
+        {
+          "cargo_key": "Fuel",
+          "max_storage": 8
+        }
+      ]
+    },
+    {
+      "delivery_point": "AMC_Glasshouse_T2_DP",
+      "template_path": "Factory_Bottle.uasset",
+      "replace_storage": true,
+      "entries": [
+        {
+          "cargo_key": "OrangeBoxes",
+          "max_storage": 36
+        },
+        {
+          "cargo_key": "ChilliPallet",
+          "max_storage": 24
+        },
+        {
+          "cargo_key": "PumpkinPallet",
+          "max_storage": 24
+        },
+        {
+          "cargo_key": "Sand",
+          "max_storage": 36
+        },
+        {
+          "cargo_key": "Fuel",
+          "max_storage": 12
+        }
+      ]
+    },
+    {
+      "delivery_point": "AMC_Glasshouse_T3_DP",
+      "template_path": "Factory_Bottle.uasset",
+      "replace_storage": true,
+      "entries": [
+        {
+          "cargo_key": "OrangeBoxes",
+          "max_storage": 48
+        },
+        {
+          "cargo_key": "ChilliPallet",
+          "max_storage": 40
+        },
+        {
+          "cargo_key": "PumpkinPallet",
+          "max_storage": 40
+        },
+        {
+          "cargo_key": "HempPallet",
+          "max_storage": 32
+        },
+        {
+          "cargo_key": "Sand",
+          "max_storage": 48
+        },
+        {
+          "cargo_key": "FineSand",
+          "max_storage": 24
+        },
+        {
+          "cargo_key": "Fuel",
+          "max_storage": 16
+        }
+      ]
+    },
+    {
+      "delivery_point": "AMC_Restaurant_T1_DP",
+      "template_path": "Factory_Bottle.uasset",
+      "replace_storage": true,
+      "entries": [
+        {
+          "cargo_key": "Rice",
+          "max_storage": 16
+        },
+        {
+          "cargo_key": "CabbagePallet",
+          "max_storage": 8
+        },
+        {
+          "cargo_key": "CornBox",
+          "max_storage": 16
+        },
+        {
+          "cargo_key": "MeatBox",
+          "max_storage": 8
+        },
+        {
+          "cargo_key": "Fuel",
+          "max_storage": 6
+        },
+        {
+          "cargo_key": "Takeaway_StreetFood",
+          "max_storage": 18
+        }
+      ]
+    },
+    {
+      "delivery_point": "AMC_Restaurant_T2_DP",
+      "template_path": "Factory_Bottle.uasset",
+      "replace_storage": true,
+      "entries": [
+        {
+          "cargo_key": "Rice",
+          "max_storage": 24
+        },
+        {
+          "cargo_key": "CabbagePallet",
+          "max_storage": 12
+        },
+        {
+          "cargo_key": "CornBox",
+          "max_storage": 24
+        },
+        {
+          "cargo_key": "MeatBox",
+          "max_storage": 16
+        },
+        {
+          "cargo_key": "PumpkinPallet",
+          "max_storage": 12
+        },
+        {
+          "cargo_key": "CheeseBox",
+          "max_storage": 18
+        },
+        {
+          "cargo_key": "LiveFish_01",
+          "max_storage": 16
+        },
+        {
+          "cargo_key": "ChilliPallet",
+          "max_storage": 12
+        },
+        {
+          "cargo_key": "Fuel",
+          "max_storage": 12
+        },
+        {
+          "cargo_key": "Takeaway_StreetFood",
+          "max_storage": 24
+        },
+        {
+          "cargo_key": "Takeaway_BistroMeal",
+          "max_storage": 24
+        }
+      ]
+    },
+    {
+      "delivery_point": "AMC_Restaurant_T3_DP",
+      "template_path": "Factory_Bottle.uasset",
+      "replace_storage": true,
+      "entries": [
+        {
+          "cargo_key": "Rice",
+          "max_storage": 32
+        },
+        {
+          "cargo_key": "CabbagePallet",
+          "max_storage": 16
+        },
+        {
+          "cargo_key": "CornBox",
+          "max_storage": 32
+        },
+        {
+          "cargo_key": "MeatBox",
+          "max_storage": 24
+        },
+        {
+          "cargo_key": "PumpkinPallet",
+          "max_storage": 16
+        },
+        {
+          "cargo_key": "CheeseBox",
+          "max_storage": 24
+        },
+        {
+          "cargo_key": "LiveFish_01",
+          "max_storage": 24
+        },
+        {
+          "cargo_key": "ChilliPallet",
+          "max_storage": 16
+        },
+        {
+          "cargo_key": "OrangeBoxes",
+          "max_storage": 16
+        },
+        {
+          "cargo_key": "Fuel",
+          "max_storage": 18
+        },
+        {
+          "cargo_key": "Takeaway_StreetFood",
+          "max_storage": 30
+        },
+        {
+          "cargo_key": "Takeaway_BistroMeal",
+          "max_storage": 30
+        },
+        {
+          "cargo_key": "Takeaway_FineDining",
+          "max_storage": 30
+        }
+      ]
+    },
+    {
+      "delivery_point": "AMC_EquipmentWorkshop_T1_DP",
+      "template_path": "Factory_Bottle.uasset",
+      "replace_storage": true,
+      "entries": [
+        {
+          "cargo_key": "SteelCoil_10t",
+          "max_storage": 8
+        },
+        {
+          "cargo_key": "PlasticPipes_6m",
+          "max_storage": 18
+        },
+        {
+          "cargo_key": "CopperRodCoil_2t",
+          "max_storage": 12
+        },
+        {
+          "cargo_key": "GlassPanePallet",
+          "max_storage": 12
+        },
+        {
+          "cargo_key": "Fuel",
+          "max_storage": 6
+        },
+        {
+          "cargo_key": "IndPump",
+          "max_storage": 12
+        },
+        {
+          "cargo_key": "IndRefrigerator",
+          "max_storage": 12
+        }
+      ]
+    },
+    {
+      "delivery_point": "AMC_EquipmentWorkshop_T2_DP",
+      "template_path": "Factory_Bottle.uasset",
+      "replace_storage": true,
+      "entries": [
+        {
+          "cargo_key": "SteelCoil_10t",
+          "max_storage": 16
+        },
+        {
+          "cargo_key": "PlasticPipes_6m",
+          "max_storage": 30
+        },
+        {
+          "cargo_key": "CopperRodCoil_2t",
+          "max_storage": 24
+        },
+        {
+          "cargo_key": "CircuitBoardPallet",
+          "max_storage": 12
+        },
+        {
+          "cargo_key": "GlassPanePallet",
+          "max_storage": 18
+        },
+        {
+          "cargo_key": "Fuel",
+          "max_storage": 12
+        },
+        {
+          "cargo_key": "IndPump",
+          "max_storage": 24
+        },
+        {
+          "cargo_key": "IndRefrigerator",
+          "max_storage": 24
+        },
+        {
+          "cargo_key": "IndGenerator",
+          "max_storage": 16
+        }
+      ]
+    },
+    {
+      "delivery_point": "AMC_EquipmentWorkshop_T3_DP",
+      "template_path": "Factory_Bottle.uasset",
+      "replace_storage": true,
+      "entries": [
+        {
+          "cargo_key": "SteelCoil_10t",
+          "max_storage": 36
+        },
+        {
+          "cargo_key": "lHBeam_6m",
+          "max_storage": 48
+        },
+        {
+          "cargo_key": "PlasticPipes_6m",
+          "max_storage": 36
+        },
+        {
+          "cargo_key": "CopperRodCoil_2t",
+          "max_storage": 36
+        },
+        {
+          "cargo_key": "CircuitBoardPallet",
+          "max_storage": 24
+        },
+        {
+          "cargo_key": "GlassPanePallet",
+          "max_storage": 30
+        },
+        {
+          "cargo_key": "Fuel",
+          "max_storage": 24
+        },
+        {
+          "cargo_key": "IndPump",
+          "max_storage": 36
+        },
+        {
+          "cargo_key": "IndRefrigerator",
+          "max_storage": 36
+        },
+        {
+          "cargo_key": "IndGenerator",
+          "max_storage": 24
+        },
+        {
+          "cargo_key": "ConstructionEquip",
+          "max_storage": 8
+        },
+        {
+          "cargo_key": "MiningEquip",
+          "max_storage": 8
+        }
+      ]
+    }
+  ],
+  "cdo_patches": [
+    {
+      "delivery_point": "AMC_Brickworks_T1_DP",
+      "template_path": "Factory_Bottle.uasset",
+      "patches": [
+        {
+          "path": "MissionPointName",
+          "op": "set_or_create_localization_guid",
+          "value": "Brickworks"
+        },
+        {
+          "path": "MissionPointType",
+          "op": "set_enum",
+          "value": "EDeliveryMissionPointType::Factory"
+        },
+        {
+          "path": "PaymentMultiplier",
+          "op": "set",
+          "value": 1.0
+        },
+        {
+          "path": "MaxStorage",
+          "op": "set",
+          "value": 24
+        }
+      ]
+    },
+    {
+      "delivery_point": "AMC_Brickworks_T2_DP",
+      "template_path": "Factory_Bottle.uasset",
+      "patches": [
+        {
+          "path": "MissionPointName",
+          "op": "set_or_create_localization_guid",
+          "value": "Brickworks"
+        },
+        {
+          "path": "MissionPointType",
+          "op": "set_enum",
+          "value": "EDeliveryMissionPointType::Factory"
+        },
+        {
+          "path": "PaymentMultiplier",
+          "op": "set",
+          "value": 1.0
+        },
+        {
+          "path": "MaxStorage",
+          "op": "set",
+          "value": 45
+        }
+      ]
+    },
+    {
+      "delivery_point": "AMC_Brickworks_T3_DP",
+      "template_path": "Factory_Bottle.uasset",
+      "patches": [
+        {
+          "path": "MissionPointName",
+          "op": "set_or_create_localization_guid",
+          "value": "Brickworks"
+        },
+        {
+          "path": "MissionPointType",
+          "op": "set_enum",
+          "value": "EDeliveryMissionPointType::Factory"
+        },
+        {
+          "path": "PaymentMultiplier",
+          "op": "set",
+          "value": 1.0
+        },
+        {
+          "path": "MaxStorage",
+          "op": "set",
+          "value": 80
+        }
+      ]
+    },
+    {
+      "delivery_point": "AMC_Glassworks_T3_DP",
+      "template_path": "Factory_Bottle.uasset",
+      "patches": [
+        {
+          "path": "MissionPointName",
+          "op": "set_or_create_localization_guid",
+          "value": "Glassworks"
+        },
+        {
+          "path": "MissionPointType",
+          "op": "set_enum",
+          "value": "EDeliveryMissionPointType::Factory"
+        },
+        {
+          "path": "PaymentMultiplier",
+          "op": "set",
+          "value": 1.0
+        },
+        {
+          "path": "MaxStorage",
+          "op": "set",
+          "value": 64
+        }
+      ]
+    },
+    {
+      "delivery_point": "AMC_Glasshouse_T1_DP",
+      "template_path": "Factory_Bottle.uasset",
+      "patches": [
+        {
+          "path": "MissionPointName",
+          "op": "set_or_create_localization_guid",
+          "value": "Glasshouse"
+        },
+        {
+          "path": "MissionPointType",
+          "op": "set_enum",
+          "value": "EDeliveryMissionPointType::Factory"
+        },
+        {
+          "path": "PaymentMultiplier",
+          "op": "set",
+          "value": 1.0
+        },
+        {
+          "path": "MaxStorage",
+          "op": "set",
+          "value": 24
+        }
+      ]
+    },
+    {
+      "delivery_point": "AMC_Glasshouse_T2_DP",
+      "template_path": "Factory_Bottle.uasset",
+      "patches": [
+        {
+          "path": "MissionPointName",
+          "op": "set_or_create_localization_guid",
+          "value": "Glasshouse"
+        },
+        {
+          "path": "MissionPointType",
+          "op": "set_enum",
+          "value": "EDeliveryMissionPointType::Factory"
+        },
+        {
+          "path": "PaymentMultiplier",
+          "op": "set",
+          "value": 1.0
+        },
+        {
+          "path": "MaxStorage",
+          "op": "set",
+          "value": 36
+        }
+      ]
+    },
+    {
+      "delivery_point": "AMC_Glasshouse_T3_DP",
+      "template_path": "Factory_Bottle.uasset",
+      "patches": [
+        {
+          "path": "MissionPointName",
+          "op": "set_or_create_localization_guid",
+          "value": "Glasshouse"
+        },
+        {
+          "path": "MissionPointType",
+          "op": "set_enum",
+          "value": "EDeliveryMissionPointType::Factory"
+        },
+        {
+          "path": "PaymentMultiplier",
+          "op": "set",
+          "value": 1.0
+        },
+        {
+          "path": "MaxStorage",
+          "op": "set",
+          "value": 48
+        }
+      ]
+    },
+    {
+      "delivery_point": "AMC_Restaurant_T1_DP",
+      "template_path": "Factory_Bottle.uasset",
+      "patches": [
+        {
+          "path": "MissionPointName",
+          "op": "set_or_create_localization_guid",
+          "value": "Roadside Restaurant"
+        },
+        {
+          "path": "MissionPointType",
+          "op": "set_enum",
+          "value": "EDeliveryMissionPointType::Factory"
+        },
+        {
+          "path": "PaymentMultiplier",
+          "op": "set",
+          "value": 1.0
+        },
+        {
+          "path": "MaxStorage",
+          "op": "set",
+          "value": 24
+        }
+      ]
+    },
+    {
+      "delivery_point": "AMC_Restaurant_T2_DP",
+      "template_path": "Factory_Bottle.uasset",
+      "patches": [
+        {
+          "path": "MissionPointName",
+          "op": "set_or_create_localization_guid",
+          "value": "Roadside Restaurant"
+        },
+        {
+          "path": "MissionPointType",
+          "op": "set_enum",
+          "value": "EDeliveryMissionPointType::Factory"
+        },
+        {
+          "path": "PaymentMultiplier",
+          "op": "set",
+          "value": 1.0
+        },
+        {
+          "path": "MaxStorage",
+          "op": "set",
+          "value": 24
+        }
+      ]
+    },
+    {
+      "delivery_point": "AMC_Restaurant_T3_DP",
+      "template_path": "Factory_Bottle.uasset",
+      "patches": [
+        {
+          "path": "MissionPointName",
+          "op": "set_or_create_localization_guid",
+          "value": "Roadside Restaurant"
+        },
+        {
+          "path": "MissionPointType",
+          "op": "set_enum",
+          "value": "EDeliveryMissionPointType::Factory"
+        },
+        {
+          "path": "PaymentMultiplier",
+          "op": "set",
+          "value": 1.0
+        },
+        {
+          "path": "MaxStorage",
+          "op": "set",
+          "value": 24
+        }
+      ]
+    },
+    {
+      "delivery_point": "AMC_EquipmentWorkshop_T1_DP",
+      "template_path": "Factory_Bottle.uasset",
+      "patches": [
+        {
+          "path": "MissionPointName",
+          "op": "set_or_create_localization_guid",
+          "value": "Equipment Workshop"
+        },
+        {
+          "path": "MissionPointType",
+          "op": "set_enum",
+          "value": "EDeliveryMissionPointType::Factory"
+        },
+        {
+          "path": "PaymentMultiplier",
+          "op": "set",
+          "value": 1.0
+        },
+        {
+          "path": "MaxStorage",
+          "op": "set",
+          "value": 24
+        }
+      ]
+    },
+    {
+      "delivery_point": "AMC_EquipmentWorkshop_T2_DP",
+      "template_path": "Factory_Bottle.uasset",
+      "patches": [
+        {
+          "path": "MissionPointName",
+          "op": "set_or_create_localization_guid",
+          "value": "Equipment Workshop"
+        },
+        {
+          "path": "MissionPointType",
+          "op": "set_enum",
+          "value": "EDeliveryMissionPointType::Factory"
+        },
+        {
+          "path": "PaymentMultiplier",
+          "op": "set",
+          "value": 1.0
+        },
+        {
+          "path": "MaxStorage",
+          "op": "set",
+          "value": 24
+        }
+      ]
+    },
+    {
+      "delivery_point": "AMC_EquipmentWorkshop_T3_DP",
+      "template_path": "Factory_Bottle.uasset",
+      "patches": [
+        {
+          "path": "MissionPointName",
+          "op": "set_or_create_localization_guid",
+          "value": "Equipment Workshop"
+        },
+        {
+          "path": "MissionPointType",
+          "op": "set_enum",
+          "value": "EDeliveryMissionPointType::Factory"
+        },
+        {
+          "path": "PaymentMultiplier",
+          "op": "set",
+          "value": 1.0
+        },
+        {
+          "path": "MaxStorage",
+          "op": "set",
+          "value": 24
+        }
+      ]
+    }
+  ],
+  "passive_supplies": [
+    {
+      "delivery_point": "AMC_Brickworks_T1_DP",
+      "template_path": "Factory_Bottle.uasset",
+      "template_asset": "Factory_Bottle.uasset",
+      "replace": true,
+      "entries": [
+        {
+          "cargo_key": "BrickPallet",
+          "cargo_type": "None",
+          "min_cargo": 1,
+          "max_cargo": 2,
+          "max_deliveries": 3,
+          "priority": 0
+        }
+      ]
+    },
+    {
+      "delivery_point": "AMC_Brickworks_T2_DP",
+      "template_path": "Factory_Bottle.uasset",
+      "template_asset": "Factory_Bottle.uasset",
+      "replace": true,
+      "entries": [
+        {
+          "cargo_key": "BrickPallet",
+          "cargo_type": "None",
+          "min_cargo": 1,
+          "max_cargo": 2,
+          "max_deliveries": 3,
+          "priority": 0
+        }
+      ]
+    },
+    {
+      "delivery_point": "AMC_Brickworks_T3_DP",
+      "template_path": "Factory_Bottle.uasset",
+      "template_asset": "Factory_Bottle.uasset",
+      "replace": true,
+      "entries": [
+        {
+          "cargo_key": "BrickPallet",
+          "cargo_type": "None",
+          "min_cargo": 1,
+          "max_cargo": 2,
+          "max_deliveries": 3,
+          "priority": 0
+        },
+        {
+          "cargo_key": "QuicklimePallet",
+          "cargo_type": "None",
+          "min_cargo": 1,
+          "max_cargo": 2,
+          "max_deliveries": 3,
+          "priority": 0
+        }
+      ]
+    },
+    {
+      "delivery_point": "AMC_Glassworks_T3_DP",
+      "template_path": "Factory_Bottle.uasset",
+      "template_asset": "Factory_Bottle.uasset",
+      "replace": true,
+      "entries": [
+        {
+          "cargo_key": "GlassPanePallet",
+          "cargo_type": "None",
+          "min_cargo": 1,
+          "max_cargo": 2,
+          "max_deliveries": 3,
+          "priority": 0
+        },
+        {
+          "cargo_key": "BottlePallete",
+          "cargo_type": "None",
+          "min_cargo": 1,
+          "max_cargo": 2,
+          "max_deliveries": 3,
+          "priority": 0
+        }
+      ]
+    },
+    {
+      "delivery_point": "AMC_Glasshouse_T1_DP",
+      "template_path": "Factory_Bottle.uasset",
+      "template_asset": "Factory_Bottle.uasset",
+      "replace": true,
+      "entries": [
+        {
+          "cargo_key": "OrangeBoxes",
+          "cargo_type": "None",
+          "min_cargo": 1,
+          "max_cargo": 2,
+          "max_deliveries": 3,
+          "priority": 0
+        }
+      ]
+    },
+    {
+      "delivery_point": "AMC_Glasshouse_T2_DP",
+      "template_path": "Factory_Bottle.uasset",
+      "template_asset": "Factory_Bottle.uasset",
+      "replace": true,
+      "entries": [
+        {
+          "cargo_key": "OrangeBoxes",
+          "cargo_type": "None",
+          "min_cargo": 1,
+          "max_cargo": 2,
+          "max_deliveries": 3,
+          "priority": 0
+        },
+        {
+          "cargo_key": "ChilliPallet",
+          "cargo_type": "None",
+          "min_cargo": 1,
+          "max_cargo": 2,
+          "max_deliveries": 3,
+          "priority": 0
+        },
+        {
+          "cargo_key": "PumpkinPallet",
+          "cargo_type": "None",
+          "min_cargo": 1,
+          "max_cargo": 2,
+          "max_deliveries": 3,
+          "priority": 0
+        }
+      ]
+    },
+    {
+      "delivery_point": "AMC_Glasshouse_T3_DP",
+      "template_path": "Factory_Bottle.uasset",
+      "template_asset": "Factory_Bottle.uasset",
+      "replace": true,
+      "entries": [
+        {
+          "cargo_key": "OrangeBoxes",
+          "cargo_type": "None",
+          "min_cargo": 1,
+          "max_cargo": 2,
+          "max_deliveries": 3,
+          "priority": 0
+        },
+        {
+          "cargo_key": "ChilliPallet",
+          "cargo_type": "None",
+          "min_cargo": 1,
+          "max_cargo": 2,
+          "max_deliveries": 3,
+          "priority": 0
+        },
+        {
+          "cargo_key": "PumpkinPallet",
+          "cargo_type": "None",
+          "min_cargo": 1,
+          "max_cargo": 2,
+          "max_deliveries": 3,
+          "priority": 0
+        },
+        {
+          "cargo_key": "HempPallet",
+          "cargo_type": "None",
+          "min_cargo": 1,
+          "max_cargo": 2,
+          "max_deliveries": 3,
+          "priority": 0
+        }
+      ]
+    },
+    {
+      "delivery_point": "AMC_Restaurant_T1_DP",
+      "template_path": "Factory_Bottle.uasset",
+      "template_asset": "Factory_Bottle.uasset",
+      "replace": true,
+      "entries": [
+        {
+          "cargo_key": "Takeaway_StreetFood",
+          "production_time": 3600,
+          "max_storage": 18
+        }
+      ]
+    },
+    {
+      "delivery_point": "AMC_Restaurant_T2_DP",
+      "template_path": "Factory_Bottle.uasset",
+      "template_asset": "Factory_Bottle.uasset",
+      "replace": true,
+      "entries": [
+        {
+          "cargo_key": "Takeaway_StreetFood",
+          "production_time": 3600,
+          "max_storage": 24
+        },
+        {
+          "cargo_key": "Takeaway_BistroMeal",
+          "production_time": 3600,
+          "max_storage": 24
+        }
+      ]
+    },
+    {
+      "delivery_point": "AMC_Restaurant_T3_DP",
+      "template_path": "Factory_Bottle.uasset",
+      "template_asset": "Factory_Bottle.uasset",
+      "replace": true,
+      "entries": [
+        {
+          "cargo_key": "Takeaway_StreetFood",
+          "production_time": 3600,
+          "max_storage": 30
+        },
+        {
+          "cargo_key": "Takeaway_BistroMeal",
+          "production_time": 3600,
+          "max_storage": 30
+        },
+        {
+          "cargo_key": "Takeaway_FineDining",
+          "production_time": 3600,
+          "max_storage": 30
+        }
+      ]
+    },
+    {
+      "delivery_point": "AMC_EquipmentWorkshop_T1_DP",
+      "template_path": "Factory_Bottle.uasset",
+      "template_asset": "Factory_Bottle.uasset",
+      "replace": true,
+      "entries": [
+        {
+          "cargo_key": "IndPump",
+          "production_time": 3600,
+          "max_storage": 12
+        },
+        {
+          "cargo_key": "IndRefrigerator",
+          "production_time": 3600,
+          "max_storage": 12
+        }
+      ]
+    },
+    {
+      "delivery_point": "AMC_EquipmentWorkshop_T2_DP",
+      "template_path": "Factory_Bottle.uasset",
+      "template_asset": "Factory_Bottle.uasset",
+      "replace": true,
+      "entries": [
+        {
+          "cargo_key": "IndPump",
+          "production_time": 3600,
+          "max_storage": 24
+        },
+        {
+          "cargo_key": "IndRefrigerator",
+          "production_time": 3600,
+          "max_storage": 24
+        },
+        {
+          "cargo_key": "IndGenerator",
+          "production_time": 3600,
+          "max_storage": 16
+        }
+      ]
+    },
+    {
+      "delivery_point": "AMC_EquipmentWorkshop_T3_DP",
+      "template_path": "Factory_Bottle.uasset",
+      "template_asset": "Factory_Bottle.uasset",
+      "replace": true,
+      "entries": [
+        {
+          "cargo_key": "IndPump",
+          "production_time": 3600,
+          "max_storage": 36
+        },
+        {
+          "cargo_key": "IndRefrigerator",
+          "production_time": 3600,
+          "max_storage": 36
+        },
+        {
+          "cargo_key": "IndGenerator",
+          "production_time": 3600,
+          "max_storage": 24
+        },
+        {
+          "cargo_key": "ConstructionEquip",
+          "production_time": 3600,
+          "max_storage": 8
+        },
+        {
+          "cargo_key": "MiningEquip",
+          "production_time": 3600,
+          "max_storage": 8
+        }
+      ]
+    }
+  ],
+  "demand_configs": [
+    {
+      "delivery_point": "AMC_Brickworks_T2_DP",
+      "template_path": "Factory_Bottle.uasset",
+      "template_asset": "Factory_Bottle.uasset",
+      "replace": false,
+      "entries": [
+        {
+          "cargo_key": "IndGenerator",
+          "cargo_type": "None",
+          "payment_multiplier": 1.15,
+          "max_storage": 4
+        }
+      ]
+    },
+    {
+      "delivery_point": "AMC_Brickworks_T3_DP",
+      "template_path": "Factory_Bottle.uasset",
+      "template_asset": "Factory_Bottle.uasset",
+      "replace": false,
+      "entries": [
+        {
+          "cargo_key": "IndGenerator",
+          "cargo_type": "None",
+          "payment_multiplier": 1.15,
+          "max_storage": 6
+        },
+        {
+          "cargo_key": "ConstructionEquip",
+          "cargo_type": "None",
+          "payment_multiplier": 1.15,
+          "max_storage": 2
+        }
+      ]
+    },
+    {
+      "delivery_point": "AMC_Glassworks_T3_DP",
+      "template_path": "Factory_Bottle.uasset",
+      "template_asset": "Factory_Bottle.uasset",
+      "replace": false,
+      "entries": [
+        {
+          "cargo_key": "IndGenerator",
+          "cargo_type": "None",
+          "payment_multiplier": 1.15,
+          "max_storage": 6
+        }
+      ]
+    },
+    {
+      "delivery_point": "AMC_Glasshouse_T1_DP",
+      "template_path": "Factory_Bottle.uasset",
+      "template_asset": "Factory_Bottle.uasset",
+      "replace": false,
+      "entries": [
+        {
+          "cargo_key": "IndPump",
+          "cargo_type": "None",
+          "payment_multiplier": 1.15,
+          "max_storage": 4
+        }
+      ]
+    },
+    {
+      "delivery_point": "AMC_Glasshouse_T2_DP",
+      "template_path": "Factory_Bottle.uasset",
+      "template_asset": "Factory_Bottle.uasset",
+      "replace": false,
+      "entries": [
+        {
+          "cargo_key": "IndPump",
+          "cargo_type": "None",
+          "payment_multiplier": 1.15,
+          "max_storage": 6
+        }
+      ]
+    },
+    {
+      "delivery_point": "AMC_Glasshouse_T3_DP",
+      "template_path": "Factory_Bottle.uasset",
+      "template_asset": "Factory_Bottle.uasset",
+      "replace": false,
+      "entries": [
+        {
+          "cargo_key": "IndPump",
+          "cargo_type": "None",
+          "payment_multiplier": 1.15,
+          "max_storage": 8
+        }
+      ]
+    },
+    {
+      "delivery_point": "AMC_Restaurant_T2_DP",
+      "template_path": "Factory_Bottle.uasset",
+      "template_asset": "Factory_Bottle.uasset",
+      "replace": false,
+      "entries": [
+        {
+          "cargo_key": "IndRefrigerator",
+          "cargo_type": "None",
+          "payment_multiplier": 1.15,
+          "max_storage": 4
+        }
+      ]
+    },
+    {
+      "delivery_point": "AMC_Restaurant_T3_DP",
+      "template_path": "Factory_Bottle.uasset",
+      "template_asset": "Factory_Bottle.uasset",
+      "replace": false,
+      "entries": [
+        {
+          "cargo_key": "IndRefrigerator",
+          "cargo_type": "None",
+          "payment_multiplier": 1.15,
+          "max_storage": 6
+        }
+      ]
+    },
+    {
+      "delivery_point": "Farm_Corn",
+      "template_path": "Farm_Corn.uasset",
+      "template_asset": "Farm_Corn.uasset",
+      "replace": false,
+      "entries": [
+        {
+          "cargo_key": "IndPump",
+          "cargo_type": "None",
+          "payment_multiplier": 1.15,
+          "max_storage": 4
+        }
+      ]
+    },
+    {
+      "delivery_point": "Farm_Rice",
+      "template_path": "Farm_Rice.uasset",
+      "template_asset": "Farm_Rice.uasset",
+      "replace": false,
+      "entries": [
+        {
+          "cargo_key": "IndPump",
+          "cargo_type": "None",
+          "payment_multiplier": 1.15,
+          "max_storage": 4
+        }
+      ]
+    },
+    {
+      "delivery_point": "Farm_Cabbage",
+      "template_path": "Farm_Cabbage.uasset",
+      "template_asset": "Farm_Cabbage.uasset",
+      "replace": false,
+      "entries": [
+        {
+          "cargo_key": "IndPump",
+          "cargo_type": "None",
+          "payment_multiplier": 1.15,
+          "max_storage": 4
+        }
+      ]
+    },
+    {
+      "delivery_point": "Farm_Base_",
+      "template_path": "Farm_Base_.uasset",
+      "template_asset": "Farm_Base_.uasset",
+      "replace": false,
+      "entries": [
+        {
+          "cargo_key": "IndPump",
+          "cargo_type": "None",
+          "payment_multiplier": 1.15,
+          "max_storage": 4
+        }
+      ]
+    },
+    {
+      "delivery_point": "Farm_Ranch",
+      "template_path": "Farm_Ranch.uasset",
+      "template_asset": "Farm_Ranch.uasset",
+      "replace": false,
+      "entries": [
+        {
+          "cargo_key": "IndPump",
+          "cargo_type": "None",
+          "payment_multiplier": 1.15,
+          "max_storage": 4
+        }
+      ]
+    },
+    {
+      "delivery_point": "Refinery_Oil",
+      "template_path": "Refinery_Oil.uasset",
+      "template_asset": "Refinery_Oil.uasset",
+      "replace": false,
+      "entries": [
+        {
+          "cargo_key": "IndPump",
+          "cargo_type": "None",
+          "payment_multiplier": 1.15,
+          "max_storage": 4
+        }
+      ]
+    },
+    {
+      "delivery_point": "Oil_Drop",
+      "template_path": "Oil_Drop.uasset",
+      "template_asset": "Oil_Drop.uasset",
+      "replace": false,
+      "entries": [
+        {
+          "cargo_key": "IndPump",
+          "cargo_type": "None",
+          "payment_multiplier": 1.15,
+          "max_storage": 4
+        }
+      ]
+    },
+    {
+      "delivery_point": "CrudeOil_Supplier",
+      "template_path": "CrudeOil_Supplier.uasset",
+      "template_asset": "CrudeOil_Supplier.uasset",
+      "replace": false,
+      "entries": [
+        {
+          "cargo_key": "IndPump",
+          "cargo_type": "None",
+          "payment_multiplier": 1.15,
+          "max_storage": 4
+        }
+      ]
+    },
+    {
+      "delivery_point": "Storage_Fuel",
+      "template_path": "Storage_Fuel.uasset",
+      "template_asset": "Storage_Fuel.uasset",
+      "replace": false,
+      "entries": [
+        {
+          "cargo_key": "IndPump",
+          "cargo_type": "None",
+          "payment_multiplier": 1.15,
+          "max_storage": 4
+        }
+      ]
+    },
+    {
+      "delivery_point": "GasStation",
+      "template_path": "GasStation.uasset",
+      "template_asset": "GasStation.uasset",
+      "replace": false,
+      "entries": [
+        {
+          "cargo_key": "IndPump",
+          "cargo_type": "None",
+          "payment_multiplier": 1.15,
+          "max_storage": 4
+        }
+      ]
+    },
+    {
+      "delivery_point": "Supermarket",
+      "template_path": "Supermarket.uasset",
+      "template_asset": "Supermarket.uasset",
+      "replace": false,
+      "entries": [
+        {
+          "cargo_key": "IndRefrigerator",
+          "cargo_type": "None",
+          "payment_multiplier": 1.15,
+          "max_storage": 4
+        }
+      ]
+    },
+    {
+      "delivery_point": "Factory_Meat",
+      "template_path": "Factory_Meat.uasset",
+      "template_asset": "Factory_Meat.uasset",
+      "replace": false,
+      "entries": [
+        {
+          "cargo_key": "IndRefrigerator",
+          "cargo_type": "None",
+          "payment_multiplier": 1.15,
+          "max_storage": 4
+        }
+      ]
+    },
+    {
+      "delivery_point": "Factory_Cheese",
+      "template_path": "Factory_Cheese.uasset",
+      "template_asset": "Factory_Cheese.uasset",
+      "replace": false,
+      "entries": [
+        {
+          "cargo_key": "IndRefrigerator",
+          "cargo_type": "None",
+          "payment_multiplier": 1.15,
+          "max_storage": 4
+        }
+      ]
+    },
+    {
+      "delivery_point": "Store_LiveFishRestaurant",
+      "template_path": "Store_LiveFishRestaurant.uasset",
+      "template_asset": "Store_LiveFishRestaurant.uasset",
+      "replace": false,
+      "entries": [
+        {
+          "cargo_key": "IndRefrigerator",
+          "cargo_type": "None",
+          "payment_multiplier": 1.15,
+          "max_storage": 4
+        }
+      ]
+    },
+    {
+      "delivery_point": "FastFood_Storage",
+      "template_path": "FastFood_Storage.uasset",
+      "template_asset": "FastFood_Storage.uasset",
+      "replace": false,
+      "entries": [
+        {
+          "cargo_key": "IndRefrigerator",
+          "cargo_type": "None",
+          "payment_multiplier": 1.15,
+          "max_storage": 4
+        }
+      ]
+    },
+    {
+      "delivery_point": "ConstructionSite",
+      "template_path": "ConstructionSite.uasset",
+      "template_asset": "ConstructionSite.uasset",
+      "replace": false,
+      "entries": [
+        {
+          "cargo_key": "IndGenerator",
+          "cargo_type": "None",
+          "payment_multiplier": 1.15,
+          "max_storage": 4
+        },
+        {
+          "cargo_key": "ConstructionEquip",
+          "cargo_type": "None",
+          "payment_multiplier": 1.25,
+          "max_storage": 2
+        }
+      ]
+    },
+    {
+      "delivery_point": "Factory_LimestoneProcessing",
+      "template_path": "Factory_LimestoneProcessing.uasset",
+      "template_asset": "Factory_LimestoneProcessing.uasset",
+      "replace": false,
+      "entries": [
+        {
+          "cargo_key": "IndGenerator",
+          "cargo_type": "None",
+          "payment_multiplier": 1.15,
+          "max_storage": 4
+        }
+      ]
+    },
+    {
+      "delivery_point": "Factory_Lumbermil",
+      "template_path": "Factory_Lumbermil.uasset",
+      "template_asset": "Factory_Lumbermil.uasset",
+      "replace": false,
+      "entries": [
+        {
+          "cargo_key": "IndGenerator",
+          "cargo_type": "None",
+          "payment_multiplier": 1.15,
+          "max_storage": 4
+        }
+      ]
+    },
+    {
+      "delivery_point": "LogWarehouse",
+      "template_path": "LogWarehouse.uasset",
+      "template_asset": "LogWarehouse.uasset",
+      "replace": false,
+      "entries": [
+        {
+          "cargo_key": "IndGenerator",
+          "cargo_type": "None",
+          "payment_multiplier": 1.15,
+          "max_storage": 4
+        }
+      ]
+    },
+    {
+      "delivery_point": "Storage_Plank",
+      "template_path": "Storage_Plank.uasset",
+      "template_asset": "Storage_Plank.uasset",
+      "replace": false,
+      "entries": [
+        {
+          "cargo_key": "IndGenerator",
+          "cargo_type": "None",
+          "payment_multiplier": 1.15,
+          "max_storage": 4
+        }
+      ]
+    },
+    {
+      "delivery_point": "Factory_Furniture",
+      "template_path": "Factory_Furniture.uasset",
+      "template_asset": "Factory_Furniture.uasset",
+      "replace": false,
+      "entries": [
+        {
+          "cargo_key": "IndGenerator",
+          "cargo_type": "None",
+          "payment_multiplier": 1.15,
+          "max_storage": 4
+        }
+      ]
+    },
+    {
+      "delivery_point": "Factory_Concrete",
+      "template_path": "Factory_Concrete.uasset",
+      "template_asset": "Factory_Concrete.uasset",
+      "replace": false,
+      "entries": [
+        {
+          "cargo_key": "ConstructionEquip",
+          "cargo_type": "None",
+          "payment_multiplier": 1.25,
+          "max_storage": 2
+        }
+      ]
+    },
+    {
+      "delivery_point": "Factory_Cement",
+      "template_path": "Factory_Cement.uasset",
+      "template_asset": "Factory_Cement.uasset",
+      "replace": false,
+      "entries": [
+        {
+          "cargo_key": "ConstructionEquip",
+          "cargo_type": "None",
+          "payment_multiplier": 1.25,
+          "max_storage": 2
+        }
+      ]
+    },
+    {
+      "delivery_point": "Export_Harbor",
+      "template_path": "Export_Harbor.uasset",
+      "template_asset": "Export_Harbor.uasset",
+      "replace": false,
+      "entries": [
+        {
+          "cargo_key": "ConstructionEquip",
+          "cargo_type": "None",
+          "payment_multiplier": 1.25,
+          "max_storage": 2
+        }
+      ]
+    },
+    {
+      "delivery_point": "Mine_Coal",
+      "template_path": "Mine_Coal.uasset",
+      "template_asset": "Mine_Coal.uasset",
+      "replace": false,
+      "entries": [
+        {
+          "cargo_key": "MiningEquip",
+          "cargo_type": "None",
+          "payment_multiplier": 1.25,
+          "max_storage": 2
+        }
+      ]
+    },
+    {
+      "delivery_point": "Mine_IronOre",
+      "template_path": "Mine_IronOre.uasset",
+      "template_asset": "Mine_IronOre.uasset",
+      "replace": false,
+      "entries": [
+        {
+          "cargo_key": "MiningEquip",
+          "cargo_type": "None",
+          "payment_multiplier": 1.25,
+          "max_storage": 2
+        }
+      ]
+    },
+    {
+      "delivery_point": "Mine_CopperOre",
+      "template_path": "Mine_CopperOre.uasset",
+      "template_asset": "Mine_CopperOre.uasset",
+      "replace": false,
+      "entries": [
+        {
+          "cargo_key": "MiningEquip",
+          "cargo_type": "None",
+          "payment_multiplier": 1.25,
+          "max_storage": 2
+        }
+      ]
+    },
+    {
+      "delivery_point": "SteelMill_LimestoneDrop",
+      "template_path": "SteelMill_LimestoneDrop.uasset",
+      "template_asset": "SteelMill_LimestoneDrop.uasset",
+      "replace": false,
+      "entries": [
+        {
+          "cargo_key": "MiningEquip",
+          "cargo_type": "None",
+          "payment_multiplier": 1.25,
+          "max_storage": 2
+        }
+      ]
+    },
+    {
+      "delivery_point": "CoalWarehouse",
+      "template_path": "CoalWarehouse.uasset",
+      "template_asset": "CoalWarehouse.uasset",
+      "replace": false,
+      "entries": [
+        {
+          "cargo_key": "MiningEquip",
+          "cargo_type": "None",
+          "payment_multiplier": 1.25,
+          "max_storage": 2
+        }
+      ]
+    },
+    {
+      "delivery_point": "IronOreWarehouse",
+      "template_path": "IronOreWarehouse.uasset",
+      "template_asset": "IronOreWarehouse.uasset",
+      "replace": false,
+      "entries": [
+        {
+          "cargo_key": "MiningEquip",
+          "cargo_type": "None",
+          "payment_multiplier": 1.25,
+          "max_storage": 2
+        }
+      ]
+    }
+  ],
+  "transforms": [
+    {
+      "delivery_point": "AMC_Brickworks_T1_DP",
+      "template_path": "Factory_Bottle.uasset",
+      "replace_production_configs": true,
+      "recipes": [
+        {
+          "output_cargo": "BrickPallet",
+          "output_count": 4,
+          "production_time": 720,
+          "hidden": false,
+          "input_cargos": {
+            "Limestone": 8,
+            "Sand": 6,
+            "Fuel": 1
+          }
+        }
+      ]
+    },
+    {
+      "delivery_point": "AMC_Brickworks_T2_DP",
+      "template_path": "Factory_Bottle.uasset",
+      "replace_production_configs": true,
+      "recipes": [
+        {
+          "output_cargo": "BrickPallet",
+          "output_count": 4,
+          "production_time": 540,
+          "hidden": false,
+          "input_cargos": {
+            "Limestone": 8,
+            "Sand": 6,
+            "Fuel": 1
+          }
+        },
+        {
+          "output_cargo": "BrickPallet",
+          "output_count": 5,
+          "production_time": 540,
+          "hidden": false,
+          "input_cargos": {
+            "Limestone": 8,
+            "Sand": 6,
+            "Coal": 2
+          }
+        }
+      ]
+    },
+    {
+      "delivery_point": "AMC_Brickworks_T3_DP",
+      "template_path": "Factory_Bottle.uasset",
+      "replace_production_configs": true,
+      "recipes": [
+        {
+          "output_cargo": "BrickPallet",
+          "output_count": 4,
+          "production_time": 420,
+          "hidden": false,
+          "input_cargos": {
+            "Limestone": 8,
+            "Sand": 6,
+            "Fuel": 1
+          }
+        },
+        {
+          "output_cargo": "BrickPallet",
+          "output_count": 6,
+          "production_time": 480,
+          "hidden": false,
+          "input_cargos": {
+            "Limestone": 8,
+            "Sand": 6,
+            "Coal": 2
+          }
+        },
+        {
+          "output_cargo": "QuicklimePallet",
+          "output_count": 4,
+          "production_time": 600,
+          "hidden": false,
+          "input_cargos": {
+            "Limestone": 6,
+            "Coal": 2
+          }
+        }
+      ]
+    },
+    {
+      "delivery_point": "AMC_Glassworks_T3_DP",
+      "template_path": "Factory_Bottle.uasset",
+      "replace_production_configs": true,
+      "recipes": [
+        {
+          "output_cargo": "GlassPanePallet",
+          "output_count": 4,
+          "production_time": 600,
+          "hidden": false,
+          "input_cargos": {
+            "FineSand": 8,
+            "QuicklimePallet": 1,
+            "Fuel": 1
+          }
+        },
+        {
+          "output_cargo": "GlassPanePallet",
+          "output_count": 3,
+          "production_time": 600,
+          "hidden": false,
+          "input_cargos": {
+            "Sand": 8,
+            "QuicklimePallet": 1,
+            "Fuel": 1
+          }
+        },
+        {
+          "output_cargo": "BottlePallete",
+          "output_count": 4,
+          "production_time": 720,
+          "hidden": false,
+          "input_cargos": {
+            "FineSand": 8,
+            "QuicklimePallet": 2,
+            "Fuel": 1
+          }
+        }
+      ]
+    },
+    {
+      "delivery_point": "AMC_Glasshouse_T1_DP",
+      "template_path": "Factory_Bottle.uasset",
+      "replace_production_configs": true,
+      "recipes": [
+        {
+          "output_cargo": "OrangeBoxes",
+          "output_count": 4,
+          "production_time": 720,
+          "hidden": false,
+          "input_cargos": {
+            "Sand": 4,
+            "Fuel": 1
+          }
+        }
+      ]
+    },
+    {
+      "delivery_point": "AMC_Glasshouse_T2_DP",
+      "template_path": "Factory_Bottle.uasset",
+      "replace_production_configs": true,
+      "recipes": [
+        {
+          "output_cargo": "OrangeBoxes",
+          "output_count": 4,
+          "production_time": 540,
+          "hidden": false,
+          "input_cargos": {
+            "Sand": 4,
+            "Fuel": 1
+          }
+        },
+        {
+          "output_cargo": "ChilliPallet",
+          "output_count": 4,
+          "production_time": 600,
+          "hidden": false,
+          "input_cargos": {
+            "Sand": 4,
+            "Fuel": 1
+          }
+        },
+        {
+          "output_cargo": "PumpkinPallet",
+          "output_count": 4,
+          "production_time": 600,
+          "hidden": false,
+          "input_cargos": {
+            "Sand": 6,
+            "Fuel": 1
+          }
+        }
+      ]
+    },
+    {
+      "delivery_point": "AMC_Glasshouse_T3_DP",
+      "template_path": "Factory_Bottle.uasset",
+      "replace_production_configs": true,
+      "recipes": [
+        {
+          "output_cargo": "OrangeBoxes",
+          "output_count": 5,
+          "production_time": 480,
+          "hidden": false,
+          "input_cargos": {
+            "Sand": 4,
+            "Fuel": 1
+          }
+        },
+        {
+          "output_cargo": "ChilliPallet",
+          "output_count": 5,
+          "production_time": 540,
+          "hidden": false,
+          "input_cargos": {
+            "Sand": 4,
+            "Fuel": 1
+          }
+        },
+        {
+          "output_cargo": "PumpkinPallet",
+          "output_count": 5,
+          "production_time": 540,
+          "hidden": false,
+          "input_cargos": {
+            "Sand": 6,
+            "Fuel": 1
+          }
+        },
+        {
+          "output_cargo": "HempPallet",
+          "output_count": 4,
+          "production_time": 720,
+          "hidden": false,
+          "input_cargos": {
+            "FineSand": 6,
+            "Fuel": 1
+          }
+        }
+      ]
+    },
+    {
+      "delivery_point": "AMC_Restaurant_T1_DP",
+      "template_path": "Factory_Bottle.uasset",
+      "replace_production_configs": true,
+      "recipes": [
+        {
+          "output_cargo": "Takeaway_StreetFood",
+          "output_count": 6,
+          "production_time": 480,
+          "hidden": false,
+          "input_cargos": {
+            "Rice": 4,
+            "CabbagePallet": 2,
+            "Fuel": 1
+          }
+        },
+        {
+          "output_cargo": "Takeaway_StreetFood",
+          "output_count": 6,
+          "production_time": 480,
+          "hidden": false,
+          "input_cargos": {
+            "CornBox": 4,
+            "MeatBox": 2,
+            "Fuel": 1
+          }
+        }
+      ]
+    },
+    {
+      "delivery_point": "AMC_Restaurant_T2_DP",
+      "template_path": "Factory_Bottle.uasset",
+      "replace_production_configs": true,
+      "recipes": [
+        {
+          "output_cargo": "Takeaway_StreetFood",
+          "output_count": 6,
+          "production_time": 480,
+          "hidden": false,
+          "input_cargos": {
+            "Rice": 4,
+            "CabbagePallet": 2,
+            "Fuel": 1
+          }
+        },
+        {
+          "output_cargo": "Takeaway_StreetFood",
+          "output_count": 6,
+          "production_time": 480,
+          "hidden": false,
+          "input_cargos": {
+            "CornBox": 4,
+            "MeatBox": 2,
+            "Fuel": 1
+          }
+        },
+        {
+          "output_cargo": "Takeaway_BistroMeal",
+          "output_count": 6,
+          "production_time": 540,
+          "hidden": false,
+          "input_cargos": {
+            "PumpkinPallet": 2,
+            "CheeseBox": 3,
+            "MeatBox": 2,
+            "Fuel": 1
+          }
+        },
+        {
+          "output_cargo": "Takeaway_BistroMeal",
+          "output_count": 6,
+          "production_time": 540,
+          "hidden": false,
+          "input_cargos": {
+            "LiveFish_01": 4,
+            "ChilliPallet": 2,
+            "Rice": 2,
+            "Fuel": 1
+          }
+        }
+      ]
+    },
+    {
+      "delivery_point": "AMC_Restaurant_T3_DP",
+      "template_path": "Factory_Bottle.uasset",
+      "replace_production_configs": true,
+      "recipes": [
+        {
+          "output_cargo": "Takeaway_StreetFood",
+          "output_count": 6,
+          "production_time": 480,
+          "hidden": false,
+          "input_cargos": {
+            "Rice": 4,
+            "CabbagePallet": 2,
+            "Fuel": 1
+          }
+        },
+        {
+          "output_cargo": "Takeaway_StreetFood",
+          "output_count": 6,
+          "production_time": 480,
+          "hidden": false,
+          "input_cargos": {
+            "CornBox": 4,
+            "MeatBox": 2,
+            "Fuel": 1
+          }
+        },
+        {
+          "output_cargo": "Takeaway_BistroMeal",
+          "output_count": 6,
+          "production_time": 540,
+          "hidden": false,
+          "input_cargos": {
+            "PumpkinPallet": 2,
+            "CheeseBox": 3,
+            "MeatBox": 2,
+            "Fuel": 1
+          }
+        },
+        {
+          "output_cargo": "Takeaway_BistroMeal",
+          "output_count": 6,
+          "production_time": 540,
+          "hidden": false,
+          "input_cargos": {
+            "LiveFish_01": 4,
+            "ChilliPallet": 2,
+            "Rice": 2,
+            "Fuel": 1
+          }
+        },
+        {
+          "output_cargo": "Takeaway_FineDining",
+          "output_count": 6,
+          "production_time": 600,
+          "hidden": false,
+          "input_cargos": {
+            "LiveFish_01": 4,
+            "MeatBox": 3,
+            "CheeseBox": 3,
+            "OrangeBoxes": 2,
+            "Fuel": 1
+          }
+        },
+        {
+          "output_cargo": "Takeaway_FineDining",
+          "output_count": 8,
+          "production_time": 660,
+          "hidden": false,
+          "input_cargos": {
+            "PumpkinPallet": 2,
+            "CabbagePallet": 2,
+            "ChilliPallet": 2,
+            "MeatBox": 4,
+            "Fuel": 1
+          }
+        }
+      ]
+    },
+    {
+      "delivery_point": "AMC_EquipmentWorkshop_T1_DP",
+      "template_path": "Factory_Bottle.uasset",
+      "replace_production_configs": true,
+      "recipes": [
+        {
+          "output_cargo": "IndPump",
+          "output_count": 3,
+          "production_time": 720,
+          "hidden": false,
+          "input_cargos": {
+            "SteelCoil_10t": 1,
+            "PlasticPipes_6m": 3,
+            "CopperRodCoil_2t": 1,
+            "Fuel": 1
+          }
+        },
+        {
+          "output_cargo": "IndRefrigerator",
+          "output_count": 3,
+          "production_time": 720,
+          "hidden": false,
+          "input_cargos": {
+            "SteelCoil_10t": 1,
+            "CopperRodCoil_2t": 2,
+            "GlassPanePallet": 2,
+            "Fuel": 1
+          }
+        }
+      ]
+    },
+    {
+      "delivery_point": "AMC_EquipmentWorkshop_T2_DP",
+      "template_path": "Factory_Bottle.uasset",
+      "replace_production_configs": true,
+      "recipes": [
+        {
+          "output_cargo": "IndPump",
+          "output_count": 3,
+          "production_time": 720,
+          "hidden": false,
+          "input_cargos": {
+            "SteelCoil_10t": 1,
+            "PlasticPipes_6m": 3,
+            "CopperRodCoil_2t": 1,
+            "Fuel": 1
+          }
+        },
+        {
+          "output_cargo": "IndRefrigerator",
+          "output_count": 3,
+          "production_time": 720,
+          "hidden": false,
+          "input_cargos": {
+            "SteelCoil_10t": 1,
+            "CopperRodCoil_2t": 2,
+            "GlassPanePallet": 2,
+            "Fuel": 1
+          }
+        },
+        {
+          "output_cargo": "IndGenerator",
+          "output_count": 2,
+          "production_time": 840,
+          "hidden": false,
+          "input_cargos": {
+            "SteelCoil_10t": 2,
+            "CopperRodCoil_2t": 3,
+            "CircuitBoardPallet": 2,
+            "GlassPanePallet": 1,
+            "Fuel": 1
+          }
+        }
+      ]
+    },
+    {
+      "delivery_point": "AMC_EquipmentWorkshop_T3_DP",
+      "template_path": "Factory_Bottle.uasset",
+      "replace_production_configs": true,
+      "recipes": [
+        {
+          "output_cargo": "IndPump",
+          "output_count": 3,
+          "production_time": 720,
+          "hidden": false,
+          "input_cargos": {
+            "SteelCoil_10t": 1,
+            "PlasticPipes_6m": 3,
+            "CopperRodCoil_2t": 1,
+            "Fuel": 1
+          }
+        },
+        {
+          "output_cargo": "IndRefrigerator",
+          "output_count": 3,
+          "production_time": 720,
+          "hidden": false,
+          "input_cargos": {
+            "SteelCoil_10t": 1,
+            "CopperRodCoil_2t": 2,
+            "GlassPanePallet": 2,
+            "Fuel": 1
+          }
+        },
+        {
+          "output_cargo": "IndGenerator",
+          "output_count": 2,
+          "production_time": 840,
+          "hidden": false,
+          "input_cargos": {
+            "SteelCoil_10t": 2,
+            "CopperRodCoil_2t": 3,
+            "CircuitBoardPallet": 2,
+            "GlassPanePallet": 1,
+            "Fuel": 1
+          }
+        },
+        {
+          "output_cargo": "ConstructionEquip",
+          "output_count": 1,
+          "production_time": 960,
+          "hidden": false,
+          "input_cargos": {
+            "SteelCoil_10t": 4,
+            "lHBeam_6m": 6,
+            "CopperRodCoil_2t": 3,
+            "CircuitBoardPallet": 2,
+            "GlassPanePallet": 2,
+            "Fuel": 2
+          }
+        },
+        {
+          "output_cargo": "MiningEquip",
+          "output_count": 1,
+          "production_time": 1080,
+          "hidden": false,
+          "input_cargos": {
+            "SteelCoil_10t": 6,
+            "lHBeam_6m": 8,
+            "CopperRodCoil_2t": 4,
+            "CircuitBoardPallet": 3,
+            "GlassPanePallet": 2,
+            "Fuel": 2
+          }
+        }
+      ]
+    }
+  ]
+}

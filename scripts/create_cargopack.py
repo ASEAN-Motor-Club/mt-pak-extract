@@ -18,19 +18,257 @@ Usage:
 
 import argparse
 import json
+import re
 import shutil
 import subprocess
 import os
 
 from modbase import ModBuilder, add_common_args, load_mod_config, compute_output_path, resolve_game_version
+from material_validation import material_errors
+from uassettool_client import get_server
+
+
+# Text patches that targeted a property missing from the cooked CDO print this.
+# It means the write was a no-op: the property equalled its parent default and was
+# never serialised, so the game renders a blank label. Build gates fail on it.
+SKIPPED_PATCH_MARKER = "WARNING: property absent, patch skipped"
+
+# Properties whose value ends up visible to the player as a name.
+NAME_PROPERTIES = ("MissionPointName", "PointName", "DeliveryPointName")
+
+
+def expected_name_patches(cdo_patches):
+    """Map {property path: expected string} for every localisation-guid patch.
+
+    Only ``set_localization_guid`` / ``set_or_create_localization_guid`` ops with a
+    literal ``value`` produce a name we can assert on; GUID-only rotations are skipped.
+    """
+    expected = {}
+    for patch in cdo_patches or []:
+        if patch.get("op") not in (
+            "set_localization_guid",
+            "set_or_create_localization_guid",
+        ):
+            continue
+        value = patch.get("value")
+        if isinstance(value, str) and value:
+            expected[patch.get("path", "")] = value
+    return expected
+
+
+RE_PROD_ENTRY = re.compile(r"^\s*\[(\d+)\]\s+\d+ \(StructProperty\):\s*$")
+RE_PROD_PAIR = re.compile(r"^\s*(?:\[\d+\]\s+)?([A-Za-z_][\w]*) = (-?\d+(?:\.\d+)?)\s*$")
+RE_PROD_TIME = re.compile(r"ProductionTimeSeconds \(Float\): ([\d.]+)")
+RE_PROD_HIDDEN = re.compile(r"bHidden \(Bool\): (True|False)")
+
+
+def parse_production_configs(dump_text):
+    """Read the cooked ProductionConfigs array back out of a DP dump.
+
+    Returns a list of {"inputs": {cargo: n}, "outputs": {cargo: n},
+    "time": seconds, "hidden": bool} in serialised order. This is the ground
+    truth: what the shipped asset actually produces, not what the spec asked for.
+    """
+    lines = dump_text.splitlines()
+    # Scope to the ProductionConfigs block: everything nested deeper than the
+    # property line itself. StorageConfigs/DemandConfigs further down reuse the
+    # same "[n] n (StructProperty):" shape and would otherwise be parsed as recipes.
+    start, indent = None, 0
+    for i, line in enumerate(lines):
+        if "ProductionConfigs (Array[" in line:
+            start = i
+            indent = len(line) - len(line.lstrip())
+            break
+    if start is None:
+        return []
+    body = []
+    for line in lines[start + 1:]:
+        if not line.strip():
+            continue
+        if (len(line) - len(line.lstrip())) <= indent:
+            break
+        body.append(line)
+
+    entries, cur, mode = [], None, None
+    for line in body:
+        if "[" in line and "(StructProperty):" in line and "ProductionConfigs" not in line:
+            m = RE_PROD_ENTRY.match(line)
+            if m:
+                cur = {"inputs": {}, "outputs": {}, "time": None, "hidden": False}
+                entries.append(cur)
+                mode = None
+                continue
+        if cur is None:
+            continue
+        if "InputCargos (Map):" in line:
+            mode = "inputs"
+            continue
+        if "OutputCargos (Map):" in line:
+            mode = "outputs"
+            continue
+        mt = RE_PROD_TIME.search(line)
+        if mt:
+            cur["time"] = float(mt.group(1))
+            mode = None
+            continue
+        mh = RE_PROD_HIDDEN.search(line)
+        if mh:
+            cur["hidden"] = mh.group(1) == "True"
+            mode = None
+            continue
+        if mode:
+            mp = RE_PROD_PAIR.match(line)
+            if mp:
+                cur[mode][mp.group(1)] = float(mp.group(2))
+            elif "(Map):" in line or "(StructProperty):" in line or "(Array[" in line:
+                mode = None
+    return entries
+
+
+def _norm_cargo_map(m):
+    return {str(k): float(v) for k, v in (m or {}).items()}
+
+
+def expected_production_configs(recipes):
+    """Normalise a spec's recipe list into the same shape parse_production_configs emits."""
+    out = []
+    for item in recipes or []:
+        rec = item[1] if isinstance(item, tuple) else item
+        outs = rec.get("output_cargos")
+        if outs is None:
+            cargo_key = rec.get("output_cargo") or rec.get("cargo")
+            outs = {cargo_key: rec.get("output_count", 1)} if cargo_key else {}
+        out.append({
+            "inputs": _norm_cargo_map(rec.get("input_cargos")),
+            "outputs": _norm_cargo_map(outs),
+            "time": float(rec["production_time"]) if rec.get("production_time") is not None else None,
+            "hidden": bool(rec.get("hidden", False)),
+        })
+    return out
+
+
+def _recipe_key(rec):
+    return (tuple(sorted(rec["inputs"].items())), tuple(sorted(rec["outputs"].items())))
+
+
+def check_recipe_gate(dp_name, dump_text, expected, exact=True):
+    """Assert the built DP produces the recipes the spec declares.
+
+    When exact=True (replace_production_configs=True), the cooked array must match
+    expected 1-for-1 (catches leftover vanilla recipes like BottlePallete). When
+    exact=False (append mode on a vanilla DP such as Mine_LimestoneRockQuarry),
+    every expected recipe must be present while vanilla entries are allowed.
+    """
+    if not expected:
+        return []
+    built = parse_production_configs(dump_text)
+    if not built:
+        return [f"{dp_name}: ProductionConfigs could not be parsed from the dump "
+                f"(expected {len(expected)} recipe(s))"]
+    errors = []
+    if exact and len(built) != len(expected):
+        errors.append(
+            f"{dp_name}: cooked ProductionConfigs has {len(built)} entr(y/ies) but the "
+            f"spec declares {len(expected)}"
+        )
+
+    def fmt(rec):
+        ins = ", ".join(f"{k}x{v:g}" for k, v in sorted(rec["inputs"].items())) or "-"
+        outs = ", ".join(f"{k}x{v:g}" for k, v in sorted(rec["outputs"].items())) or "-"
+        return f"{ins} -> {outs} ({rec['time']}s)"
+
+    remaining = list(built)
+    for exp in expected:
+        match = next((b for b in remaining if _recipe_key(b) == _recipe_key(exp)), None)
+        if match is None:
+            errors.append(
+                f"{dp_name}: missing recipe {fmt(exp)} — cooked array has "
+                + ("; ".join(fmt(b) for b in remaining) if remaining else "nothing matching")
+            )
+            continue
+        remaining.remove(match)
+        if exp["time"] is not None and match["time"] is not None \
+                and abs(match["time"] - exp["time"]) > 0.01:
+            errors.append(
+                f"{dp_name}: recipe {fmt(exp)} cooked with ProductionTimeSeconds "
+                f"{match['time']:g}, spec says {exp['time']:g}"
+            )
+        if match["hidden"] != exp["hidden"]:
+            errors.append(
+                f"{dp_name}: recipe {fmt(exp)} bHidden={match['hidden']}, spec says {exp['hidden']}"
+            )
+    if exact:
+        for extra in remaining:
+            errors.append(
+                f"{dp_name}: UNEXPECTED recipe {fmt(extra)} — the spec does not declare it. "
+                f"A factory must not produce cargos its recipe list never mentions."
+            )
+    return errors
+
+
+def check_dp_name_gate(dp_name, dump_text, uexp_bytes, expected):
+    """Return failure messages proving a delivery point really carries its name.
+
+    Three independent assertions, because this bug failed silently three ways:
+    the patch ran against an absent property, the property never got serialised,
+    and the string never reached the .uexp. Any one alone can pass on a broken build.
+    """
+    failures = []
+
+    if SKIPPED_PATCH_MARKER in dump_text:
+        skipped = [
+            line.strip()
+            for line in dump_text.splitlines()
+            if SKIPPED_PATCH_MARKER in line
+        ]
+        failures.append(
+            f"{dp_name}: {len(skipped)} text patch(es) silently skipped because the "
+            f"property is absent from the cooked CDO — first: {skipped[0]}"
+        )
+
+    for path, value in expected.items():
+        if path not in NAME_PROPERTIES:
+            continue
+        if f"{path} (TextProperty) IsZero=False" not in dump_text:
+            failures.append(
+                f"{dp_name}: {path} is not serialised in the cooked CDO "
+                f"(expected {value!r})"
+            )
+        if value.encode("utf-8") not in uexp_bytes:
+            failures.append(
+                f"{dp_name}: {path} value {value!r} is missing from the cooked .uexp"
+            )
+
+    return failures
 
 
 class CargoModBuilder(ModBuilder):
     """Builds cargo mod PAKs with new cargo types and delivery routes."""
 
     CARGOS_PAK_PATH = "MotorTown/Content/DataAsset/Cargos.uasset"
-    # Name for the child DataTable added to the CompositeDataTable
+    # Name for the child DataTable added to the CompositeDataTable.
+    # Override per mod via mod.json "child_table_name" so two cargo mods
+    # (schedule-i + amc-industry) can coexist without clobbering each other.
     CHILD_TABLE_NAME = "Cargos_ScheduleI"
+
+    def _child_table_name(self):
+        return (self.config or {}).get("child_table_name") or self.CHILD_TABLE_NAME
+
+    def _dump_uasset(self, asset_path: str, label: str = "UAssetTool") -> tuple[str, str]:
+        """Dump an asset via the persistent --serve worker when a DLL exists."""
+        dll = os.path.join(self.csharp_dir, "bin", "Release", "net8.0", "UAssetTool.dll")
+        if os.path.isfile(dll):
+            return get_server(dll).run(["--dump", asset_path], label=label), ""
+        prebuilt = os.path.join(self.csharp_dir, "bin", "Release", "net8.0", "UAssetTool")
+        cmd = (
+            [prebuilt, "--dump", asset_path]
+            if os.path.isfile(prebuilt)
+            else ["dotnet", "run", "--configuration", "Debug", "--verbosity", "quiet", "--", "--dump", asset_path]
+        )
+        res = subprocess.run(cmd, cwd=self.csharp_dir, capture_output=True, text=True)
+        if res.returncode != 0 or "\nError:" in ("\n" + (res.stdout or "")):
+            raise RuntimeError(f"{label} --dump failed for {asset_path}: {res.stderr[:400]}")
+        return res.stdout or "", res.stderr or ""
 
     def __init__(self, config_path, output_path, recipes_path,
                  compat_mods=None, cargos_template=None,
@@ -49,6 +287,8 @@ class CargoModBuilder(ModBuilder):
         self.build_flavor = flavor
         if flavor and not template_root:
             self.template_root = os.path.join("out", flavor)
+        # Per-mod child table name (from cargo_entries.json "child_table_name")
+        self.CHILD_TABLE_NAME = self._child_table_name()
         self.cargos_template = cargos_template or os.path.join(
             self.repo_root, self.template_root, "Cargos.uasset")
         self.child_table_template = os.path.join(
@@ -61,6 +301,7 @@ class CargoModBuilder(ModBuilder):
 
         with open(self.recipes_path) as f:
             self.recipe_config = json.load(f)
+        self._validate_recipes_config()
 
         # Optional custom-item rows (--items / mod.json configs[2])
         self.items_path = os.path.abspath(items_path) if items_path else None
@@ -95,7 +336,9 @@ class CargoModBuilder(ModBuilder):
             self.item_names = [e["row_name"] for e in self.item_entries]
             self.log(f"  Items: {', '.join(self.item_names)}")
 
-        self.cargo_names = [e["blueprint_name"] for e in self.config["entries"]]
+        self.cargo_names = [e.get("blueprint_name", e["row_name"])
+                            for e in self.config["entries"]
+                            if not e.get("no_blueprint")]
 
         # Outputs
         self.cargos_output_dir: str | None = None
@@ -189,6 +432,11 @@ class CargoModBuilder(ModBuilder):
         groups = defaultdict(list)
 
         for entry in self.config["entries"]:
+            if entry.get("no_blueprint"):
+                # Vehicle-stub cargo (vanilla Raven/FormulaSCM/Terra pattern):
+                # a row with ActorClass = None; the key resolves to a Vehicles
+                # row, so there is no cargo blueprint to clone.
+                continue
             bp_name = entry["blueprint_name"]
             mesh_path = entry.get("mesh_path")
             mass_kg = entry["mass_kg"]
@@ -215,7 +463,9 @@ class CargoModBuilder(ModBuilder):
 
             cargo_flags = entry.get("cargo_flags", 0)
             is_loadable = bool(cargo_flags & (1 | 2 | 8))
-            if is_loadable:
+            # Server-cooked SmallBox has no BodyInstance.CollisionResponse
+            # schema; set_collision_profile throws NameMapOutOfRange there.
+            if is_loadable and "server" not in str(self.template_root):
                 asset_spec["export_patches"][0]["patches"].append({
                     "path": "BodyInstance",
                     "op": "set_collision_profile",
@@ -270,13 +520,21 @@ class CargoModBuilder(ModBuilder):
         """
         rows = []
         composite_rows = []
+        # Optional: host hard-ref dump rows in OUR OWN child table instead of a
+        # replacement vanilla Cargos_01. Required when another DTF mod already
+        # ships Cargos_01 (Schedule_I ships a 148 KB Cargos_01 carrying CocaPaste
+        # and friends): our pak sorts later, so shipping Cargos_01 would shadow
+        # their rows. Setting "dump_rows_to_child_table": true makes the child
+        # table a clone of vanilla Cargos_01, so its import table already holds
+        # Ore/M_IronOre and no Cargos_01 needs to ship.
+        own_dump = bool(self.config.get("dump_rows_to_child_table"))
         # Dump-surface ref mode:
         #   default / SI_DUMP_HARD -> hard import refs into REPLACEMENT Cargos_01
         #     with use_existing_import (vanilla child already imports Coal/M_Coal;
         #     zero import-table delta = vanilla merge behavior, refs render)
         #   SI_DUMP_SOFT=1  -> child row, soft surface refs (boots, invisible)
         #   default         -> child row, null refs + DumpPileActorClass soft ref
-        hard_c01 = not os.environ.get("SI_DUMP_SOFT")
+        hard_c01 = not os.environ.get("SI_DUMP_SOFT") and not own_dump
         ref_op = ("set_soft_object" if os.environ.get("SI_DUMP_SOFT")
                   else "set_import_ref")
         for entry in self.config["entries"]:
@@ -309,9 +567,12 @@ class CargoModBuilder(ModBuilder):
                 # ObjectPropertyData here silently breaks class resolution and every
                 # cargo renders as the default cube (v0.4.6/v0.4.7 bug, fixed in
                 # v0.4.8 via set_soft_object). Keep the full package+asset form.
-                {"path": "ActorClass", "op": "set_soft_object",
-                 "package": f"/Game/Objects/Mission/Delivery/{entry['blueprint_name']}",
-                 "asset": f"{entry['blueprint_name']}_C"},
+                ({"path": "ActorClass", "op": "set_soft_object",
+                  "package": "None", "asset": "None"}
+                 if entry.get("no_blueprint") else
+                 {"path": "ActorClass", "op": "set_soft_object",
+                  "package": f"/Game/Objects/Mission/Delivery/{entry['blueprint_name']}",
+                  "asset": f"{entry['blueprint_name']}_C"}),
                 {"path": "DumpPileActorClass", "op": "set_soft_object",
                  "package": "None", "asset": "None"},
                 {"path": "BasePayment", "op": "set",
@@ -327,10 +588,25 @@ class CargoModBuilder(ModBuilder):
                    if entry.get("gameplay_tags") else [])),
                 {"path": "bAllowStacking", "op": "set",
                  "value": entry.get("allow_stacking", False)},
-                {"path": "bUseDamage", "op": "set", "value": False},
+                {"path": "bUseDamage", "op": "set",
+                 "value": entry.get("use_damage", bool(entry.get("fragile", 0)))},
                 {"path": "Fragile", "op": "set", "value": entry.get("fragile", 0)},
                 {"path": "CargoFlags", "op": "set",
                  "value": entry.get("cargo_flags", 11)},
+                *(
+                    [
+                        {"path": "bTimer", "op": "set", "value": True},
+                        {"path": "BaseTimeSeconds", "op": "set",
+                         "value": entry.get("base_time_seconds", 30)},
+                        {"path": "TimerBySpeedKPH", "op": "set",
+                         "value": entry.get("timer_by_speed_kph", 40)},
+                        {"path": "InTimeTipRange", "op": "set_vector2d",
+                         "x": entry.get("tip_min", 1.0),
+                         "y": entry.get("tip_max", 3.0)},
+                    ]
+                    if entry.get("timer")
+                    else []
+                ),
                 # Dump surface mesh/material: only meaningful for Dump-space
                 # cargos — the game projects this mesh+material over the dump
                 # bed volume (vanilla Coal/Sand/Limestone pattern). Leaving
@@ -363,7 +639,11 @@ class CargoModBuilder(ModBuilder):
                         {"path": "DumpCargoSurfaceMaterial", "op": "null_ref"},
                     ]
                 ),
-                {"path": "bTimer", "op": "set", "value": False},
+                # Only force bTimer off for non-timer cargos: an unconditional
+                # False here overwrote the timer block above, so every
+                # "timer": true cargo shipped without a timer.
+                *([] if entry.get("timer") else
+                  [{"path": "bTimer", "op": "set", "value": False}]),
                 {"path": "bHoldingOffsetUsingItemBounds", "op": "set",
                  "value": False},
                 {"path": "Colors", "op": "clear_array"},
@@ -375,6 +655,9 @@ class CargoModBuilder(ModBuilder):
                     "enum_type": "EMTCargoSpaceType",
                     "values": entry["cargo_space_types"],
                 })
+            elif entry.get("no_blueprint"):
+                # Vehicle-only placeholder: no cargo space accepts it.
+                patches.append({"path": "CargoSpaceTypes", "op": "clear_array"})
 
             row = {
                 "row_name": entry["row_name"],
@@ -388,7 +671,11 @@ class CargoModBuilder(ModBuilder):
             # Other rows stay in our Cargos_ScheduleI child (soft refs only).
             has_hard_dump = any(
                 p.get("op") == "set_import_ref" for p in patches)
-            (composite_rows if has_hard_dump else rows).append(row)
+            if own_dump:
+                # Imports come from the vanilla Cargos_01 clone below.
+                rows.append(row)
+            else:
+                (composite_rows if has_hard_dump else rows).append(row)
 
         return {
             "output_filename": self.CHILD_TABLE_NAME,
@@ -551,18 +838,29 @@ class CargoModBuilder(ModBuilder):
         Appends our child DataTable to the ParentTables array so the engine
         discovers and merges our cargo rows at runtime.
         """
-        return {
-            "patches": [
-                {
-                    "path": "ParentTables",
-                    "op": "append_import_to_array",
-                    "class_package": "/Script/Engine",
-                    "class_name": "DataTable",
-                    "package_path": f"/Game/DataAsset/{self.CHILD_TABLE_NAME}",
-                    "asset_name": self.CHILD_TABLE_NAME,
-                },
-            ],
-        }
+        patches = [
+            {
+                "path": "ParentTables",
+                "op": "append_import_to_array",
+                "class_package": "/Script/Engine",
+                "class_name": "DataTable",
+                "package_path": f"/Game/DataAsset/{self.CHILD_TABLE_NAME}",
+                "asset_name": self.CHILD_TABLE_NAME,
+            },
+        ]
+        # Import-only children: tables another installed pak owns (e.g. the
+        # host's Schedule_I Cargos_ScheduleI). Registration keeps their rows
+        # visible while we own the composite.
+        for child in self.config.get("compat_extra_children", []):
+            patches.append({
+                "path": "ParentTables",
+                "op": "append_import_to_array",
+                "class_package": "/Script/Engine",
+                "class_name": "DataTable",
+                "package_path": child["new_path"],
+                "asset_name": child["new_name"],
+            })
+        return {"patches": patches}
 
     def tpl(self, path: str) -> str:
         """Resolve a template path against the template trees.
@@ -581,7 +879,14 @@ class CargoModBuilder(ModBuilder):
         if parts[0] == "out" and len(parts) >= 2:
             rest = "/".join(parts[2:]) if parts[1] in ("client", "server") \
                 else "/".join(parts[1:])
-            return os.path.join(self.repo_root, "out", "client", rest)
+            flavored = os.path.join(self.repo_root, "out", "client", rest)
+            # Legacy flat trees (a single out/ with no per-flavor subdirs)
+            # still exist in older worktrees; fall back to them rather than
+            # failing every blueprint clone in those trees.
+            if os.path.exists(flavored) or not os.path.exists(
+                    os.path.join(self.repo_root, path)):
+                return flavored
+            return os.path.join(self.repo_root, path)
         return os.path.join(self.repo_root, path)
 
     def _copy_parent_class_assets(self, template: str, dest_dir: str, dp_name: str):
@@ -595,11 +900,7 @@ class CargoModBuilder(ModBuilder):
         properties, and the written stream desyncs (client TArray crash).
         """
         try:
-            prebuilt = os.path.join(self.csharp_dir, "bin", "Release", "net8.0", "UAssetTool")
-            cmd = [prebuilt] if os.path.isfile(prebuilt) else ["dotnet", "run", "--configuration", "Release", "--verbosity", "quiet", "--"]
-            r = subprocess.run(cmd + ["--dump", os.path.abspath(template)],
-                               cwd=self.csharp_dir, capture_output=True, text=True)
-            dump = r.stdout or ""
+            dump, _ = self._dump_uasset(os.path.abspath(template), "Parent-class scan")
         except Exception as e:
             self.log(f"  WARNING: parent-class scan failed for {dp_name}: {e}")
             return
@@ -628,10 +929,60 @@ class CargoModBuilder(ModBuilder):
                     shutil.copy2(src, os.path.join(dest_dir, parent_name + ext))
             self.log(f"  Copied parent class asset {parent_name} for {dp_name}")
 
+    def _validate_recipes_config(self):
+        """Fail fast on schema mistakes in recipe_entries.json that would
+        otherwise be silently ignored and leave vanilla template recipes intact."""
+        cfg = self.recipe_config
+        errors = []
+        allowed_top = {
+            "sources", "sinks", "transforms", "catalysts",
+            "storage", "demand", "demand_configs",
+            "cdo_patches", "passive_supplies", "delivery_points",
+            "delivery_point_pak_dir",
+            "comment", "_comment", "description", "version",
+        }
+        for k in cfg:
+            if k not in allowed_top:
+                hint = " (use 'transforms' instead of 'recipes')" if k == "recipes" else ""
+                errors.append(f"Unknown top-level key {k!r} in {self.recipes_path}{hint}")
+
+        for section in ("sources", "sinks", "transforms"):
+            for i, entry in enumerate(cfg.get(section, [])):
+                dp = entry.get("delivery_point", f"#{i}")
+                if "transforms" in entry:
+                    errors.append(
+                        f"{section}[{dp}] uses 'transforms' instead of required 'recipes'"
+                    )
+                if "replace_production" in entry:
+                    errors.append(
+                        f"{section}[{dp}] uses 'replace_production' instead of "
+                        f"required 'replace_production_configs'"
+                    )
+                recipes = entry.get("recipes")
+                if entry.get("replace_production_configs") and not recipes:
+                    errors.append(
+                        f"{section}[{dp}] sets replace_production_configs=true but has no 'recipes'"
+                    )
+                if isinstance(recipes, list):
+                    for j, rec in enumerate(recipes):
+                        if "inputs" in rec:
+                            errors.append(
+                                f"{section}[{dp}].recipes[{j}] uses 'inputs' "
+                                f"instead of required 'input_cargos'"
+                            )
+                        if "outputs" in rec:
+                            errors.append(
+                                f"{section}[{dp}].recipes[{j}] uses 'outputs' "
+                                f"instead of required 'output_cargos'"
+                            )
+        if errors:
+            self.fail("Recipe config validation failed:\n  - " + "\n  - ".join(errors))
+
     def _recipe_cdo_config(self, dp_name, recipes, storage_entries,
                           demand_entries=None, cdo_patches=None,
                           replace_production_configs=False,
-                          replace_storage=True):
+                          replace_storage=True, passive_entries=None,
+                          replace_passive=False):
         """Generate --patch-cdo-arrays config for a delivery point."""
         arrays = []
 
@@ -701,6 +1052,44 @@ class CargoModBuilder(ModBuilder):
                 # (CourierService: SmallPackage 50 / LargePackage 6). A storage
                 # section can opt into append mode via "replace_storage": false.
                 "replace": replace_storage,
+                "entries": entries,
+            })
+
+        # PassiveSupplies is what actually registers board jobs for a source:
+        # ProductionConfigs only fills OutputInventory. A converter without a
+        # matching PassiveSupply produces cargo nobody can be asked to haul.
+        # Template MUST be an asset whose cooked CDO really serialises a
+        # PassiveSupplies array under the 0.7.20 mappings. Factory_Cement does
+        # NOT: with the 0.7.19 mappings its ProductionConfigs array is
+        # mislabeled PassiveSupplies (schema index 21/22 shuffle). Only six
+        # 0.7.20 DPs carry the real property; Factory_Bottle is a factory with
+        # a CargoKey-based PassiveSupply entry, matching our recipe shape.
+        if passive_entries:
+            entries = []
+            for entry in passive_entries:
+                patches = [
+                    {"path": "CargoType", "op": "set_enum",
+                     "value": entry.get("cargo_type", "None")},
+                    {"path": "CargoKey", "op": "set_name",
+                     "value": entry["cargo_key"]},
+                    {"path": "MinNumCargoPerDelivery", "op": "set",
+                     "value": entry.get("min_cargo", 1)},
+                    {"path": "MaxNumCargoPerDelivery", "op": "set",
+                     "value": entry.get("max_cargo", 2)},
+                    {"path": "MaxDeliveries", "op": "set",
+                     "value": entry.get("max_deliveries", 3)},
+                    {"path": "Priority", "op": "set",
+                     "value": entry.get("priority", 0)},
+                ]
+                entries.append({"patches": patches})
+
+            arrays.append({
+                "property_name": "PassiveSupplies",
+                "template_source": os.path.join(
+                    self.repo_root, self.template_root,
+                    passive_entries[0].get("template_asset", "Factory_Bottle.uasset")
+                    if isinstance(passive_entries[0], dict) else "Factory_Bottle.uasset"),
+                "replace": replace_passive,
                 "entries": entries,
             })
 
@@ -795,10 +1184,23 @@ class CargoModBuilder(ModBuilder):
         clone_dir = os.path.join(self.build_dir, "child_clone")
         os.makedirs(clone_dir)
 
+        # Which vanilla table the child is cloned from. Cargos_Deprecated is the
+        # default (soft refs only). When hard dump refs must live in OUR child
+        # table we clone vanilla Cargos_01 instead: its cook-native import table
+        # already carries Ore/M_IronOre, so use_existing_import reuses the slots.
+        own_dump = bool(self.config.get("dump_rows_to_child_table"))
+        clone_source_name = "Cargos_01" if own_dump else "Cargos_Deprecated"
+        clone_template = self.child_table_template
+        if own_dump:
+            clone_template = os.path.join(self.repo_root, "out", "Cargos_01.uasset")
+            if not os.path.exists(clone_template):
+                raise SystemExit(
+                    f"dump_rows_to_child_table needs the vanilla table {clone_template}")
+
         clone_config = {
             "assets": [{
                 "new_name": self.CHILD_TABLE_NAME,
-                "old_name": "Cargos_Deprecated",
+                "old_name": clone_source_name,
                 "new_path": f"/Game/DataAsset/{self.CHILD_TABLE_NAME}",
                 "rename_exports": True,
                 "rename_imports": True,
@@ -806,7 +1208,7 @@ class CargoModBuilder(ModBuilder):
             }],
         }
         self.run_generic("--clone-asset", clone_config,
-                         self.child_table_template, clone_dir,
+                         clone_template, clone_dir,
                          "clone-child-table")
 
         # Step 2b: Add cargo rows to the cloned child table
@@ -817,6 +1219,10 @@ class CargoModBuilder(ModBuilder):
         cloned_child = os.path.join(
             clone_dir, self.CHILD_TABLE_NAME, f"{self.CHILD_TABLE_NAME}.uasset")
         config = self._cargo_rows_config()
+        if own_dump:
+            # The clone carries every vanilla Cargos_01 row; keep only ours so
+            # the child table cannot shadow vanilla/Schedule_I content.
+            config["keep_only_rows"] = [e["row_name"] for e in self.config["entries"]]
         self.run_generic("--add-rows", config,
                          cloned_child, self.child_table_output_dir,
                          "add-cargo-rows-child")
@@ -888,6 +1294,7 @@ class CargoModBuilder(ModBuilder):
 
         # Step: Add production config recipes
         self.log_step(3, "Add delivery point recipes")
+        self._validate_recipes_config()
         self.recipes_output_dir = os.path.join(self.build_dir, "recipes")
         os.makedirs(self.recipes_output_dir)
 
@@ -909,7 +1316,8 @@ class CargoModBuilder(ModBuilder):
         def get_work(dp_name, template_entry):
             return work_by_dp.setdefault(dp_name, {
                 "template": resolve_tp(template_entry), "recipes": [],
-                "storage": [], "demand": [], "cdo": None,
+                "storage": [], "demand": [], "cdo": None, "supplies": [],
+                "replace_passive": False,
                 "replace_production_configs": template_entry.get("replace_production_configs", False),
                 "replace_storage": True})
 
@@ -934,6 +1342,13 @@ class CargoModBuilder(ModBuilder):
             work = get_work(dp_name, dp)
             for entry in dp["entries"]:
                 work["demand"].append(entry)
+
+        for dp in self.recipe_config.get("passive_supplies", []):
+            dp_name = dp["delivery_point"]
+            work = get_work(dp_name, dp)
+            work["replace_passive"] = dp.get("replace", True)
+            for entry in dp["entries"]:
+                work["supplies"].append(entry)
 
         for dp in self.recipe_config.get("cdo_patches", []):
             dp_name = dp["delivery_point"]
@@ -972,10 +1387,78 @@ class CargoModBuilder(ModBuilder):
                 demand_entries=work["demand"] if work["demand"] else None,
                 cdo_patches=work["cdo"] if work["cdo"] else None,
                 replace_production_configs=work.get("replace_production_configs", False),
-                replace_storage=work.get("replace_storage", True))
+                replace_storage=work.get("replace_storage", True),
+                passive_entries=work["supplies"] if work["supplies"] else None,
+                replace_passive=work.get("replace_passive", False))
             self.run_generic("--patch-cdo-arrays", config,
                              template, self.recipes_output_dir,
                              f"recipes-{dp_name}")
+            self._verify_dp_dump(dp_name, work)
+
+    def _verify_dp_dump(self, dp_name, work):
+        """Post-build dump-gate: assert 0 unversioned-schema warnings and that
+        patched ProductionConfigs / StorageConfigs actually landed in the CDO."""
+        assert self.recipes_output_dir is not None
+        dp_uasset = os.path.join(self.recipes_output_dir, f"{dp_name}.uasset")
+        if not os.path.isfile(dp_uasset):
+            self.fail(f"Dump-gate: expected built DP missing: {dp_uasset}")
+        try:
+            stdout, stderr = self._dump_uasset(dp_uasset, "Dump-gate")
+        except RuntimeError as exc:
+            self.fail(f"Dump-gate: UAssetTool --dump failed for {dp_name}: {exc}")
+        out = stdout + "\n" + stderr
+        warns = [
+            l.strip() for l in out.splitlines()
+            if "WARNING:" in l and "MTDelivery" in l
+        ]
+        if warns:
+            self.fail(
+                f"Dump-gate failed for {dp_name}: {len(warns)} MTDelivery struct warning(s) "
+                f"(possible unversioned struct / Mappings.usmap mismatch): {warns[0]}"
+            )
+        if work.get("recipes"):
+            lines = out.splitlines()
+            prod_block = []
+            in_prod = False
+            for l in lines:
+                if "ProductionConfigs (Array[" in l:
+                    in_prod = True
+                    prod_block.append(l)
+                elif in_prod:
+                    if l.startswith("    ") and not l.startswith("      ") and l.strip():
+                        in_prod = False
+                    else:
+                        prod_block.append(l)
+            prod_text = "\n".join(prod_block)
+            if not prod_block or "ProductionConfigs (Array[0])" in prod_text:
+                self.fail(f"Dump-gate failed for {dp_name}: ProductionConfigs empty after patching")
+            recipe_failures = check_recipe_gate(
+                dp_name, out, expected_production_configs(work["recipes"]),
+                exact=bool(work.get("replace_production_configs", False)))
+            if recipe_failures:
+                self.fail(
+                    "Dump-gate failed for " + dp_name + ":\n  "
+                    + "\n  ".join(recipe_failures))
+        if work.get("storage") and "StorageConfigs (Array[0])" in out:
+            self.fail(f"Dump-gate failed for {dp_name}: StorageConfigs is Array[0]")
+
+        # Display-name gate: a text patch against a property that the parent CDO never
+        # serialised is a silent no-op, and the player sees a blank factory name.
+        dp_uexp = os.path.join(self.recipes_output_dir, f"{dp_name}.uexp")
+        uexp_bytes = b""
+        if os.path.isfile(dp_uexp):
+            with open(dp_uexp, "rb") as fh:
+                uexp_bytes = fh.read()
+        name_failures = check_dp_name_gate(
+            dp_name, out, uexp_bytes, expected_name_patches(work.get("cdo"))
+        )
+        if name_failures:
+            self.fail(
+                "Dump-gate failed for "
+                + dp_name
+                + ":\n  "
+                + "\n  ".join(name_failures)
+            )
 
     def assemble_pak(self):
         """Stage DataTables, blueprints, and delivery point assets."""
@@ -1015,6 +1498,31 @@ class CargoModBuilder(ModBuilder):
                     "Objects/Mission/Delivery/DeliveryPoint",
                     name=dp_name,
                 )
+
+        # Custom cooked cargo meshes/materials in <config_dir>/meshes/ -> AMC/Cargo/
+        mesh_dir = os.path.join(os.path.dirname(os.path.abspath(self.config_path)), "meshes")
+        if os.path.isdir(mesh_dir):
+            staged_meshes = 0
+            for fname in sorted(os.listdir(mesh_dir)):
+                if not fname.endswith(".uasset"):
+                    continue
+                asset_name = fname[:-7]
+                if asset_name.startswith("M_AMC_"):
+                    self.log(f"  Skipping mod-owned material asset {fname} (vanilla MICs only)")
+                    continue
+                asset_path = os.path.join(mesh_dir, fname)
+                if asset_name.startswith("SM_"):
+                    try:
+                        stdout, stderr = self._dump_uasset(asset_path, "Material dump")
+                    except RuntimeError as exc:
+                        self.fail(f"Material dump failed for {fname}: {exc}")
+                    errs = material_errors(stdout + "\n" + stderr, asset_name)
+                    if errs:
+                        self.fail("Material validation failed:\n  - " + "\n  - ".join(errs))
+                self.stage_asset(asset_path, "AMC/Cargo", name=asset_name)
+                staged_meshes += 1
+            if staged_meshes:
+                self.log(f"  Staged {staged_meshes} custom cooked mesh/material asset(s) to AMC/Cargo")
 
         # Items_Furnitures child table (vanilla 441 rows + our collectibles).
         # The master Items composite is NOT shipped — it already lists

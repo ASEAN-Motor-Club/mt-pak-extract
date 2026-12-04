@@ -21,6 +21,8 @@ import sys
 import tempfile
 from pathlib import Path
 
+from uassettool_client import get_server
+
 
 MODS_DIR = "mods"
 GAME_VERSIONS_FILE = "game_versions.json"
@@ -152,6 +154,11 @@ class ModBuilder:
         self.repo_root = str(Path(__file__).resolve().parent.parent)
         self.csharp_dir = os.path.join(self.repo_root, "csharp", "UAssetTool")
 
+        # Template tree root (relative to repo root). Subclasses that build
+        # against a flavor-specific tree (out/client vs out/server) override
+        # this after calling super().__init__.
+        self.template_root = "out"
+
         # Set during build()
         self.build_dir: str | None = None
         self.pak_staging: str | None = None
@@ -193,6 +200,17 @@ class ModBuilder:
         if self.build_dir:
             env["TMPDIR"] = self.build_dir
 
+        dll = os.path.join(self.csharp_dir, "bin", "Release", "net8.0", "UAssetTool.dll")
+        if os.path.isfile(dll):
+            # Persistent --serve worker: mappings are loaded once for the build.
+            try:
+                out = get_server(dll).run(args, label=label)
+            except RuntimeError as exc:
+                self.fail(str(exc))
+            if out.strip():
+                print(out.strip())
+            return
+
         # Try prebuilt binary first (faster, no MSBuild)
         prebuilt = os.path.join(self.csharp_dir, "bin", "Release", "net8.0", "UAssetTool")
         if os.path.isfile(prebuilt):
@@ -212,6 +230,12 @@ class ModBuilder:
             )
         if result.stdout.strip():
             print(result.stdout.strip())
+        # UAssetTool exits 0 even when it refuses an operation (e.g. missing
+        # Mappings.usmap); unchecked, that silently produced empty mod paks.
+        if result.returncode == 0 and "\nError:" in "\n" + (result.stdout or ""):
+            print(f"Error: {label} reported an error (exit 0):\n{result.stdout}",
+                  file=sys.stderr)
+            sys.exit(1)
         if result.returncode != 0:
             print(f"Error: {label} failed:\n{result.stderr}", file=sys.stderr)
             sys.exit(1)

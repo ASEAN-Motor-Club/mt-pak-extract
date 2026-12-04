@@ -1,0 +1,31 @@
+{
+  "mesh": "SM_AMC_UraniumCask",
+  "verts": 21648,
+  "tris": 7216,
+  "degenerate_tris_skipped": 0,
+  "signed_volume_cm3": 10418357.8,
+  "material_slots": [
+    "M_AMC_Steel",
+    "M_AMC_HazardYellow",
+    "M_AMC_HazardBlack"
+  ],
+  "tris_per_material": {
+    "M_AMC_Steel": 4380,
+    "M_AMC_HazardYellow": 796,
+    "M_AMC_HazardBlack": 2040
+  },
+  "bounds_cm": {
+    "x": [
+      -260.0,
+      276.0
+    ],
+    "y": [
+      -106.0,
+      106.0
+    ],
+    "z": [
+      0,
+      215.0
+    ]
+  }
+}

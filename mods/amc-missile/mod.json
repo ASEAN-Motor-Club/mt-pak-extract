@@ -1,0 +1,11 @@
+{
+  "name": "amc-missile",
+  "display_name": "AMC_Missile",
+  "version": "0.1.1",
+  "type": "building",
+  "prefix": "zzz_",
+  "script": "scripts/create_buildingpack.py",
+  "configs": [
+    "building_entries.json"
+  ]
+}
