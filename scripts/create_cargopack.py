@@ -523,13 +523,21 @@ class CargoModBuilder(ModBuilder):
         """
         rows = []
         composite_rows = []
+        # Optional: host hard-ref dump rows in OUR OWN child table instead of a
+        # replacement vanilla Cargos_01. Required when another DTF mod already
+        # ships Cargos_01 (Schedule_I ships a 148 KB Cargos_01 carrying CocaPaste
+        # and friends): our pak sorts later, so shipping Cargos_01 would shadow
+        # their rows. Setting "dump_rows_to_child_table": true makes the child
+        # table a clone of vanilla Cargos_01, so its import table already holds
+        # Ore/M_IronOre and no Cargos_01 needs to ship.
+        own_dump = bool(self.config.get("dump_rows_to_child_table"))
         # Dump-surface ref mode:
         #   default / SI_DUMP_HARD -> hard import refs into REPLACEMENT Cargos_01
         #     with use_existing_import (vanilla child already imports Coal/M_Coal;
         #     zero import-table delta = vanilla merge behavior, refs render)
         #   SI_DUMP_SOFT=1  -> child row, soft surface refs (boots, invisible)
         #   default         -> child row, null refs + DumpPileActorClass soft ref
-        hard_c01 = not os.environ.get("SI_DUMP_SOFT")
+        hard_c01 = not os.environ.get("SI_DUMP_SOFT") and not own_dump
         ref_op = ("set_soft_object" if os.environ.get("SI_DUMP_SOFT")
                   else "set_import_ref")
         for entry in self.config["entries"]:
@@ -658,7 +666,11 @@ class CargoModBuilder(ModBuilder):
             # Other rows stay in our Cargos_ScheduleI child (soft refs only).
             has_hard_dump = any(
                 p.get("op") == "set_import_ref" for p in patches)
-            (composite_rows if has_hard_dump else rows).append(row)
+            if own_dump:
+                # Imports come from the vanilla Cargos_01 clone below.
+                rows.append(row)
+            else:
+                (composite_rows if has_hard_dump else rows).append(row)
 
         return {
             "output_filename": self.CHILD_TABLE_NAME,
@@ -821,18 +833,29 @@ class CargoModBuilder(ModBuilder):
         Appends our child DataTable to the ParentTables array so the engine
         discovers and merges our cargo rows at runtime.
         """
-        return {
-            "patches": [
-                {
-                    "path": "ParentTables",
-                    "op": "append_import_to_array",
-                    "class_package": "/Script/Engine",
-                    "class_name": "DataTable",
-                    "package_path": f"/Game/DataAsset/{self.CHILD_TABLE_NAME}",
-                    "asset_name": self.CHILD_TABLE_NAME,
-                },
-            ],
-        }
+        patches = [
+            {
+                "path": "ParentTables",
+                "op": "append_import_to_array",
+                "class_package": "/Script/Engine",
+                "class_name": "DataTable",
+                "package_path": f"/Game/DataAsset/{self.CHILD_TABLE_NAME}",
+                "asset_name": self.CHILD_TABLE_NAME,
+            },
+        ]
+        # Import-only children: tables another installed pak owns (e.g. the
+        # host's Schedule_I Cargos_ScheduleI). Registration keeps their rows
+        # visible while we own the composite.
+        for child in self.config.get("compat_extra_children", []):
+            patches.append({
+                "path": "ParentTables",
+                "op": "append_import_to_array",
+                "class_package": "/Script/Engine",
+                "class_name": "DataTable",
+                "package_path": child["new_path"],
+                "asset_name": child["new_name"],
+            })
+        return {"patches": patches}
 
     def _copy_parent_class_assets(self, template: str, dest_dir: str, dp_name: str):
         """Copy a DP template's BlueprintGeneratedClass parent assets next to
@@ -1129,10 +1152,23 @@ class CargoModBuilder(ModBuilder):
         clone_dir = os.path.join(self.build_dir, "child_clone")
         os.makedirs(clone_dir)
 
+        # Which vanilla table the child is cloned from. Cargos_Deprecated is the
+        # default (soft refs only). When hard dump refs must live in OUR child
+        # table we clone vanilla Cargos_01 instead: its cook-native import table
+        # already carries Ore/M_IronOre, so use_existing_import reuses the slots.
+        own_dump = bool(self.config.get("dump_rows_to_child_table"))
+        clone_source_name = "Cargos_01" if own_dump else "Cargos_Deprecated"
+        clone_template = self.child_table_template
+        if own_dump:
+            clone_template = os.path.join(self.repo_root, "out", "Cargos_01.uasset")
+            if not os.path.exists(clone_template):
+                raise SystemExit(
+                    f"dump_rows_to_child_table needs the vanilla table {clone_template}")
+
         clone_config = {
             "assets": [{
                 "new_name": self.CHILD_TABLE_NAME,
-                "old_name": "Cargos_Deprecated",
+                "old_name": clone_source_name,
                 "new_path": f"/Game/DataAsset/{self.CHILD_TABLE_NAME}",
                 "rename_exports": True,
                 "rename_imports": True,
@@ -1140,7 +1176,7 @@ class CargoModBuilder(ModBuilder):
             }],
         }
         self.run_generic("--clone-asset", clone_config,
-                         self.child_table_template, clone_dir,
+                         clone_template, clone_dir,
                          "clone-child-table")
 
         # Step 2b: Add cargo rows to the cloned child table
@@ -1151,6 +1187,10 @@ class CargoModBuilder(ModBuilder):
         cloned_child = os.path.join(
             clone_dir, self.CHILD_TABLE_NAME, f"{self.CHILD_TABLE_NAME}.uasset")
         config = self._cargo_rows_config()
+        if own_dump:
+            # The clone carries every vanilla Cargos_01 row; keep only ours so
+            # the child table cannot shadow vanilla/Schedule_I content.
+            config["keep_only_rows"] = [e["row_name"] for e in self.config["entries"]]
         self.run_generic("--add-rows", config,
                          cloned_child, self.child_table_output_dir,
                          "add-cargo-rows-child")

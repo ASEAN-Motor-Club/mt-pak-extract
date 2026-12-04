@@ -1,0 +1,100 @@
+{
+  "child_table_name": "Cargos_AMCMissile",
+  "entries": [
+    {
+      "row_name": "Missile",
+      "display_name": [
+        "Ballistic",
+        "Missile"
+      ],
+      "cargo_type": "None",
+      "cargo_space_types": [
+        "Flatbed"
+      ],
+      "weight_min": 32000,
+      "weight_max": 36000,
+      "volume_size": 1,
+      "payment_per_km": 3200,
+      "payment_multiplier": 1.5,
+      "spawn_probability": 0,
+      "mass_kg": 34000,
+      "cargo_flags": 67,
+      "num_cargo_min": 1,
+      "num_cargo_max": 1,
+      "blueprint_name": "Missile",
+      "blueprint_template": "out/BoxPalletA.uasset",
+      "clone_old_name": "BoxPalletA",
+      "allow_stacking": false,
+      "mesh_path": "/Game/AMC/Cargo/SM_AMC_Missile",
+      "remove_merged_meshes": true
+    },
+    {
+      "row_name": "UraniumOre",
+      "display_name": [
+        "Uranium",
+        "Ore"
+      ],
+      "cargo_type": "Stone",
+      "cargo_space_types": [
+        "Dump"
+      ],
+      "weight_min": 2400,
+      "weight_max": 4200,
+      "volume_size": 1,
+      "payment_per_km": 550,
+      "payment_multiplier": 1.3,
+      "spawn_probability": 0,
+      "mass_kg": 3300,
+      "cargo_flags": 10,
+      "allow_stacking": false,
+      "num_cargo_min": 5,
+      "num_cargo_max": 20,
+      "blueprint_name": "UraniumOre",
+      "blueprint_template": "out/VolumeTypeCargo_Coal.uasset",
+      "clone_old_name": "VolumeTypeCargo_Coal",
+      "dump_mesh_path": "/Game/Objects/Mission/Delivery/Mesh/Ore/Ore",
+      "dump_material_path": "/Game/Objects/Mission/Delivery/Mesh/Materials/M_IronOre/M_IronOre"
+    },
+    {
+      "row_name": "EnrichedUranium",
+      "display_name": [
+        "Enriched",
+        "Uranium"
+      ],
+      "cargo_type": "None",
+      "cargo_space_types": [
+        "Flatbed"
+      ],
+      "weight_min": 11500,
+      "weight_max": 12500,
+      "volume_size": 1,
+      "payment_per_km": 2500,
+      "payment_multiplier": 1.0,
+      "spawn_probability": 0,
+      "mass_kg": 12000,
+      "cargo_flags": 67,
+      "fragile": 0.8,
+      "use_damage": true,
+      "timer": true,
+      "base_time_seconds": 60,
+      "timer_by_speed_kph": 35,
+      "tip_min": 0.5,
+      "tip_max": 1.0,
+      "num_cargo_min": 1,
+      "num_cargo_max": 1,
+      "blueprint_name": "EnrichedUranium",
+      "blueprint_template": "out/BoxPalletA.uasset",
+      "clone_old_name": "BoxPalletA",
+      "allow_stacking": false,
+      "mesh_path": "/Game/AMC/Cargo/SM_AMC_UraniumCask",
+      "remove_merged_meshes": true
+    }
+  ],
+  "dump_rows_to_child_table": true,
+  "compat_extra_children": [
+    {
+      "new_name": "Cargos_ScheduleI",
+      "new_path": "/Game/DataAsset/Cargos_ScheduleI"
+    }
+  ]
+}

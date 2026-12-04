@@ -133,6 +133,32 @@ def test_material_tables_match_config(tables):
         assert expected - doc == set(), f"{row_name} Step{step}: doc missing {sorted(expected - doc)}"
 
 
+def test_recipe_inputs_match_config(html: str):
+    """Every recipe input quantity in the production table must equal the config.
+
+    Messes up silently otherwise: the doc keeps saying '1 cask' after the
+    recipe starts consuming 3.
+    """
+    cfg = load("recipe_entries.json")
+    for transform in cfg["transforms"]:
+        label = LABEL[transform["delivery_point"]]
+        inputs = transform["recipes"][0]["input_cargos"]
+        # find the production row for this facility
+        row = re.search(rf"<td class=\"item\">{re.escape(label)}</td>\s*<td>(.*?)</td>", html, re.S)
+        assert row, f"{label}: production row missing from docs"
+        cell = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", row.group(1)))
+        for key, qty in inputs.items():
+            name = PRETTY.get(key, key)
+            # docs use short names in this table (e.g. 'Uranium Ore', 'Steel coil')
+            alt = {
+                "I-beam, 6 m": "I-beam", "Steel coil, 10 t": "Steel coil",
+                "Copper rod coil, 2 t": "Copper rod", "Circuit board pallet": "Circuit board",
+                "Glass pane pallet": "Glass pane",
+            }.get(name, name)
+            assert re.search(rf"{re.escape(alt)}\s*{qty}(?!\d)", cell), (
+                f"{label}: docs do not show {alt} {qty} (row: {cell.strip()[:120]})")
+
+
 def test_production_times_match_config(html: str):
     cfg = load("recipe_entries.json")
     minutes = {"Assembly T1": 20, "Assembly T2": 15, "Enrichment T1": 30, "Enrichment T2": 15}

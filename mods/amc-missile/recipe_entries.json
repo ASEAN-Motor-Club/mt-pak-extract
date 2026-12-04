@@ -29,7 +29,7 @@
         },
         {
           "cargo_key": "EnrichedUranium",
-          "max_storage": 4
+          "max_storage": 10
         },
         {
           "cargo_key": "Fuel",
@@ -68,7 +68,7 @@
         },
         {
           "cargo_key": "EnrichedUranium",
-          "max_storage": 4
+          "max_storage": 15
         },
         {
           "cargo_key": "Fuel",
@@ -91,7 +91,7 @@
         },
         {
           "cargo_key": "EnrichedUranium",
-          "max_storage": 4
+          "max_storage": 8
         }
       ]
     },
@@ -110,7 +110,7 @@
         },
         {
           "cargo_key": "EnrichedUranium",
-          "max_storage": 6
+          "max_storage": 12
         }
       ]
     },
@@ -313,7 +313,7 @@
             "lHBeam_6m": 4,
             "CopperRodCoil_2t": 3,
             "CircuitBoardPallet": 3,
-            "EnrichedUranium": 1,
+            "EnrichedUranium": 3,
             "Fuel": 80
           },
           "output_cargos": {
@@ -336,7 +336,7 @@
             "CopperRodCoil_2t": 4,
             "CircuitBoardPallet": 4,
             "GlassPanePallet": 4,
-            "EnrichedUranium": 1,
+            "EnrichedUranium": 3,
             "Fuel": 80
           },
           "output_cargos": {
@@ -354,7 +354,7 @@
           "production_time": 1800,
           "hidden": false,
           "input_cargos": {
-            "UraniumOre": 12,
+            "UraniumOre": 20,
             "Fuel": 60
           },
           "output_cargos": {
@@ -372,7 +372,7 @@
           "production_time": 900,
           "hidden": false,
           "input_cargos": {
-            "UraniumOre": 12,
+            "UraniumOre": 20,
             "Fuel": 60
           },
           "output_cargos": {
