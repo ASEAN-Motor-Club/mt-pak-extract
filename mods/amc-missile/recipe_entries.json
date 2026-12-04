@@ -63,16 +63,16 @@
           "max_storage": 12
         },
         {
-          "cargo_key": "GlassPanePallet",
-          "max_storage": 12
-        },
-        {
           "cargo_key": "EnrichedUranium",
           "max_storage": 15
         },
         {
           "cargo_key": "Fuel",
           "max_storage": 240
+        },
+        {
+          "cargo_key": "PlasticPipes_6m",
+          "max_storage": 12
         }
       ]
     },
@@ -335,9 +335,9 @@
             "lHBeam_6m": 8,
             "CopperRodCoil_2t": 8,
             "CircuitBoardPallet": 4,
-            "GlassPanePallet": 12,
             "EnrichedUranium": 3,
-            "Fuel": 240
+            "Fuel": 240,
+            "PlasticPipes_6m": 6
           },
           "output_cargos": {
             "Missile": 1

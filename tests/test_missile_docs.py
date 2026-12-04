@@ -156,7 +156,8 @@ def test_recipe_inputs_match_config(html: str):
             alt = {
                 "I-beam, 6 m": "I-beam", "Steel coil, 10 t": "Steel coil",
                 "Copper rod coil, 2 t": "Copper rod", "Circuit board pallet": "Circuit board",
-                "Glass pane pallet": "Glass pane",
+                "Glass pane pallet": "Glass pane", "Plastic pipe, 6 m": "Plastic pipe",
+                "Wood plank, 14 ft": "Wood plank",
             }.get(name, name)
             assert re.search(rf"{re.escape(alt)}\s*{qty}(?!\d)", cell), (
                 f"{label}: docs do not show {alt} {qty} (row: {cell.strip()[:120]})")

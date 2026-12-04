@@ -1708,8 +1708,8 @@
             "lHBeam_6m": 40,
             "CopperRodCoil_2t": 8,
             "CircuitBoardPallet": 20,
-            "GlassPanePallet": 20,
-            "Fuel": 500
+            "Fuel": 500,
+            "PlasticPipes_6m": 20
           }
         },
         {
@@ -1787,9 +1787,8 @@
             "lHBeam_6m": 36,
             "CopperRodCoil_2t": 6,
             "CircuitBoardPallet": 18,
-            "GlassPanePallet": 16,
             "WoodPlank_14ft_5t": 20,
-            "PlasticPipes_6m": 10,
+            "PlasticPipes_6m": 26,
             "Fuel": 400
           }
         },
@@ -1866,10 +1865,9 @@
           "value": {
             "SteelCoil_10t": 18,
             "lHBeam_6m": 26,
-            "PlasticPipes_6m": 16,
+            "PlasticPipes_6m": 28,
             "CopperRodCoil_2t": 8,
             "CircuitBoardPallet": 18,
-            "GlassPanePallet": 12,
             "Fuel": 420
           }
         },
