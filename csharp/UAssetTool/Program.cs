@@ -33,11 +33,90 @@ class Program
     
     static void Main(string[] args)
     {
+        bool serveMode = args.Contains("--serve");
+        // NDJSON protocol: realOut is reserved for one JSON response per input line.
+        // All tool logging (banner, mappings load, command stdout) goes elsewhere.
+        var realOut = Console.Out;
+        var logOut = serveMode ? Console.Error : realOut;
+        if (serveMode) Console.SetOut(logOut);
+
         Console.WriteLine("=== MotorTown UAsset Tool ===");
-        
+
         RootDir = Path.GetFullPath(Path.Combine("..", ".."));
         var usmapPath = Path.Combine(RootDir, "Mappings.usmap");
-        
+
+        Console.WriteLine($"Usage: dotnet run -- [--batch] [--batch-maps] [--add-rows ...] [--clone-asset ...] [--patch-cdo-arrays ...] [--patch-rows ...] [--patch-export-props ...] [--patch-named-exports ...] [--dump ...] [--set-static-meshes ...] [--serve] [path/to/asset.uasset]");
+        Console.WriteLine();
+
+        if (!File.Exists(usmapPath))
+        {
+            Console.WriteLine($"Error: Mappings file not found at {usmapPath}");
+            if (serveMode)
+            {
+                realOut.WriteLine(JsonSerializer.Serialize(new { ok = false, stdout = "", error = $"FileNotFoundException: Mappings file not found at {usmapPath}" }));
+                realOut.Flush();
+            }
+            return;
+        }
+
+        Console.WriteLine("Loading mappings...");
+        Mappings = new Usmap(usmapPath);
+        Console.WriteLine($"Loaded {Mappings.Schemas.Count} schemas");
+
+        PatchMappingsForVersion();
+
+        if (serveMode)
+        {
+            realOut.WriteLine("READY");
+            realOut.Flush();
+            string? line;
+            while ((line = Console.In.ReadLine()) != null)
+            {
+                if (string.IsNullOrWhiteSpace(line)) continue;
+                string[] argv;
+                string stdoutText = "";
+                string? error = null;
+                try
+                {
+                    argv = JsonSerializer.Deserialize<string[]>(line)
+                           ?? throw new JsonException("Expected a JSON array of strings");
+                    var capture = new StringWriter();
+                    Console.SetOut(capture);
+                    try
+                    {
+                        DispatchCommand(argv);
+                    }
+                    finally
+                    {
+                        stdoutText = capture.ToString();
+                        Console.SetOut(logOut);
+                    }
+                }
+                catch (Exception ex)
+                {
+                    error = $"{ex.GetType().Name}: {ex.Message}";
+                    Console.SetOut(logOut);
+                }
+                realOut.WriteLine(JsonSerializer.Serialize(new
+                {
+                    ok = error == null,
+                    stdout = stdoutText,
+                    error
+                }));
+                realOut.Flush();
+            }
+            return;
+        }
+
+        DispatchCommand(args);
+    }
+
+    /// <summary>
+    /// Command dispatch shared verbatim by single-shot CLI and --serve mode.
+    /// Assumes RootDir and Mappings have already been initialised once.
+    /// </summary>
+    static void DispatchCommand(string[] args)
+    {
         // Check modes
         bool batchMode = args.Contains("--batch");
         bool batchMapsMode = args.Contains("--batch-maps");
@@ -50,24 +129,10 @@ class Program
         bool patchImportsMode = args.Contains("--patch-imports");
         bool alignImportsMode = args.Contains("--align-imports");
         bool dumpMode = args.Contains("--dump");
+        bool setStaticMeshesMode = args.Contains("--set-static-meshes");
         bool ptProbe = args.Contains("--ptprobe");
         int ptIdx = Array.IndexOf(args, "--ptprobe");
-        
-        Console.WriteLine($"Usage: dotnet run -- [--batch] [--batch-maps] [--add-rows ...] [--clone-asset ...] [--patch-cdo-arrays ...] [--patch-rows ...] [--patch-export-props ...] [--patch-named-exports ...] [--dump ...] [path/to/asset.uasset]");
-        Console.WriteLine();
-        
-        if (!File.Exists(usmapPath))
-        {
-            Console.WriteLine($"Error: Mappings file not found at {usmapPath}");
-            return;
-        }
-        
-        Console.WriteLine("Loading mappings...");
-        Mappings = new Usmap(usmapPath);
-        Console.WriteLine($"Loaded {Mappings.Schemas.Count} schemas");
-        
-        PatchMappingsForVersion();
-        
+
         if (ptProbe)
         {
             var asset = new UAsset(args[ptIdx + 1], EngineVersion.VER_UE5_5, Mappings);
@@ -183,6 +248,13 @@ class Program
                          args.ElementAtOrDefault(idx + 2) ?? Path.Combine(RootDir, "child.uasset"),
                          args.ElementAtOrDefault(idx + 3) ?? RootDir);
         }
+        else if (setStaticMeshesMode)
+        {
+            var idx = Array.IndexOf(args, "--set-static-meshes");
+            var targetPath = args.ElementAtOrDefault(idx + 1) ?? throw new ArgumentException("Missing target path");
+            var opsJsonPath = args.ElementAtOrDefault(idx + 2) ?? throw new ArgumentException("Missing ops JSON path");
+            SetStaticMeshes(targetPath, opsJsonPath);
+        }
         else if (args.Contains("--set-static-mesh"))
         {
             var idx = Array.IndexOf(args, "--set-static-mesh");
@@ -278,100 +350,7 @@ class Program
         else if (dumpMode)
         {
             var idx = Array.IndexOf(args, "--dump");
-            var dumpPath = args.ElementAtOrDefault(idx + 1) ?? Path.Combine(RootDir, "Cargos.uasset");
-            if (!Path.IsPathRooted(dumpPath)) dumpPath = Path.Combine(RootDir, dumpPath);
-            
-            var dumpAsset = new UAsset(dumpPath, EngineVersion.VER_UE5_5, Mappings);
-            Console.WriteLine($"\n=== Dump: {Path.GetFileName(dumpPath)} ===");
-            Console.WriteLine($"  HasUnversioned={dumpAsset.HasUnversionedProperties}, FolderName: {dumpAsset.FolderName}");
-            Console.WriteLine($"  PackageFlags: {dumpAsset.PackageFlags} (0x{(uint)dumpAsset.PackageFlags:X8})");
-            Console.WriteLine($"  PackageGuid: {dumpAsset.PackageGuid}");
-            
-            Console.WriteLine($"\n  --- NameMap ({dumpAsset.GetNameMapIndexList().Count} entries) ---");
-            for (int i = 0; i < dumpAsset.GetNameMapIndexList().Count; i++)
-            {
-                Console.WriteLine($"  Name[{i}]: '{dumpAsset.GetNameReference(i)}'");
-            }
-            
-            Console.WriteLine($"\n  --- Imports ({dumpAsset.Imports.Count}) ---");
-            for (int i = 0; i < dumpAsset.Imports.Count; i++)
-            {
-                var imp = dumpAsset.Imports[i];
-                Console.WriteLine($"  Import[{i}]: ClassPkg={imp.ClassPackage}, Class={imp.ClassName}, Outer={imp.OuterIndex}, Name={imp.ObjectName}");
-            }
-            
-            Console.WriteLine($"\n  --- Exports ({dumpAsset.Exports.Count}) ---");
-            for (int i = 0; i < dumpAsset.Exports.Count; i++)
-            {
-                var exp = dumpAsset.Exports[i];
-                Console.WriteLine($"  Export[{i}]: Name={exp.ObjectName}, Class={exp.GetExportClassType()}, Outer={exp.OuterIndex}, C#Type={exp.GetType().Name}, SerialOffset=0x{exp.SerialOffset:X}, SerialSize={exp.SerialSize}");
-                
-                if (exp is StructExport sexp)
-                {
-                    var superName = sexp.SuperStruct.IsImport() ? sexp.SuperStruct.ToImport(dumpAsset).ObjectName.ToString() : (sexp.SuperStruct.IsExport() ? sexp.SuperStruct.ToExport(dumpAsset).ObjectName.ToString() : $"idx={sexp.SuperStruct.Index}");
-                    Console.WriteLine($"    StructExport: SuperStruct={superName}, LoadedProperties={sexp.LoadedProperties?.Length ?? 0}, Children={sexp.Children?.Length ?? 0}");
-                    if (sexp.LoadedProperties != null)
-                    {
-                        for (int pi = 0; pi < sexp.LoadedProperties.Length; pi++)
-                        {
-                            var fp = sexp.LoadedProperties[pi];
-                            Console.WriteLine($"      FProperty[{pi}]: Name={fp.Name}, SerializedType={fp.SerializedType}, ArrayDim={fp.ArrayDim}, ElementSize={fp.ElementSize}, Flags={fp.PropertyFlags}");
-                        }
-                    }
-                    if (exp is ClassExport cexp)
-                    {
-                        Console.WriteLine($"    ClassExport: ClassFlags={cexp.ClassFlags}, ClassGeneratedBy={cexp.ClassGeneratedBy.Index}, ClassDefaultObject={cexp.ClassDefaultObject.Index}, FuncMap.Count={cexp.FuncMap?.Count ?? 0}");
-                    }
-                }
-                
-                // Dump raw export data for CDO
-                if (exp.ObjectName?.Value?.Value?.StartsWith("Default__") == true)
-                {
-                    if (exp is UAssetAPI.ExportTypes.RawExport rawExp)
-                    {
-                        Console.WriteLine($"    RawExport CDO data ({rawExp.Data?.Length ?? 0} bytes):");
-                        if (rawExp.Data != null && rawExp.Data.Length > 0)
-                        {
-                            for (int di = 0; di < Math.Min(rawExp.Data.Length, 256); di += 16)
-                            {
-                                var hexLine = string.Join(" ", rawExp.Data.Skip(di).Take(16).Select(b => $"{b:X2}"));
-                                Console.WriteLine($"      0x{di:X4}: {hexLine}");
-                            }
-                        }
-                    }
-                    else if (exp is UAssetAPI.ExportTypes.NormalExport neCdo)
-                    {
-                        Console.WriteLine($"    NormalExport CDO: {neCdo.Data?.Count ?? 0} properties");
-                        foreach (var p in neCdo.Data ?? new List<PropertyData>())
-                        {
-                            Console.WriteLine($"      {p.Name?.Value?.Value} ({p.PropertyType}) IsZero={p.IsZero}");
-                            DumpProperty(p, "        ");
-                        }
-                    }
-                }
-                
-                // Dump export data (properties) - skip CDO since we already printed it
-                if (exp is UAssetAPI.ExportTypes.DataTableExport dte)
-                {
-                    Console.WriteLine($"    Rows ({dte.Table?.Data?.Count ?? 0}):");
-                    foreach (var row in dte.Table?.Data ?? new List<StructPropertyData>())
-                    {
-                        Console.WriteLine($"      Row '{row.Name?.Value?.Value}':");
-                        foreach (var p in row.Value ?? new List<PropertyData>())
-                        {
-                            DumpProperty(p, "        ");
-                        }
-                    }
-                }
-                else if (exp is UAssetAPI.ExportTypes.NormalExport normalExp && !exp.ObjectName?.Value?.Value?.StartsWith("Default__") == true)
-                {
-                    Console.WriteLine($"    Properties ({normalExp.Data.Count}):");
-                    foreach (var prop in normalExp.Data)
-                    {
-                        DumpProperty(prop, "      ");
-                    }
-                }
-            }
+            DumpAsset(args.ElementAtOrDefault(idx + 1) ?? Path.Combine(RootDir, "Cargos.uasset"));
         }
         else
         {
@@ -390,6 +369,104 @@ class Program
         }
     }
     
+    // Dump a cooked asset's name map, imports, exports and properties.
+    static void DumpAsset(string dumpPath)
+    {
+        if (!Path.IsPathRooted(dumpPath)) dumpPath = Path.Combine(RootDir, dumpPath);
+        
+        var dumpAsset = new UAsset(dumpPath, EngineVersion.VER_UE5_5, Mappings);
+        Console.WriteLine($"\n=== Dump: {Path.GetFileName(dumpPath)} ===");
+        Console.WriteLine($"  HasUnversioned={dumpAsset.HasUnversionedProperties}, FolderName: {dumpAsset.FolderName}");
+        Console.WriteLine($"  PackageFlags: {dumpAsset.PackageFlags} (0x{(uint)dumpAsset.PackageFlags:X8})");
+        Console.WriteLine($"  PackageGuid: {dumpAsset.PackageGuid}");
+
+        Console.WriteLine($"\n  --- NameMap ({dumpAsset.GetNameMapIndexList().Count} entries) ---");
+        for (int i = 0; i < dumpAsset.GetNameMapIndexList().Count; i++)
+        {
+            Console.WriteLine($"  Name[{i}]: '{dumpAsset.GetNameReference(i)}'");
+        }
+
+        Console.WriteLine($"\n  --- Imports ({dumpAsset.Imports.Count}) ---");
+        for (int i = 0; i < dumpAsset.Imports.Count; i++)
+        {
+            var imp = dumpAsset.Imports[i];
+            Console.WriteLine($"  Import[{i}]: ClassPkg={imp.ClassPackage}, Class={imp.ClassName}, Outer={imp.OuterIndex}, Name={imp.ObjectName}");
+        }
+
+        Console.WriteLine($"\n  --- Exports ({dumpAsset.Exports.Count}) ---");
+        for (int i = 0; i < dumpAsset.Exports.Count; i++)
+        {
+            var exp = dumpAsset.Exports[i];
+            Console.WriteLine($"  Export[{i}]: Name={exp.ObjectName}, Class={exp.GetExportClassType()}, Outer={exp.OuterIndex}, C#Type={exp.GetType().Name}, SerialOffset=0x{exp.SerialOffset:X}, SerialSize={exp.SerialSize}");
+
+            if (exp is StructExport sexp)
+            {
+                var superName = sexp.SuperStruct.IsImport() ? sexp.SuperStruct.ToImport(dumpAsset).ObjectName.ToString() : (sexp.SuperStruct.IsExport() ? sexp.SuperStruct.ToExport(dumpAsset).ObjectName.ToString() : $"idx={sexp.SuperStruct.Index}");
+                Console.WriteLine($"    StructExport: SuperStruct={superName}, LoadedProperties={sexp.LoadedProperties?.Length ?? 0}, Children={sexp.Children?.Length ?? 0}");
+                if (sexp.LoadedProperties != null)
+                {
+                    for (int pi = 0; pi < sexp.LoadedProperties.Length; pi++)
+                    {
+                        var fp = sexp.LoadedProperties[pi];
+                        Console.WriteLine($"      FProperty[{pi}]: Name={fp.Name}, SerializedType={fp.SerializedType}, ArrayDim={fp.ArrayDim}, ElementSize={fp.ElementSize}, Flags={fp.PropertyFlags}");
+                    }
+                }
+                if (exp is ClassExport cexp)
+                {
+                    Console.WriteLine($"    ClassExport: ClassFlags={cexp.ClassFlags}, ClassGeneratedBy={cexp.ClassGeneratedBy.Index}, ClassDefaultObject={cexp.ClassDefaultObject.Index}, FuncMap.Count={cexp.FuncMap?.Count ?? 0}");
+                }
+            }
+
+            // Dump raw export data for CDO
+            if (exp.ObjectName?.Value?.Value?.StartsWith("Default__") == true)
+            {
+                if (exp is UAssetAPI.ExportTypes.RawExport rawExp)
+                {
+                    Console.WriteLine($"    RawExport CDO data ({rawExp.Data?.Length ?? 0} bytes):");
+                    if (rawExp.Data != null && rawExp.Data.Length > 0)
+                    {
+                        for (int di = 0; di < Math.Min(rawExp.Data.Length, 256); di += 16)
+                        {
+                            var hexLine = string.Join(" ", rawExp.Data.Skip(di).Take(16).Select(b => $"{b:X2}"));
+                            Console.WriteLine($"      0x{di:X4}: {hexLine}");
+                        }
+                    }
+                }
+                else if (exp is UAssetAPI.ExportTypes.NormalExport neCdo)
+                {
+                    Console.WriteLine($"    NormalExport CDO: {neCdo.Data?.Count ?? 0} properties");
+                    foreach (var p in neCdo.Data ?? new List<PropertyData>())
+                    {
+                        Console.WriteLine($"      {p.Name?.Value?.Value} ({p.PropertyType}) IsZero={p.IsZero}");
+                        DumpProperty(p, "        ");
+                    }
+                }
+            }
+
+            // Dump export data (properties) - skip CDO since we already printed it
+            if (exp is UAssetAPI.ExportTypes.DataTableExport dte)
+            {
+                Console.WriteLine($"    Rows ({dte.Table?.Data?.Count ?? 0}):");
+                foreach (var row in dte.Table?.Data ?? new List<StructPropertyData>())
+                {
+                    Console.WriteLine($"      Row '{row.Name?.Value?.Value}':");
+                    foreach (var p in row.Value ?? new List<PropertyData>())
+                    {
+                        DumpProperty(p, "        ");
+                    }
+                }
+            }
+            else if (exp is UAssetAPI.ExportTypes.NormalExport normalExp && !exp.ObjectName?.Value?.Value?.StartsWith("Default__") == true)
+            {
+                Console.WriteLine($"    Properties ({normalExp.Data.Count}):");
+                foreach (var prop in normalExp.Data)
+                {
+                    DumpProperty(prop, "      ");
+                }
+            }
+        }
+    }
+
     static void DumpProperty(UAssetAPI.PropertyTypes.Objects.PropertyData prop, string indent)
     {
         var name = prop.Name?.ToString() ?? "?";
@@ -3597,7 +3674,14 @@ class Program
     {
         if (!Path.IsPathRooted(targetPath)) targetPath = Path.Combine(RootDir, targetPath);
         var asset = new UAsset(targetPath, EngineVersion.VER_UE5_5, Mappings);
+        ApplyStaticMesh(asset, exportName, pkgPath, assetName);
+        asset.Write(targetPath);
+    }
 
+    // Shared mutation core: identical logic for the single-shot CLI operation and
+    // every entry of --set-static-meshes. Loading/writing the UAsset is the caller's job.
+    static void ApplyStaticMesh(UAsset asset, string exportName, string pkgPath, string assetName)
+    {
         NormalExport? smc = null;
         foreach (var exp in asset.Exports)
         {
@@ -3632,7 +3716,6 @@ class Program
                 smc.CreateBeforeSerializationDependencies.Remove(om.Value);
             om.IsZero = true;
             om.Value = new FPackageIndex(0);
-            asset.Write(targetPath);
             Console.WriteLine($"Cleared {exportName}.StaticMesh = None");
             return;
         }
@@ -3654,8 +3737,35 @@ class Program
         om.IsZero = false;
         om.Value = new FPackageIndex(meshImpIdx);
         smc.CreateBeforeSerializationDependencies.Add(new FPackageIndex(meshImpIdx));
-        asset.Write(targetPath);
         Console.WriteLine($"Set {exportName}.StaticMesh = {pkgPath}.{assetName} (Import {meshImpIdx})");
+    }
+
+    // --set-static-meshes <targetPath> <opsJsonPath>
+    // opsJsonPath holds a JSON array of {export_name, package, asset} entries.
+    // Missing/null package or asset means "None" (clear the slot), matching the
+    // single-mesh operation. The asset is parsed once and written once.
+    static void SetStaticMeshes(string targetPath, string opsJsonPath)
+    {
+        if (!Path.IsPathRooted(targetPath)) targetPath = Path.Combine(RootDir, targetPath);
+        if (!File.Exists(opsJsonPath)) throw new FileNotFoundException($"Ops JSON not found: {opsJsonPath}");
+        using var doc = JsonDocument.Parse(File.ReadAllText(opsJsonPath));
+        if (doc.RootElement.ValueKind != JsonValueKind.Array)
+            throw new JsonException("--set-static-meshes expects a JSON array of operations");
+        var asset = new UAsset(targetPath, EngineVersion.VER_UE5_5, Mappings);
+        int applied = 0;
+        foreach (var op in doc.RootElement.EnumerateArray())
+        {
+            var exportName = op.TryGetProperty("export_name", out var en) && en.ValueKind == JsonValueKind.String
+                ? en.GetString()! : throw new ArgumentException("Missing export_name in ops entry");
+            var pkgPath = op.TryGetProperty("package", out var pk) && pk.ValueKind == JsonValueKind.String
+                ? pk.GetString()! : "None";
+            var assetName = op.TryGetProperty("asset", out var an) && an.ValueKind == JsonValueKind.String
+                ? an.GetString()! : "None";
+            ApplyStaticMesh(asset, exportName, pkgPath, assetName);
+            applied++;
+        }
+        asset.Write(targetPath);
+        Console.WriteLine($"Applied {applied} static-mesh operation(s) to {Path.GetFileName(targetPath)}");
     }
 
     /// <summary>

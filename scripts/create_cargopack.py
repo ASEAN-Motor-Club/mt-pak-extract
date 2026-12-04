@@ -24,6 +24,7 @@ import os
 
 from modbase import ModBuilder, add_common_args, load_mod_config, compute_output_path, resolve_game_version
 from material_validation import material_errors
+from uassettool_client import get_server
 
 
 # Text patches that targeted a property missing from the cooked CDO print this.
@@ -101,6 +102,22 @@ class CargoModBuilder(ModBuilder):
 
     def _child_table_name(self):
         return (self.config or {}).get("child_table_name") or self.CHILD_TABLE_NAME
+
+    def _dump_uasset(self, asset_path: str, label: str = "UAssetTool") -> tuple[str, str]:
+        """Dump an asset via the persistent --serve worker when a DLL exists."""
+        dll = os.path.join(self.csharp_dir, "bin", "Release", "net8.0", "UAssetTool.dll")
+        if os.path.isfile(dll):
+            return get_server(dll).run(["--dump", asset_path], label=label), ""
+        prebuilt = os.path.join(self.csharp_dir, "bin", "Release", "net8.0", "UAssetTool")
+        cmd = (
+            [prebuilt, "--dump", asset_path]
+            if os.path.isfile(prebuilt)
+            else ["dotnet", "run", "--configuration", "Debug", "--verbosity", "quiet", "--", "--dump", asset_path]
+        )
+        res = subprocess.run(cmd, cwd=self.csharp_dir, capture_output=True, text=True)
+        if res.returncode != 0 or "\nError:" in ("\n" + (res.stdout or "")):
+            raise RuntimeError(f"{label} --dump failed for {asset_path}: {res.stderr[:400]}")
+        return res.stdout or "", res.stderr or ""
 
     def __init__(self, config_path, output_path, recipes_path,
                  compat_mods=None, cargos_template=None,
@@ -673,11 +690,7 @@ class CargoModBuilder(ModBuilder):
         properties, and the written stream desyncs (client TArray crash).
         """
         try:
-            prebuilt = os.path.join(self.csharp_dir, "bin", "Release", "net8.0", "UAssetTool")
-            cmd = [prebuilt] if os.path.isfile(prebuilt) else ["dotnet", "run", "--configuration", "Release", "--verbosity", "quiet", "--"]
-            r = subprocess.run(cmd + ["--dump", os.path.abspath(template)],
-                               cwd=self.csharp_dir, capture_output=True, text=True)
-            dump = r.stdout or ""
+            dump, _ = self._dump_uasset(os.path.abspath(template), "Parent-class scan")
         except Exception as e:
             self.log(f"  WARNING: parent-class scan failed for {dp_name}: {e}")
             return
@@ -1162,20 +1175,11 @@ class CargoModBuilder(ModBuilder):
         dp_uasset = os.path.join(self.recipes_output_dir, f"{dp_name}.uasset")
         if not os.path.isfile(dp_uasset):
             self.fail(f"Dump-gate: expected built DP missing: {dp_uasset}")
-        prebuilt = os.path.join(self.csharp_dir, "bin", "Release", "net8.0", "UAssetTool")
-        cmd = (
-            [prebuilt, "--dump", dp_uasset]
-            if os.path.isfile(prebuilt)
-            else ["dotnet", "run", "--configuration", "Debug", "--verbosity", "quiet", "--", "--dump", dp_uasset]
-        )
-        res = subprocess.run(
-            cmd,
-            cwd=self.csharp_dir,
-            capture_output=True, text=True,
-        )
-        if res.returncode != 0:
-            self.fail(f"Dump-gate: UAssetTool --dump failed for {dp_name}: {res.stderr[:400]}")
-        out = res.stdout + "\n" + res.stderr
+        try:
+            stdout, stderr = self._dump_uasset(dp_uasset, "Dump-gate")
+        except RuntimeError as exc:
+            self.fail(f"Dump-gate: UAssetTool --dump failed for {dp_name}: {exc}")
+        out = stdout + "\n" + stderr
         warns = [
             l.strip() for l in out.splitlines()
             if "WARNING:" in l and "MTDelivery" in l
@@ -1282,14 +1286,11 @@ class CargoModBuilder(ModBuilder):
                     continue
                 asset_path = os.path.join(mesh_dir, fname)
                 if asset_name.startswith("SM_"):
-                    prebuilt = os.path.join(self.csharp_dir, "bin", "Release", "net8.0", "UAssetTool")
-                    cmd = [prebuilt, "--dump", asset_path] if os.path.isfile(prebuilt) else [
-                        "dotnet", "run", "--configuration", "Release", "--verbosity", "quiet", "--", "--dump", asset_path
-                    ]
-                    res = subprocess.run(cmd, cwd=self.csharp_dir, capture_output=True, text=True)
-                    if res.returncode != 0:
-                        self.fail(f"Material dump failed for {fname}: {res.stderr[:400]}")
-                    errs = material_errors(res.stdout + "\n" + res.stderr, asset_name)
+                    try:
+                        stdout, stderr = self._dump_uasset(asset_path, "Material dump")
+                    except RuntimeError as exc:
+                        self.fail(f"Material dump failed for {fname}: {exc}")
+                    errs = material_errors(stdout + "\n" + stderr, asset_name)
                     if errs:
                         self.fail("Material validation failed:\n  - " + "\n  - ".join(errs))
                 self.stage_asset(asset_path, "AMC/Cargo", name=asset_name)
