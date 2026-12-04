@@ -436,16 +436,16 @@ def build_missile_vertical(m, z0=0.0, scale=1.0, segs=32):
 
 
 def build_missile():
-    """SM_AMC_Missile — HORIZONTAL flatbed oversized cargo on steel shipping cradle.
+    """SM_AMC_Missile — HORIZONTAL Hwasong-17-scale parade ICBM on 4-bolster steel cradle.
 
-    Length ~9.8 m along X (-480..+500 cm), width ~2.3 m along Y, height ~2.35 m.
-    Fits heavy flatbeds/lowboys cleanly without standing vertically into the sky.
+    Length ~19.7 m along X (-990..+995 cm), width ~2.46 m along Y, height ~2.65 m.
+    Massive North-Korean parade ICBM presence for heavy flatbeds/lowboys.
     """
     m = Mesh()
-    # Build horizontal missile centerline at Z = 132 cm, X = -475..+495 cm (scale = 0.285 -> 9.69 m)
-    s = 0.285
-    x0 = -475.0
-    cz = 132.0
+    # Build horizontal missile centerline at Z = 165 cm, X = -980..+992 cm (scale = 0.58 -> 19.72 m)
+    s = 0.58
+    x0 = -980.0
+    cz = 165.0
     prof = _icbm_profile(scale=s, z0=x0)
     m.lathe(prof, cx=0.0, cy=cz, segs=32, axis='x', smooth=True)
 
@@ -473,44 +473,44 @@ def build_missile():
                  rot_x(50.0 * s, 148.0 * s, 16.0 * s),
                  rot_x(660.0 * s, 148.0 * s, 16.0 * s),
                  rot_x(660.0 * s, 148.0 * s, -16.0 * s)]
-        outer = [rot_x(130.0 * s, 355.0 * s, -6.0 * s),
-                 rot_x(130.0 * s, 355.0 * s, 6.0 * s),
-                 rot_x(470.0 * s, 355.0 * s, 6.0 * s),
-                 rot_x(470.0 * s, 355.0 * s, -6.0 * s)]
+        outer = [rot_x(130.0 * s, 290.0 * s, -6.0 * s),
+                 rot_x(130.0 * s, 290.0 * s, 6.0 * s),
+                 rot_x(470.0 * s, 290.0 * s, 6.0 * s),
+                 rot_x(470.0 * s, 290.0 * s, -6.0 * s)]
         m.hexa(BLACK, inner + outer, uv_scale=80.0)
 
-    # ---- Heavy steel shipping skid / transport cradle (Z = 0..132 cm) ----
+    # ---- Heavy steel parade / transport cradle (Z = 0..165 cm) ----
     # Two longitudinal I-beam skids
     for sy in (-1, 1):
-        m.box(STEEL, -420.0, 380.0, sy * 92.0 - 14.0, sy * 92.0 + 14.0, 0.0, 22.0, uv_scale=120.0)
+        m.box(STEEL, -820.0, 720.0, sy * 104.0 - 16.0, sy * 104.0 + 16.0, 0.0, 26.0, uv_scale=120.0)
         # Side forklift pockets / tie-down brackets
-        for tx in (-340.0, -110.0, 120.0, 320.0):
-            m.box(YELLOW, tx - 18.0, tx + 18.0, sy * 106.0 - 8.0, sy * 106.0 + 8.0,
-                  4.0, 28.0, uv_scale=60.0)
+        for tx in (-720.0, -360.0, 0.0, 360.0, 660.0):
+            m.box(YELLOW, tx - 22.0, tx + 22.0, sy * 118.0 - 10.0, sy * 118.0 + 10.0,
+                  4.0, 32.0, uv_scale=60.0)
 
-    # 3 V-cradle support bolsters with rubberized black pads + yellow clamping arcs
-    for bx in (-270.0, 20.0, 270.0):
+    # 4 V-cradle support bolsters with rubberized black pads + yellow clamping arcs
+    for bx in (-620.0, -210.0, 200.0, 600.0):
         # Crossbeam
-        m.box(STEEL, bx - 20.0, bx + 20.0, -106.0, 106.0, 0.0, 28.0, uv_scale=100.0)
+        m.box(STEEL, bx - 24.0, bx + 24.0, -120.0, 120.0, 0.0, 32.0, uv_scale=100.0)
         # Left/right angled cradle cheeks supporting the hull underside
         for sy in (-1, 1):
             c_pts = [
-                (bx - 16.0, sy * 96.0, 24.0), (bx + 16.0, sy * 96.0, 24.0),
-                (bx + 16.0, sy * 34.0, 24.0), (bx - 16.0, sy * 34.0, 24.0),
-                (bx - 16.0, sy * 88.0, 118.0), (bx + 16.0, sy * 88.0, 118.0),
-                (bx + 16.0, sy * 38.0, 92.0), (bx - 16.0, sy * 38.0, 92.0),
+                (bx - 18.0, sy * 112.0, 28.0), (bx + 18.0, sy * 112.0, 28.0),
+                (bx + 18.0, sy * 44.0, 28.0), (bx - 18.0, sy * 44.0, 28.0),
+                (bx - 18.0, sy * 105.0, 148.0), (bx + 18.0, sy * 105.0, 148.0),
+                (bx + 18.0, sy * 48.0, 108.0), (bx - 18.0, sy * 48.0, 108.0),
             ]
             m.hexa(YELLOW, c_pts, uv_scale=80.0)
             # Center saddle chock
-            m.box(BLACK, bx - 14.0, bx + 14.0, -38.0, 38.0, 24.0, 90.0, uv_scale=60.0)
+            m.box(BLACK, bx - 16.0, bx + 16.0, -48.0, 48.0, 28.0, 104.0, uv_scale=60.0)
         # Overhead tie-down strap arch over the hull
-        strap_r = 49.0
-        for s_i in range(10):
-            a0 = math.pi * s_i / 10.0
-            a1 = math.pi * (s_i + 1) / 10.0
+        strap_r = 93.0
+        for s_i in range(12):
+            a0 = math.pi * s_i / 12.0
+            a1 = math.pi * (s_i + 1) / 12.0
             p0 = (bx, strap_r * math.cos(a0), cz + strap_r * math.sin(a0))
             p1 = (bx, strap_r * math.cos(a1), cz + strap_r * math.sin(a1))
-            m.member(YELLOW, p0, p1, t=8.0, uv_scale=40.0)
+            m.member(YELLOW, p0, p1, t=10.0, uv_scale=40.0)
     return m
 
 
