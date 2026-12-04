@@ -248,9 +248,18 @@ class TestModBuilderBuildFlow(unittest.TestCase):
         self.config_path = os.path.join(self.tmpdir, "config.json")
         with open(self.config_path, 'w') as f:
             json.dump({}, f)
+        # These tests exercise the hook ORDER, not the template provenance
+        # gate — that gate needs a bootstrapped template tree (out/), which a
+        # unit test must not depend on.
+        self._prov_env = os.environ.get("SKIP_PROVENANCE_CHECK")
+        os.environ["SKIP_PROVENANCE_CHECK"] = "1"
 
     def tearDown(self):
         shutil.rmtree(self.tmpdir)
+        if self._prov_env is None:
+            os.environ.pop("SKIP_PROVENANCE_CHECK", None)
+        else:
+            os.environ["SKIP_PROVENANCE_CHECK"] = self._prov_env
 
     @patch.object(ModBuilder, 'verify_pak')
     @patch.object(ModBuilder, 'build_pak')

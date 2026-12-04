@@ -42,7 +42,7 @@
       "replace_production_configs": false,
       "recipes": [
         {
-          "cargo": "PhosphorusRock",
+          "cargo": "Phosphorus",
           "production_time": 120,
           "hidden": false
         }
@@ -107,7 +107,7 @@
           },
           "output_cargo": "CocaineBase",
           "output_count": 2,
-          "production_time": 600
+          "production_time": 300
         },
         {
           "input_cargos": {
@@ -116,7 +116,7 @@
           },
           "output_cargo": "LiquidCocaine",
           "output_count": 2,
-          "production_time": 600
+          "production_time": 300
         }
       ]
     },
@@ -152,7 +152,7 @@
           "input_cargo": "CocainePackets",
           "input_count": 1,
           "output_cargo": "CocaineBags",
-          "output_count": 5,
+          "output_count": 1,
           "production_time": 120,
           "hidden": false
         }
@@ -188,7 +188,7 @@
           },
           "output_cargo": "CocaineBricks",
           "output_count": 3,
-          "production_time": 600
+          "production_time": 120
         },
         {
           "input_cargos": {
@@ -198,7 +198,7 @@
           },
           "output_cargo": "MethBase",
           "output_count": 2,
-          "production_time": 900,
+          "production_time": 120,
           "hidden": false
         }
       ]
@@ -215,7 +215,7 @@
           },
           "output_cargo": "CocaPaste",
           "output_count": 2,
-          "production_time": 600,
+          "production_time": 300,
           "hidden": false
         }
       ]
@@ -255,17 +255,9 @@
           "output_count": 1,
           "production_time": 120,
           "hidden": false
-        },
-        {
-          "input_cargos": {
-            "PhosphorusRock": 1
-          },
-          "output_cargo": "Phosphorus",
-          "output_count": 1,
-          "production_time": 120,
-          "hidden": false
         }
-      ]
+      ],
+      "storage": []
     },
     {
       "delivery_point": "Supermarket",
@@ -273,11 +265,11 @@
       "replace_production_configs": false,
       "recipes": [
         {
-          "input_cargo": "Money",
-          "input_count": 500,
-          "output_cargo": "Pseudoephedrine",
-          "output_count": 1,
-          "production_time": 60,
+          "input_cargo": "Moonshine",
+          "input_count": 1,
+          "output_cargo": "MoonshineBottles",
+          "output_count": 5,
+          "production_time": 300,
           "hidden": false
         }
       ]
@@ -293,7 +285,11 @@
           "output_cargo": "HiddenMethBed",
           "output_count": 2,
           "production_time": 300,
-          "hidden": false
+          "hidden": false,
+          "output_cargos": {
+            "HiddenMethBed": 2,
+            "Money": 2
+          }
         },
         {
           "input_cargo": "MethBase",
@@ -301,7 +297,11 @@
           "output_cargo": "HiddenMethSofa",
           "output_count": 2,
           "production_time": 300,
-          "hidden": false
+          "hidden": false,
+          "output_cargos": {
+            "HiddenMethSofa": 2,
+            "Money": 2
+          }
         },
         {
           "input_cargo": "MethBase",
@@ -309,7 +309,11 @@
           "output_cargo": "HiddenMethArmchair",
           "output_count": 2,
           "production_time": 300,
-          "hidden": false
+          "hidden": false,
+          "output_cargos": {
+            "HiddenMethArmchair": 2,
+            "Money": 2
+          }
         }
       ]
     },
@@ -321,25 +325,43 @@
         {
           "input_cargo": "HiddenMethBed",
           "input_count": 1,
-          "output_cargo": "CrystalMeth",
-          "output_count": 2,
           "production_time": 120,
-          "hidden": false
+          "hidden": false,
+          "output_cargos": {
+            "CrystalMeth": 2
+          }
         },
         {
           "input_cargo": "HiddenMethSofa",
           "input_count": 1,
-          "output_cargo": "CrystalMeth",
-          "output_count": 2,
           "production_time": 120,
-          "hidden": false
+          "hidden": false,
+          "output_cargos": {
+            "CrystalMeth": 2
+          }
         },
         {
           "input_cargo": "HiddenMethArmchair",
           "input_count": 1,
-          "output_cargo": "CrystalMeth",
-          "output_count": 2,
           "production_time": 120,
+          "hidden": false,
+          "output_cargos": {
+            "CrystalMeth": 2
+          }
+        }
+      ]
+    },
+    {
+      "delivery_point": "Warehouse",
+      "template_path": "Warehouse.uasset",
+      "replace_production_configs": false,
+      "recipes": [
+        {
+          "input_cargo": "Money",
+          "input_count": 1,
+          "output_cargo": "Pseudoephedrine",
+          "output_count": 1,
+          "production_time": 60,
           "hidden": false
         }
       ]
@@ -425,7 +447,7 @@
       "entries": [
         {
           "cargo_key": "CornPallet",
-          "max_storage": 20
+          "max_storage": 40
         },
         {
           "cargo_key": "Moonshine",
@@ -439,7 +461,7 @@
       "entries": [
         {
           "cargo_key": "Kerosene",
-          "max_storage": 20
+          "max_storage": 50
         },
         {
           "cargo_key": "QuicklimePallet",
@@ -466,11 +488,11 @@
         },
         {
           "cargo_key": "Acetone",
-          "max_storage": 15
+          "max_storage": 100
         },
         {
           "cargo_key": "HydrochloricAcid",
-          "max_storage": 15
+          "max_storage": 50
         },
         {
           "cargo_key": "CocaineBase",
@@ -483,8 +505,13 @@
         {
           "cargo_key": "Money",
           "max_storage": 25
+        },
+        {
+          "cargo_key": "LiquidCocaine",
+          "max_storage": 40
         }
-      ]
+      ],
+      "replace_storage": false
     },
     {
       "delivery_point": "Factory_Toy",
@@ -511,11 +538,11 @@
       "entries": [
         {
           "cargo_key": "CocainePackets",
-          "max_storage": 5
+          "max_storage": 10
         },
         {
           "cargo_key": "CocaineBags",
-          "max_storage": 10
+          "max_storage": 20
         }
       ]
     },
@@ -525,11 +552,11 @@
       "entries": [
         {
           "cargo_key": "CrudeOil",
-          "max_storage": 10
+          "max_storage": 50
         },
         {
           "cargo_key": "Acetone",
-          "max_storage": 15
+          "max_storage": 100
         },
         {
           "cargo_key": "AnhydrousAmmonia",
@@ -558,11 +585,11 @@
         },
         {
           "cargo_key": "Money",
-          "max_storage": 500
+          "max_storage": 10
         },
         {
           "cargo_key": "Pseudoephedrine",
-          "max_storage": 50
+          "max_storage": 10
         }
       ]
     },
@@ -577,7 +604,7 @@
         },
         {
           "cargo_key": "CocaineBricks",
-          "max_storage": 20
+          "max_storage": 50
         },
         {
           "cargo_key": "CocainePackets",
@@ -603,7 +630,8 @@
           "cargo_key": "MethBase",
           "max_storage": 50
         }
-      ]
+      ],
+      "storage": []
     },
     {
       "delivery_point": "Factory_Limestone_Drop",
@@ -617,38 +645,10 @@
         {
           "cargo_key": "Money",
           "max_storage": 50
-        },
-        {
-          "cargo_key": "PhosphorusRock",
-          "max_storage": 200
-        },
-        {
-          "cargo_key": "Phosphorus",
-          "max_storage": 50
         }
-      ]
-    },
-    {
-      "delivery_point": "Mine_LimestoneRockQuarry",
-      "template_path": "Mine_LimestoneRockQuarry.uasset",
-      "replace_storage": false,
-      "entries": [
-        {
-          "cargo_key": "PhosphorusRock",
-          "max_storage": 200
-        }
-      ]
-    },
-    {
-      "delivery_point": "LimestoneRockDrop",
-      "template_path": "LimestoneRockDrop.uasset",
-      "replace_storage": false,
-      "entries": [
-        {
-          "cargo_key": "PhosphorusRock",
-          "max_storage": 200
-        }
-      ]
+      ],
+      "recipes": [],
+      "storage": []
     },
     {
       "delivery_point": "Factory_Furniture",
@@ -669,6 +669,10 @@
         },
         {
           "cargo_key": "HiddenMethArmchair",
+          "max_storage": 50
+        },
+        {
+          "cargo_key": "Money",
           "max_storage": 50
         }
       ]
@@ -693,6 +697,25 @@
         {
           "cargo_key": "CrystalMeth",
           "max_storage": 50
+        },
+        {
+          "cargo_key": "Money",
+          "max_storage": 50
+        }
+      ]
+    },
+    {
+      "delivery_point": "Warehouse",
+      "template_path": "Warehouse.uasset",
+      "replace_storage": false,
+      "entries": [
+        {
+          "cargo_key": "Pseudoephedrine",
+          "max_storage": 10
+        },
+        {
+          "cargo_key": "Money",
+          "max_storage": 10
         }
       ]
     }
@@ -718,7 +741,7 @@
           "cargo_type": "None",
           "cargo_key": "Moonshine",
           "payment_multiplier": 1.5,
-          "max_storage": 20
+          "max_storage": 5
         }
       ]
     },
@@ -730,7 +753,7 @@
           "cargo_type": "None",
           "cargo_key": "Moonshine",
           "payment_multiplier": 1.2,
-          "max_storage": 20
+          "max_storage": 5
         }
       ]
     },
@@ -816,6 +839,41 @@
           "cargo_key": "CocaineBase",
           "payment_multiplier": 1.0,
           "max_storage": 30
+        },
+        {
+          "cargo_type": "None",
+          "cargo_key": "Pseudoephedrine",
+          "payment_multiplier": 1.0,
+          "max_storage": 30
+        }
+      ]
+    },
+    {
+      "delivery_point": "Warehouse",
+      "template_path": "Warehouse.uasset",
+      "entries": [
+        {
+          "cargo_type": "None",
+          "cargo_key": "Money",
+          "payment_multiplier": 1.0,
+          "max_storage": 40
+        }
+      ]
+    }
+  ],
+  "cdo_patches": [
+    {
+      "delivery_point": "Supermarket",
+      "template_path": "Supermarket.uasset",
+      "patches": [
+        {
+          "path": "DestinationTypes",
+          "op": "set_enum_array",
+          "enum_type": "EDeliveryMissionPointType",
+          "values": [
+            "Errand",
+            "Factory"
+          ]
         }
       ]
     }

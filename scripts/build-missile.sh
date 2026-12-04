@@ -23,6 +23,11 @@ cd "$N" || exit 1
 
 ENV_FILE=/opt/data/workspace/mt-pak-extract-wt-0720/.env
 UATOOL="$N/csharp/UAssetTool/bin/Release/net8.0/UAssetTool.dll"
+# This build does not use the flavor-bootstrapped out/ tree (it assembles its
+# composites from explicit extracted templates under $WORK), so the template
+# provenance gate has nothing to verify — opt out explicitly rather than
+# bootstrapping a tree the missile build never reads.
+export SKIP_PROVENANCE_CHECK=1
 IND_CLIENT="mods/amc-industry/builds/zzz_AMC_Industry_v0.5.0_0.7.20_DTFCompat_P.pak"
 IND_BUILDCLIENT="mods/amc-pyramid/builds/zzz_AMC_Pyramid_v0.9.2_0.7.20_CLIENT_P.pak"
 WORK=/opt/data/cache/scratch/amc-missile-build

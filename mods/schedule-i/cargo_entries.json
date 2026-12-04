@@ -272,13 +272,12 @@
       "mesh_path": "/Game/Env/Meshes/Refinery/SM_Refinery_OilBarrel_Pallet_01",
       "mass_kg": 410,
       "blueprint_name": "HydrochloricAcid",
-      "blueprint_template": "out/BoxPalletA.uasset",
-      "clone_old_name": "BoxPalletA",
+      "blueprint_template": "out/BoxPalleteC.uasset",
+      "clone_old_name": "BoxPalleteC",
       "cargo_flags": 11,
       "allow_stacking": false,
       "num_cargo_min": 0,
-      "num_cargo_max": 1,
-      "remove_merged_meshes": true
+      "num_cargo_max": 1
     },
     {
       "row_name": "Acetone",
@@ -318,9 +317,9 @@
       "weight_min": 20,
       "weight_max": 30,
       "volume_size": 1,
-      "payment_per_km": 300,
+      "payment_per_km": 2500,
       "payment_multiplier": 2.0,
-      "base_payment": 150,
+      "base_payment": 250,
       "spawn_probability": 0,
       "mesh_path": "/Game/Models/PolygonWestern/Meshes/Props/SM_Prop_Bottle_05",
       "mass_kg": 25,
@@ -330,7 +329,8 @@
       "cargo_flags": 11,
       "allow_stacking": false,
       "num_cargo_min": 4,
-      "num_cargo_max": 10
+      "num_cargo_max": 10,
+      "payment_sqrt_ratio": 0.0
     },
     {
       "row_name": "LiquidCocaine",
@@ -352,14 +352,13 @@
       "mesh_path": "/Game/Env/Meshes/Refinery/SM_Refinery_OilBarrel_Pallet_01",
       "mass_kg": 800,
       "blueprint_name": "LiquidCocaine",
-      "blueprint_template": "out/BoxPalletA.uasset",
-      "clone_old_name": "BoxPalletA",
+      "blueprint_template": "out/BoxPalleteC.uasset",
+      "clone_old_name": "BoxPalleteC",
       "cargo_flags": 10,
       "allow_stacking": false,
       "num_cargo_min": 0,
       "num_cargo_max": 1,
-      "base_payment": 0,
-      "remove_merged_meshes": true
+      "base_payment": 0
     },
     {
       "row_name": "Pseudoephedrine",
@@ -374,7 +373,7 @@
       "weight_min": 5,
       "weight_max": 10,
       "volume_size": 1,
-      "payment_per_km": 200,
+      "payment_per_km": 400,
       "payment_multiplier": 1.0,
       "base_payment": 300,
       "spawn_probability": 0,
@@ -387,32 +386,6 @@
       "allow_stacking": false,
       "num_cargo_min": 5,
       "num_cargo_max": 15
-    },
-    {
-      "row_name": "PhosphorusRock",
-      "display_name": [
-        "Phosphorus",
-        "Rock"
-      ],
-      "cargo_type": "None",
-      "cargo_space_types": [
-        "Dump"
-      ],
-      "weight_min": 200,
-      "weight_max": 400,
-      "volume_size": 1,
-      "payment_per_km": 150,
-      "payment_multiplier": 2.0,
-      "base_payment": 200,
-      "spawn_probability": 0,
-      "mass_kg": 300,
-      "blueprint_name": "PhosphorusRock",
-      "blueprint_template": "out/VolumeTypeCargo_Limestone.uasset",
-      "clone_old_name": "VolumeTypeCargo_Limestone",
-      "cargo_flags": 10,
-      "allow_stacking": false,
-      "num_cargo_min": 1,
-      "num_cargo_max": 1
     },
     {
       "row_name": "Phosphorus",
@@ -434,11 +407,10 @@
       "mesh_path": "/Game/Env/Meshes/Refinery/SM_Refinery_OilBarrel_Pallet_03",
       "mass_kg": 800,
       "blueprint_name": "Phosphorus",
-      "blueprint_template": "out/BoxPalletA.uasset",
-      "clone_old_name": "BoxPalletA",
+      "blueprint_template": "out/BoxPalleteC.uasset",
+      "clone_old_name": "BoxPalleteC",
       "cargo_flags": 10,
       "allow_stacking": false,
-      "remove_merged_meshes": true,
       "num_cargo_min": 5,
       "num_cargo_max": 15
     },
@@ -489,11 +461,10 @@
       "mesh_path": "/Game/Env/Meshes/Refinery/SM_Refinery_OilBarrel_Pallet_02",
       "mass_kg": 800,
       "blueprint_name": "MethBase",
-      "blueprint_template": "out/BoxPalletA.uasset",
-      "clone_old_name": "BoxPalletA",
+      "blueprint_template": "out/BoxPalleteC.uasset",
+      "clone_old_name": "BoxPalleteC",
       "cargo_flags": 10,
       "allow_stacking": false,
-      "remove_merged_meshes": true,
       "num_cargo_min": 5,
       "num_cargo_max": 15
     },
@@ -531,7 +502,7 @@
         "Bed",
         "with hidden CrystalMeth"
       ],
-      "cargo_type": "Furniture",
+      "cargo_type": "None",
       "cargo_space_types": [
         "Flatbed",
         "Box"
@@ -550,7 +521,8 @@
       "cargo_flags": 10,
       "allow_stacking": false,
       "num_cargo_min": 2,
-      "num_cargo_max": 6
+      "num_cargo_max": 6,
+      "mesh_path": "/Game/Models/PolygonMilitary/Meshes/Props/SM_Prop_Bed_Small_01"
     },
     {
       "row_name": "HiddenMethSofa",
@@ -558,7 +530,7 @@
         "Sofa",
         "with hidden CrystalMeth"
       ],
-      "cargo_type": "Furniture",
+      "cargo_type": "None",
       "cargo_space_types": [
         "Flatbed",
         "Box"
@@ -577,7 +549,8 @@
       "cargo_flags": 10,
       "allow_stacking": false,
       "num_cargo_min": 2,
-      "num_cargo_max": 6
+      "num_cargo_max": 6,
+      "mesh_path": "/Game/AssetsvilleTown/Meshes/InteriorProps/House/SM_Sofa_01"
     },
     {
       "row_name": "HiddenMethArmchair",
@@ -585,7 +558,7 @@
         "Armchair",
         "with hidden CrystalMeth"
       ],
-      "cargo_type": "Furniture",
+      "cargo_type": "None",
       "cargo_space_types": [
         "Flatbed",
         "Box"
@@ -604,7 +577,8 @@
       "cargo_flags": 10,
       "allow_stacking": false,
       "num_cargo_min": 2,
-      "num_cargo_max": 6
+      "num_cargo_max": 6,
+      "mesh_path": "/Game/AssetsvilleTown/Meshes/InteriorProps/House/SM_sofa_05"
     }
   ]
 }
