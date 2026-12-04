@@ -38,6 +38,9 @@ for f in "$CARGOS_TPL" "$BUILDINGS_TPL" "$ITEMS_TPL"; do
 done
 echo "OK composites: Cargos / Buildings / Items"
 
+echo "=== 1/3 material preflight (no mod-owned materials) ==="
+python3 scripts/fix_missile_material_imports.py || { echo "MATERIAL PREFLIGHT FAILED"; exit 1; }
+
 echo "=== 2/3 building pack (CLIENT + SERVER) ==="
 python3 scripts/create_buildingpack.py \
   --config mods/amc-missile/building_entries.json \

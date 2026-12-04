@@ -1,0 +1,64 @@
+{
+  "import_replacements": [
+    {
+      "match_class": "MaterialInstanceConstant",
+      "match_name": "M_AMC_Concrete",
+      "new_package_path": "/Game/Env/Materials/Road/MI_Road_Concrete_01",
+      "new_name": "MI_Road_Concrete_01"
+    },
+    {
+      "match_class": "MaterialInstanceConstant",
+      "match_name": "M_AMC_Steel",
+      "new_package_path": "/Game/Cars/Materials/Body/MI_Body_Metal",
+      "new_name": "MI_Body_Metal"
+    },
+    {
+      "match_class": "MaterialInstanceConstant",
+      "match_name": "M_AMC_PaintWhite",
+      "new_package_path": "/Game/Env/Materials/MI_Mable_01",
+      "new_name": "MI_Mable_01"
+    },
+    {
+      "match_class": "MaterialInstanceConstant",
+      "match_name": "M_AMC_HazardYellow",
+      "new_package_path": "/Game/AssetsvilleTown/Materials/MI_glossyOrange",
+      "new_name": "MI_glossyOrange"
+    },
+    {
+      "match_class": "MaterialInstanceConstant",
+      "match_name": "M_AMC_HazardBlack",
+      "new_package_path": "/Game/Materials/M_CargoStrap",
+      "new_name": "M_CargoStrap"
+    },
+    {
+      "match_class": "MaterialInstanceConstant",
+      "match_name": "M_AMC_MissileShell",
+      "new_package_path": "/Game/Cars/Materials/Body/MI_Body_Metal",
+      "new_name": "MI_Body_Metal"
+    },
+    {
+      "match_class": "MaterialInstanceConstant",
+      "match_name": "M_AMC_MissileCourse",
+      "new_package_path": "/Game/Materials/M_CargoStrap",
+      "new_name": "M_CargoStrap"
+    },
+    {
+      "match_class": "MaterialInstanceConstant",
+      "match_name": "M_AMC_Glass",
+      "new_package_path": "/Game/Env/Materials/MI_FishingVil_Glass_01",
+      "new_name": "MI_FishingVil_Glass_01"
+    },
+    {
+      "match_class": "MaterialInstanceConstant",
+      "match_name": "M_AMC_Rust",
+      "new_package_path": "/Game/AssetsvilleTown2/Materials/MI_matteRed",
+      "new_name": "MI_matteRed"
+    },
+    {
+      "match_class": "MaterialInstanceConstant",
+      "match_name": "M_AMC_Gravel",
+      "new_package_path": "/Game/Env/Materials/Road/MI_Road_Concrete_01",
+      "new_name": "MI_Road_Concrete_01"
+    }
+  ]
+}
