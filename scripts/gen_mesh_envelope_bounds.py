@@ -35,7 +35,10 @@ def measure_cooked(uasset_dir: Path, uassettool: Path) -> dict:
         r"ExtendedBounds.*?Origin \(Vector\) = \(([^)]*)\).*?"
         r"BoxExtent \(Vector\) = \(([^)]*)\)", re.S)
     sys.path.insert(0, str(REPO_ROOT / "scripts"))
-    from create_buildingpack import find_dotnet
+    try:
+        from uassettool_client import find_dotnet
+    except ImportError:  # older trees kept it in create_buildingpack
+        from create_buildingpack import find_dotnet
 
     dotnet = find_dotnet()
     env = dict(os.environ)
