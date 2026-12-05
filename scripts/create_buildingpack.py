@@ -1144,6 +1144,18 @@ def validate_config(cfg: dict, dtf_pak: Path | None) -> None:
         errors.extend(envelope_errors(actor, bounds))
         errors.extend(dp_obscured_errors(actor, bounds))
     errors.extend(floating_buffer_errors(cfg))
+    # Ladder gate: a placeable business is Steps[0] = construction site,
+    # Steps[1..] = finished tiers, so it needs exactly one site and that site is
+    # the first step. Nothing else in the pipeline checks whether a construction
+    # actor is reachable from a building row, so an authoring pass can ship sites
+    # for tiers the ladder never renders (they still bloat the pak, render and
+    # get audited for nothing).
+    try:
+        from check_construction_ladder import check as _ladder_check
+
+        errors.extend(_ladder_check(cfg))
+    except ImportError:  # standalone use outside scripts/
+        pass
 
     if dtf_pak or cfg.get("parent_composites"):
         for section in ("buildings", "items"):
