@@ -451,7 +451,99 @@ def validate_building_dp_configs(cfg: dict) -> list[str]:
                 max_s = max(int(e.get("max_storage", 0)) for e in s_entries)
                 if int(p["value"]) < max_s:
                     errors.append(
-                        f"{name}: cdo_patches MaxStorage={p[value]} < max(storage)={max_s}"
+                        f"{name}: cdo_patches MaxStorage={p['value']} < max(storage)={max_s}"
+                    )
+
+    # Every actor cloned from AMC_FactoryBase inherits ChildActorClass=MTDeliveryPoint
+    # (which spawns Water on the board) unless it explicitly overrides or clears it.
+    for actor in cfg.get("cloned_actors", []):
+        name = actor.get("new_name") or actor.get("name") or "<unnamed>"
+        tpl_file = str(actor.get("template_file", ""))
+        old_name = str(actor.get("old_name", ""))
+        if "AMC_FactoryBase" in tpl_file or old_name == "AMC_FactoryBase":
+            if not actor.get("set_child_actor_class"):
+                errors.append(
+                    f"cloned_actors[{name}]: cloned from AMC_FactoryBase without "
+                    f"set_child_actor_class (must either bind a *_C DP or explicitly clear "
+                    f"with package='None', asset='None')"
+                )
+
+    return errors
+
+
+def check_actor_child_actor_gate(
+    actor_name: str,
+    dump_text: str,
+    expected_sac: dict | list[dict] | None = None,
+) -> list[str]:
+    """Post-build dump-gate preventing bare MTDeliveryPoint ChildActorClass leaks."""
+    errors: list[str] = []
+
+    # Parse Imports: Import[idx]: ClassPkg=..., Class=<cls>, Outer=..., Name=<name>
+    imports: dict[int, tuple[str, str]] = {}
+    re_imp = re.compile(
+        r"^\s*Import\[(\d+)\]:\s+ClassPkg=\S+,\s+Class=([^,\s]+),\s+Outer=\S+,\s+Name=(.+)$"
+    )
+    re_exp = re.compile(r"^\s*Export\[(\d+)\]:\s+Name=([^,\s]+)")
+    re_cac_cls = re.compile(r"^\s*ChildActorClass\s+\(Object\):\s+Index=(-?\d+)")
+    re_cac_tpl = re.compile(r"^\s*ChildActorTemplate\s+\(Object\):\s+Index=(-?\d+)")
+
+    has_child_var = False
+    in_child_var = False
+    cls_idx: int | None = None
+    tpl_idx: int | None = None
+
+    for line in dump_text.splitlines():
+        m_i = re_imp.match(line)
+        if m_i:
+            idx = int(m_i.group(1))
+            imports[-(idx + 1)] = (m_i.group(2).strip(), m_i.group(3).strip())
+            continue
+        m_e = re_exp.match(line)
+        if m_e:
+            exp_name = m_e.group(2)
+            in_child_var = exp_name == "ChildActor_GEN_VARIABLE"
+            if in_child_var:
+                has_child_var = True
+            continue
+        if in_child_var:
+            mc = re_cac_cls.match(line)
+            if mc:
+                cls_idx = int(mc.group(1))
+            mt = re_cac_tpl.match(line)
+            if mt:
+                tpl_idx = int(mt.group(1))
+
+    if has_child_var and cls_idx is not None and cls_idx < 0:
+        imp_cls, imp_name = imports.get(cls_idx, ("?", "?"))
+        if imp_name == "MTDeliveryPoint" or imp_cls != "BlueprintGeneratedClass" or not imp_name.endswith("_C"):
+            errors.append(
+                f"{actor_name}: ChildActor_GEN_VARIABLE.ChildActorClass points to "
+                f"Index={cls_idx} ({imp_cls} {imp_name!r}) — bare MTDeliveryPoint or "
+                f"non-_C class leaks Water onto the delivery board"
+            )
+
+    if expected_sac:
+        sacs = [expected_sac] if isinstance(expected_sac, dict) else expected_sac
+        for sac in sacs:
+            want_pkg = str(sac.get("package", ""))
+            want_cls = str(sac.get("asset", ""))
+            if want_pkg.lower() == "none" and want_cls.lower() == "none":
+                if cls_idx != 0 or tpl_idx != 0:
+                    errors.append(
+                        f"{actor_name}: ChildActorClass/ChildActorTemplate clear failed "
+                        f"(ChildActorClass={cls_idx}, ChildActorTemplate={tpl_idx}, expected 0/0)"
+                    )
+            else:
+                imp_cls, imp_name = imports.get(cls_idx or 0, ("?", "?"))
+                if not (want_cls.endswith("_C") and imp_cls == "BlueprintGeneratedClass" and imp_name == want_cls):
+                    errors.append(
+                        f"{actor_name}: ChildActorClass binding invalid "
+                        f"(want=BlueprintGeneratedClass {want_cls!r}, got={imp_cls} {imp_name!r} Index={cls_idx})"
+                    )
+                if tpl_idx != 0:
+                    errors.append(
+                        f"{actor_name}: ChildActorTemplate Index={tpl_idx}, expected 0"
                     )
 
     return errors

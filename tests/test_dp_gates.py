@@ -11,6 +11,7 @@ sys.path.insert(0, str(REPO / "scripts"))
 
 from create_composite_hub import validate_manifest  # noqa: E402
 from dp_gates import (  # noqa: E402
+    check_actor_child_actor_gate,
     check_dp_storage_demand_gate,
     parse_dp_cdo_dump,
     validate_building_dp_configs,
@@ -181,6 +182,64 @@ class TestDpGates(unittest.TestCase):
             self.assertIsInstance(sac, dict, site["new_name"])
             self.assertEqual(sac.get("package"), "None", site["new_name"])
             self.assertEqual(sac.get("asset"), "None", site["new_name"])
+
+    def test_factory_base_without_set_child_actor_class_rejected(self):
+        bad_cfg = {
+            "cloned_actors": [
+                {
+                    "new_name": "AMC_BadSite",
+                    "old_name": "AMC_FactoryBase",
+                    "template_file": "templates/AMC_FactoryBase.uasset",
+                }
+            ]
+        }
+        errs = validate_building_dp_configs(bad_cfg)
+        self.assertTrue(
+            any("AMC_FactoryBase without set_child_actor_class" in e for e in errs),
+            errs,
+        )
+
+    def test_actor_child_actor_gate_catches_bare_mtdeliverypoint_and_allows_clear_or_dp(self):
+        bare_dump = """
+  Import[13]: ClassPkg=/Script/CoreUObject, Class=Class, Outer=-24, Name=MTDeliveryPoint
+  Export[4]: Name=ChildActor_GEN_VARIABLE, Class=ChildActorComponent, Outer=2
+    Properties (3):
+      ChildActorClass (Object): Index=-14
+      ChildActorTemplate (Object): Index=6
+"""
+        errs = check_actor_child_actor_gate("AMC_BadSite", bare_dump, None)
+        self.assertTrue(any("bare MTDeliveryPoint" in e for e in errs), errs)
+
+        cleared_dump = """
+  Export[4]: Name=ChildActor_GEN_VARIABLE, Class=ChildActorComponent, Outer=2
+    Properties (3):
+      ChildActorClass (Object): Index=0
+      ChildActorTemplate (Object): Index=0
+"""
+        self.assertEqual(
+            check_actor_child_actor_gate(
+                "AMC_MissilePad_Site",
+                cleared_dump,
+                {"package": "None", "asset": "None"},
+            ),
+            [],
+        )
+
+        bound_dump = """
+  Import[38]: ClassPkg=/Script/Engine, Class=BlueprintGeneratedClass, Outer=-38, Name=AMC_MissilePad_T1_DP_C
+  Export[4]: Name=ChildActor_GEN_VARIABLE, Class=ChildActorComponent, Outer=2
+    Properties (3):
+      ChildActorClass (Object): Index=-39
+      ChildActorTemplate (Object): Index=0
+"""
+        self.assertEqual(
+            check_actor_child_actor_gate(
+                "AMC_MissilePad_T1",
+                bound_dump,
+                {"package": "/Game/Objects/Mission/Delivery/DeliveryPoint/AMC_MissilePad_T1_DP", "asset": "AMC_MissilePad_T1_DP_C"},
+            ),
+            [],
+        )
 
 
 if __name__ == "__main__":

@@ -15,7 +15,11 @@ from pathlib import Path
 from material_validation import material_errors
 from uassettool_client import get_server
 from create_cargopack import check_dp_name_gate, expected_name_patches
-from dp_gates import check_dp_storage_demand_gate, validate_building_dp_configs
+from dp_gates import (
+    check_actor_child_actor_gate,
+    check_dp_storage_demand_gate,
+    validate_building_dp_configs,
+)
 
 
 # Local actor templates (`template_file`) are resolved relative to the repo root.
@@ -481,10 +485,11 @@ def build_flavor(
                 if line.strip():
                     print(f"    {line}")
 
-        if actor.get("set_child_actor_class"):
-            sacs = actor["set_child_actor_class"]
-            if isinstance(sacs, dict):
-                sacs = [sacs]
+        uses_factory_base = (
+            "AMC_FactoryBase" in str(actor.get("template_file", ""))
+            or actor.get("old_name") == "AMC_FactoryBase"
+        )
+        if actor.get("set_child_actor_class") or uses_factory_base:
             final_uasset = dst_dir / f"{actor['new_name']}.uasset"
             dump = run_uassettool(uassettool_dll, ["--dump", str(final_uasset)])
             warns = [l for l in dump.splitlines() if "WARNING:" in l]
@@ -493,36 +498,14 @@ def build_flavor(
                     f"[{flavor}] Dump-gate failed for {actor['new_name']}: "
                     f"{len(warns)} UAssetTool warning(s): {warns[0]}"
                 )
-            for sac in sacs:
-                want_cls = sac.get("asset", "")
-                want_pkg = sac.get("package", "")
-                if want_pkg.lower() == "none" and want_cls.lower() == "none":
-                    has_zero_cls = any(
-                        "ChildActorClass (Object): Index=0" in l for l in dump.splitlines()
-                    )
-                    has_zero_tpl = any(
-                        "ChildActorTemplate (Object): Index=0" in l for l in dump.splitlines()
-                    )
-                    if not (has_zero_cls and has_zero_tpl):
-                        raise RuntimeError(
-                            f"[{flavor}] Dump-gate failed for {actor['new_name']}: "
-                            f"ChildActorClass/ChildActorTemplate clear failed "
-                            f"(zero_cls={has_zero_cls}, zero_tpl={has_zero_tpl})"
-                        )
-                else:
-                    has_bpgc = any(
-                        "Class=BlueprintGeneratedClass" in l and f"Name={want_cls}" in l
-                        for l in dump.splitlines()
-                    )
-                    has_ref = any(
-                        "ChildActorClass (Object): Index=-" in l for l in dump.splitlines()
-                    )
-                    if not (want_cls.endswith("_C") and has_bpgc and has_ref):
-                        raise RuntimeError(
-                            f"[{flavor}] Dump-gate failed for {actor['new_name']}: "
-                            f"ChildActorClass binding invalid (want={want_cls}, "
-                            f"has_bpgc={has_bpgc}, has_ref={has_ref})"
-                        )
+            cac_errs = check_actor_child_actor_gate(
+                actor["new_name"], dump, actor.get("set_child_actor_class")
+            )
+            if cac_errs:
+                raise RuntimeError(
+                    f"[{flavor}] Dump-gate failed for {actor['new_name']}:\n  - "
+                    + "\n  - ".join(cac_errs)
+                )
 
         if shared_key and shared is not None:
             for ext in (".uasset", ".uexp"):
