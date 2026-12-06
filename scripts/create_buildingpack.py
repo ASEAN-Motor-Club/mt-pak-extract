@@ -14,6 +14,12 @@ from pathlib import Path
 
 from material_validation import material_errors
 from uassettool_client import get_server
+from create_cargopack import check_dp_name_gate, expected_name_patches
+from dp_gates import (
+    check_actor_child_actor_gate,
+    check_dp_storage_demand_gate,
+    validate_building_dp_configs,
+)
 
 
 # Local actor templates (`template_file`) are resolved relative to the repo root.
@@ -163,6 +169,11 @@ def build_flavor(
             if not a.get("template_file") and a.get("template_asset")
         }
         | {dp["template_asset"] for dp in delivery_points}
+        | (
+            {"MotorTown/Content/Objects/Mission/Delivery/DeliveryPoint/Factory_Toy"}
+            if any(dp.get("storage") or dp.get("sinks") for dp in delivery_points)
+            else set()
+        )
         | (set(parent_composites.keys()) if not skip_parent_composite else set())
     )
 
@@ -474,8 +485,11 @@ def build_flavor(
                 if line.strip():
                     print(f"    {line}")
 
-        if actor.get("set_child_actor_class"):
-            sac = actor["set_child_actor_class"]
+        uses_factory_base = (
+            "AMC_FactoryBase" in str(actor.get("template_file", ""))
+            or actor.get("old_name") == "AMC_FactoryBase"
+        )
+        if actor.get("set_child_actor_class") or uses_factory_base:
             final_uasset = dst_dir / f"{actor['new_name']}.uasset"
             dump = run_uassettool(uassettool_dll, ["--dump", str(final_uasset)])
             warns = [l for l in dump.splitlines() if "WARNING:" in l]
@@ -484,19 +498,13 @@ def build_flavor(
                     f"[{flavor}] Dump-gate failed for {actor['new_name']}: "
                     f"{len(warns)} UAssetTool warning(s): {warns[0]}"
                 )
-            want_cls = sac["asset"]
-            has_bpgc = any(
-                "Class=BlueprintGeneratedClass" in l and f"Name={want_cls}" in l
-                for l in dump.splitlines()
+            cac_errs = check_actor_child_actor_gate(
+                actor["new_name"], dump, actor.get("set_child_actor_class")
             )
-            has_ref = any(
-                "ChildActorClass (Object): Index=-" in l for l in dump.splitlines()
-            )
-            if not (want_cls.endswith("_C") and has_bpgc and has_ref):
+            if cac_errs:
                 raise RuntimeError(
-                    f"[{flavor}] Dump-gate failed for {actor['new_name']}: "
-                    f"ChildActorClass binding invalid (want={want_cls}, "
-                    f"has_bpgc={has_bpgc}, has_ref={has_ref})"
+                    f"[{flavor}] Dump-gate failed for {actor['new_name']}:\n  - "
+                    + "\n  - ".join(cac_errs)
                 )
 
         if shared_key and shared is not None:
@@ -584,6 +592,7 @@ def build_flavor(
             storage_entries.append(
                 {
                     "patches": [
+                        {"path": "CargoType", "op": "set_enum", "value": s.get("cargo_type", "None")},
                         {"path": "CargoKey", "op": "set_name", "value": s["cargo"]},
                         {
                             "path": "MaxStorage",
@@ -598,12 +607,13 @@ def build_flavor(
 
         # An explicit `storage` list on the delivery point overrides the
         # input-only storage derived from `sinks`, so a producing DP can also
-        # declare storage for its output cargo (e.g. Vulcan).
-        if dp.get("storage"):
+        # declare storage for its output cargo (e.g. Vulcan) or explicitly clear it ([]).
+        if "storage" in dp:
             storage_entries = [
                 {
                     "patches": [
-                        {"path": "CargoKey", "op": "set_name", "value": e["cargo"]},
+                        {"path": "CargoType", "op": "set_enum", "value": e.get("cargo_type", "None")},
+                        {"path": "CargoKey", "op": "set_name", "value": e.get("cargo") or e["cargo_key"]},
                         {"path": "MaxStorage", "op": "set", "value": e.get("max_storage", 50)},
                         {"path": "MaxStorageRandomRange.X", "op": "set", "value": 0},
                         {"path": "MaxStorageRandomRange.Y", "op": "set", "value": 0},
@@ -612,20 +622,6 @@ def build_flavor(
                 for e in dp["storage"]
             ]
 
-        # StorageConfigs template must be a DP whose cooked CDO actually carries a
-        # non-empty StorageConfigs array: --patch-cdo-arrays clones entry[0] as the
-        # struct template. No 0.7.20 template ships one (Factory_Bottle /
-        # Factory_Toy / the industry DPs all serialise Array[0]), and the
-        # cross-asset fallback either aborts the array or crashes the writer on
-        # server-flavor name maps. So only fill StorageConfigs when the cloned DP
-        # already carries entries; otherwise leave it alone and rely on the
-        # MaxStorage int patch like the industry DPs do.
-        if storage_entries:
-            print(
-                f"[{flavor}] NOTE {dp['new_name']}: {len(storage_entries)} storage "
-                f"entr(ies) skipped — no 0.7.20 donor DP with a non-empty "
-                f"StorageConfigs array; use MaxStorage instead"
-            )
         arrays = [
             {
                 "property_name": "ProductionConfigs",
@@ -634,6 +630,49 @@ def build_flavor(
                 "entries": prod_entries,
             }
         ]
+        if storage_entries:
+            factory_toy_uasset = extracted_out / "Factory_Toy.uasset"
+            if not factory_toy_uasset.exists():
+                raise FileNotFoundError(
+                    f"StorageConfigs donor Factory_Toy.uasset missing: {factory_toy_uasset}"
+                )
+            arrays.append(
+                {
+                    "property_name": "StorageConfigs",
+                    "template_source": str(factory_toy_uasset),
+                    "replace": True,
+                    "entries": storage_entries,
+                }
+            )
+
+
+        if "demand_configs" in dp:
+            demand_entries = []
+            for d_ent in dp["demand_configs"]:
+                ck = d_ent.get("cargo_key", d_ent.get("cargo"))
+                d_patches = [
+                    {"path": "CargoType", "op": "set_enum", "value": d_ent.get("cargo_type", "None")},
+                ]
+                if ck is not None:
+                    d_patches.append({"path": "CargoKey", "op": "set_name", "value": ck})
+                else:
+                    d_patches.append({"path": "CargoKey", "op": "null_ref"})
+                d_patches.extend(
+                    [
+                        {"path": "PaymentMultiplier", "op": "set", "value": d_ent.get("payment_multiplier", 1.0)},
+                        {"path": "MaxStorage", "op": "set", "value": d_ent.get("max_storage", 0)},
+                    ]
+                )
+                demand_entries.append({"patches": d_patches})
+            arrays.append(
+                {
+                    "property_name": "DemandConfigs",
+                    "template_source": str(tpl_uasset),
+                    "replace": True,
+                    "entries": demand_entries,
+                }
+            )
+
         # Factory_Bottle ships PassiveSupplies=[GlassBottleBox] (bottled water/bottles).
         # Clear it on cloned sink/idle DPs so they don't keep spawning bottle jobs.
         if tpl_uasset.stem == "Factory_Bottle":
@@ -680,6 +719,40 @@ def build_flavor(
                 ],
             )
             print(f"[{flavor}] Patched DP exports {dp['new_name']}:\n{out3.strip()}")
+
+        # Post-build DP dump-gate: verify MissionPointName (Flags=2), StorageConfigs, DemandConfigs
+        final_dp_uasset = dst_dir / f"{dp['new_name']}.uasset"
+        final_dp_uexp = dst_dir / f"{dp['new_name']}.uexp"
+        dp_dump = run_uassettool(uassettool_dll, ["--dump", str(final_dp_uasset)])
+        uexp_bytes = final_dp_uexp.read_bytes() if final_dp_uexp.exists() else b""
+        dp_errs = check_dp_name_gate(
+            dp["new_name"], dp_dump, uexp_bytes, expected_name_patches(dp.get("cdo_patches"))
+        )
+        sink_inputs = {
+            s["cargo"]: int(s.get("consume_count", 1))
+            for s in dp.get("sinks", [])
+            if s.get("cargo")
+        }
+        eff_storage = (
+            dp["storage"]
+            if "storage" in dp
+            else [{"cargo": s["cargo"], "max_storage": s.get("max_storage", 50)} for s in dp.get("sinks", [])]
+        )
+        dp_errs.extend(
+            check_dp_storage_demand_gate(
+                dp["new_name"],
+                dp_dump,
+                sink_inputs,
+                is_custom_dp=(tpl_uasset.stem != dp["new_name"]),
+                expected_storage=eff_storage if eff_storage else None,
+                expected_demand=dp.get("demand_configs"),
+            )
+        )
+        if dp_errs:
+            raise SystemExit(
+                f"[{flavor}] DP dump-gate failed for {dp['new_name']}:\n  - "
+                + "\n  - ".join(dp_errs)
+            )
 
     # Bundle cooked meshes
     if mesh_dir is not None:
@@ -1082,21 +1155,25 @@ def validate_config(cfg: dict, dtf_pak: Path | None) -> None:
     errors: list[str] = []
     for actor in cfg.get("cloned_actors", []):
         name = actor.get("new_name") or actor.get("name") or "<unnamed>"
-        sac = actor.get("set_child_actor_class")
-        if sac:
-            asset = sac.get("asset", "")
-            pkg = sac.get("package", "")
-            if not asset.endswith("_C"):
-                errors.append(
-                    f"cloned_actors[{name}].set_child_actor_class.asset={asset!r} "
-                    f"must end with '_C' (BlueprintGeneratedClass), otherwise UE5 "
-                    f"silently falls back to bare MTDeliveryPoint (produces Water)"
-                )
-            if not pkg.startswith("/Game/"):
-                errors.append(
-                    f"cloned_actors[{name}].set_child_actor_class.package={pkg!r} "
-                    f"must start with '/Game/'"
-                )
+        sac_raw = actor.get("set_child_actor_class")
+        if sac_raw:
+            sacs = [sac_raw] if isinstance(sac_raw, dict) else sac_raw
+            for sac in sacs:
+                asset = sac.get("asset", "")
+                pkg = sac.get("package", "")
+                if pkg.lower() == "none" and asset.lower() == "none":
+                    continue
+                if not asset.endswith("_C"):
+                    errors.append(
+                        f"cloned_actors[{name}].set_child_actor_class.asset={asset!r} "
+                        f"must end with '_C' (BlueprintGeneratedClass) or be 'None', "
+                        f"otherwise UE5 silently falls back to bare MTDeliveryPoint (produces Water)"
+                    )
+                if not pkg.startswith("/Game/"):
+                    errors.append(
+                        f"cloned_actors[{name}].set_child_actor_class.package={pkg!r} "
+                        f"must start with '/Game/' or be 'None'"
+                    )
         for i, ep in enumerate(actor.get("export_patches", [])):
             if "export" in ep and "export_name" not in ep:
                 errors.append(
@@ -1144,7 +1221,7 @@ def validate_config(cfg: dict, dtf_pak: Path | None) -> None:
         errors.extend(envelope_errors(actor, bounds))
         errors.extend(dp_obscured_errors(actor, bounds))
     errors.extend(floating_buffer_errors(cfg))
-
+    errors.extend(validate_building_dp_configs(cfg))
     if dtf_pak or cfg.get("parent_composites"):
         for section in ("buildings", "items"):
             for i, row in enumerate(cfg.get(section, [])):

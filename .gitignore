@@ -55,3 +55,6 @@ qxZap_*/
 # Built mod PAK outputs (build artifacts within mod dirs)
 mods/*/builds/
 /cargo_build/
+# Shared cooked actor templates
+!templates/*.uasset
+!templates/*.uexp

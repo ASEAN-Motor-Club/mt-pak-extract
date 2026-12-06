@@ -1,9 +1,9 @@
 {
   "mod_name": "AMC_Missile",
-  "version": "0.1.4",
+  "version": "0.1.5",
   "game_version": "0.7.20",
   "prefix": "zzz_",
-  "skip_parent_composite": false,
+  "skip_parent_composite": true,
   "standalone_tables": {
     "MotorTown/Content/DataAsset/Buildings/Buildings_Houses": {
       "new_name": "Buildings_AMCMissile",
@@ -57,7 +57,9 @@
         }
       ],
       "sinks": [],
-      "exports": []
+      "exports": [],
+      "storage": [],
+      "demand_configs": []
     },
     {
       "template_asset": "MotorTown/Content/Objects/Mission/Delivery/DeliveryPoint/Factory_Bottle",
@@ -80,6 +82,11 @@
           "path": "PaymentMultiplier",
           "op": "set",
           "value": 1.0
+        },
+        {
+          "path": "MaxStorage",
+          "op": "set",
+          "value": 4
         }
       ],
       "sinks": [
@@ -90,7 +97,20 @@
           "max_storage": 4
         }
       ],
-      "exports": []
+      "exports": [],
+      "storage": [
+        {
+          "cargo": "Missile",
+          "max_storage": 4
+        }
+      ],
+      "demand_configs": [
+        {
+          "cargo_key": "Missile",
+          "payment_multiplier": 1.0,
+          "max_storage": 4
+        }
+      ]
     }
   ],
   "cloned_actors": [
@@ -99,7 +119,7 @@
       "new_name": "AMC_MissilePad_Site",
       "new_path": "/Game/Objects/Housing/Building/AMC_MissilePad_Site",
       "pak_dir": "MotorTown/Content/Objects/Housing/Building",
-      "template_file": "mods/amc-pyramid/templates/AMC_FactoryBase.uasset",
+      "template_file": "templates/AMC_FactoryBase.uasset",
       "set_static_mesh": {
         "export_name": "Prop_00_GEN_VARIABLE",
         "package": "/Game/AMC/Missile/SM_AMC_MissilePad_Site",
@@ -262,8 +282,8 @@
       ],
       "set_child_actor_class": {
         "export_name": "ChildActor_GEN_VARIABLE",
-        "package": "/Game/Objects/Mission/Delivery/DeliveryPoint/AMC_MissilePad_T1_DP",
-        "asset": "AMC_MissilePad_T1_DP_C"
+        "package": "None",
+        "asset": "None"
       }
     },
     {
@@ -271,7 +291,7 @@
       "new_name": "AMC_MissilePad_T1",
       "new_path": "/Game/Objects/Housing/Building/AMC_MissilePad_T1",
       "pak_dir": "MotorTown/Content/Objects/Housing/Building",
-      "template_file": "mods/amc-pyramid/templates/AMC_FactoryBase.uasset",
+      "template_file": "templates/AMC_FactoryBase.uasset",
       "set_static_mesh": {
         "export_name": "Prop_00_GEN_VARIABLE",
         "package": "/Game/AMC/Missile/SM_AMC_MissilePad_T1",
@@ -443,7 +463,7 @@
       "new_name": "AMC_MissilePad_T2",
       "new_path": "/Game/Objects/Housing/Building/AMC_MissilePad_T2",
       "pak_dir": "MotorTown/Content/Objects/Housing/Building",
-      "template_file": "mods/amc-pyramid/templates/AMC_FactoryBase.uasset",
+      "template_file": "templates/AMC_FactoryBase.uasset",
       "set_static_mesh": {
         "export_name": "Prop_00_GEN_VARIABLE",
         "package": "/Game/AMC/Missile/SM_AMC_MissilePad_T2",
@@ -615,7 +635,7 @@
       "new_name": "AMC_MissileFactory_Site",
       "new_path": "/Game/Objects/Housing/Building/AMC_MissileFactory_Site",
       "pak_dir": "MotorTown/Content/Objects/Housing/Building",
-      "template_file": "mods/amc-pyramid/templates/AMC_FactoryBase.uasset",
+      "template_file": "templates/AMC_FactoryBase.uasset",
       "set_static_mesh": {
         "export_name": "Prop_00_GEN_VARIABLE",
         "package": "/Game/AMC/Missile/SM_AMC_MissileFactory_Site",
@@ -778,8 +798,8 @@
       ],
       "set_child_actor_class": {
         "export_name": "ChildActor_GEN_VARIABLE",
-        "package": "/Game/Objects/Mission/Delivery/DeliveryPoint/AMC_MissilePad_T1_DP",
-        "asset": "AMC_MissilePad_T1_DP_C"
+        "package": "None",
+        "asset": "None"
       }
     },
     {
@@ -787,7 +807,7 @@
       "new_name": "AMC_MissileFactory_T1",
       "new_path": "/Game/Objects/Housing/Building/AMC_MissileFactory_T1",
       "pak_dir": "MotorTown/Content/Objects/Housing/Building",
-      "template_file": "mods/amc-pyramid/templates/AMC_FactoryBase.uasset",
+      "template_file": "templates/AMC_FactoryBase.uasset",
       "set_static_mesh": {
         "export_name": "Prop_00_GEN_VARIABLE",
         "package": "/Game/AMC/Missile/SM_AMC_MissileFactory_T1",
@@ -959,7 +979,7 @@
       "new_name": "AMC_MissileFactory_T2",
       "new_path": "/Game/Objects/Housing/Building/AMC_MissileFactory_T2",
       "pak_dir": "MotorTown/Content/Objects/Housing/Building",
-      "template_file": "mods/amc-pyramid/templates/AMC_FactoryBase.uasset",
+      "template_file": "templates/AMC_FactoryBase.uasset",
       "set_static_mesh": {
         "export_name": "Prop_00_GEN_VARIABLE",
         "package": "/Game/AMC/Missile/SM_AMC_MissileFactory_T2",
@@ -1131,7 +1151,7 @@
       "new_name": "AMC_Centrifuge_Site",
       "new_path": "/Game/Objects/Housing/Building/AMC_Centrifuge_Site",
       "pak_dir": "MotorTown/Content/Objects/Housing/Building",
-      "template_file": "mods/amc-pyramid/templates/AMC_FactoryBase.uasset",
+      "template_file": "templates/AMC_FactoryBase.uasset",
       "set_static_mesh": {
         "export_name": "Prop_00_GEN_VARIABLE",
         "package": "/Game/AMC/Missile/SM_AMC_Centrifuge_Site",
@@ -1294,8 +1314,8 @@
       ],
       "set_child_actor_class": {
         "export_name": "ChildActor_GEN_VARIABLE",
-        "package": "/Game/Objects/Mission/Delivery/DeliveryPoint/AMC_MissilePad_T1_DP",
-        "asset": "AMC_MissilePad_T1_DP_C"
+        "package": "None",
+        "asset": "None"
       }
     },
     {
@@ -1303,7 +1323,7 @@
       "new_name": "AMC_Centrifuge_T1",
       "new_path": "/Game/Objects/Housing/Building/AMC_Centrifuge_T1",
       "pak_dir": "MotorTown/Content/Objects/Housing/Building",
-      "template_file": "mods/amc-pyramid/templates/AMC_FactoryBase.uasset",
+      "template_file": "templates/AMC_FactoryBase.uasset",
       "set_static_mesh": {
         "export_name": "Prop_00_GEN_VARIABLE",
         "package": "/Game/AMC/Missile/SM_AMC_Centrifuge_T1",
@@ -1475,7 +1495,7 @@
       "new_name": "AMC_Centrifuge_T2",
       "new_path": "/Game/Objects/Housing/Building/AMC_Centrifuge_T2",
       "pak_dir": "MotorTown/Content/Objects/Housing/Building",
-      "template_file": "mods/amc-pyramid/templates/AMC_FactoryBase.uasset",
+      "template_file": "templates/AMC_FactoryBase.uasset",
       "set_static_mesh": {
         "export_name": "Prop_00_GEN_VARIABLE",
         "package": "/Game/AMC/Missile/SM_AMC_Centrifuge_T2",

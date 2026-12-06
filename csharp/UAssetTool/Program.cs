@@ -530,6 +530,9 @@ class Program
                         DumpProperty(apd.Value[j], indent + $"  [{j}] ");
                 }
                 break;
+            case UAssetAPI.PropertyTypes.Objects.TextPropertyData tpd:
+                Console.WriteLine($"{indent}{name} (TextProperty): Flags={(uint)tpd.Flags} ({tpd.Flags}) Hist={tpd.HistoryType} Invariant={tpd.CultureInvariantString?.Value ?? "(null)"}");
+                break;
             case UAssetAPI.PropertyTypes.Objects.StrPropertyData str:
                 Console.WriteLine($"{indent}{name} (Str): {str.Value?.Value ?? "(null)"}");
                 break;
@@ -1781,9 +1784,10 @@ class Program
                 { arrProp = ap; break; }
             }
             
-            if (arrProp == null)
+            bool hasEntriesToAdd = arraySpec.TryGetProperty("entries", out var entriesCheck) && entriesCheck.GetArrayLength() > 0;
+            if (arrProp == null || (arrProp.Value.Length == 0 && hasEntriesToAdd))
             {
-                // Try to create from template_source
+                // Load struct template (and array metadata if creating) from template_source
                 if (arraySpec.TryGetProperty("template_source", out var tsProp))
                 {
                     var templatePath2 = tsProp.GetString()!;
@@ -1816,13 +1820,21 @@ class Program
                         continue;
                     }
                     fallbackTemplate = (StructPropertyData)templateArr.Value[0];
-                    // Create new array in target CDO
-                    arrProp = new ArrayPropertyData(new FName(cdoExport.Asset, propertyName));
-                    arrProp.Value = [];
-                    cdoExport.Data.Add(arrProp);
-                    Console.WriteLine($"  Created {propertyName} array from template");
+                    if (arrProp == null)
+                    {
+                        // Clone array metadata (ArrayType, DummyStruct, PropertyTypeName) for versioned/server writes
+                        arrProp = (ArrayPropertyData)templateArr.Clone();
+                        arrProp.Value = [];
+                        TransferPropertyNames(arrProp, asset);
+                        cdoExport.Data.Add(arrProp);
+                        Console.WriteLine($"  Created {propertyName} array from template");
+                    }
+                    else
+                    {
+                        Console.WriteLine($"  Loaded {propertyName} struct template from template_source");
+                    }
                 }
-                else
+                else if (arrProp == null)
                 {
                     Console.WriteLine($"  Error: No {propertyName} array found in CDO");
                     continue;
@@ -1903,6 +1915,8 @@ class Program
                 break;
             case ArrayPropertyData ap:
                 ap.ArrayType = TransferOrKeep(ap.ArrayType, asset);
+                if (ap.DummyStruct != null)
+                    TransferPropertyNames(ap.DummyStruct, asset);
                 if (ap.Value != null)
                     foreach (var child in ap.Value) TransferPropertyNames(child, asset);
                 break;
@@ -2141,6 +2155,7 @@ class Program
                     asset.AddNameReference(FString.FromString("TextProperty"));
                     var leafName = FName.FromString(asset, path.Split('.').Last());
                     var newProp = new TextPropertyData(leafName);
+                    newProp.Flags = ETextFlag.CultureInvariant;
                     newProp.HistoryType = TextHistoryType.None;
                     newProp.Namespace = FString.FromString("");
                     newProp.Value = FString.FromString("");
@@ -3363,6 +3378,7 @@ class Program
             // (HistoryType None + CultureInvariantString) renders verbatim.
             if (displayText != null)
             {
+                nameTxt.Flags = ETextFlag.CultureInvariant;
                 nameTxt.HistoryType = TextHistoryType.None;
                 nameTxt.Namespace = FString.FromString("");
                 nameTxt.Value = FString.FromString("");

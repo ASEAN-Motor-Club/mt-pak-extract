@@ -35,7 +35,7 @@ from create_cargopack import (  # noqa: E402
 # A dump shape that mimics UAssetTool --dump for a correctly named DP.
 GOOD_DUMP = """
       MissionPointName (TextProperty) IsZero=False
-        MissionPointName (TextProperty)
+        MissionPointName (TextProperty): Flags=2 (CultureInvariant) Hist=None Invariant=Glassworks
       MissionPointType (EnumProperty) IsZero=False
         MissionPointType (Enum): Factory
 """
@@ -131,6 +131,19 @@ class TestCheckDpNameGate(unittest.TestCase):
             "AMC_Foo_DP", BROKEN_DUMP, b"", {"SomeDescription": "hello"},
         )
         self.assertEqual(failures, [])
+
+
+    def test_fails_when_text_flags_not_culture_invariant(self):
+        bad_flags_dump = """
+      MissionPointName (TextProperty) IsZero=False
+        MissionPointName (TextProperty): Flags=0 (None) Hist=None Invariant=Glassworks
+"""
+        failures = check_dp_name_gate(
+            "AMC_Glassworks_T3_DP", bad_flags_dump, b"...Glassworks...",
+            {"MissionPointName": "Glassworks"},
+        )
+        self.assertEqual(len(failures), 1, failures)
+        self.assertIn("CultureInvariant", failures[0])
 
 
 if __name__ == "__main__":
