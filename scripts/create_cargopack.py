@@ -27,7 +27,11 @@ from modbase import ModBuilder, add_common_args, load_mod_config, compute_output
 from material_validation import material_errors
 from uassettool_client import get_server
 from dp_gates import (
+    check_cargo_bp_collision_gate,
+    check_cargo_mesh_collision_gate,
+    check_dp_spawn_and_exports_gate,
     check_dp_storage_demand_gate,
+    check_oversize_dp_parity,
     parse_dp_cdo_dump,
     validate_recipe_storage_demand_config,
 )
@@ -469,7 +473,7 @@ class CargoModBuilder(ModBuilder):
                 "rename_exports": True,
                 "rename_imports": True,
                 "export_patches": [{
-                    "match_class": "StaticMeshComponent",
+                    "match_export": "Mesh",
                     "patches": [
                         {"path": "BodyInstance.MassInKgOverride",
                          "op": "set", "value": mass_kg},
@@ -479,9 +483,11 @@ class CargoModBuilder(ModBuilder):
 
             cargo_flags = entry.get("cargo_flags", 0)
             is_loadable = bool(cargo_flags & (1 | 2 | 8))
-            # Server-cooked SmallBox has no BodyInstance.CollisionResponse
-            # schema; set_collision_profile throws NameMapOutOfRange there.
-            if is_loadable and "server" not in str(self.template_root):
+            # Only SmallBox needs an explicit BodyInstance collision profile patch;
+            # native BoxPalleteC / MTCargo templates already inherit the Cargo
+            # collision profile cleanly from Default__MTCargo.Mesh.
+            is_smallbox = entry.get("clone_old_name", template_name) == "SmallBox"
+            if is_loadable and is_smallbox and "server" not in str(self.template_root):
                 asset_spec["export_patches"][0]["patches"].append({
                     "path": "BodyInstance",
                     "op": "set_collision_profile",
@@ -953,7 +959,7 @@ class CargoModBuilder(ModBuilder):
         allowed_top = {
             "sources", "sinks", "transforms", "catalysts",
             "storage", "demand", "demand_configs",
-            "cdo_patches", "passive_supplies", "delivery_points",
+            "cdo_patches", "export_patches", "passive_supplies", "delivery_points",
             "delivery_point_pak_dir",
             "comment", "_comment", "description", "version",
         }
@@ -991,7 +997,24 @@ class CargoModBuilder(ModBuilder):
                                 f"{section}[{dp}].recipes[{j}] uses 'outputs' "
                                 f"instead of required 'output_cargos'"
                             )
+        for i, item in enumerate(cfg.get("export_patches", [])):
+            if not isinstance(item, dict) or not item.get("delivery_point") or not isinstance(item.get("exports"), list):
+                errors.append(
+                    f"export_patches[{i}] must have 'delivery_point' and 'exports' list"
+                )
         errors.extend(validate_recipe_storage_demand_config(cfg))
+        for msg in check_oversize_dp_parity(self.config, cfg):
+            dp_name = msg.split(":", 1)[0]
+            # Fail hard for custom Factory_Bottle-derived DPs; warn for vanilla templates.
+            if any(
+                item.get("delivery_point") == dp_name
+                and "Factory_Bottle" in str(item.get("template_path", ""))
+                for sec in ("transforms", "sources", "cdo_patches")
+                for item in cfg.get(sec, [])
+            ):
+                errors.append(msg)
+            else:
+                self.log(f"  WARNING: {msg}")
         if errors:
             self.fail("Recipe config validation failed:\n  - " + "\n  - ".join(errors))
 
@@ -1194,6 +1217,27 @@ class CargoModBuilder(ModBuilder):
             self.run_generic("--clone-asset", config,
                              template_path, self.blueprints_output_dir,
                              "clone-blueprints")
+        for entry in self.config.get("entries", []):
+            bp_name = entry.get("blueprint_name")
+            if not bp_name or not entry.get("mesh_path"):
+                continue
+            bp_uasset = os.path.join(self.blueprints_output_dir, bp_name, f"{bp_name}.uasset")
+            if not os.path.isfile(bp_uasset):
+                continue
+            tpl = entry.get("blueprint_template", self.blueprint_template)
+            tpl_name = entry.get("clone_old_name") or os.path.splitext(os.path.basename(tpl))[0]
+            try:
+                stdout, stderr = self._dump_uasset(bp_uasset, "Cargo BP collision gate")
+            except RuntimeError as exc:
+                self.fail(f"Cargo BP dump failed for {bp_name}: {exc}")
+            bp_errs = check_cargo_bp_collision_gate(
+                bp_name,
+                stdout + "\n" + stderr,
+                template_name=tpl_name,
+                expect_custom_mesh=bool(entry.get("mesh_path")),
+            )
+            if bp_errs:
+                self.fail("Cargo BP collision gate failed:\n  - " + "\n  - ".join(bp_errs))
 
     def register_in_tables(self):
         """Create child DataTable and register in parent CompositeDataTable."""
@@ -1346,6 +1390,7 @@ class CargoModBuilder(ModBuilder):
             return work_by_dp.setdefault(dp_name, {
                 "template": resolve_tp(template_entry), "recipes": [],
                 "storage": [], "demand": [], "cdo": None, "supplies": [],
+                "export_patches": [],
                 "replace_passive": False,
                 "replace_production_configs": template_entry.get("replace_production_configs", False),
                 "replace_storage": True})
@@ -1387,6 +1432,11 @@ class CargoModBuilder(ModBuilder):
             work = get_work(dp_name, dp)
             work["cdo"] = dp.get("patches", [])
 
+        for dp in self.recipe_config.get("export_patches", []):
+            dp_name = dp["delivery_point"]
+            work = get_work(dp_name, dp)
+            work["export_patches"].extend(dp.get("exports", []))
+
         # Clone+rename templates that differ from target delivery point name
         cloned_templates = {}
         for dp_name, work in work_by_dp.items():
@@ -1427,6 +1477,21 @@ class CargoModBuilder(ModBuilder):
             self.run_generic("--patch-cdo-arrays", config,
                              template, self.recipes_output_dir,
                              f"recipes-{dp_name}")
+            if work.get("export_patches"):
+                dp_built = os.path.join(self.recipes_output_dir, f"{dp_name}.uasset")
+                exp_dir = os.path.join(self.build_dir, "dp_export_patches", dp_name)
+                os.makedirs(exp_dir, exist_ok=True)
+                exp_cfg = {
+                    "output_filename": dp_name,
+                    "exports": work["export_patches"],
+                }
+                self.run_generic("--patch-named-exports", exp_cfg,
+                                 dp_built, exp_dir,
+                                 f"dp-exports-{dp_name}")
+                for ext in (".uasset", ".uexp"):
+                    patched_f = os.path.join(exp_dir, f"{dp_name}{ext}")
+                    if os.path.isfile(patched_f):
+                        shutil.copy2(patched_f, os.path.join(self.recipes_output_dir, f"{dp_name}{ext}"))
             self._verify_dp_dump(dp_name, work)
 
     def _verify_dp_dump(self, dp_name, work):
@@ -1529,6 +1594,20 @@ class CargoModBuilder(ModBuilder):
                 + "\n  ".join(sd_failures)
             )
 
+        spawn_exp_failures = check_dp_spawn_and_exports_gate(
+            dp_name,
+            out,
+            cdo_patches=work.get("cdo"),
+            expected_exports=work.get("export_patches"),
+        )
+        if spawn_exp_failures:
+            self.fail(
+                "Dump-gate failed for "
+                + dp_name
+                + ":\n  "
+                + "\n  ".join(spawn_exp_failures)
+            )
+
     def assemble_pak(self):
         """Stage DataTables, blueprints, and delivery point assets."""
         self.log_step(4, "Assemble PAK directory")
@@ -1559,6 +1638,8 @@ class CargoModBuilder(ModBuilder):
             all_dps.add(dp["delivery_point"])
         for dp in self.recipe_config.get("demand_configs", []):
             all_dps.add(dp["delivery_point"])
+        for dp in self.recipe_config.get("export_patches", []):
+            all_dps.add(dp["delivery_point"])
 
         for dp_name in all_dps:
             dp_asset = os.path.join(self.recipes_output_dir, f"{dp_name}.uasset")
@@ -1583,12 +1664,16 @@ class CargoModBuilder(ModBuilder):
                 asset_path = os.path.join(mesh_dir, fname)
                 if asset_name.startswith("SM_"):
                     try:
-                        stdout, stderr = self._dump_uasset(asset_path, "Material dump")
+                        stdout, stderr = self._dump_uasset(asset_path, "Material/collision dump")
                     except RuntimeError as exc:
-                        self.fail(f"Material dump failed for {fname}: {exc}")
-                    errs = material_errors(stdout + "\n" + stderr, asset_name)
+                        self.fail(f"Mesh dump failed for {fname}: {exc}")
+                    dump_combined = stdout + "\n" + stderr
+                    errs = material_errors(dump_combined, asset_name)
                     if errs:
                         self.fail("Material validation failed:\n  - " + "\n  - ".join(errs))
+                    col_errs = check_cargo_mesh_collision_gate(asset_name, dump_combined)
+                    if col_errs:
+                        self.fail("Cargo mesh collision gate failed:\n  - " + "\n  - ".join(col_errs))
                 self.stage_asset(asset_path, "AMC/Cargo", name=asset_name)
                 staged_meshes += 1
             if staged_meshes:

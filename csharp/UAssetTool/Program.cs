@@ -2277,7 +2277,12 @@ class Program
                         FName.FromString(asset, leafName),
                         FName.FromString(asset, "Rotator"))
                     {
-                        PropertyTypeName = MakeTypeName(asset, new FString("StructProperty")),
+                        PropertyTypeName = new FPropertyTypeName(new List<FPropertyTypeNameNode>
+                        {
+                            new FPropertyTypeNameNode { Name = FName.FromString(asset, "StructProperty"), InnerCount = 1 },
+                            new FPropertyTypeNameNode { Name = FName.FromString(asset, "Rotator"), InnerCount = 1 },
+                            new FPropertyTypeNameNode { Name = FName.FromString(asset, "/Script/CoreUObject"), InnerCount = 0 },
+                        }),
                         Value = new List<PropertyData>
                         {
                             new RotatorPropertyData(FName.FromString(asset, leafName))

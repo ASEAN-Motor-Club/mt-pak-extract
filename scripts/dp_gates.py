@@ -547,3 +547,341 @@ def check_actor_child_actor_gate(
                     )
 
     return errors
+
+
+def _iter_dump_exports(dump_text: str):
+    """Yield (export_name, export_class, lines) from UAssetTool --dump output."""
+    re_exp = re.compile(r"^\s*Export\[\d+\]:\s+Name=(\S+),\s+Class=([^,\s]+)")
+    current_name: str | None = None
+    current_cls: str | None = None
+    buf: list[str] = []
+    for line in dump_text.splitlines():
+        m = re_exp.match(line)
+        if m:
+            if current_name is not None:
+                yield current_name, current_cls or "", buf
+            current_name = m.group(1)
+            current_cls = m.group(2)
+            buf = [line]
+        elif current_name is not None:
+            buf.append(line)
+    if current_name is not None:
+        yield current_name, current_cls or "", buf
+
+
+def parse_static_mesh_collision(dump_text: str) -> dict:
+    """Parse ExtendedBounds and BodySetup AggGeom boxes/convex hulls from UAssetTool --dump."""
+    origin: tuple[float, float, float] | None = None
+    extent: tuple[float, float, float] | None = None
+    box_elems: list[dict] = []
+    convex_elems: list[list[tuple[float, float, float]]] = []
+
+    re_origin = re.compile(r"Origin\s+\(Vector\)\s*=\s*\(([^,]+),\s*([^,]+),\s*([^)]+)\)")
+    re_extent = re.compile(r"BoxExtent\s+\(Vector\)\s*=\s*\(([^,]+),\s*([^,]+),\s*([^)]+)\)")
+    re_vec = re.compile(r"\(([-0-9.eE+]+),\s*([-0-9.eE+]+),\s*([-0-9.eE+]+)\)")
+    re_center = re.compile(r"Center\s+\(Vector\)\s*=\s*\(([^,]+),\s*([^,]+),\s*([^)]+)\)")
+    re_rot = re.compile(r"Rotation\s+\(Rotator\)\s*=\s*\(P=([^,]+),\s*Y=([^,]+),\s*R=([^)]+)\)")
+    re_axis = re.compile(r"^\s*\[\d+\]\s+(X|Y|Z)\s+\(Float\):\s*([-0-9.eE+]+)")
+
+    in_box_elems = False
+    in_convex_elems = False
+    cur_box: dict | None = None
+    cur_convex: list[tuple[float, float, float]] | None = None
+
+    def flush_box():
+        nonlocal cur_box
+        if cur_box is not None:
+            box_elems.append(cur_box)
+            cur_box = None
+
+    def flush_convex():
+        nonlocal cur_convex
+        if cur_convex is not None:
+            convex_elems.append(cur_convex)
+            cur_convex = None
+
+    for line in dump_text.splitlines():
+        mo = re_origin.search(line)
+        if mo:
+            origin = (float(mo.group(1)), float(mo.group(2)), float(mo.group(3)))
+            continue
+        me = re_extent.search(line)
+        if me:
+            extent = (float(me.group(1)), float(me.group(2)), float(me.group(3)))
+            continue
+
+        if "BoxElems (Array[" in line:
+            flush_box()
+            flush_convex()
+            in_box_elems = True
+            in_convex_elems = False
+            continue
+        if "ConvexElems (Array[" in line:
+            flush_box()
+            flush_convex()
+            in_convex_elems = True
+            in_box_elems = False
+            continue
+        if any(tok in line for tok in ("SphereElems (Array[", "SphylElems (Array[", "DefaultInstance", "ExtendedBounds (")):
+            flush_box()
+            flush_convex()
+            in_box_elems = False
+            in_convex_elems = False
+
+        if in_box_elems:
+            if "] BoxElems (StructProperty):" in line:
+                flush_box()
+                cur_box = {"center": (0.0, 0.0, 0.0), "rotation": (0.0, 0.0, 0.0), "x": 0.0, "y": 0.0, "z": 0.0}
+                continue
+            if cur_box is not None:
+                mc = re_center.search(line)
+                if mc:
+                    cur_box["center"] = (float(mc.group(1)), float(mc.group(2)), float(mc.group(3)))
+                    continue
+                mr = re_rot.search(line)
+                if mr:
+                    cur_box["rotation"] = (float(mr.group(1)), float(mr.group(2)), float(mr.group(3)))
+                    continue
+                ma = re_axis.match(line)
+                if ma:
+                    cur_box[ma.group(1).lower()] = float(ma.group(2))
+                    continue
+
+        if in_convex_elems:
+            if "] ConvexElems (StructProperty):" in line:
+                flush_convex()
+                cur_convex = []
+                continue
+            if cur_convex is not None and "VertexData (Vector)" in line:
+                mv = re_vec.search(line)
+                if mv:
+                    cur_convex.append((float(mv.group(1)), float(mv.group(2)), float(mv.group(3))))
+                    continue
+
+    flush_box()
+    flush_convex()
+    return {
+        "origin": origin,
+        "box_extent": extent,
+        "box_elems": box_elems,
+        "convex_elems": convex_elems,
+    }
+
+
+def check_cargo_mesh_collision_gate(mesh_name: str, dump_text: str) -> list[str]:
+    """Validate StaticMesh simple collision bounds match visual ExtendedBounds."""
+    parsed = parse_static_mesh_collision(dump_text)
+    origin = parsed["origin"]
+    extent = parsed["box_extent"]
+    box_elems = parsed["box_elems"]
+    convex_elems = parsed["convex_elems"]
+    errors: list[str] = []
+
+    if origin is None or extent is None:
+        return [f"{mesh_name}: missing ExtendedBounds in mesh dump"]
+    if not box_elems and not convex_elems:
+        return [f"{mesh_name}: BodySetup AggGeom has 0 BoxElems and 0 ConvexElems (no simple collision)"]
+
+    mins = [float("inf"), float("inf"), float("inf")]
+    maxs = [float("-inf"), float("-inf"), float("-inf")]
+
+    for bx in box_elems:
+        cx, cy, cz = bx["center"]
+        hx, hy, hz = bx["x"] * 0.5, bx["y"] * 0.5, bx["z"] * 0.5
+        for i, (c, h) in enumerate(((cx, hx), (cy, hy), (cz, hz))):
+            mins[i] = min(mins[i], c - h)
+            maxs[i] = max(maxs[i], c + h)
+
+    for verts in convex_elems:
+        for vx, vy, vz in verts:
+            for i, v in enumerate((vx, vy, vz)):
+                mins[i] = min(mins[i], v)
+                maxs[i] = max(maxs[i], v)
+
+    for idx, axis in enumerate(("X", "Y", "Z")):
+        vis_len = extent[idx] * 2.0
+        col_len = maxs[idx] - mins[idx]
+        if vis_len > 1.0:
+            if col_len > 1.5 * vis_len or col_len < 0.5 * vis_len:
+                errors.append(
+                    f"{mesh_name}: collision {axis} extent {col_len:.1f} cm mismatches visual "
+                    f"ExtendedBounds {vis_len:.1f} cm (must be within 0.5x..1.5x)"
+                )
+
+    vis_min_z = origin[2] - extent[2]
+    if vis_min_z >= -2.0 and mins[2] < -10.0:
+        errors.append(
+            f"{mesh_name}: collision min Z={mins[2]:.1f} cm extends underground "
+            f"(visual min Z={vis_min_z:.1f} cm)"
+        )
+
+    return errors
+
+
+def check_cargo_bp_collision_gate(
+    bp_name: str,
+    dump_text: str,
+    *,
+    template_name: str = "",
+    expect_custom_mesh: bool = False,
+) -> list[str]:
+    """Validate cloned MTCargo blueprint has no leftover template collision or SM_MERGED bloat."""
+    errors: list[str] = []
+    for exp_name, _cls, lines in _iter_dump_exports(dump_text):
+        body = "\n".join(lines)
+        if exp_name == "Box_GEN_VARIABLE":
+            has_cargo = "CollisionProfileName (Name): Cargo" in body
+            if expect_custom_mesh and "BoxPalletA" not in template_name:
+                errors.append(f"{bp_name}: unexpected Box_GEN_VARIABLE export in custom-mesh cargo BP")
+            elif has_cargo and expect_custom_mesh and "BoxPalletA" not in template_name:
+                errors.append(f"{bp_name}: Box_GEN_VARIABLE still carries Cargo collision profile")
+        if exp_name.startswith("SM_MERGED_"):
+            if expect_custom_mesh and "BoxPalletA" not in template_name:
+                errors.append(f"{bp_name}: unexpected {exp_name} component in custom-mesh cargo BP")
+            else:
+                if "CollisionProfileName (Name): Cargo" in body:
+                    errors.append(
+                        f"{bp_name}: secondary {exp_name} was corrupted with CollisionProfileName=Cargo"
+                    )
+                if "MassInKgOverride (Float):" in body:
+                    errors.append(
+                        f"{bp_name}: secondary {exp_name} was corrupted with MassInKgOverride"
+                    )
+    return errors
+
+
+def check_building_rotation_gate(
+    actor_name: str,
+    dump_text: str,
+    expected_rotations: dict[str, tuple[float, float, float]] | None = None,
+) -> list[str]:
+    """Fail if any RelativeRotation became RawStructProperty or missed expected (P, Y, R)."""
+    errors: list[str] = []
+    re_raw = re.compile(r"RelativeRotation\s+\(RawStructProperty\)")
+    re_rot = re.compile(
+        r"RelativeRotation\s+\(Rotator\)\s*=\s*\(P=([-0-9.eE+]+),\s*Y=([-0-9.eE+]+),\s*R=([-0-9.eE+]+)\)"
+    )
+
+    found_rots: dict[str, tuple[float, float, float]] = {}
+    for exp_name, _cls, lines in _iter_dump_exports(dump_text):
+        for line in lines:
+            if re_raw.search(line):
+                errors.append(
+                    f"{actor_name}/{exp_name}: RelativeRotation serialized as RawStructProperty "
+                    "(broken UAssetTool FPropertyTypeName)"
+                )
+            m = re_rot.search(line)
+            if m:
+                found_rots[exp_name] = (float(m.group(1)), float(m.group(2)), float(m.group(3)))
+
+    for exp_name, want in (expected_rotations or {}).items():
+        got = found_rots.get(exp_name)
+        if got is None:
+            errors.append(
+                f"{actor_name}/{exp_name}: expected RelativeRotation (Rotator)={want}, not found in dump"
+            )
+            continue
+        if any(abs(g - w) > 0.05 for g, w in zip(got, want)):
+            errors.append(
+                f"{actor_name}/{exp_name}: RelativeRotation={got}, expected {want}"
+            )
+
+    return errors
+
+
+def check_dp_spawn_and_exports_gate(
+    dp_name: str,
+    dump_text: str,
+    *,
+    cdo_patches: list[dict] | None = None,
+    expected_exports: list[dict] | None = None,
+) -> list[str]:
+    """Verify CDO bLoadCargoBySpawnAtPoint and named export patches landed in the cooked DP."""
+    errors: list[str] = []
+    exports = list(_iter_dump_exports(dump_text))
+    export_map = {name: "\n".join(lines) for name, _cls, lines in exports}
+
+    want_spawn = None
+    for patch in cdo_patches or []:
+        if patch.get("path") == "bLoadCargoBySpawnAtPoint" and patch.get("op") in ("set", "set_bool"):
+            want_spawn = bool(patch.get("value"))
+
+    if want_spawn is not None:
+        cdo_text = next((body for name, body in export_map.items() if name.startswith("Default__")), "")
+        m = re.search(r"bLoadCargoBySpawnAtPoint\s+\(Bool\):\s*(True|False)", cdo_text)
+        if not m:
+            errors.append(
+                f"{dp_name}: bLoadCargoBySpawnAtPoint={want_spawn} was patched but is absent from CDO dump"
+            )
+        elif (m.group(1) == "True") != want_spawn:
+            errors.append(
+                f"{dp_name}: bLoadCargoBySpawnAtPoint={m.group(1)} in CDO dump, expected {want_spawn}"
+            )
+
+    for exp_spec in expected_exports or []:
+        ename = exp_spec.get("export_name", "")
+        body = export_map.get(ename)
+        if body is None:
+            errors.append(f"{dp_name}: expected patched export {ename!r} not found in dump")
+            continue
+        for patch in exp_spec.get("patches", []):
+            if patch.get("op") == "set_vector" and patch.get("path") == "RelativeLocation":
+                m = re.search(
+                    r"RelativeLocation\s+\(Vector\)\s*=\s*\(([-0-9.eE+]+),\s*([-0-9.eE+]+),\s*([-0-9.eE+]+)\)",
+                    body,
+                )
+                if not m:
+                    errors.append(f"{dp_name}/{ename}: RelativeLocation not found in export dump")
+                else:
+                    got = (float(m.group(1)), float(m.group(2)), float(m.group(3)))
+                    want = (float(patch["x"]), float(patch["y"]), float(patch["z"]))
+                    if any(abs(g - w) > 0.05 for g, w in zip(got, want)):
+                        errors.append(
+                            f"{dp_name}/{ename}: RelativeLocation={got}, expected {want}"
+                        )
+
+    return errors
+
+
+def check_oversize_dp_parity(cargo_config: dict | None, recipe_config: dict | None) -> list[str]:
+    """Ensure DPs producing CargoFlags & 64 (Oversize) cargos set bLoadCargoBySpawnAtPoint=true."""
+    if not cargo_config or not recipe_config:
+        return []
+    oversize_cargos = {
+        e["row_name"]
+        for e in cargo_config.get("entries", [])
+        if int(e.get("cargo_flags", 0)) & 64
+    }
+    if not oversize_cargos:
+        return []
+
+    spawn_at_point_by_dp: dict[str, bool] = {}
+    for cdo in recipe_config.get("cdo_patches", []):
+        dp = cdo.get("delivery_point")
+        if not dp:
+            continue
+        for patch in cdo.get("patches", []):
+            if patch.get("path") == "bLoadCargoBySpawnAtPoint":
+                spawn_at_point_by_dp[dp] = bool(patch.get("value"))
+
+    errors: list[str] = []
+    for section in ("transforms", "sources"):
+        for item in recipe_config.get(section, []):
+            dp = item.get("delivery_point")
+            if not dp:
+                continue
+            produced: set[str] = set()
+            for rec in item.get("recipes", []):
+                if section == "sources" and rec.get("cargo"):
+                    produced.add(rec["cargo"])
+                for c in (rec.get("output_cargos") or {}):
+                    produced.add(c)
+                if rec.get("output_cargo"):
+                    produced.add(rec["output_cargo"])
+            bad = sorted(produced & oversize_cargos)
+            if bad and not spawn_at_point_by_dp.get(dp, False):
+                errors.append(
+                    f"{dp}: produces Oversize cargo(s) {bad} (CargoFlags & 64) without "
+                    f"cdo_patches bLoadCargoBySpawnAtPoint=true"
+                )
+    return errors
