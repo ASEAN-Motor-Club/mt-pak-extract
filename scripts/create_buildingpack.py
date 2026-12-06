@@ -17,6 +17,7 @@ from uassettool_client import get_server
 from create_cargopack import check_dp_name_gate, expected_name_patches
 from dp_gates import (
     check_actor_child_actor_gate,
+    check_building_rotation_gate,
     check_dp_storage_demand_gate,
     validate_building_dp_configs,
 )
@@ -489,7 +490,17 @@ def build_flavor(
             "AMC_FactoryBase" in str(actor.get("template_file", ""))
             or actor.get("old_name") == "AMC_FactoryBase"
         )
-        if actor.get("set_child_actor_class") or uses_factory_base:
+        expected_rotations = {}
+        for exp_spec in actor.get("exports") or []:
+            ename = exp_spec.get("export_name")
+            for p_item in exp_spec.get("patches") or []:
+                if p_item.get("op") == "set_rotator" and p_item.get("path") == "RelativeRotation" and ename:
+                    expected_rotations[ename] = (
+                        float(p_item["pitch"]),
+                        float(p_item["yaw"]),
+                        float(p_item["roll"]),
+                    )
+        if actor.get("set_child_actor_class") or uses_factory_base or expected_rotations:
             final_uasset = dst_dir / f"{actor['new_name']}.uasset"
             dump = run_uassettool(uassettool_dll, ["--dump", str(final_uasset)])
             warns = [l for l in dump.splitlines() if "WARNING:" in l]
@@ -498,13 +509,18 @@ def build_flavor(
                     f"[{flavor}] Dump-gate failed for {actor['new_name']}: "
                     f"{len(warns)} UAssetTool warning(s): {warns[0]}"
                 )
-            cac_errs = check_actor_child_actor_gate(
+            gate_errs = check_actor_child_actor_gate(
                 actor["new_name"], dump, actor.get("set_child_actor_class")
             )
-            if cac_errs:
+            gate_errs.extend(
+                check_building_rotation_gate(
+                    actor["new_name"], dump, expected_rotations or None
+                )
+            )
+            if gate_errs:
                 raise RuntimeError(
                     f"[{flavor}] Dump-gate failed for {actor['new_name']}:\n  - "
-                    + "\n  - ".join(cac_errs)
+                    + "\n  - ".join(gate_errs)
                 )
 
         if shared_key and shared is not None:

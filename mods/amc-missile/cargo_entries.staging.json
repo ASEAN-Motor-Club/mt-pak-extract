@@ -22,11 +22,10 @@
       "num_cargo_min": 1,
       "num_cargo_max": 1,
       "blueprint_name": "Missile",
-      "blueprint_template": "out/BoxPalletA.uasset",
-      "clone_old_name": "BoxPalletA",
+      "blueprint_template": "out/BoxPalleteC.uasset",
+      "clone_old_name": "BoxPalleteC",
       "allow_stacking": false,
-      "mesh_path": "/Game/AMC/Cargo/SM_AMC_Missile",
-      "remove_merged_meshes": true
+      "mesh_path": "/Game/AMC/Cargo/SM_AMC_Missile"
     },
     {
       "row_name": "UraniumOre",
@@ -72,7 +71,7 @@
       "payment_multiplier": 1.0,
       "spawn_probability": 0,
       "mass_kg": 12000,
-      "cargo_flags": 67,
+      "cargo_flags": 11,
       "fragile": 0.8,
       "use_damage": true,
       "timer": true,
@@ -83,11 +82,10 @@
       "num_cargo_min": 1,
       "num_cargo_max": 1,
       "blueprint_name": "EnrichedUranium",
-      "blueprint_template": "out/BoxPalletA.uasset",
-      "clone_old_name": "BoxPalletA",
+      "blueprint_template": "out/BoxPalleteC.uasset",
+      "clone_old_name": "BoxPalleteC",
       "allow_stacking": false,
-      "mesh_path": "/Game/AMC/Cargo/SM_AMC_UraniumCask",
-      "remove_merged_meshes": true
+      "mesh_path": "/Game/AMC/Cargo/SM_AMC_UraniumCask"
     }
   ],
   "dump_rows_to_child_table": true,

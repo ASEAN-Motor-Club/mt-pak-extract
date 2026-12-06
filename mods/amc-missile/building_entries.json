@@ -1,6 +1,6 @@
 {
   "mod_name": "AMC_Missile",
-  "version": "0.1.5",
+  "version": "0.1.6",
   "game_version": "0.7.20",
   "prefix": "zzz_",
   "skip_parent_composite": true,
@@ -219,6 +219,13 @@
               "x": -400.0,
               "y": -1880.0,
               "z": 50.0
+            },
+            {
+              "path": "RelativeRotation",
+              "op": "set_rotator",
+              "pitch": 0.0,
+              "yaw": -90.0,
+              "roll": 0.0
             }
           ]
         },
@@ -391,6 +398,13 @@
               "x": -400.0,
               "y": -1880.0,
               "z": 50.0
+            },
+            {
+              "path": "RelativeRotation",
+              "op": "set_rotator",
+              "pitch": 0.0,
+              "yaw": -90.0,
+              "roll": 0.0
             }
           ]
         },
@@ -422,6 +436,13 @@
               "x": 1.0,
               "y": 1.0,
               "z": 1.0
+            },
+            {
+              "path": "RelativeRotation",
+              "op": "set_rotator",
+              "pitch": 0.0,
+              "yaw": -90.0,
+              "roll": 0.0
             }
           ]
         },
@@ -563,6 +584,13 @@
               "x": -400.0,
               "y": -1880.0,
               "z": 50.0
+            },
+            {
+              "path": "RelativeRotation",
+              "op": "set_rotator",
+              "pitch": 0.0,
+              "yaw": -90.0,
+              "roll": 0.0
             }
           ]
         },
@@ -594,6 +622,13 @@
               "x": 1.0,
               "y": 1.0,
               "z": 1.0
+            },
+            {
+              "path": "RelativeRotation",
+              "op": "set_rotator",
+              "pitch": 0.0,
+              "yaw": -90.0,
+              "roll": 0.0
             }
           ]
         },
@@ -735,6 +770,13 @@
               "x": -400.0,
               "y": -1880.0,
               "z": 50.0
+            },
+            {
+              "path": "RelativeRotation",
+              "op": "set_rotator",
+              "pitch": 0.0,
+              "yaw": -90.0,
+              "roll": 0.0
             }
           ]
         },
@@ -907,6 +949,13 @@
               "x": -400.0,
               "y": -1880.0,
               "z": 50.0
+            },
+            {
+              "path": "RelativeRotation",
+              "op": "set_rotator",
+              "pitch": 0.0,
+              "yaw": -90.0,
+              "roll": 0.0
             }
           ]
         },
@@ -929,15 +978,22 @@
               "path": "RelativeLocation",
               "op": "set_vector",
               "x": 0.0,
-              "y": -1880.0,
-              "z": 50.0
+              "y": -1900.0,
+              "z": 226.0
             },
             {
               "path": "RelativeScale3D",
               "op": "set_vector",
               "x": 1.0,
               "y": 1.0,
-              "z": 1.0
+              "z": 2.0
+            },
+            {
+              "path": "RelativeRotation",
+              "op": "set_rotator",
+              "pitch": 0.0,
+              "yaw": -90.0,
+              "roll": 0.0
             }
           ]
         },
@@ -1079,6 +1135,13 @@
               "x": -400.0,
               "y": -1880.0,
               "z": 50.0
+            },
+            {
+              "path": "RelativeRotation",
+              "op": "set_rotator",
+              "pitch": 0.0,
+              "yaw": -90.0,
+              "roll": 0.0
             }
           ]
         },
@@ -1101,15 +1164,22 @@
               "path": "RelativeLocation",
               "op": "set_vector",
               "x": 0.0,
-              "y": -1880.0,
-              "z": 50.0
+              "y": -1900.0,
+              "z": 226.0
             },
             {
               "path": "RelativeScale3D",
               "op": "set_vector",
               "x": 1.0,
               "y": 1.0,
-              "z": 1.0
+              "z": 2.0
+            },
+            {
+              "path": "RelativeRotation",
+              "op": "set_rotator",
+              "pitch": 0.0,
+              "yaw": -90.0,
+              "roll": 0.0
             }
           ]
         },
@@ -1251,6 +1321,13 @@
               "x": -400.0,
               "y": -1880.0,
               "z": 50.0
+            },
+            {
+              "path": "RelativeRotation",
+              "op": "set_rotator",
+              "pitch": 0.0,
+              "yaw": -90.0,
+              "roll": 0.0
             }
           ]
         },
@@ -1423,6 +1500,13 @@
               "x": -400.0,
               "y": -1880.0,
               "z": 50.0
+            },
+            {
+              "path": "RelativeRotation",
+              "op": "set_rotator",
+              "pitch": 0.0,
+              "yaw": -90.0,
+              "roll": 0.0
             }
           ]
         },
@@ -1454,6 +1538,13 @@
               "x": 1.0,
               "y": 1.0,
               "z": 1.0
+            },
+            {
+              "path": "RelativeRotation",
+              "op": "set_rotator",
+              "pitch": 0.0,
+              "yaw": -90.0,
+              "roll": 0.0
             }
           ]
         },
@@ -1595,6 +1686,13 @@
               "x": -400.0,
               "y": -1880.0,
               "z": 50.0
+            },
+            {
+              "path": "RelativeRotation",
+              "op": "set_rotator",
+              "pitch": 0.0,
+              "yaw": -90.0,
+              "roll": 0.0
             }
           ]
         },
@@ -1626,6 +1724,13 @@
               "x": 1.0,
               "y": 1.0,
               "z": 1.0
+            },
+            {
+              "path": "RelativeRotation",
+              "op": "set_rotator",
+              "pitch": 0.0,
+              "yaw": -90.0,
+              "roll": 0.0
             }
           ]
         },

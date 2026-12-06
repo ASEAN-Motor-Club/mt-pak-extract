@@ -158,6 +158,11 @@
           "path": "MaxStorage",
           "op": "set",
           "value": 240
+        },
+        {
+          "path": "bLoadCargoBySpawnAtPoint",
+          "op": "set",
+          "value": true
         }
       ]
     },
@@ -184,6 +189,11 @@
           "path": "MaxStorage",
           "op": "set",
           "value": 240
+        },
+        {
+          "path": "bLoadCargoBySpawnAtPoint",
+          "op": "set",
+          "value": true
         }
       ]
     },
@@ -461,6 +471,44 @@
           "cargo": "UraniumOre",
           "production_time": 240,
           "hidden": false
+        }
+      ]
+    }
+  ],
+  "export_patches": [
+    {
+      "delivery_point": "AMC_MissileFactory_T1_DP",
+      "template_path": "Factory_Bottle.uasset",
+      "exports": [
+        {
+          "export_name": "InteractionCube_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "delivery_point": "AMC_MissileFactory_T2_DP",
+      "template_path": "Factory_Bottle.uasset",
+      "exports": [
+        {
+          "export_name": "InteractionCube_GEN_VARIABLE",
+          "patches": [
+            {
+              "path": "RelativeLocation",
+              "op": "set_vector",
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            }
+          ]
         }
       ]
     }

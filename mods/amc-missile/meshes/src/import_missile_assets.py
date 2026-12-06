@@ -128,8 +128,11 @@ def log(msg):
 def resolve_materials():
     resolved = {}
     for slot, path in SLOT_MATERIALS.items():
+        local_mic = "%s/Materials/%s" % (DST_PATH, slot)
         if eal.does_asset_exist(path):
             resolved[slot] = path
+        elif eal.does_asset_exist(local_mic):
+            resolved[slot] = local_mic
         else:
             resolved[slot] = FALLBACK if eal.does_asset_exist(FALLBACK) else None
         log("slot %-22s -> %s" % (slot, resolved[slot]))
@@ -140,6 +143,10 @@ def import_and_bind(name, slot_map):
     obj = os.path.join(SRC_DIR, name + ".obj")
     if not os.path.exists(obj):
         raise RuntimeError("missing OBJ: " + obj)
+    path = "%s/%s" % (DST_PATH, name)
+    # Delete any existing asset first so UE 5.5 never preserves a stale BodySetup.
+    if eal.does_asset_exist(path):
+        eal.delete_asset(path)
     task = unreal.AssetImportTask()
     task.filename = obj
     task.destination_path = DST_PATH
@@ -153,13 +160,10 @@ def import_and_bind(name, slot_map):
     opts.import_materials = False
     opts.import_as_skeletal = False
     opts.static_mesh_import_data.combine_meshes = True
-    is_cargo = name in CARGO_MESHES
-    opts.static_mesh_import_data.auto_generate_collision = is_cargo
+    opts.static_mesh_import_data.auto_generate_collision = False
     opts.static_mesh_import_data.build_nanite = False
     task.options = opts
     at.import_asset_tasks([task])
-
-    path = "%s/%s" % (DST_PATH, name)
     mesh = eal.load_asset(path)
     if not mesh:
         raise RuntimeError("import failed: " + path)
@@ -175,7 +179,40 @@ def import_and_bind(name, slot_map):
             mats[i].set_editor_property("material_interface", None)
             log("  %s slot[%d] %s -> UNBOUND" % (name, i, sname))
     mesh.set_editor_property("static_materials", mats)
-    if name not in CARGO_MESHES:
+    if name in CARGO_MESHES:
+        bs = mesh.get_editor_property("body_setup")
+        if bs:
+            bs.set_editor_property(
+                "collision_trace_flag",
+                unreal.CollisionTraceFlag.CTF_USE_DEFAULT,
+            )
+            agg = bs.get_editor_property("agg_geom")
+            if agg:
+                bounds = mesh.get_bounds()
+                bx = unreal.KBoxElem()
+                bx.set_editor_property("center", bounds.origin)
+                bx.set_editor_property("rotation", unreal.Rotator(0.0, 0.0, 0.0))
+                bx.set_editor_property("x", float(bounds.box_extent.x) * 2.0)
+                bx.set_editor_property("y", float(bounds.box_extent.y) * 2.0)
+                bx.set_editor_property("z", float(bounds.box_extent.z) * 2.0)
+                agg.set_editor_property("convex_elems", [])
+                agg.set_editor_property("box_elems", [bx])
+                agg.set_editor_property("sphere_elems", [])
+                agg.set_editor_property("sphyl_elems", [])
+                bs.set_editor_property("agg_geom", agg)
+                log(
+                    "  %s BodySetup -> CTF_USE_DEFAULT (1 BoxElem %.1fx%.1fx%.1f @ %.1f,%.1f,%.1f)"
+                    % (
+                        name,
+                        bounds.box_extent.x * 2.0,
+                        bounds.box_extent.y * 2.0,
+                        bounds.box_extent.z * 2.0,
+                        bounds.origin.x,
+                        bounds.origin.y,
+                        bounds.origin.z,
+                    )
+                )
+    else:
         bs = mesh.get_editor_property("body_setup")
         if bs:
             bs.set_editor_property(
