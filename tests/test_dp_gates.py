@@ -169,6 +169,19 @@ class TestDpGates(unittest.TestCase):
         hub_cfg = json.loads((REPO / "mods/amc-composites/hub_manifest.json").read_text())
         self.assertEqual(validate_manifest(hub_cfg), [])
 
+    def test_site_actors_explicitly_clear_child_actor_class(self):
+        bld_cfg = json.loads((REPO / "mods/amc-missile/building_entries.json").read_text())
+        sites = [a for a in bld_cfg["cloned_actors"] if a["new_name"].endswith("_Site")]
+        self.assertEqual(
+            {a["new_name"] for a in sites},
+            {"AMC_MissilePad_Site", "AMC_MissileFactory_Site", "AMC_Centrifuge_Site"},
+        )
+        for site in sites:
+            sac = site.get("set_child_actor_class")
+            self.assertIsInstance(sac, dict, site["new_name"])
+            self.assertEqual(sac.get("package"), "None", site["new_name"])
+            self.assertEqual(sac.get("asset"), "None", site["new_name"])
+
 
 if __name__ == "__main__":
     unittest.main()

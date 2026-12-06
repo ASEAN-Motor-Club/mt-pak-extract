@@ -279,7 +279,12 @@
             }
           ]
         }
-      ]
+      ],
+      "set_child_actor_class": {
+        "export_name": "ChildActor_GEN_VARIABLE",
+        "package": "None",
+        "asset": "None"
+      }
     },
     {
       "old_name": "AMC_FactoryBase",
@@ -790,7 +795,12 @@
             }
           ]
         }
-      ]
+      ],
+      "set_child_actor_class": {
+        "export_name": "ChildActor_GEN_VARIABLE",
+        "package": "None",
+        "asset": "None"
+      }
     },
     {
       "old_name": "AMC_FactoryBase",
@@ -1301,7 +1311,12 @@
             }
           ]
         }
-      ]
+      ],
+      "set_child_actor_class": {
+        "export_name": "ChildActor_GEN_VARIABLE",
+        "package": "None",
+        "asset": "None"
+      }
     },
     {
       "old_name": "AMC_FactoryBase",

@@ -482,7 +482,9 @@ def build_flavor(
                     print(f"    {line}")
 
         if actor.get("set_child_actor_class"):
-            sac = actor["set_child_actor_class"]
+            sacs = actor["set_child_actor_class"]
+            if isinstance(sacs, dict):
+                sacs = [sacs]
             final_uasset = dst_dir / f"{actor['new_name']}.uasset"
             dump = run_uassettool(uassettool_dll, ["--dump", str(final_uasset)])
             warns = [l for l in dump.splitlines() if "WARNING:" in l]
@@ -491,20 +493,36 @@ def build_flavor(
                     f"[{flavor}] Dump-gate failed for {actor['new_name']}: "
                     f"{len(warns)} UAssetTool warning(s): {warns[0]}"
                 )
-            want_cls = sac["asset"]
-            has_bpgc = any(
-                "Class=BlueprintGeneratedClass" in l and f"Name={want_cls}" in l
-                for l in dump.splitlines()
-            )
-            has_ref = any(
-                "ChildActorClass (Object): Index=-" in l for l in dump.splitlines()
-            )
-            if not (want_cls.endswith("_C") and has_bpgc and has_ref):
-                raise RuntimeError(
-                    f"[{flavor}] Dump-gate failed for {actor['new_name']}: "
-                    f"ChildActorClass binding invalid (want={want_cls}, "
-                    f"has_bpgc={has_bpgc}, has_ref={has_ref})"
-                )
+            for sac in sacs:
+                want_cls = sac.get("asset", "")
+                want_pkg = sac.get("package", "")
+                if want_pkg.lower() == "none" and want_cls.lower() == "none":
+                    has_zero_cls = any(
+                        "ChildActorClass (Object): Index=0" in l for l in dump.splitlines()
+                    )
+                    has_zero_tpl = any(
+                        "ChildActorTemplate (Object): Index=0" in l for l in dump.splitlines()
+                    )
+                    if not (has_zero_cls and has_zero_tpl):
+                        raise RuntimeError(
+                            f"[{flavor}] Dump-gate failed for {actor['new_name']}: "
+                            f"ChildActorClass/ChildActorTemplate clear failed "
+                            f"(zero_cls={has_zero_cls}, zero_tpl={has_zero_tpl})"
+                        )
+                else:
+                    has_bpgc = any(
+                        "Class=BlueprintGeneratedClass" in l and f"Name={want_cls}" in l
+                        for l in dump.splitlines()
+                    )
+                    has_ref = any(
+                        "ChildActorClass (Object): Index=-" in l for l in dump.splitlines()
+                    )
+                    if not (want_cls.endswith("_C") and has_bpgc and has_ref):
+                        raise RuntimeError(
+                            f"[{flavor}] Dump-gate failed for {actor['new_name']}: "
+                            f"ChildActorClass binding invalid (want={want_cls}, "
+                            f"has_bpgc={has_bpgc}, has_ref={has_ref})"
+                        )
 
         if shared_key and shared is not None:
             for ext in (".uasset", ".uexp"):
@@ -1154,21 +1172,25 @@ def validate_config(cfg: dict, dtf_pak: Path | None) -> None:
     errors: list[str] = []
     for actor in cfg.get("cloned_actors", []):
         name = actor.get("new_name") or actor.get("name") or "<unnamed>"
-        sac = actor.get("set_child_actor_class")
-        if sac:
-            asset = sac.get("asset", "")
-            pkg = sac.get("package", "")
-            if not asset.endswith("_C"):
-                errors.append(
-                    f"cloned_actors[{name}].set_child_actor_class.asset={asset!r} "
-                    f"must end with '_C' (BlueprintGeneratedClass), otherwise UE5 "
-                    f"silently falls back to bare MTDeliveryPoint (produces Water)"
-                )
-            if not pkg.startswith("/Game/"):
-                errors.append(
-                    f"cloned_actors[{name}].set_child_actor_class.package={pkg!r} "
-                    f"must start with '/Game/'"
-                )
+        sac_raw = actor.get("set_child_actor_class")
+        if sac_raw:
+            sacs = [sac_raw] if isinstance(sac_raw, dict) else sac_raw
+            for sac in sacs:
+                asset = sac.get("asset", "")
+                pkg = sac.get("package", "")
+                if pkg.lower() == "none" and asset.lower() == "none":
+                    continue
+                if not asset.endswith("_C"):
+                    errors.append(
+                        f"cloned_actors[{name}].set_child_actor_class.asset={asset!r} "
+                        f"must end with '_C' (BlueprintGeneratedClass) or be 'None', "
+                        f"otherwise UE5 silently falls back to bare MTDeliveryPoint (produces Water)"
+                    )
+                if not pkg.startswith("/Game/"):
+                    errors.append(
+                        f"cloned_actors[{name}].set_child_actor_class.package={pkg!r} "
+                        f"must start with '/Game/' or be 'None'"
+                    )
         for i, ep in enumerate(actor.get("export_patches", [])):
             if "export" in ep and "export_name" not in ep:
                 errors.append(
