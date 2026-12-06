@@ -15,6 +15,8 @@ This script:
 Idempotent: already-clean meshes are left untouched.
 """
 from __future__ import annotations
+import os
+import shutil
 
 import json
 import re
@@ -30,9 +32,9 @@ REPO = Path(__file__).resolve().parent.parent
 MOD = REPO / "mods" / "amc-missile"
 MAP = MOD / "material_map.json"
 UATOOL = REPO / "csharp" / "UAssetTool" / "bin" / "Release" / "net8.0" / "UAssetTool.dll"
-DOTNET = "/opt/data/dotnet10/dotnet"
+DOTNET = shutil.which("dotnet") or "/opt/data/dotnet10/dotnet"
 ENV = {
-    "DOTNET_ROOT": "/opt/data/dotnet10",
+    "DOTNET_ROOT": os.environ.get("DOTNET_ROOT", "/opt/data/dotnet10"),
     "DOTNET_ROLL_FORWARD": "Major",
     "DOTNET_SYSTEM_GLOBALIZATION_INVARIANT": "1",
     "DOTNET_CLI_HOME": "/opt/data/cache/dotnet-home",

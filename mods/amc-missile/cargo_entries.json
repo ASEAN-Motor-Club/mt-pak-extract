@@ -89,5 +89,7 @@
       "mesh_path": "/Game/AMC/Cargo/SM_AMC_UraniumCask",
       "remove_merged_meshes": true
     }
-  ]
+  ],
+  "skip_parent_composite": true,
+  "dump_rows_to_child_table": true
 }

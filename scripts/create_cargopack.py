@@ -26,6 +26,11 @@ import os
 from modbase import ModBuilder, add_common_args, load_mod_config, compute_output_path, resolve_game_version
 from material_validation import material_errors
 from uassettool_client import get_server
+from dp_gates import (
+    check_dp_storage_demand_gate,
+    parse_dp_cdo_dump,
+    validate_recipe_storage_demand_config,
+)
 
 
 # Text patches that targeted a property missing from the cooked CDO print this.
@@ -238,6 +243,17 @@ def check_dp_name_gate(dp_name, dump_text, uexp_bytes, expected):
             failures.append(
                 f"{dp_name}: {path} value {value!r} is missing from the cooked .uexp"
             )
+        text_info = parse_dp_cdo_dump(dump_text)["text_props"].get(path)
+        if text_info is not None:
+            if text_info["flags"] != 2:
+                failures.append(
+                    f"{dp_name}: {path} TextProperty Flags={text_info['flags']} "
+                    f"({text_info['flags_name']}), expected 2 (CultureInvariant)"
+                )
+            if text_info["hist"] != "None":
+                failures.append(
+                    f"{dp_name}: {path} TextProperty Hist={text_info['hist']!r}, expected 'None'"
+                )
 
     return failures
 
@@ -975,6 +991,7 @@ class CargoModBuilder(ModBuilder):
                                 f"{section}[{dp}].recipes[{j}] uses 'outputs' "
                                 f"instead of required 'output_cargos'"
                             )
+        errors.extend(validate_recipe_storage_demand_config(cfg))
         if errors:
             self.fail("Recipe config validation failed:\n  - " + "\n  - ".join(errors))
 
@@ -982,7 +999,7 @@ class CargoModBuilder(ModBuilder):
                           demand_entries=None, cdo_patches=None,
                           replace_production_configs=False,
                           replace_storage=True, passive_entries=None,
-                          replace_passive=False):
+                          replace_passive=False, replace_demand=False):
         """Generate --patch-cdo-arrays config for a delivery point."""
         arrays = []
 
@@ -1000,7 +1017,7 @@ class CargoModBuilder(ModBuilder):
                 "replace": replace_production_configs,
             })
 
-        if demand_entries:
+        if demand_entries is not None:
             entries = []
             for entry in demand_entries:
                 cargo_key = entry.get("cargo_key", None)
@@ -1026,12 +1043,18 @@ class CargoModBuilder(ModBuilder):
                 "template_source": os.path.join(
                     self.repo_root, self.template_root, "Resident.uasset"),
                 "entries": entries,
+                # Vanilla template ships {Fuel: 50, None: 10}; a converter whose
+                # recipe needs more fuel than 50 must replace it, otherwise the
+                # point refuses deliveries past 50 and the recipe never fills.
+                "replace": replace_demand,
             })
 
-        if storage_entries:
+        if storage_entries is not None:
             entries = []
             for entry in storage_entries:
                 patches = [
+                    {"path": "CargoType", "op": "set_enum",
+                     "value": entry.get("cargo_type", "None")},
                     {"path": "CargoKey", "op": "set_name",
                      "value": entry["cargo_key"]},
                     {"path": "MaxStorage", "op": "set",
@@ -1174,10 +1197,12 @@ class CargoModBuilder(ModBuilder):
 
     def register_in_tables(self):
         """Create child DataTable and register in parent CompositeDataTable."""
-        # Resolve Cargos template (base game or compat mod)
-        cargos_template = self.resolve_template_with_compat(
-            self.cargos_template, self.CARGOS_PAK_PATH,
-        )
+        # Resolve Cargos template (base game or compat mod) unless child-only
+        cargos_template = None
+        if not self.config.get("skip_parent_composite"):
+            cargos_template = self.resolve_template_with_compat(
+                self.cargos_template, self.CARGOS_PAK_PATH,
+            )
 
         # Step 2a: Clone Cargos_Deprecated → Cargos_ScheduleI (renames internal paths)
         self.log_step("2a", f"Clone child DataTable ({self.CHILD_TABLE_NAME})")
@@ -1253,15 +1278,19 @@ class CargoModBuilder(ModBuilder):
         # Step 2b2: (removed) import-table alignment — superseded by hosting
         # hard-ref rows in a replacement Cargos_01 with zero import delta.
 
-        # Step 2c: Patch parent CompositeDataTable to register child
-        self.log_step("2c", "Register child in parent CompositeDataTable")
-        self.cargos_output_dir = os.path.join(self.build_dir, "cargos")
-        os.makedirs(self.cargos_output_dir)
+        # Step 2c: Patch parent CompositeDataTable to register child (unless child-only)
+        if self.config.get("skip_parent_composite"):
+            self.log_step("2c", "Skipping parent CompositeDataTable (skip_parent_composite=true)")
+            self.cargos_output_dir = None
+        else:
+            self.log_step("2c", "Register child in parent CompositeDataTable")
+            self.cargos_output_dir = os.path.join(self.build_dir, "cargos")
+            os.makedirs(self.cargos_output_dir)
 
-        parent_config = self._composite_parent_config()
-        self.run_generic("--patch-export-props", parent_config,
-                         cargos_template, self.cargos_output_dir,
-                         "patch-composite-parent")
+            parent_config = self._composite_parent_config()
+            self.run_generic("--patch-export-props", parent_config,
+                             cargos_template, self.cargos_output_dir,
+                             "patch-composite-parent")
 
         # Stage the replacement Cargos_01 (same DataAsset folder as Cargos).
         if c01_staging and os.path.exists(c01_staging):
@@ -1333,6 +1362,7 @@ class CargoModBuilder(ModBuilder):
         for dp in self.recipe_config.get("storage", []):
             dp_name = dp["delivery_point"]
             work = get_work(dp_name, dp)
+            work["has_storage"] = True
             work["replace_storage"] = dp.get("replace_storage", True)
             for entry in dp["entries"]:
                 work["storage"].append(entry)
@@ -1340,6 +1370,8 @@ class CargoModBuilder(ModBuilder):
         for dp in self.recipe_config.get("demand_configs", []):
             dp_name = dp["delivery_point"]
             work = get_work(dp_name, dp)
+            work["has_demand"] = True
+            work["replace_demand"] = dp.get("replace", False)
             for entry in dp["entries"]:
                 work["demand"].append(entry)
 
@@ -1383,13 +1415,15 @@ class CargoModBuilder(ModBuilder):
             template = cloned_templates.get(dp_name, work["template"])
             self._copy_parent_class_assets(template, self.recipes_output_dir, dp_name)
             config = self._recipe_cdo_config(
-                dp_name, work["recipes"], work["storage"],
-                demand_entries=work["demand"] if work["demand"] else None,
+                dp_name, work["recipes"],
+                work["storage"] if work.get("has_storage") else None,
+                demand_entries=work["demand"] if work.get("has_demand") else None,
                 cdo_patches=work["cdo"] if work["cdo"] else None,
                 replace_production_configs=work.get("replace_production_configs", False),
                 replace_storage=work.get("replace_storage", True),
                 passive_entries=work["supplies"] if work["supplies"] else None,
-                replace_passive=work.get("replace_passive", False))
+                replace_passive=work.get("replace_passive", False),
+                replace_demand=work.get("replace_demand", False))
             self.run_generic("--patch-cdo-arrays", config,
                              template, self.recipes_output_dir,
                              f"recipes-{dp_name}")
@@ -1460,13 +1494,49 @@ class CargoModBuilder(ModBuilder):
                 + "\n  ".join(name_failures)
             )
 
+        # Storage / Demand / MaxStorage dump-gate
+        recipe_inputs = {}
+        for mode, rec in work.get("recipes", []):
+            if mode == "sink":
+                c = rec.get("cargo")
+                q = int(rec.get("consume_count", rec.get("count", 1)))
+                if c:
+                    recipe_inputs[c] = max(recipe_inputs.get(c, 0), q)
+            elif mode in ("converter", "catalyst"):
+                c = rec.get("input_cargo")
+                q = int(rec.get("input_count", 1))
+                if c:
+                    recipe_inputs[c] = max(recipe_inputs.get(c, 0), q)
+            elif mode == "transform":
+                for c, q in (rec.get("input_cargos") or {}).items():
+                    recipe_inputs[c] = max(recipe_inputs.get(c, 0), int(q))
+
+        tpl_stem = os.path.splitext(os.path.basename(work["template"]))[0]
+        is_custom = tpl_stem != dp_name
+        sd_failures = check_dp_storage_demand_gate(
+            dp_name,
+            out,
+            recipe_inputs,
+            is_custom_dp=is_custom,
+            expected_storage=work["storage"] if (is_custom and work.get("has_storage")) else None,
+            expected_demand=work["demand"] if (is_custom and work.get("has_demand")) else None,
+        )
+        if sd_failures:
+            self.fail(
+                "Dump-gate failed for "
+                + dp_name
+                + ":\n  "
+                + "\n  ".join(sd_failures)
+            )
+
     def assemble_pak(self):
         """Stage DataTables, blueprints, and delivery point assets."""
         self.log_step(4, "Assemble PAK directory")
 
         # Parent CompositeDataTable (Cargos.uasset with updated ParentTables)
-        cargos_asset = os.path.join(self.cargos_output_dir, "Cargos.uasset")
-        self.stage_datatable(cargos_asset, "Cargos", "DataAsset")
+        if self.cargos_output_dir is not None:
+            cargos_asset = os.path.join(self.cargos_output_dir, "Cargos.uasset")
+            self.stage_datatable(cargos_asset, "Cargos", "DataAsset")
 
         # Child DataTable (Cargos_ScheduleI.uasset with our cargo rows)
         child_asset = os.path.join(

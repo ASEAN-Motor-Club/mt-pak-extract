@@ -1,0 +1,50 @@
+{
+  "mod_name": "AMC_Composites",
+  "version": "0.1.0",
+  "game_version": "0.7.20",
+  "prefix": "zzzz_",
+  "priority_suffix": "_999_P",
+  "description": "Declarative composite hub pak owning Cargos, Buildings, and Items ParentTables on top of DataTableFramework (or vanilla). Individual AMC mods ship child tables only (skip_parent_composite: true).",
+  "composites": {
+    "MotorTown/Content/DataAsset/Cargos": {
+      "children": [
+        {
+          "new_name": "Cargos_AMCIndustry",
+          "new_path": "/Game/DataAsset/Cargos_AMCIndustry"
+        },
+        {
+          "new_name": "Cargos_AMCMissile",
+          "new_path": "/Game/DataAsset/Cargos_AMCMissile"
+        },
+        {
+          "new_name": "Cargos_ScheduleI",
+          "new_path": "/Game/DataAsset/Cargos_ScheduleI"
+        }
+      ]
+    },
+    "MotorTown/Content/DataAsset/Buildings/Buildings": {
+      "children": [
+        {
+          "new_name": "Buildings_AMCIndustry",
+          "new_path": "/Game/DataAsset/Buildings/Buildings_AMCIndustry"
+        },
+        {
+          "new_name": "Buildings_AMCMissile",
+          "new_path": "/Game/DataAsset/Buildings/Buildings_AMCMissile"
+        }
+      ]
+    },
+    "MotorTown/Content/DataAsset/Items/Items": {
+      "children": [
+        {
+          "new_name": "Items_AMCIndustry",
+          "new_path": "/Game/DataAsset/Items/Items_AMCIndustry"
+        },
+        {
+          "new_name": "Items_AMCMissile",
+          "new_path": "/Game/DataAsset/Items/Items_AMCMissile"
+        }
+      ]
+    }
+  }
+}

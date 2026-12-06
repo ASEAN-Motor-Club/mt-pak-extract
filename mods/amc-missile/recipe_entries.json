@@ -306,7 +306,66 @@
       ]
     }
   ],
-  "demand_configs": [],
+  "demand_configs": [
+    {
+      "delivery_point": "AMC_Centrifuge_T1_DP",
+      "replace": true,
+      "entries": [
+        {
+          "cargo_key": "UraniumOre",
+          "payment_multiplier": 1.0,
+          "max_storage": 48
+        },
+        {
+          "cargo_key": "Fuel",
+          "payment_multiplier": 1.0,
+          "max_storage": 240
+        }
+      ],
+      "template_path": "Factory_Bottle.uasset"
+    },
+    {
+      "delivery_point": "AMC_Centrifuge_T2_DP",
+      "replace": true,
+      "entries": [
+        {
+          "cargo_key": "UraniumOre",
+          "payment_multiplier": 1.0,
+          "max_storage": 48
+        },
+        {
+          "cargo_key": "Fuel",
+          "payment_multiplier": 1.0,
+          "max_storage": 240
+        }
+      ],
+      "template_path": "Factory_Bottle.uasset"
+    },
+    {
+      "delivery_point": "AMC_MissileFactory_T1_DP",
+      "replace": true,
+      "entries": [
+        {
+          "cargo_key": "Fuel",
+          "payment_multiplier": 1.0,
+          "max_storage": 240
+        }
+      ],
+      "template_path": "Factory_Bottle.uasset"
+    },
+    {
+      "delivery_point": "AMC_MissileFactory_T2_DP",
+      "replace": true,
+      "entries": [
+        {
+          "cargo_key": "Fuel",
+          "payment_multiplier": 1.0,
+          "max_storage": 240
+        }
+      ],
+      "template_path": "Factory_Bottle.uasset"
+    }
+  ],
   "transforms": [
     {
       "delivery_point": "AMC_MissileFactory_T1_DP",
