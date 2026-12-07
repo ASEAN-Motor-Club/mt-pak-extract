@@ -18,7 +18,10 @@ from create_cargopack import check_dp_name_gate, expected_name_patches
 from dp_gates import (
     check_actor_child_actor_gate,
     check_building_rotation_gate,
+    check_dp_guid_gate,
+    check_dp_passive_supplies_gate,
     check_dp_storage_demand_gate,
+    dp_cdo_guid,
     validate_building_dp_configs,
 )
 
@@ -532,6 +535,7 @@ def build_flavor(
                     shared.actors.setdefault(shared_key, {})[ext] = cached_path
 
     # Clone and configure custom DeliveryPoint sink actors
+    seen_dp_guids: dict[str, str] = {}
     for idx, dp in enumerate(delivery_points):
         tpl_name = Path(dp["template_asset"]).name
         tpl_uasset = extracted_out / f"{tpl_name}.uasset"
@@ -700,12 +704,22 @@ def build_flavor(
                     "entries": [],
                 }
             )
+        cdo_patches = list(dp.get("cdo_patches") or [])
+        is_custom_dp = tpl_uasset.stem != dp["new_name"]
+        if is_custom_dp and not any(
+            p.get("path") == "DeliveryPointGuid" for p in cdo_patches
+        ):
+            cdo_patches.append({
+                "path": "DeliveryPointGuid",
+                "op": "set_or_create_guid",
+                "value": dp.get("delivery_point_guid") or dp_cdo_guid(dp["new_name"]),
+            })
         cdo_arrays_cfg = {
             "output_filename": dp["new_name"],
             "arrays": arrays,
         }
-        if dp.get("cdo_patches"):
-            cdo_arrays_cfg["cdo_patches"] = dp["cdo_patches"]
+        if cdo_patches:
+            cdo_arrays_cfg["cdo_patches"] = cdo_patches
 
         cdo_cfg_path = flavor_dir / f"dp_cdo_{idx}.json"
         cdo_cfg_path.write_text(json.dumps(cdo_arrays_cfg, indent=2))
@@ -759,9 +773,28 @@ def build_flavor(
                 dp["new_name"],
                 dp_dump,
                 sink_inputs,
-                is_custom_dp=(tpl_uasset.stem != dp["new_name"]),
+                is_custom_dp=is_custom_dp,
                 expected_storage=eff_storage if eff_storage else None,
                 expected_demand=dp.get("demand_configs"),
+            )
+        )
+        dp_errs.extend(
+            check_dp_passive_supplies_gate(
+                dp["new_name"],
+                dp_dump,
+                sink_inputs,
+                is_custom_dp=is_custom_dp,
+                expected_passive=dp.get("passive_supplies", []) if tpl_uasset.stem == "Factory_Bottle" else None,
+                allow_passive_on_converter=bool(dp.get("allow_passive_on_converter", False)),
+                template_stem=tpl_uasset.stem,
+            )
+        )
+        dp_errs.extend(
+            check_dp_guid_gate(
+                dp["new_name"],
+                dp_dump,
+                is_custom_dp=is_custom_dp,
+                seen_guids=seen_dp_guids,
             )
         )
         if dp_errs:
