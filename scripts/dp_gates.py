@@ -15,6 +15,15 @@ from __future__ import annotations
 
 import os
 import re
+import uuid
+
+
+_AMC_DP_GUID_NS = uuid.UUID("6f8d3b2c-9a14-4e7b-b3d1-8c2f5a90e417")
+
+
+def dp_cdo_guid(dp_name: str) -> str:
+    """Deterministic non-zero 32-char hex GUID per custom DP class name."""
+    return uuid.uuid5(_AMC_DP_GUID_NS, f"AMC_DP:{dp_name}").hex
 
 
 def _norm_enum(val: str | None) -> str:
@@ -36,15 +45,19 @@ def _norm_key(val: str | None) -> str | None:
 
 
 def parse_dp_cdo_dump(dump_text: str) -> dict:
-    """Parse StorageConfigs, DemandConfigs, scalar MaxStorage, and TextProperty
-    metadata from UAssetTool --dump output."""
+    """Parse StorageConfigs, DemandConfigs, PassiveSupplies, scalar MaxStorage,
+    DeliveryPointGuid, and TextProperty metadata from UAssetTool --dump output."""
     storage_configs: list[dict] = []
     demand_configs: list[dict] = []
+    passive_supplies: list[dict] = []
+    passive_supplies_present = False
     scalar_max_storage: int | None = None
+    delivery_point_guid: str | None = None
     text_props: dict[str, dict] = {}
 
-    section: str | None = None  # "StorageConfigs" | "DemandConfigs" | None
+    section: str | None = None  # "StorageConfigs" | "DemandConfigs" | "PassiveSupplies" | None
     current_entry: dict | None = None
+    in_cdo = True
 
     def flush():
         nonlocal current_entry
@@ -53,25 +66,44 @@ def parse_dp_cdo_dump(dump_text: str) -> dict:
                 storage_configs.append(current_entry)
             elif section == "DemandConfigs":
                 demand_configs.append(current_entry)
+            elif section == "PassiveSupplies":
+                passive_supplies.append(current_entry)
             current_entry = None
 
-    re_arr_hdr = re.compile(r"^\s{6,10}(StorageConfigs|DemandConfigs)\s+\(Array\[(\d+)\]\):")
+    re_arr_hdr = re.compile(
+        r"^\s{6,10}(StorageConfigs|DemandConfigs|PassiveSupplies)\s+\(Array\[(\d+)\]\):"
+    )
     re_entry = re.compile(r"^\s+\[(\d+)\] \S+\s+\(StructProperty\):")
     re_enum = re.compile(r"^\s+\[\d+\]\s+CargoType\s+\(Enum\):\s*(.+)$")
     re_key = re.compile(r"^\s+\[\d+\]\s+CargoKey\s+\(Name\):\s*(.+)$")
     re_max = re.compile(r"^\s+\[\d+\]\s+MaxStorage\s+\(Int\):\s*(-?\d+)$")
     re_pay = re.compile(r"^\s+\[\d+\]\s+PaymentMultiplier\s+\(Float\):\s*([0-9.eE+-]+)$")
+    re_min_deliv = re.compile(r"^\s+\[\d+\]\s+MinNumCargoPerDelivery\s+\(Int\):\s*(-?\d+)$")
+    re_max_deliv = re.compile(r"^\s+\[\d+\]\s+MaxNumCargoPerDelivery\s+\(Int\):\s*(-?\d+)$")
+    re_max_delivs = re.compile(r"^\s+\[\d+\]\s+MaxDeliveries\s+\(Int\):\s*(-?\d+)$")
+    re_prio = re.compile(r"^\s+\[\d+\]\s+Priority\s+\(Int\):\s*(-?\d+)$")
     re_scalar_max = re.compile(r"^\s{6,10}MaxStorage\s+\(Int\):\s*(-?\d+)$")
+    re_dp_guid = re.compile(r"^\s+DeliveryPointGuid\s+\(Guid\):\s*([0-9a-fA-F]{32})\s*$")
     re_text = re.compile(
         r"^\s+(\w+)\s+\(TextProperty\):\s*Flags=(\d+)\s+\(([^)]*)\)\s+Hist=(\S+)\s+Invariant=(.*)$"
     )
     re_top_prop = re.compile(r"^\s{6}\w+\s+\(\w+Property\)\s+IsZero=")
-    re_export = re.compile(r"^\s{2}Export\[\d+\]:")
+    re_export = re.compile(r"^\s{0,4}Export\[\d+\]:\s*Name=([^,\s]+)")
 
     for line in dump_text.splitlines():
-        if re_export.match(line):
+        m_exp = re_export.match(line)
+        if m_exp:
             flush()
             section = None
+            in_cdo = m_exp.group(1).startswith("Default__")
+            continue
+
+        if not in_cdo:
+            continue
+
+        m_guid = re_dp_guid.match(line)
+        if m_guid:
+            delivery_point_guid = m_guid.group(1).lower()
             continue
 
         m_text = re_text.match(line)
@@ -93,6 +125,8 @@ def parse_dp_cdo_dump(dump_text: str) -> dict:
         if m_arr:
             flush()
             section = m_arr.group(1)
+            if section == "PassiveSupplies":
+                passive_supplies_present = True
             continue
 
         m_smax = re_scalar_max.match(line)
@@ -100,15 +134,25 @@ def parse_dp_cdo_dump(dump_text: str) -> dict:
             scalar_max_storage = int(m_smax.group(1))
             continue
 
-        if section in ("StorageConfigs", "DemandConfigs"):
+        if section in ("StorageConfigs", "DemandConfigs", "PassiveSupplies"):
             m_ent = re_entry.match(line)
             if m_ent:
                 flush()
-                current_entry = {
-                    "cargo_type": "None",
-                    "cargo_key": None,
-                    "max_storage": 0,
-                }
+                if section == "PassiveSupplies":
+                    current_entry = {
+                        "cargo_type": "None",
+                        "cargo_key": None,
+                        "min_cargo": 1,
+                        "max_cargo": 1,
+                        "max_deliveries": 0,
+                        "priority": 0,
+                    }
+                else:
+                    current_entry = {
+                        "cargo_type": "None",
+                        "cargo_key": None,
+                        "max_storage": 0,
+                    }
                 continue
             if current_entry is not None:
                 m_e = re_enum.match(line)
@@ -119,20 +163,41 @@ def parse_dp_cdo_dump(dump_text: str) -> dict:
                 if m_k:
                     current_entry["cargo_key"] = _norm_key(m_k.group(1))
                     continue
-                m_m = re_max.match(line)
-                if m_m:
-                    current_entry["max_storage"] = int(m_m.group(1))
-                    continue
-                m_p = re_pay.match(line)
-                if m_p:
-                    current_entry["payment_multiplier"] = float(m_p.group(1))
-                    continue
+                if section == "PassiveSupplies":
+                    m_min = re_min_deliv.match(line)
+                    if m_min:
+                        current_entry["min_cargo"] = int(m_min.group(1))
+                        continue
+                    m_maxd = re_max_deliv.match(line)
+                    if m_maxd:
+                        current_entry["max_cargo"] = int(m_maxd.group(1))
+                        continue
+                    m_md = re_max_delivs.match(line)
+                    if m_md:
+                        current_entry["max_deliveries"] = int(m_md.group(1))
+                        continue
+                    m_pr = re_prio.match(line)
+                    if m_pr:
+                        current_entry["priority"] = int(m_pr.group(1))
+                        continue
+                else:
+                    m_m = re_max.match(line)
+                    if m_m:
+                        current_entry["max_storage"] = int(m_m.group(1))
+                        continue
+                    m_p = re_pay.match(line)
+                    if m_p:
+                        current_entry["payment_multiplier"] = float(m_p.group(1))
+                        continue
 
     flush()
     return {
         "storage_configs": storage_configs,
         "demand_configs": demand_configs,
+        "passive_supplies": passive_supplies,
+        "passive_supplies_present": passive_supplies_present,
         "scalar_max_storage": scalar_max_storage,
+        "delivery_point_guid": delivery_point_guid,
         "text_props": text_props,
     }
 
@@ -242,6 +307,86 @@ def check_dp_storage_demand_gate(
     return errors
 
 
+def check_dp_passive_supplies_gate(
+    dp_name: str,
+    dump_text: str,
+    recipe_inputs: dict[str, int] | None = None,
+    *,
+    is_custom_dp: bool = True,
+    expected_passive: list[dict] | None = None,
+    allow_passive_on_converter: bool = False,
+    template_stem: str | None = None,
+) -> list[str]:
+    """Post-build dump-gate for PassiveSupplies on custom and converter DPs."""
+    parsed = parse_dp_cdo_dump(dump_text)
+    passive = parsed["passive_supplies"]
+    errors: list[str] = []
+
+    if recipe_inputs and not allow_passive_on_converter and passive:
+        keys = [e.get("cargo_key") or e.get("cargo_type") for e in passive]
+        errors.append(
+            f"{dp_name}: converter DP has non-empty PassiveSupplies={keys} "
+            f"(spawns deliveries with 0 inputs; set entries=[] or allow_passive_on_converter=true)"
+        )
+
+    if is_custom_dp and template_stem == "Factory_Bottle" and expected_passive is None:
+        for idx, entry in enumerate(passive):
+            if entry.get("cargo_key") == "GlassBottleBox":
+                errors.append(
+                    f"{dp_name}: PassiveSupplies[{idx}] leaked vanilla GlassBottleBox from Factory_Bottle"
+                )
+
+    if expected_passive is not None:
+        if len(passive) != len(expected_passive):
+            errors.append(
+                f"{dp_name}: PassiveSupplies has {len(passive)} entr(ies), expected {len(expected_passive)}"
+            )
+        else:
+            for idx, (exp, got) in enumerate(zip(expected_passive, passive)):
+                exp_k = _norm_key(exp.get("cargo_key") or exp.get("cargo"))
+                if got.get("cargo_key") != exp_k:
+                    errors.append(
+                        f"{dp_name}: PassiveSupplies[{idx}] expected CargoKey={exp_k!r}, "
+                        f"got {got.get("cargo_key")!r}"
+                    )
+
+    return errors
+
+
+def check_dp_guid_gate(
+    dp_name: str,
+    dump_text: str,
+    *,
+    is_custom_dp: bool = True,
+    seen_guids: dict[str, str] | None = None,
+) -> list[str]:
+    """Post-build dump-gate requiring non-zero, unique DeliveryPointGuid on custom DPs."""
+    parsed = parse_dp_cdo_dump(dump_text)
+    guid = parsed.get("delivery_point_guid")
+    errors: list[str] = []
+
+    if is_custom_dp:
+        if not guid or not re.fullmatch(r"[0-9a-f]{32}", guid):
+            errors.append(
+                f"{dp_name}: missing or invalid DeliveryPointGuid in CDO dump ({guid!r})"
+            )
+        elif guid == "0" * 32:
+            errors.append(
+                f"{dp_name}: DeliveryPointGuid is all-zero (0000...); collides with other zero-GUID DPs"
+            )
+
+    if seen_guids is not None and guid and guid != "0" * 32:
+        prev = seen_guids.get(guid)
+        if prev is not None and prev != dp_name:
+            errors.append(
+                f"{dp_name}: DeliveryPointGuid {guid} collides with {prev}"
+            )
+        else:
+            seen_guids[guid] = dp_name
+
+    return errors
+
+
 def validate_recipe_storage_demand_config(recipe_config: dict) -> list[str]:
     """Pre-build config validator for recipe_entries.json."""
     errors: list[str] = []
@@ -251,6 +396,7 @@ def validate_recipe_storage_demand_config(recipe_config: dict) -> list[str]:
     inputs_by_dp: dict[str, dict[str, int]] = {}
     storage_by_dp: dict[str, dict] = {}
     demand_by_dp: dict[str, dict] = {}
+    passive_by_dp: dict[str, dict] = {}
     scalar_max_by_dp: dict[str, int] = {}
 
     def record_tpl(item: dict):
@@ -293,6 +439,12 @@ def validate_recipe_storage_demand_config(recipe_config: dict) -> list[str]:
         if dp:
             demand_by_dp[dp] = item
 
+    for item in recipe_config.get("passive_supplies", []):
+        record_tpl(item)
+        dp = item.get("delivery_point")
+        if dp:
+            passive_by_dp[dp] = item
+
     for item in recipe_config.get("cdo_patches", []):
         record_tpl(item)
         dp = item.get("delivery_point")
@@ -302,7 +454,9 @@ def validate_recipe_storage_demand_config(recipe_config: dict) -> list[str]:
             if p.get("path") == "MaxStorage" and p.get("op") == "set":
                 scalar_max_by_dp[dp] = int(p["value"])
 
-    all_dps = sorted(set(templates) | set(inputs_by_dp) | set(storage_by_dp) | set(demand_by_dp))
+    all_dps = sorted(
+        set(templates) | set(inputs_by_dp) | set(storage_by_dp) | set(demand_by_dp) | set(passive_by_dp)
+    )
 
     for dp in all_dps:
         tp = templates.get(dp, "")
@@ -311,6 +465,8 @@ def validate_recipe_storage_demand_config(recipe_config: dict) -> list[str]:
 
         s_cfg = storage_by_dp.get(dp)
         d_cfg = demand_by_dp.get(dp)
+        p_cfg = passive_by_dp.get(dp)
+        dp_inputs = inputs_by_dp.get(dp, {})
 
         if is_custom:
             if s_cfg is None or not s_cfg.get("replace_storage", True):
@@ -322,6 +478,21 @@ def validate_recipe_storage_demand_config(recipe_config: dict) -> list[str]:
                 errors.append(
                     f"{dp}: custom DP (cloned from {tpl_stem}) must explicitly declare "
                     f"demand_configs with replace=true (may be empty entries=[])"
+                )
+            if tpl_stem == "Factory_Bottle" or dp_inputs:
+                if p_cfg is None or not p_cfg.get("replace", False):
+                    errors.append(
+                        f"{dp}: custom DP (cloned from {tpl_stem}) must explicitly declare "
+                        f"passive_supplies with replace=true (may be empty entries=[])"
+                    )
+
+        if dp_inputs and p_cfg is not None:
+            p_entries = p_cfg.get("entries") or []
+            if p_entries and not p_cfg.get("allow_passive_on_converter", False):
+                keys = [e.get("cargo_key") or e.get("cargo_type") for e in p_entries]
+                errors.append(
+                    f"{dp}: converter DP has non-empty passive_supplies={keys} "
+                    f"(spawns deliveries with 0 inputs; set entries=[] or allow_passive_on_converter=true)"
                 )
 
         # Check storage entries
@@ -379,6 +550,7 @@ def validate_recipe_storage_demand_config(recipe_config: dict) -> list[str]:
 def validate_building_dp_configs(cfg: dict) -> list[str]:
     """Pre-build config validator for delivery_points in building_entries.json."""
     errors: list[str] = []
+    seen_explicit_guids: dict[str, str] = {}
     for dp in cfg.get("delivery_points", []):
         name = dp.get("new_name", "<unnamed>")
         tpl = dp.get("template_asset", "")
@@ -426,6 +598,26 @@ def validate_building_dp_configs(cfg: dict) -> list[str]:
                 errors.append(
                     f"{name}: demand_configs[{idx}] has cargo_key=null and cargo_type='None'"
                 )
+
+        p_entries = dp.get("passive_supplies") or []
+        if dp.get("sinks") and p_entries and not dp.get("allow_passive_on_converter", False):
+            errors.append(
+                f"{name}: DP with sinks has non-empty passive_supplies without allow_passive_on_converter=true"
+            )
+
+        explicit_guid = dp.get("delivery_point_guid")
+        if explicit_guid is not None:
+            norm_g = str(explicit_guid).replace("-", "").strip().lower()
+            if not re.fullmatch(r"[0-9a-f]{32}", norm_g) or norm_g == "0" * 32:
+                errors.append(
+                    f"{name}: invalid or all-zero delivery_point_guid {explicit_guid!r}"
+                )
+            elif norm_g in seen_explicit_guids:
+                errors.append(
+                    f"{name}: duplicate delivery_point_guid {norm_g} (already used by {seen_explicit_guids[norm_g]})"
+                )
+            else:
+                seen_explicit_guids[norm_g] = name
 
         for s in dp.get("sinks", []):
             cargo = s.get("cargo")

@@ -501,6 +501,9 @@ class Program
             case UAssetAPI.PropertyTypes.Structs.RotatorPropertyData rpd:
                 Console.WriteLine($"{indent}{name} (Rotator) = (P={rpd.Value.Pitch}, Y={rpd.Value.Yaw}, R={rpd.Value.Roll})");
                 break;
+            case UAssetAPI.PropertyTypes.Structs.GuidPropertyData gpd:
+                Console.WriteLine($"{indent}{name} (Guid): {gpd.Value:N}");
+                break;
             case UAssetAPI.PropertyTypes.Structs.FontDataPropertyData fd:
                 Console.WriteLine($"{indent}{name} (FontData):");
                 if (fd.Value != null)
@@ -2292,6 +2295,67 @@ class Program
                         }
                     };
                     container.Add(newStruct);
+                }
+                break;
+            }
+
+            case "set_or_create_guid":
+            {
+                var parsedGuid = Guid.Parse(patch.GetProperty("value").GetString()!);
+                var (container, prop) = ResolvePropertyWithContainer(properties, path);
+                var leafName = path.Split('.').Last();
+                if (prop is StructPropertyData guidStruct)
+                {
+                    guidStruct.IsZero = false;
+                    var gp = guidStruct.Value.OfType<GuidPropertyData>().FirstOrDefault();
+                    if (gp != null)
+                        gp.Value = parsedGuid;
+                    else
+                    {
+                        guidStruct.Value.Clear();
+                        guidStruct.Value.Add(new GuidPropertyData(FName.FromString(asset, leafName))
+                        {
+                            Value = parsedGuid
+                        });
+                    }
+                    Console.WriteLine($"    Updated guid: {path} = {parsedGuid:N}");
+                }
+                else if (prop is GuidPropertyData rawGp)
+                {
+                    rawGp.IsZero = false;
+                    rawGp.Value = parsedGuid;
+                    Console.WriteLine($"    Updated guid: {path} = {parsedGuid:N}");
+                }
+                else if (prop == null && container != null)
+                {
+                    asset.AddNameReference(FString.FromString("StructProperty"));
+                    asset.AddNameReference(FString.FromString("Guid"));
+                    asset.AddNameReference(FString.FromString("/Script/CoreUObject"));
+                    var newStruct = new StructPropertyData(
+                        FName.FromString(asset, leafName),
+                        FName.FromString(asset, "Guid"))
+                    {
+                        IsZero = false,
+                        PropertyTypeName = new FPropertyTypeName(new List<FPropertyTypeNameNode>
+                        {
+                            new FPropertyTypeNameNode { Name = FName.FromString(asset, "StructProperty"), InnerCount = 1 },
+                            new FPropertyTypeNameNode { Name = FName.FromString(asset, "Guid"), InnerCount = 1 },
+                            new FPropertyTypeNameNode { Name = FName.FromString(asset, "/Script/CoreUObject"), InnerCount = 0 },
+                        }),
+                        Value = new List<PropertyData>
+                        {
+                            new GuidPropertyData(FName.FromString(asset, leafName))
+                            {
+                                Value = parsedGuid
+                            }
+                        }
+                    };
+                    container.Add(newStruct);
+                    Console.WriteLine($"    Created guid: {path} = {parsedGuid:N}");
+                }
+                else
+                {
+                    Console.WriteLine($"    Warning: Cannot set guid '{path}' — container missing or unexpected type {prop?.GetType().Name}");
                 }
                 break;
             }

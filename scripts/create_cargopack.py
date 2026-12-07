@@ -29,9 +29,12 @@ from uassettool_client import get_server
 from dp_gates import (
     check_cargo_bp_collision_gate,
     check_cargo_mesh_collision_gate,
+    check_dp_guid_gate,
+    check_dp_passive_supplies_gate,
     check_dp_spawn_and_exports_gate,
     check_dp_storage_demand_gate,
     check_oversize_dp_parity,
+    dp_cdo_guid,
     parse_dp_cdo_dump,
     validate_recipe_storage_demand_config,
 )
@@ -1101,16 +1104,13 @@ class CargoModBuilder(ModBuilder):
                 "entries": entries,
             })
 
-        # PassiveSupplies is what actually registers board jobs for a source:
-        # ProductionConfigs only fills OutputInventory. A converter without a
-        # matching PassiveSupply produces cargo nobody can be asked to haul.
-        # Template MUST be an asset whose cooked CDO really serialises a
-        # PassiveSupplies array under the 0.7.20 mappings. Factory_Cement does
-        # NOT: with the 0.7.19 mappings its ProductionConfigs array is
-        # mislabeled PassiveSupplies (schema index 21/22 shuffle). Only six
-        # 0.7.20 DPs carry the real property; Factory_Bottle is a factory with
-        # a CargoKey-based PassiveSupply entry, matching our recipe shape.
-        if passive_entries:
+        # PassiveSupplies spawns deliveries unconditionally regardless of
+        # InputInventory / OutputInventory (harbor/terminal behavior). Converters
+        # driven by ProductionConfigs should pass an explicit empty list ([])
+        # with replace=True to clear inherited template rows such as Factory_Bottle
+        # -> GlassBottleBox. Template MUST be an asset whose cooked CDO really
+        # serialises PassiveSupplies (Factory_Bottle.uasset under 0.7.20).
+        if passive_entries is not None:
             entries = []
             for entry in passive_entries:
                 patches = [
@@ -1129,12 +1129,15 @@ class CargoModBuilder(ModBuilder):
                 ]
                 entries.append({"patches": patches})
 
+            tpl_asset = (
+                passive_entries[0].get("template_asset", "Factory_Bottle.uasset")
+                if passive_entries and isinstance(passive_entries[0], dict)
+                else "Factory_Bottle.uasset"
+            )
             arrays.append({
                 "property_name": "PassiveSupplies",
                 "template_source": os.path.join(
-                    self.repo_root, self.template_root,
-                    passive_entries[0].get("template_asset", "Factory_Bottle.uasset")
-                    if isinstance(passive_entries[0], dict) else "Factory_Bottle.uasset"),
+                    self.repo_root, self.template_root, tpl_asset),
                 "replace": replace_passive,
                 "entries": entries,
             })
@@ -1391,6 +1394,8 @@ class CargoModBuilder(ModBuilder):
                 "template": resolve_tp(template_entry), "recipes": [],
                 "storage": [], "demand": [], "cdo": None, "supplies": [],
                 "export_patches": [],
+                "has_passive": False,
+                "allow_passive_on_converter": False,
                 "replace_passive": False,
                 "replace_production_configs": template_entry.get("replace_production_configs", False),
                 "replace_storage": True})
@@ -1423,7 +1428,9 @@ class CargoModBuilder(ModBuilder):
         for dp in self.recipe_config.get("passive_supplies", []):
             dp_name = dp["delivery_point"]
             work = get_work(dp_name, dp)
+            work["has_passive"] = True
             work["replace_passive"] = dp.get("replace", True)
+            work["allow_passive_on_converter"] = bool(dp.get("allow_passive_on_converter", False))
             for entry in dp["entries"]:
                 work["supplies"].append(entry)
 
@@ -1461,17 +1468,28 @@ class CargoModBuilder(ModBuilder):
                 self.log(f"  Cloned {template_basename} -> {dp_name}")
 
         # Process each delivery point
+        self._seen_dp_guids = {}
         for dp_name, work in work_by_dp.items():
             template = cloned_templates.get(dp_name, work["template"])
             self._copy_parent_class_assets(template, self.recipes_output_dir, dp_name)
+            cdo_patches = list(work["cdo"] or [])
+            tpl_stem = os.path.splitext(os.path.basename(work["template"]))[0]
+            if tpl_stem != dp_name and not any(
+                p.get("path") == "DeliveryPointGuid" for p in cdo_patches
+            ):
+                cdo_patches.append({
+                    "path": "DeliveryPointGuid",
+                    "op": "set_or_create_guid",
+                    "value": dp_cdo_guid(dp_name),
+                })
             config = self._recipe_cdo_config(
                 dp_name, work["recipes"],
                 work["storage"] if work.get("has_storage") else None,
                 demand_entries=work["demand"] if work.get("has_demand") else None,
-                cdo_patches=work["cdo"] if work["cdo"] else None,
+                cdo_patches=cdo_patches if cdo_patches else None,
                 replace_production_configs=work.get("replace_production_configs", False),
                 replace_storage=work.get("replace_storage", True),
-                passive_entries=work["supplies"] if work["supplies"] else None,
+                passive_entries=work["supplies"] if work.get("has_passive") else None,
                 replace_passive=work.get("replace_passive", False),
                 replace_demand=work.get("replace_demand", False))
             self.run_generic("--patch-cdo-arrays", config,
@@ -1608,6 +1626,37 @@ class CargoModBuilder(ModBuilder):
                 + "\n  ".join(spawn_exp_failures)
             )
 
+        ps_failures = check_dp_passive_supplies_gate(
+            dp_name,
+            out,
+            recipe_inputs,
+            is_custom_dp=is_custom,
+            expected_passive=work["supplies"] if (is_custom and work.get("has_passive")) else None,
+            allow_passive_on_converter=bool(work.get("allow_passive_on_converter", False)),
+            template_stem=tpl_stem,
+        )
+        if ps_failures:
+            self.fail(
+                "Dump-gate failed for "
+                + dp_name
+                + ":\n  "
+                + "\n  ".join(ps_failures)
+            )
+
+        guid_failures = check_dp_guid_gate(
+            dp_name,
+            out,
+            is_custom_dp=is_custom,
+            seen_guids=getattr(self, "_seen_dp_guids", None),
+        )
+        if guid_failures:
+            self.fail(
+                "Dump-gate failed for "
+                + dp_name
+                + ":\n  "
+                + "\n  ".join(guid_failures)
+            )
+
     def assemble_pak(self):
         """Stage DataTables, blueprints, and delivery point assets."""
         self.log_step(4, "Assemble PAK directory")
@@ -1652,6 +1701,17 @@ class CargoModBuilder(ModBuilder):
 
         # Custom cooked cargo meshes/materials in <config_dir>/meshes/ -> AMC/Cargo/
         mesh_dir = os.path.join(os.path.dirname(os.path.abspath(self.config_path)), "meshes")
+        for entry in self.config.get("entries", []):
+            mp = str(entry.get("mesh_path", ""))
+            if mp.startswith("/Game/AMC/Cargo/"):
+                mesh_name = mp.rsplit("/", 1)[-1]
+                for ext in (".uasset", ".uexp"):
+                    req_path = os.path.join(mesh_dir, mesh_name + ext)
+                    if not os.path.isfile(req_path):
+                        self.fail(
+                            f"Cargo {entry.get('row_name')} references {mp} but cooked mesh file "
+                            f"is missing: {req_path}"
+                        )
         if os.path.isdir(mesh_dir):
             staged_meshes = 0
             for fname in sorted(os.listdir(mesh_dir)):
