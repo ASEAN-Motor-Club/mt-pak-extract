@@ -1,0 +1,28 @@
+{
+  "output_filename": "Schnibbel_Body",
+  "exports": [
+    {
+      "export_name": "Schnibbel_Body",
+      "patches": [
+        {
+          "path": "StaticMaterials[0].MaterialInterface",
+          "op": "set_import_ref",
+          "class_package": "/Script/Engine",
+          "class_name": "Material",
+          "package_path": "/Game/Cars/Materials/Body/M_Body",
+          "asset_name": "M_Body",
+          "dedupe_imports": true
+        },
+        {
+          "path": "StaticMaterials[1].MaterialInterface",
+          "op": "set_import_ref",
+          "class_package": "/Script/Engine",
+          "class_name": "Material",
+          "package_path": "/Game/Cars/Materials/Palette/M_Palette",
+          "asset_name": "M_Palette",
+          "dedupe_imports": true
+        }
+      ]
+    }
+  ]
+}

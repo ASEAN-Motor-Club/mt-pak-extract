@@ -1,0 +1,32 @@
+{
+  "output_filename": "Vehicles_Truck",
+  "template_row_match": {
+    "RowName": "Atlas_6x2_Semi"
+  },
+  "rows": [
+    {
+      "row_name": "Schnibbelmobil",
+      "patches": [
+        {
+          "path": "VehicleClass",
+          "op": "set_import_ref",
+          "class_package": "/Script/Engine",
+          "class_name": "BlueprintGeneratedClass",
+          "package_path": "/Game/Cars/Models/Atlas/Schnibbelmobil",
+          "asset_name": "Schnibbelmobil_C",
+          "add_cdo_import": true
+        },
+        {
+          "path": "VehicleName",
+          "op": "set",
+          "value": "Schnibbelmobil"
+        },
+        {
+          "path": "Cost",
+          "op": "set",
+          "value": 250000
+        }
+      ]
+    }
+  ]
+}
